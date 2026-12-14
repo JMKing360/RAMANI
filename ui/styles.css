@@ -236,3 +236,19 @@ button { font-family: inherit; }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--ground); }
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+
+/* Which guidance leads. Both are always shown; the toggle only changes the order. */
+.standards { display: flex; gap: 0; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.standards button { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.3rem 0.7rem; border: 0; background: var(--raised); color: var(--grey); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.standards button.on { background: var(--accent); color: #07100F; }
+.divergences { margin-top: 1.3rem; }
+.diverge { padding: 0.6rem 0; border-top: 1px solid var(--line); display: grid; gap: 0.3rem; }
+.diverge > strong { font-weight: 700; font-size: 0.85rem; }
+.split { display: grid; gap: 0.3rem; }
+.side { display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.45rem; align-items: baseline; position: relative; }
+.side .who { font-size: 0.64rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--grey); }
+.side .val { font-size: 0.8rem; line-height: 1.45; color: var(--ink-soft); }
+.side.lead .who { color: var(--accent); }
+.side.lead .val { color: var(--ink); font-weight: 600; }
+.slash { position: absolute; left: -0.55rem; top: -0.1rem; font-weight: 800; font-size: 0.9rem; color: var(--grey-light); }
+.diverge .teach { font-size: 0.78rem; margin: 0.15rem 0 0; }

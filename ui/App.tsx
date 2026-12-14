@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useMemo, useState } from "react";
-import { AXES, combineTopics, computeProfile, decisionItem, isGrid, pullMosaic, loadPocket, monthsSince, relevantChanges, type AxisId, type Cell, type Finding, type Pearl, type Rule, type Values } from "../core";
+import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type Pearl, type Rule, type Values } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 import { axisColor, axisLabel, blend, tokens } from "./tokens";
 import { Mosaic } from "./Mosaic";
@@ -70,6 +70,26 @@ function AxisBar({ weights }: { weights: Record<AxisId, number> }) {
   );
 }
 
+// Both wordings, always, separated by a slash. The selected standard goes first; nothing is hidden.
+function Diverge({ d, standards, lead }: { d: Divergence; standards: { id: string; short: string }[]; lead: string }) {
+  const order = [...standards].sort((a, b) => (a.id === lead ? -1 : b.id === lead ? 1 : 0));
+  return (
+    <div className="diverge">
+      <strong>{d.topic}</strong>
+      <div className="split">
+        {order.map((s, i) => (
+          <span key={s.id} className={s.id === lead ? "side lead" : "side"}>
+            {i > 0 && <span className="slash" aria-hidden="true">/</span>}
+            <span className="who">{s.short}</span>
+            <span className="val">{d.values[s.id]}</span>
+          </span>
+        ))}
+      </div>
+      {d.note && <p className="teach">{d.note}</p>}
+    </div>
+  );
+}
+
 function PearlReview({ live, all }: { live: Pearl[]; all: Pearl[] }) {
   const rest = all.filter((p) => !live.includes(p));
   return (
@@ -105,6 +125,7 @@ export function App() {
   const [picked, setPicked] = useState<string | null>(null);
   const [view, setView] = useState<"grid" | "mosaic">("grid");
   const [pulled, setPulled] = useState<string[]>([]);
+  const [standard, setStandard] = useState<string>(pocket.standards?.[0]?.id ?? "us");
   const factorOrder = (pocket.mosaic?.factors ?? []).map((f) => f.id);
   const togglePull = (id: string) =>
     setPulled((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]).sort((a, b) => factorOrder.indexOf(a) - factorOrder.indexOf(b)));
@@ -129,6 +150,7 @@ export function App() {
   };
   const changes = useMemo(() => relevantChanges(pocket, profile), [profile]);
   // A pearl is live when the patient in front of you has reached whatever it is attached to.
+  const divergences = useMemo(() => liveDivergences(pocket, profile), [profile]);
   const livePearls = useMemo(
     () => pearlsFor(...profile.top.map((c) => c.id), ...profile.overlays.map((o) => o.id), ...profile.fired.map((r) => r.id), ...profile.activeRows),
     [profile],
@@ -152,6 +174,15 @@ export function App() {
           <span className="pocket">{pocket.title}</span>
         </div>
         <div className="status">
+          {pocket.standards && (
+            <div className="standards" role="group" aria-label="Which guidance leads">
+              {pocket.standards.map((s) => (
+                <button key={s.id} className={standard === s.id ? "on" : ""} onClick={() => setStandard(s.id)} title={s.label}>
+                  {s.short}
+                </button>
+              ))}
+            </div>
+          )}
           <span className="chip">Review pending</span>
           <span className="disclaimer">{pocket.disclaimer}</span>
         </div>
@@ -382,6 +413,14 @@ export function App() {
                       </div>
                     );
                   })}
+                </section>
+              )}
+              {divergences.length > 0 && pocket.standards && (
+                <section className="divergences">
+                  <h2>Where the guidelines differ</h2>
+                  {divergences.map((d) => (
+                    <Diverge key={d.id} d={d} standards={pocket.standards!} lead={standard} />
+                  ))}
                 </section>
               )}
               <section className="cantmiss">

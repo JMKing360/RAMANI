@@ -1,6 +1,6 @@
 // Topics, practice changes and decision items. Like the rest of the core, this file knows no disease:
 // everything it reasons about comes from the pocket.
-import type { Change, Pocket, Rule, Values } from "./schema";
+import type { Change, Divergence, Pocket, Rule, Values } from "./schema";
 import type { Profile } from "./profile";
 
 // Combine topic bundles into one composite patient. When two topics set the same finding,
@@ -114,4 +114,16 @@ export function pullMosaic(pocket: Pocket, factorIds: string[], profile?: Profil
     .map((c) => ({ ...c, by: c.by.sort((a, b) => order.indexOf(a) - order.indexOf(b)) }))
     .sort((a, b) => b.by.length - a.by.length);
   return { profiles, causes };
+}
+
+// Divergences that bear on the patient in front of you: linked to a leading node, an active lane,
+// an overlay in play or a rule that fired. Unlinked divergences always count as in play.
+export function liveDivergences(pocket: Pocket, profile: Profile): Divergence[] {
+  const live = new Set<string>([
+    ...profile.top.map((c) => c.id),
+    ...profile.activeRows,
+    ...profile.overlays.map((o) => o.id),
+    ...profile.fired.map((r) => r.id),
+  ]);
+  return (pocket.divergences ?? []).filter((d) => (d.links ?? []).some((l) => live.has(l)));
 }

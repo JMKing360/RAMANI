@@ -195,6 +195,26 @@ export const MosaicFactor = z.object({
   note: z.string().optional(),
 });
 
+// Which body's guidance leads. Both are always shown, separated by a slash, because where they
+// disagree is itself the teaching point. Selecting a standard changes the order, never the content.
+export const Standard = z.object({
+  id: z.string(),
+  label: z.string(),
+  short: z.string(),
+  cards: z.array(z.string()).min(1),
+});
+
+// One named point where the bodies differ, with each body's wording.
+export const Divergence = z.object({
+  id: z.string(),
+  topic: z.string(),
+  values: z.record(z.string(), z.string()), // keyed by standard id
+  note: z.string().optional(),
+  src: Src,
+  cards: z.array(z.string()).min(1),
+  links: z.array(z.string()).optional(), // node, overlay, rule or lane ids that put it in play
+});
+
 export const CantMiss = z.object({
   id: z.string(),
   label: z.string(),
@@ -272,6 +292,8 @@ export const Pocket = z.object({
   topics: z.array(Topic).optional(),
   changes: z.array(Change).optional(),
   pearls: z.array(Pearl).optional(),
+  standards: z.array(Standard).min(2).optional(),
+  divergences: z.array(Divergence).optional(),
   cantMiss: z.array(CantMiss),
 });
 
@@ -291,6 +313,8 @@ export type Overlay = z.infer<typeof Overlay>;
 export type Topic = z.infer<typeof Topic>;
 export type Change = z.infer<typeof Change>;
 export type Pearl = z.infer<typeof Pearl>;
+export type Standard = z.infer<typeof Standard>;
+export type Divergence = z.infer<typeof Divergence>;
 export type MosaicFactor = z.infer<typeof MosaicFactor>;
 export type BoardTag = z.infer<typeof BoardTag>;
 export type CantMiss = z.infer<typeof CantMiss>;
@@ -321,6 +345,7 @@ export function loadPocket(raw: unknown): Pocket {
   const ruleIds = new Set(p.rules.map((r) => r.id));
   const factorIds = new Set((p.mosaic?.factors ?? []).map((f) => f.id));
   const inputIds = new Set([...p.findings.map((f) => f.id), ...p.derived.map((d) => d.id)]);
+  const anyId = (id: string) => nodeIds.has(id) || overlayIds.has(id) || ruleIds.has(id) || rowIds.has(id) || colIds.has(id) || factorIds.has(id);
 
   dupes(p.map.cells.map((c) => c.id), "nodes");
   dupes(p.rules.map((r) => r.id), "rules");
@@ -390,9 +415,16 @@ export function loadPocket(raw: unknown): Pocket {
   for (const t of p.topics ?? [])
     for (const k of Object.keys(t.values)) if (!inputIds.has(k)) problems.push(`topic ${t.id}: unknown finding ${k}`);
 
-  const anyId = (id: string) => nodeIds.has(id) || overlayIds.has(id) || ruleIds.has(id) || rowIds.has(id) || colIds.has(id) || factorIds.has(id);
   for (const c of p.changes ?? [])
     for (const l of c.links) if (!anyId(l)) problems.push(`change ${c.id}: unknown link ${l}`);
+  const standardIds = (p.standards ?? []).map((s) => s.id);
+  for (const d of p.divergences ?? []) {
+    for (const sid of standardIds)
+      if (!d.values[sid]) problems.push(`divergence ${d.id}: no wording for standard ${sid}`);
+    for (const k of Object.keys(d.values))
+      if (!standardIds.includes(k)) problems.push(`divergence ${d.id}: unknown standard ${k}`);
+    for (const l of d.links ?? []) if (!anyId(l)) problems.push(`divergence ${d.id}: unknown link ${l}`);
+  }
   for (const pe of p.pearls ?? [])
     for (const l of pe.links) if (!anyId(l)) problems.push(`pearl ${pe.id}: unknown link ${l}`);
 

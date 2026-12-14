@@ -3,6 +3,25 @@
   "title": "Hypertension",
   "status": "review-pending",
   "disclaimer": "Teaching engine. Composite patients only. Not a validated calculator and not patient-specific advice. Clinical content is pending the owner's attestation.",
+  "standards": [
+    {
+      "id": "us",
+      "label": "AHA and ACC 2025",
+      "short": "US",
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ]
+    },
+    {
+      "id": "eu",
+      "label": "ESC 2024 and ESH 2023",
+      "short": "Europe",
+      "cards": [
+        "hypertension/00-guidelines/2024-ESC",
+        "hypertension/00-guidelines/2023-ESH"
+      ]
+    }
+  ],
   "map": {
     "kind": "grid",
     "rows": [
@@ -3386,6 +3405,209 @@
       "verified": "2026-12-14",
       "links": [
         "severe"
+      ]
+    }
+  ],
+  "divergences": [
+    {
+      "id": "definition",
+      "topic": "Where hypertension starts",
+      "values": {
+        "us": "130/80 or higher",
+        "eu": "140/90 or higher"
+      },
+      "note": "Same patients get drugs either way. What changes is who carries the label, and the ESC calls 120 to 139 over 70 to 89 elevated while the ESH calls 120 to 129 normal.",
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "links": [
+        "pattern.sdh",
+        "pattern.ish",
+        "pattern.idh"
+      ]
+    },
+    {
+      "id": "risk.tool",
+      "topic": "Risk tool behind the threshold",
+      "values": {
+        "us": "PREVENT, total cardiovascular risk including heart failure",
+        "eu": "SCORE2 and SCORE2-OP"
+      },
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table"
+      ],
+      "links": [
+        "pattern.sdh"
+      ]
+    },
+    {
+      "id": "drug.threshold",
+      "topic": "When drugs start without high-risk features",
+      "values": {
+        "us": "140/90, or 130/80 after three to six months of lifestyle change in low-risk stage 1",
+        "eu": "140/90 confirmed"
+      },
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "links": [
+        "severe"
+      ]
+    },
+    {
+      "id": "target",
+      "topic": "On-treatment target",
+      "values": {
+        "us": "Below 130/80 for most, and systolic below 120 encouraged",
+        "eu": "ESC sets systolic 120 to 129; ESH does not aim below 120"
+      },
+      "note": "Four societies, four systolic floors. Name the one you are using.",
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table"
+      ],
+      "links": [
+        "pattern.sdh"
+      ]
+    },
+    {
+      "id": "firstline",
+      "topic": "First-line drug classes",
+      "values": {
+        "us": "Thiazide-type, dihydropyridine calcium blocker, ACE inhibitor, ARB; a beta-blocker only with a compelling indication",
+        "eu": "ESH keeps beta-blockers among the first-line classes"
+      },
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table"
+      ],
+      "links": [
+        "resistant"
+      ]
+    },
+    {
+      "id": "fourth.drug",
+      "topic": "How strongly the fourth drug is recommended",
+      "values": {
+        "us": "An MRA is preferred",
+        "eu": "ESC gives spironolactone IIa, ESH II B alongside beta-blockers, alpha-1 blockers, clonidine and amiloride, because there is no outcome trial in resistant hypertension"
+      },
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table"
+      ],
+      "links": [
+        "resistant.sodium",
+        "resistant.volume"
+      ]
+    },
+    {
+      "id": "pa.who",
+      "topic": "Who gets screened for aldosteronism",
+      "values": {
+        "us": "Resistant hypertension whatever the potassium, hypokalemia, sleep apnea, adrenal mass, family history of early hypertension or stroke; consider all stage 2",
+        "eu": "ESC says probably all confirmed hypertension, IIa B; the Endocrine Society screens wider still"
+      },
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/00-guidelines/2025-EndoSoc-PA"
+      ],
+      "links": [
+        "pa",
+        "pa.screen"
+      ]
+    },
+    {
+      "id": "pa.ratio",
+      "topic": "The positive screen itself",
+      "values": {
+        "us": "Renin activity below 1, aldosterone 10 ng/dL or more, ratio 30",
+        "eu": "Endocrine Society: suppressed renin, aldosterone 10 ng/dL or more, ratio above 20; the ESC gives no single number and says it depends on assay and units"
+      },
+      "note": "Two 2025 guidelines, two ratios. A patient can screen positive by one and negative by the other, so state the assay, the units and the guideline on every slide.",
+      "src": "V",
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/00-guidelines/2025-EndoSoc-PA",
+        "hypertension/00-guidelines/comparison-table"
+      ],
+      "links": [
+        "pa.screen"
+      ]
+    },
+    {
+      "id": "pa.drugs",
+      "topic": "What to do with the drugs before screening",
+      "values": {
+        "us": "Continue all except an MRA",
+        "eu": "ESC: test on drugs and interpret, or withdraw the interfering ones; the ESH normalizes potassium and interrupts spironolactone and beta-blockers"
+      },
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table"
+      ],
+      "links": [
+        "pa.screen",
+        "renin.context"
+      ]
+    },
+    {
+      "id": "emergency",
+      "topic": "Where an emergency starts",
+      "values": {
+        "us": "Above 180/120 with acute target-organ damage; urgency is retired in favour of severe hypertension",
+        "eu": "ESC: 180/110 or higher with acute target-organ damage"
+      },
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "links": [
+        "severe",
+        "crisis.enceph",
+        "crisis.aas",
+        "crisis.pe"
+      ]
+    },
+    {
+      "id": "pregnancy.severe",
+      "topic": "Severe-range pressure in pregnancy",
+      "values": {
+        "us": "Lower below 160/110 within 30 to 60 minutes",
+        "eu": "ESH sets the immediate target below 160/105"
+      },
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2023-ESH",
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "links": [
+        "pregnancy.severe",
+        "pregnancy"
+      ]
+    },
+    {
+      "id": "denervation",
+      "topic": "Renal denervation",
+      "values": {
+        "us": "2b, after multidisciplinary review",
+        "eu": "ESC IIb B when resistant on three drugs, IIb A at high risk on fewer than three, and not below an eGFR of 40"
+      },
+      "src": "S",
+      "cards": [
+        "hypertension/00-guidelines/comparison-table"
+      ],
+      "links": [
+        "resistant"
       ]
     }
   ],

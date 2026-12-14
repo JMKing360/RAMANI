@@ -451,3 +451,38 @@ describe("the pressure picture", () => {
     }
   });
 });
+
+import { liveDivergences } from "../core";
+
+describe("US and European guidance side by side", () => {
+  const run = (v: Record<string, unknown>) => computeProfile(pocket, v as never);
+
+  it("names both standards and gives every divergence a wording for each", () => {
+    const ids = (pocket.standards ?? []).map((s) => s.id);
+    expect(ids).toEqual(["us", "eu"]);
+    for (const d of pocket.divergences ?? []) for (const id of ids) expect(d.values[id]).toBeTruthy();
+  });
+
+  it("cites cards that exist for every standard and every divergence", () => {
+    const cards = [...(pocket.standards ?? []).flatMap((s) => s.cards), ...(pocket.divergences ?? []).flatMap((d) => d.cards)];
+    expect([...new Set(cards)].filter((c) => !existsSync(cardPath(c)))).toEqual([]);
+  });
+
+  it("surfaces the aldosteronism ratio split when a patient screens positive", () => {
+    const ids = liveDivergences(pocket, run({ sbp: 150, dbp: 92, renin: "suppressed", aldo: "10 or more" })).map((d) => d.id);
+    expect(ids).toContain("pa.ratio");
+    expect(ids).toContain("pa.who");
+  });
+
+  it("surfaces the severe-pregnancy split only for a pregnant patient in severe range", () => {
+    expect(liveDivergences(pocket, run({ sbp: 164, dbp: 106, pregnant: true })).map((d) => d.id)).toContain("pregnancy.severe");
+    expect(liveDivergences(pocket, run({ sbp: 150, dbp: 92 })).map((d) => d.id)).not.toContain("pregnancy.severe");
+  });
+
+  it("holds both numbers where the bodies disagree, rather than picking one", () => {
+    const d = (pocket.divergences ?? []).find((x) => x.id === "pa.ratio")!;
+    expect(d.values.us).toMatch(/30/);
+    expect(d.values.eu).toMatch(/above 20/);
+    expect(d.src).toBe("V");
+  });
+});
