@@ -225,13 +225,23 @@ export function App() {
                     className={`cell kind-${cell.kind}${cell.vacant ? " vacant" : ""}${lit ? " lit" : ""}${selected === cell.id ? " selected" : ""}`}
                     onClick={() => !cell.vacant && setSelected(selected === cell.id ? null : cell.id)}
                     animate={{
-                      backgroundColor: cell.vacant ? "rgba(0,0,0,0)" : mix(tokens.color.raised, hue, 0.08 + 0.92 * t),
+                      // The fill is capped well short of the hue so body text never loses contrast.
+                      // Weight is read from the rail and the ghosted figure, not from how dark the text gets.
+                      backgroundColor: cell.vacant ? "rgba(0,0,0,0)" : mix(tokens.color.raised, hue, 0.26 * t),
                       borderColor: lit ? hue : tokens.color.line,
-                      color: dark ? "#0A0F13" : tokens.color.ink,
                     }}
                     transition={{ duration: tokens.motion.duration, ease }}
                   >
-                    {res.weight > 0.005 && <span className="cell-ghost" aria-hidden="true">{Math.round(res.weight * 100)}</span>}
+                    {res.weight > 0.005 && (
+                      <span className="cell-ghost" aria-hidden="true" style={{ color: hue }}>{Math.round(res.weight * 100)}</span>
+                    )}
+                    <motion.span
+                      className="cell-rail"
+                      aria-hidden="true"
+                      initial={false}
+                      animate={{ scaleX: cell.vacant ? 0 : Math.max(0.02, res.weight / maxWeight), backgroundColor: hue }}
+                      transition={{ duration: tokens.motion.duration, ease }}
+                    />
                     <span className="cell-name">{cell.vacant ? "" : cell.name}</span>
                     {showNicknames && cell.note && <span className="cell-note">{cell.note}</span>}
                     <span className="cell-meta">

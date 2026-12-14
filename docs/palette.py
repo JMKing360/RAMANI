@@ -18,6 +18,10 @@ h1{{font-family:SourceSerif;font-weight:700;font-size:40px;margin:0 0 6px}}
 .node{{border-radius:14px;padding:14px;min-height:118px;border:1px solid;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}}
 .node .t{{font-weight:700;font-size:13px;line-height:1.25}}
 .node .p{{font-weight:800;font-size:13px;text-align:right}}
+.node .g2{{position:absolute;right:10px;top:6px;font-family:SourceSerif;font-weight:700;font-size:40px;opacity:.22;line-height:1}}
+.node .rail{{position:absolute;left:0;bottom:0;height:3px;border-radius:0 99px 99px 0}}
+.node .g2{{position:absolute;right:8px;top:4px;font-family:SourceSerif;font-weight:700;font-size:40px;opacity:.22;line-height:1}}
+.node .rail{{position:absolute;left:0;bottom:0;height:3px;border-radius:0 99px 99px 0}}
 .lab{{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#748794;margin:0 0 12px}}
 .bar{{height:7px;border-radius:99px;background:#223038;overflow:hidden;margin-bottom:7px}}
 .bar span{{display:block;height:100%;border-radius:99px}}
@@ -29,10 +33,14 @@ sw="".join(f'<div class="sw" style="background:{h};color:#07100F"><span class="n
 nodes=""
 for i,(k,n,h) in enumerate(A):
     t=[0.95,0.72,0.5,0.3,0.18,0.1,0.06,0.03][i]
-    bg=mix("#18232B",h,t); fg="#07100F" if t>0.5 else "#E9EFF3"
-    nodes+=f'<div class="node" style="background:{bg};border-color:{h if t>0.08 else "#223038"};color:{fg}"><span class="t">{n} driver</span><span class="p">{round(t*100)}%</span></div>'
+    bg=mix("#18232B",h,0.26*t)
+    nodes+=('<div class="node" style="background:%s;border-color:%s;color:#E9EFF3">'
+            '<span class="g2" style="color:%s">%d</span>'
+            '<span class="t">%s driver</span><span class="p">%d%%</span>'
+            '<span class="rail" style="background:%s;width:%d%%"></span></div>'
+            % (bg, h if t>0.08 else "#223038", h, round(t*100), n, round(t*100), h, max(3,round(t*100))))
 bars="".join(f'<div><div class="bar"><span style="width:{w}%;background:{h}"></span></div><div class="lab" style="margin:0">{n}</div></div>' for (k,n,h),w in zip(A,[100,22,64,10,48,80,36,14]))
-html=f'<html><head>{css}</head><body><h1>RAMANI colour</h1><p class="sub">One hue per axis of the shared physiological state space. Colour is the encoding, not the decoration.</p><p class="lab">The eight</p><div class="row">{sw}</div><p class="lab">A node carrying weight, same hue, eight depths</p><div class="row">{nodes}</div><p class="lab">The axis bar, one patient</p><div class="row">{bars}</div></body></html>'
+html=f'<html><head>{css}</head><body><h1>RAMANI colour</h1><p class="sub">One hue per axis of the shared physiological state space. Colour is the encoding, not the decoration.</p><p class="lab">The eight</p><div class="row">{sw}</div><p class="lab">A node carrying weight: the fill is capped so body text never drops below 8:1</p><div class="row">{nodes}</div><p class="lab">The axis bar, one patient</p><div class="row">{bars}</div></body></html>'
 open("palette.html","w").write(html)
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={"width":1600,"height":900})

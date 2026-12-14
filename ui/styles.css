@@ -92,23 +92,28 @@ button { font-family: inherit; }
 
 .cell {
   position: relative; overflow: hidden; text-align: left; border: 1px solid var(--line);
-  border-radius: 0.8rem; padding: 0.6rem 0.65rem 1.6rem; min-height: 6.4rem; cursor: pointer;
+  border-radius: 0.8rem; padding: 0.6rem 0.65rem 2.05rem; min-height: 6.4rem; cursor: pointer;
   display: flex; flex-direction: column; gap: 0.25rem; background: var(--raised);
 }
 .cell:hover { border-color: var(--grey); }
 .cell.selected { outline: 2px solid var(--ink); outline-offset: 2px; }
 .cell.vacant { border-style: dashed; cursor: default; background: transparent; }
-.cell-name { font-size: 0.8rem; font-weight: 700; line-height: 1.25; position: relative; z-index: 1; }
+.cell-name { font-size: 0.8rem; font-weight: 700; line-height: 1.25; position: relative; z-index: 1; color: var(--ink); }
 .cell-note { font-size: 0.7rem; font-style: italic; opacity: 0.8; position: relative; z-index: 1; }
 /* The ghosted share sitting behind the label, as a donor wall sets a year behind its text */
 .cell-ghost {
-  position: absolute; right: 0.3rem; bottom: 0.05rem; font-family: var(--font-display);
-  font-weight: 700; font-size: 3.1rem; line-height: 0.85; opacity: 0.17; pointer-events: none; z-index: 0;
+  position: absolute; right: 0.3rem; top: 0.1rem; font-family: var(--font-display);
+  font-weight: 700; font-size: 2.6rem; line-height: 0.9; opacity: 0.22; pointer-events: none; z-index: 0;
   letter-spacing: -0.04em;
 }
-.cell-meta { position: absolute; left: 0.65rem; right: 0.65rem; bottom: 0.5rem; display: flex; align-items: center; gap: 0.35rem; z-index: 1; }
+/* Weight is carried by a rail at the foot of the node, so the text above it never changes colour. */
+.cell-rail {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 3px; transform-origin: left center;
+  border-radius: 0 999px 999px 0; z-index: 2;
+}
+.cell-meta { position: absolute; left: 0.65rem; right: 0.65rem; bottom: 0.6rem; color: var(--ink); display: flex; align-items: center; gap: 0.35rem; z-index: 1; }
 .badge { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase; padding: 0.1rem 0.35rem; border: 1.3px solid currentColor; border-radius: 0.25rem; opacity: 0.8; }
-.share { font-size: 0.78rem; font-weight: 800; margin-left: auto; }
+.share { font-size: 0.8rem; font-weight: 800; margin-left: auto; color: var(--ink); }
 .pearlmark { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--pearl); flex: none; }
 .mix-note { font-size: 0.8rem; color: var(--grey); margin-top: 0.9rem; line-height: 1.45; }
 
@@ -127,15 +132,17 @@ button { font-family: inherit; }
 .rank { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--grey); }
 .lead-name { flex: 1; font: inherit; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; line-height: 1.2; text-align: left; border: 0; background: none; color: var(--ink); padding: 0; cursor: pointer; }
 .teach { font-size: 0.85rem; line-height: 1.5; margin: 0.4rem 0 0.5rem; color: var(--ink-soft); }
-.why { display: grid; gap: 0.4rem; }
-.why > div { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.8rem; line-height: 1.45; color: var(--ink-soft); }
-.gradechip {
-  flex: none; font-size: 0.62rem; font-weight: 800; width: 1.1rem; height: 1.1rem; border-radius: 0.25rem;
-  display: inline-flex; align-items: center; justify-content: center; color: var(--white); background: var(--grey);
+.why { display: grid; gap: 0.45rem; margin: 0; padding: 0; list-style: none; }
+.why > li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); }
+.why > li > span:not(.grade) { flex: 1; }
+.why .grade { flex: 0 0 auto; }
+.grade {
+  flex: none; font-size: 0.62rem; font-weight: 800; width: 1.15rem; height: 1.15rem; border-radius: 0.3rem;
+  display: inline-flex; align-items: center; justify-content: center; color: #07100F; background: var(--grey);
 }
-.gradechip.E { background: var(--accent); }
-.gradechip.P { background: #8FA85C; }
-.gradechip.C { background: var(--alert); }
+.grade-E { background: var(--accent); }
+.grade-P { background: #8CC63F; }
+.grade-C { background: var(--alert); }
 
 .alerts, .changes, .cantmiss, .overlays { margin-top: 1.3rem; }
 .alert { display: flex; gap: 0.5rem; align-items: flex-start; padding: 0.5rem 0; border-top: 1px solid var(--line); font-size: 0.82rem; line-height: 1.45; }

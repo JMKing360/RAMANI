@@ -309,6 +309,7 @@ describe("pulling several mosaic factors", () => {
 });
 
 import { AXES } from "../core";
+import { axisColor, tokens } from "../ui/tokens";
 
 describe("architecture rework, 14 Dec 2026", () => {
   const run = (v: Record<string, unknown>) => computeProfile(pocket, v as never);
@@ -372,5 +373,39 @@ describe("architecture rework, 14 Dec 2026", () => {
     expect(r.top.length).toBeGreaterThan(0);
     expect(r.top.map((c) => c.id)).toContain("sdh.volume");
     expect(r.overlays[0].id).toBe("ckd");
+  });
+});
+
+describe("legibility", () => {
+  const lum = (h: string) => {
+    const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a: string, b: string) => {
+    const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const mix = (a: string, b: string, t: number) => {
+    const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+    const [x, y] = [rgb(a), rgb(b)];
+    return `#${x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join("")}`;
+  };
+
+  it("keeps body text above AAA on every node fill, at every weight", () => {
+    for (const hue of Object.values(axisColor))
+      for (const t of [0, 0.25, 0.5, 0.75, 1])
+        expect(ratio(tokens.color.ink, mix(tokens.color.raised, hue, 0.26 * t))).toBeGreaterThan(7);
+  });
+
+  it("keeps secondary text and labels above AA everywhere they appear", () => {
+    for (const hue of Object.values(axisColor))
+      expect(ratio(tokens.color.inkSoft, mix(tokens.color.raised, hue, 0.26))).toBeGreaterThan(4.5);
+    expect(ratio(tokens.color.grey, tokens.color.panel)).toBeGreaterThan(4.5);
+    expect(ratio(tokens.color.grey, tokens.color.ground)).toBeGreaterThan(4.5);
+  });
+
+  it("keeps dark text legible on a full-strength hue, which chips and pills use", () => {
+    for (const hue of Object.values(axisColor)) expect(ratio(tokens.color.ground, hue)).toBeGreaterThan(4.5);
   });
 });
