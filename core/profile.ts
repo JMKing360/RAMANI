@@ -50,6 +50,8 @@ export interface Profile {
 export function computeProfile(pocket: Pocket, input: Values): Profile {
   const values = deriveValues(pocket, input);
   const fired = pocket.rules.filter((r) => evaluate(r.when, values));
+  const activeRows = new Set(fired.flatMap((r) => r.shift.filter((s) => s.row && s.delta > 0).map((s) => s.row!)));
+  const gated = new Set(pocket.map.rows.filter((r) => r.gated).map((r) => r.id));
 
   const cells: CellResult[] = pocket.map.cells.map((cell) => {
     const contributions: Contribution[] = [];
@@ -59,8 +61,14 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
         else if (s.row === cell.row) contributions.push({ rule, delta: s.delta, via: "row" });
         else if (s.col === cell.col) contributions.push({ rule, delta: s.delta, via: "col" });
       }
-    // Open slots await an owner decision and never carry weight.
-    const raw = cell.kind === "open" ? 0 : Math.max(0, pocket.map.prior + contributions.reduce((t, c) => t + c.delta, 0));
+    // Open slots await an owner decision and never carry weight; gated rows stay dark until switched on;
+    // a secondary cause needs its own clue (a cell or column shift), never the pressure pattern alone.
+    const clue = contributions.some((c) => c.via !== "row" && c.delta > 0);
+    const off =
+      cell.kind === "open" ||
+      (gated.has(cell.row) && !activeRows.has(cell.row)) ||
+      (cell.kind === "secondary" && !clue);
+    const raw = off ? 0 : Math.max(0, pocket.map.prior + contributions.reduce((t, c) => t + c.delta, 0));
     return { id: cell.id, raw, weight: 0, contributions };
   });
 

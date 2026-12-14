@@ -79,3 +79,33 @@ describe("house rules", () => {
     expect(offenders).toEqual([]);
   });
 });
+
+describe("state rows", () => {
+  it("keeps crisis and resistant cells dark until a finding switches the row on", () => {
+    const r = computeProfile(pocket, { sbp: 150, dbp: 92, renin: "suppressed", aldo: "high", osa: true } as never);
+    const dark = r.cells.filter((c) => /^(crisis|resistant)\./.test(c.id));
+    expect(dark.every((c) => c.weight === 0)).toBe(true);
+    expect(r.top[0].id).toBe("sdh.endocrine");
+  });
+});
+
+describe("secondary causes need a clue", () => {
+  it("does not light the hyperthyroid cell from an ISH pattern alone", () => {
+    const r = computeProfile(pocket, { age: 74, sbp: 168, dbp: 72 } as never);
+    expect(r.cells.find((c) => c.id === "ish.endocrine")!.weight).toBe(0);
+    const t = computeProfile(pocket, { age: 74, sbp: 168, dbp: 72, tsh: "low" } as never);
+    expect(t.top[0].id).toBe("ish.endocrine");
+  });
+});
+
+describe("pressure pattern rows", () => {
+  it("lights only the measured pressure pattern", () => {
+    const r = computeProfile(pocket, { sbp: 152, dbp: 92, osa: true, bmi: 34 } as never);
+    expect(r.cells.filter((c) => c.weight > 0).every((c) => c.id.startsWith("sdh."))).toBe(true);
+  });
+  it("shows no profile when pressure is below threshold", () => {
+    const r = computeProfile(pocket, { sbp: 122, dbp: 76 } as never);
+    expect(r.top).toEqual([]);
+    expect(r.cells.every((c) => c.weight === 0)).toBe(true);
+  });
+});

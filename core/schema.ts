@@ -81,7 +81,9 @@ export const Cell = z.object({
   cards: z.array(z.string()),
 });
 
-export const Axis = z.object({ id: z.string(), label: z.string(), axis: z.string().optional() });
+// A gated row is a state (for example resistant or crisis): its cells carry weight only when a
+// rule has switched the row on. Column shifts alone never light an emergency.
+export const Axis = z.object({ id: z.string(), label: z.string(), axis: z.string().optional(), gated: z.boolean().optional() });
 
 export const Preset = z.object({
   id: z.string(),

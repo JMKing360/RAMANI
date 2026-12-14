@@ -1,0 +1,280 @@
+import { motion, AnimatePresence } from "framer-motion";
+import { useMemo, useState } from "react";
+import { computeProfile, loadPocket, type Cell, type Finding, type Rule, type Values } from "../core";
+import raw from "../pockets/hypertension/pocket.json";
+import { tokens } from "./tokens";
+
+const pocket = loadPocket(raw);
+const ease = tokens.motion.ease;
+
+function initialValues(): Values {
+  const v: Values = {};
+  for (const f of pocket.findings) v[f.id] = f.initial;
+  return v;
+}
+
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+
+export function App() {
+  const [values, setValues] = useState<Values>(initialValues);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [showNicknames, setShowNicknames] = useState(false);
+  const profile = useMemo(() => computeProfile(pocket, values), [values]);
+  const maxWeight = Math.max(...profile.cells.map((c) => c.weight), 0.0001);
+  const cellById = useMemo(() => new Map(pocket.map.cells.map((c) => [c.id, c])), []);
+  const resultById = new Map(profile.cells.map((c) => [c.id, c]));
+
+  const set = (id: string, v: Values[string]) => setValues((s) => ({ ...s, [id]: v }));
+  const loadPreset = (pv: Values) => {
+    setSelected(null);
+    setValues({ ...initialValues(), ...pv });
+  };
+
+  const groups = useMemo(() => {
+    const g = new Map<string, Finding[]>();
+    for (const f of pocket.findings) g.set(f.group, [...(g.get(f.group) ?? []), f]);
+    return [...g.entries()];
+  }, []);
+
+  const focus = selected ? cellById.get(selected)! : null;
+
+  return (
+    <div className="app">
+      <header className="top">
+        <div className="brand">
+          <span className="wordmark">RAMANI</span>
+          <span className="pocket">{pocket.title}</span>
+        </div>
+        <div className="status">
+          <span className="chip">Review pending</span>
+          <span className="disclaimer">{pocket.disclaimer}</span>
+        </div>
+      </header>
+
+      <aside className="findings">
+        <section>
+          <h2>Composite patients</h2>
+          <div className="presets">
+            {pocket.presets.map((p) => (
+              <button key={p.id} onClick={() => loadPreset(p.values)}>{p.label}</button>
+            ))}
+            <button className="ghost" onClick={() => loadPreset({})}>Reset</button>
+          </div>
+        </section>
+        {groups.map(([group, list]) => (
+          <section key={group}>
+            <h2>{group}</h2>
+            {list.map((f) => <FindingInput key={f.id} f={f} value={values[f.id]} onChange={(v) => set(f.id, v)} />)}
+            {group === "Pressure" && (
+              <div className="derived">Pulse pressure <strong>{String(profile.values.pp ?? "")}</strong> mm Hg</div>
+            )}
+          </section>
+        ))}
+      </aside>
+
+      <main className="map">
+        <div className="map-head">
+          <h1>Where this patient sits</h1>
+          <label className="toggle-inline">
+            <input type="checkbox" checked={showNicknames} onChange={(e) => setShowNicknames(e.target.checked)} />
+            Teaching nicknames
+          </label>
+        </div>
+        <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${pocket.map.cols.length}, 1fr)` }}>
+          <div />
+          {pocket.map.cols.map((c) => (
+            <div key={c.id} className="col-head">
+              {c.label}
+              <Bar value={profile.colWeight[c.id] ?? 0} />
+            </div>
+          ))}
+          {pocket.map.rows.map((r) => (
+            <RowCells key={r.id} rowId={r.id} label={r.label} weight={profile.rowWeight[r.id] ?? 0}>
+              {pocket.map.cols.map((c) => {
+                const cell = pocket.map.cells.find((x) => x.row === r.id && x.col === c.id)!;
+                const res = resultById.get(cell.id)!;
+                const t = Math.pow(res.weight / maxWeight, 1.6); // display contrast only; shares stay linear
+                const dark = t > 0.55;
+                return (
+                  <motion.button
+                    key={cell.id}
+                    className={`cell kind-${cell.kind}${selected === cell.id ? " selected" : ""}`}
+                    onClick={() => setSelected(selected === cell.id ? null : cell.id)}
+                    animate={{
+                      backgroundColor: cell.kind === "open" ? "rgba(255,255,255,1)" : `rgba(20,40,75,${0.04 + 0.92 * t})`,
+                      color: dark ? tokens.color.white : tokens.color.ink,
+                    }}
+                    transition={{ duration: tokens.motion.duration, ease }}
+                  >
+                    <span className="cell-name">{cell.name}</span>
+                    {showNicknames && cell.note && <span className="cell-note">{cell.note}</span>}
+                    <span className="cell-meta">
+                      {cell.kind === "secondary" && <span className="badge">Secondary</span>}
+                      {cell.kind === "emergency" && <span className="badge">Emergency</span>}
+                      {res.weight > 0.005 && <span className="share">{pct(res.weight)}</span>}
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </RowCells>
+          ))}
+        </div>
+        <p className="mix-note">
+          The profile is a distribution, not a label. Most patients sit across several cells at once.
+        </p>
+      </main>
+
+      <aside className="reasoning">
+        <AnimatePresence mode="wait">
+          {focus ? (
+            <motion.div key={focus.id} {...fade}>
+              <CellDetail cell={focus} result={resultById.get(focus.id)!} onClose={() => setSelected(null)} />
+            </motion.div>
+          ) : (
+            <motion.div key="top" {...fade}>
+              <h2>Leading profiles</h2>
+              {profile.top.length === 0 && <p className="muted">Enter findings or choose a composite patient.</p>}
+              {profile.top.map((r, i) => {
+                const cell = cellById.get(r.id)!;
+                return (
+                  <motion.div key={r.id} className="lead" layout transition={{ duration: tokens.motion.duration, ease }}>
+                    <div className="lead-head">
+                      <span className="rank">{i + 1}</span>
+                      <button className="lead-name" onClick={() => setSelected(r.id)}>{cell.name}</button>
+                      <span className="share">{pct(r.weight)}</span>
+                    </div>
+                    <p className="teach">{cell.teach}</p>
+                    <Why contributions={r.contributions.filter((c) => c.via !== "row")} />
+                  </motion.div>
+                );
+              })}
+              {profile.alerts.length > 0 && (
+                <section className="alerts">
+                  <h2>Next steps the findings call for</h2>
+                  {profile.alerts.map((a) => (
+                    <div key={a.id} className="alert">
+                      <GradeChip g={a.grade} />
+                      <span>{a.alert}</span>
+                    </div>
+                  ))}
+                </section>
+              )}
+              <section className="cantmiss">
+                <h2>Can't miss</h2>
+                {pocket.cantMiss.map((c) => (
+                  <div key={c.id} className="cm">
+                    <strong>{c.label}</strong>
+                    <span>{c.cue}</span>
+                    <em>{c.window}</em>
+                  </div>
+                ))}
+              </section>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </aside>
+    </div>
+  );
+}
+
+const fade = {
+  initial: { opacity: 0, y: 6 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -6 },
+  transition: { duration: 0.25, ease },
+};
+
+function RowCells({ rowId, label, weight, children }: { rowId: string; label: string; weight: number; children: React.ReactNode }) {
+  return (
+    <>
+      <div className="row-head" data-row={rowId}>
+        {label}
+        <Bar value={weight} />
+      </div>
+      {children}
+    </>
+  );
+}
+
+function Bar({ value }: { value: number }) {
+  return (
+    <span className="bar">
+      <motion.span className="bar-fill" animate={{ width: `${Math.round(value * 100)}%` }} transition={{ duration: tokens.motion.duration, ease }} />
+    </span>
+  );
+}
+
+function GradeChip({ g }: { g: Rule["grade"] }) {
+  const label = { E: "Evidence", P: "Physiology", C: "Contested" }[g];
+  return <span className={`grade grade-${g}`} title={label}>{g}</span>;
+}
+
+function Why({ contributions }: { contributions: { rule: Rule; delta: number; via?: string }[] }) {
+  const seen = new Set<string>();
+  const list = contributions.filter((c) => c.delta > 0 && !seen.has(c.rule.id) && seen.add(c.rule.id));
+  if (!list.length) return null;
+  return (
+    <ul className="why">
+      {list.map((c) => (
+        <li key={c.rule.id}>
+          <GradeChip g={c.rule.grade} />
+          <span>{c.rule.because}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CellDetail({ cell, result, onClose }: { cell: Cell; result: { weight: number; contributions: { rule: Rule; delta: number }[] }; onClose: () => void }) {
+  const rows = pocket.map.rows.find((r) => r.id === cell.row)!.label;
+  const cols = pocket.map.cols.find((c) => c.id === cell.col)!.label;
+  return (
+    <div className="detail">
+      <button className="ghost back" onClick={onClose}>Back to leading profiles</button>
+      <p className="eyebrow">{rows} by {cols}</p>
+      <h2 className="detail-name">{cell.name}</h2>
+      {cell.note && <p className="muted">Teaching nickname: {cell.note}</p>}
+      <p className="teach">{cell.teach}</p>
+      <dl className="facts">
+        <dt>Share of profile</dt><dd>{pct(result.weight)}</dd>
+        <dt>Entity grade</dt><dd>{cell.entity}{cell.kind === "open" ? ", open slot" : ""}</dd>
+        <dt>Kind</dt><dd>{cell.kind}</dd>
+      </dl>
+      <h3>Why it moved</h3>
+      <Why contributions={result.contributions} />
+      {!result.contributions.some((c) => c.delta > 0) && <p className="muted">No finding has moved this cell yet.</p>}
+      <h3>Evidence cards</h3>
+      <ul className="cards">
+        {cell.cards.map((c) => <li key={c}>{c.replace(/^hypertension\//, "")}</li>)}
+      </ul>
+    </div>
+  );
+}
+
+function FindingInput({ f, value, onChange }: { f: Finding; value: Values[string]; onChange: (v: Values[string]) => void }) {
+  if (f.kind === "toggle")
+    return (
+      <label className="finding toggle">
+        <input type="checkbox" checked={value === true} onChange={(e) => onChange(e.target.checked)} />
+        <span>{f.label}</span>
+      </label>
+    );
+  if (f.kind === "choice")
+    return (
+      <div className="finding">
+        <span className="label">{f.label}</span>
+        <div className="segmented">
+          {f.options!.map((o) => (
+            <button key={o} className={value === o ? "on" : ""} onClick={() => onChange(o)}>{o}</button>
+          ))}
+        </div>
+      </div>
+    );
+  return (
+    <div className="finding number">
+      <span className="label">{f.label}</span>
+      <input type="range" min={f.min} max={f.max} step={f.step} value={Number(value ?? f.min)} onChange={(e) => onChange(Number(e.target.value))} />
+      <span className="num">{String(value ?? "")}<small>{f.unit ? ` ${f.unit}` : ""}</small></span>
+    </div>
+  );
+}

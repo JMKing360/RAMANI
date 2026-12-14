@@ -8,23 +8,28 @@
     "rows": [
       {
         "id": "ish",
-        "label": "Isolated systolic"
+        "label": "Isolated systolic",
+        "gated": true
       },
       {
         "id": "sdh",
-        "label": "Systolic and diastolic"
+        "label": "Systolic and diastolic",
+        "gated": true
       },
       {
         "id": "idh",
-        "label": "Isolated diastolic"
+        "label": "Isolated diastolic",
+        "gated": true
       },
       {
         "id": "resistant",
-        "label": "Resistant"
+        "label": "Resistant",
+        "gated": true
       },
       {
         "id": "crisis",
-        "label": "Crisis"
+        "label": "Crisis",
+        "gated": true
       }
     ],
     "cols": [
@@ -954,16 +959,12 @@
       },
       "shift": [
         {
-          "col": "endocrine",
+          "cell": "sdh.endocrine",
           "delta": 3
         },
         {
-          "cell": "sdh.endocrine",
-          "delta": 2
-        },
-        {
           "cell": "resistant.endocrine",
-          "delta": 1
+          "delta": 2
         }
       ],
       "grade": "E",
@@ -1029,8 +1030,12 @@
       },
       "shift": [
         {
-          "col": "endocrine",
+          "cell": "sdh.endocrine",
           "delta": 2
+        },
+        {
+          "cell": "resistant.endocrine",
+          "delta": 1
         },
         {
           "col": "volume",
@@ -1089,7 +1094,7 @@
       },
       "shift": [
         {
-          "col": "endocrine",
+          "cell": "resistant.endocrine",
           "delta": 1
         }
       ],
@@ -1203,10 +1208,6 @@
         },
         {
           "col": "volume",
-          "delta": 0.5
-        },
-        {
-          "col": "renal",
           "delta": 0.5
         }
       ],
@@ -1470,12 +1471,12 @@
       },
       "shift": [
         {
-          "cell": "crisis.endocrine",
-          "delta": 3
+          "row": "crisis",
+          "delta": 2
         },
         {
-          "col": "endocrine",
-          "delta": 1
+          "cell": "crisis.endocrine",
+          "delta": 3
         }
       ],
       "grade": "E",
@@ -1517,6 +1518,10 @@
         "is": true
       },
       "shift": [
+        {
+          "row": "crisis",
+          "delta": 2
+        },
         {
           "cell": "crisis.neuro",
           "delta": 4
