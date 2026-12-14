@@ -64,8 +64,15 @@ button { font-family: inherit; }
 .finding select { width: 100%; font: inherit; font-size: 0.82rem; padding: 0.35rem; border: 1px solid var(--line); border-radius: 0.4rem; background: var(--panel); }
 .toggle { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.82rem; line-height: 1.35; cursor: pointer; }
 .toggle input { accent-color: var(--accent); margin-top: 0.15rem; }
-.derived { font-size: 0.82rem; color: var(--grey); margin-top: 0.3rem; }
-.derived strong { color: var(--ink); }
+.readout { margin-top: 0.5rem; border-top: 1px solid var(--line); padding-top: 0.45rem; display: grid; gap: 0.25rem; }
+.readout > div { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.78rem; color: var(--grey); }
+.readout strong { color: var(--ink); font-weight: 700; font-variant-numeric: tabular-nums; }
+.finding.unrecorded input[type="range"] { accent-color: var(--greyLight); opacity: 0.45; }
+.finding.unrecorded .label { color: var(--grey); }
+.unset { font-style: normal; font-size: 0.74rem; font-weight: 600; color: var(--grey-light); }
+.segmented { display: grid; gap: 0.2rem; margin-top: 0.25rem; }
+.segmented button { font: inherit; font-size: 0.76rem; font-weight: 600; text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 0.35rem; background: var(--raised); color: var(--ink-soft); cursor: pointer; }
+.segmented button.on { background: var(--accent); border-color: var(--accent); color: #07100F; font-weight: 700; }
 
 /* Centre */
 .map { grid-area: map; padding: 1.2rem 1.5rem 2rem; overflow-y: auto; min-width: 0; }

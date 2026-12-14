@@ -409,3 +409,45 @@ describe("legibility", () => {
     for (const hue of Object.values(axisColor)) expect(ratio(tokens.color.ground, hue)).toBeGreaterThan(4.5);
   });
 });
+
+describe("the pressure picture", () => {
+  const run = (v: Record<string, unknown>) => computeProfile(pocket, v as never);
+
+  it("derives pulse pressure and mean arterial pressure from the pair", () => {
+    const v = run({ sbp: 168, dbp: 72 }).values;
+    expect(v.pp).toBe(96);
+    expect(v.map).toBe(104); // (168 + 72 + 72) / 3
+  });
+
+  it("computes the night fall only once a night mean exists", () => {
+    expect(run({ sbp: 150, dbp: 90 }).values.night_fall).toBeUndefined();
+    expect(run({ sbp: 150, dbp: 90, night_sbp: 126 }).values.night_fall).toBe(24);
+  });
+
+  it("reads the dipping pattern as a graded finding, not a toggle", () => {
+    const f = pocket.findings.find((x) => x.id === "dipping")!;
+    expect(f.kind).toBe("choice");
+    expect(f.options).toHaveLength(5);
+    expect(f.options!.join(" ")).toMatch(/20% or more.*10 to under 20%.*under 10%.*riser/);
+  });
+
+  it("treats a riser as worse than a non-dipper, and says so", () => {
+    const nd = run({ sbp: 150, dbp: 92, dipping: "non-dipper, under 10%" });
+    const riser = run({ sbp: 150, dbp: 92, dipping: "riser, night above day" });
+    expect(nd.fired.map((r) => r.id)).toContain("dipping.blunted");
+    expect(riser.fired.map((r) => r.id)).toEqual(expect.arrayContaining(["dipping.blunted", "dipping.riser"]));
+    expect(riser.alerts.length).toBeGreaterThan(nd.alerts.length);
+  });
+
+  it("flags nocturnal hypertension from the night mean, at the carded threshold", () => {
+    expect(run({ sbp: 134, dbp: 84, night_sbp: 122 }).alerts.map((a) => a.id)).toContain("nocturnal.htn");
+    expect(run({ sbp: 134, dbp: 84, night_sbp: 112 }).alerts.map((a) => a.id)).not.toContain("nocturnal.htn");
+  });
+
+  it("carries nadir and peak as recorded values with no rule behind them", () => {
+    for (const id of ["nadir_sbp", "peak_sbp"]) {
+      expect(pocket.findings.find((f) => f.id === id)).toBeTruthy();
+      expect(pocket.rules.filter((r) => JSON.stringify(r.when).includes(`"${id}"`))).toEqual([]);
+    }
+  });
+});

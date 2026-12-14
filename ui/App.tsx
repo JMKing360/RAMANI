@@ -28,6 +28,25 @@ const pearlsByLink = new Map<string, Pearl[]>();
 for (const p of pocket.pearls ?? []) for (const l of p.links) pearlsByLink.set(l, [...(pearlsByLink.get(l) ?? []), p]);
 const pearlsFor = (...ids: string[]) => [...new Set(ids.flatMap((id) => pearlsByLink.get(id) ?? []))];
 
+// Derived pressure values. They are read, never entered, so they sit apart from the inputs.
+function Readout({ values }: { values: Values }) {
+  const n = (k: string) => (typeof values[k] === "number" ? (values[k] as number) : undefined);
+  const fall = n("night_fall");
+  const night = n("night_sbp");
+  const rows: [string, string][] = [
+    ["Pulse pressure", n("pp") !== undefined ? `${n("pp")} mm Hg` : ""],
+    ["Mean arterial pressure", n("map") !== undefined ? `${n("map")} mm Hg` : ""],
+  ];
+  if (night) rows.push(["Night fall from day", fall !== undefined ? `${fall} mm Hg` : ""]);
+  return (
+    <div className="readout">
+      {rows.filter(([, v]) => v).map(([k, v]) => (
+        <div key={k}><span>{k}</span><strong>{v}</strong></div>
+      ))}
+    </div>
+  );
+}
+
 function AxisBar({ weights }: { weights: Record<AxisId, number> }) {
   const max = Math.max(...Object.values(weights), 0.0001);
   return (
@@ -176,9 +195,7 @@ export function App() {
           <section key={group}>
             <h2>{group}</h2>
             {list.map((f) => <FindingInput key={f.id} f={f} value={values[f.id]} onChange={(v) => set(f.id, v)} />)}
-            {group === "Pressure" && (
-              <div className="derived">Pulse pressure <strong>{String(profile.values.pp ?? "")}</strong> mm Hg</div>
-            )}
+            {group === "Pressure" && <Readout values={profile.values} />}
           </section>
         ))}
       </aside>
@@ -561,11 +578,14 @@ function FindingInput({ f, value, onChange }: { f: Finding; value: Values[string
         </div>
       </div>
     );
+  const unset = Number(value) === 0 && f.min === 0;
   return (
-    <div className="finding number">
+    <div className={`finding number${unset ? " unrecorded" : ""}`}>
       <span className="label">{f.label}</span>
       <input type="range" min={f.min} max={f.max} step={f.step} value={Number(value ?? f.min)} onChange={(e) => onChange(Number(e.target.value))} />
-      <span className="num">{String(value ?? "")}<small>{f.unit ? ` ${f.unit}` : ""}</small></span>
+      <span className="num">
+        {Number(value) === 0 && f.min === 0 ? <em className="unset">not recorded</em> : <>{String(value ?? "")}<small>{f.unit ? ` ${f.unit}` : ""}</small></>}
+      </span>
     </div>
   );
 }

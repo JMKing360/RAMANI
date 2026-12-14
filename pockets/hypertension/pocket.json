@@ -1108,6 +1108,56 @@
       "merge": "max"
     },
     {
+      "id": "night_sbp",
+      "label": "Night mean systolic (ambulatory)",
+      "group": "Pressure",
+      "kind": "number",
+      "unit": "mm Hg",
+      "min": 0,
+      "max": 220,
+      "step": 2,
+      "initial": 0,
+      "merge": "max"
+    },
+    {
+      "id": "nadir_sbp",
+      "label": "Lowest systolic recorded",
+      "group": "Pressure",
+      "kind": "number",
+      "unit": "mm Hg",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "initial": 0,
+      "merge": "min"
+    },
+    {
+      "id": "peak_sbp",
+      "label": "Highest systolic recorded",
+      "group": "Pressure",
+      "kind": "number",
+      "unit": "mm Hg",
+      "min": 0,
+      "max": 280,
+      "step": 2,
+      "initial": 0,
+      "merge": "max"
+    },
+    {
+      "id": "dipping",
+      "label": "Dipping pattern (night fall as a share of day)",
+      "group": "Pressure",
+      "kind": "choice",
+      "options": [
+        "not measured",
+        "extreme dipper, 20% or more",
+        "dipper, 10 to under 20%",
+        "non-dipper, under 10%",
+        "riser, night above day"
+      ],
+      "initial": "not measured"
+    },
+    {
       "id": "age",
       "label": "Age",
       "group": "Patient",
@@ -1264,13 +1314,6 @@
       "initial": false
     },
     {
-      "id": "nondipping",
-      "label": "Non-dipping on ambulatory BP",
-      "group": "History",
-      "kind": "toggle",
-      "initial": false
-    },
-    {
       "id": "edema",
       "label": "Dependent edema, normal LV function",
       "group": "History",
@@ -1347,6 +1390,37 @@
       "src": "V",
       "cards": [
         "hypertension/06-physiology/06-vessels-and-stiffness"
+      ]
+    },
+    {
+      "id": "map",
+      "label": "Mean arterial pressure",
+      "unit": "mm Hg",
+      "op": "mean",
+      "args": [
+        "sbp",
+        "dbp",
+        "dbp"
+      ],
+      "round": 0,
+      "src": "S",
+      "cards": [
+        "hypertension/06-physiology/06-vessels-and-stiffness",
+        "hypertension/06-physiology/09-clinical-reasoning-map"
+      ]
+    },
+    {
+      "id": "night_fall",
+      "label": "Night fall",
+      "unit": "mm Hg",
+      "op": "sub",
+      "args": [
+        "sbp",
+        "night_sbp"
+      ],
+      "src": "S",
+      "cards": [
+        "hypertension/01-measurement/abpm"
       ]
     }
   ],
@@ -2173,37 +2247,6 @@
       "station": 6
     },
     {
-      "id": "nondipping",
-      "when": {
-        "f": "nondipping",
-        "is": true
-      },
-      "shift": [
-        {
-          "delta": 0.5,
-          "node": "resistant.neuro"
-        },
-        {
-          "delta": 0.5,
-          "node": "resistant.volume"
-        },
-        {
-          "overlay": "osa",
-          "delta": 0.5
-        }
-      ],
-      "grade": "E",
-      "because": "Non-dipping points to sleep apnea, volume overload, CKD, autonomic dysfunction, poor sleep, diabetes or cortisol excess.",
-      "cards": [
-        "hypertension/06-physiology/09-clinical-reasoning-map",
-        "hypertension/01-measurement/abpm",
-        "hypertension/07-matrix-audit/cell-audit"
-      ],
-      "alert": "Dipping status reproduces poorly: confirm on a repeat ambulatory study before acting.",
-      "station": 5,
-      "priority": 40
-    },
-    {
       "id": "ckd",
       "when": {
         "f": "egfr",
@@ -2900,6 +2943,88 @@
         "hypertension/06-physiology/09-clinical-reasoning-map",
         "hypertension/07-matrix-audit/cell-audit"
       ]
+    },
+    {
+      "id": "dipping.blunted",
+      "when": {
+        "f": "dipping",
+        "in": [
+          "non-dipper, under 10%",
+          "riser, night above day"
+        ]
+      },
+      "shift": [
+        {
+          "node": "resistant.neuro",
+          "delta": 0.5
+        },
+        {
+          "node": "resistant.volume",
+          "delta": 0.5
+        },
+        {
+          "overlay": "osa",
+          "delta": 0.5
+        }
+      ],
+      "grade": "E",
+      "station": 5,
+      "priority": 40,
+      "because": "A blunted or reversed night fall points to sleep apnea, volume overload, CKD, autonomic dysfunction, poor sleep, diabetes or cortisol excess. In Ohasama, mortality was highest in risers, then non-dippers.",
+      "cards": [
+        "hypertension/01-measurement/abpm",
+        "hypertension/06-physiology/09-clinical-reasoning-map",
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "alert": "Dipping status reproduces poorly: confirm on a repeat ambulatory study, and read it alongside sleep quality, before acting."
+    },
+    {
+      "id": "dipping.riser",
+      "when": {
+        "f": "dipping",
+        "eq": "riser, night above day"
+      },
+      "shift": [
+        {
+          "overlay": "ckd",
+          "delta": 0.5
+        }
+      ],
+      "grade": "E",
+      "station": 5,
+      "priority": 35,
+      "because": "A riser pattern carried the highest mortality in Ohasama, above non-dipping, and held after adjustment for 24-hour, day and night pressure.",
+      "cards": [
+        "hypertension/01-measurement/abpm"
+      ],
+      "alert": "Riser pattern: look hardest at autonomic failure, kidney disease, sleep-disordered breathing and aldosterone or cortisol excess."
+    },
+    {
+      "id": "nocturnal.htn",
+      "when": {
+        "f": "night_sbp",
+        "op": ">=",
+        "v": 120
+      },
+      "shift": [
+        {
+          "node": "resistant.volume",
+          "delta": 0.5
+        },
+        {
+          "overlay": "osa",
+          "delta": 0.5
+        }
+      ],
+      "grade": "E",
+      "cutoffs": "S",
+      "station": 3,
+      "priority": 45,
+      "because": "Night mean systolic of 120 or more is nocturnal hypertension by both the European and the ambulatory thresholds, and night pressure predicts outcome better than the daytime reading.",
+      "cards": [
+        "hypertension/01-measurement/abpm"
+      ],
+      "alert": "Nocturnal hypertension: treat the cause rather than moving the dose to bedtime, which did not improve outcomes in TIME or BedMed."
     }
   ],
   "presets": [
@@ -2929,11 +3054,11 @@
         "drugs": 3,
         "diuretic": true,
         "osa": true,
-        "nondipping": true,
         "renin": "suppressed",
         "aldo": "10 or more",
         "k": 3.8,
-        "hco3": 27
+        "hco3": 27,
+        "dipping": "non-dipper, under 10%"
       }
     },
     {
@@ -3026,8 +3151,8 @@
       "label": "Sleep apnea",
       "values": {
         "osa": true,
-        "nondipping": true,
-        "bmi": 34
+        "bmi": 34,
+        "dipping": "non-dipper, under 10%"
       },
       "boards": {
         "blueprint": "Secondary hypertension",
@@ -3244,7 +3369,7 @@
       ],
       "verified": "2026-12-14",
       "links": [
-        "nondipping",
+        "dipping.blunted",
         "osa"
       ]
     },
@@ -3522,7 +3647,7 @@
         "hypertension/02-targets-outcomes/2025-BedMed"
       ],
       "links": [
-        "nondipping"
+        "dipping.blunted"
       ],
       "boards": {
         "blueprint": "Essential (primary) hypertension",
