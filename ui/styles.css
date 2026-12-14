@@ -159,7 +159,7 @@ button { font-family: inherit; }
 /* Pearls: amber, marked once and marked everywhere */
 .pearl {
   display: grid; gap: 0.25rem; padding: 0.6rem 0 0.6rem 0.65rem; margin: 0.4rem 0;
-  border-left: 3px solid var(--pearl); background: rgba(224, 160, 73, 0.10); border-radius: 0 0.35rem 0.35rem 0;
+  border-left: 3px solid var(--pearl); background: rgba(242, 163, 60, 0.10); border-radius: 0 0.35rem 0.35rem 0;
 }
 .pearl p { margin: 0; font-size: 0.85rem; line-height: 1.5; font-weight: 600; }
 .pearl .pearl-why { font-weight: 400; color: var(--ink-soft); font-size: 0.8rem; }

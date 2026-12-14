@@ -5,14 +5,14 @@ import type { AxisId } from "../core";
 
 // Eight hues tuned to read as light on a dark instrument ground, luminous without going neon.
 export const axisColor: Record<AxisId, string> = {
-  volume: "#3BA9A0",     // teal
-  kidney: "#8FA85C",     // olive
-  tone: "#E0A049",       // amber
-  rate: "#E06A5C",       // clay
-  autonomic: "#7A8FE8",  // indigo
-  hormones: "#C57BC0",   // plum
-  pump: "#5BA3D9",       // slate blue
-  delivery: "#5FBF8B",   // moss
+  volume: "#17B9AE",     // teal
+  pump: "#2E86E8",       // true blue
+  tone: "#F2A33C",       // amber
+  rate: "#EF5B4C",       // red
+  autonomic: "#6D7CF0",  // indigo
+  kidney: "#8CC63F",     // green
+  hormones: "#D65DC4",   // magenta
+  delivery: "#2BC98A",   // emerald
 };
 
 export const axisLabel: Record<AxisId, string> = {
@@ -32,9 +32,9 @@ export const tokens = {
     line: "#223038",
     lineSoft: "#1A262E",
     white: "#FFFFFF",
-    accent: "#3BA9A0",   // the product's own voice, the volume teal
-    alert: "#E06A5C",    // clay, only where something must not be missed
-    pearl: "#E0A049",    // amber, only for a pearl
+    accent: "#17B9AE",   // the product's own voice, the volume teal
+    alert: "#EF5B4C",    // red, only where something must not be missed
+    pearl: "#F2A33C",    // amber, only for a pearl
   },
   font: {
     display: "'Source Serif 4', Georgia, serif",
