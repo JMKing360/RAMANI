@@ -43,7 +43,7 @@ describe("hypertension reasoning", () => {
   it("moves a resistant patient toward the endocrine column when renin is suppressed and aldosterone high", () => {
     const base = { age: 56, sbp: 152, dbp: 92, drugs: 3, diuretic: true };
     expect(top(base)[0]).toMatch(/^resistant\./);
-    expect(top({ ...base, renin: "suppressed", aldo: "high" })[0]).toBe("resistant.endocrine");
+    expect(top({ ...base, renin: "suppressed", aldo: "10 or more" })[0]).toBe("resistant.endocrine");
   });
 
   it("moves the same resistant patient toward the OSA cell when sleep apnea is added", () => {
@@ -51,8 +51,8 @@ describe("hypertension reasoning", () => {
     expect(top({ ...base, osa: true })[0]).toBe("resistant.neuro");
   });
 
-  it("sends a high TSH with diastolic hypertension to the hypothyroid cell", () => {
-    expect(top({ age: 48, sbp: 128, dbp: 90, tsh: "high" })[0]).toBe("idh.endocrine");
+  it("sends overt hypothyroidism with diastolic hypertension to the hypothyroid cell", () => {
+    expect(top({ age: 48, sbp: 128, dbp: 90, tsh: "overt hypothyroidism" })[0]).toBe("idh.endocrine");
   });
 
   it("lets an acute aortic presentation dominate", () => {
@@ -82,7 +82,7 @@ describe("house rules", () => {
 
 describe("state rows", () => {
   it("keeps crisis and resistant cells dark until a finding switches the row on", () => {
-    const r = computeProfile(pocket, { sbp: 150, dbp: 92, renin: "suppressed", aldo: "high", osa: true } as never);
+    const r = computeProfile(pocket, { sbp: 150, dbp: 92, renin: "suppressed", aldo: "10 or more", osa: true } as never);
     const dark = r.cells.filter((c) => /^(crisis|resistant)\./.test(c.id));
     expect(dark.every((c) => c.weight === 0)).toBe(true);
     expect(r.top[0].id).toBe("sdh.endocrine");
@@ -93,7 +93,7 @@ describe("secondary causes need a clue", () => {
   it("does not light the hyperthyroid cell from an ISH pattern alone", () => {
     const r = computeProfile(pocket, { age: 74, sbp: 168, dbp: 72 } as never);
     expect(r.cells.find((c) => c.id === "ish.endocrine")!.weight).toBe(0);
-    const t = computeProfile(pocket, { age: 74, sbp: 168, dbp: 72, tsh: "low" } as never);
+    const t = computeProfile(pocket, { age: 74, sbp: 168, dbp: 72, tsh: "overt hyperthyroidism" } as never);
     expect(t.top[0].id).toBe("ish.endocrine");
   });
 });
@@ -107,5 +107,85 @@ describe("pressure pattern rows", () => {
     const r = computeProfile(pocket, { sbp: 122, dbp: 76 } as never);
     expect(r.top).toEqual([]);
     expect(r.cells.every((c) => c.weight === 0)).toBe(true);
+  });
+});
+
+describe("clinical review fixes", () => {
+  const run = (v: Record<string, unknown>) => computeProfile(pocket, v as never);
+  const lit = (v: Record<string, unknown>) => run(v).cells.filter((c) => c.weight > 0).map((c) => c.id);
+
+  it("M1: a pressure pattern alone names no driver", () => {
+    expect(lit({ sbp: 150, dbp: 92 })).toEqual([]);
+  });
+
+  it("M1: an unexplained resistant patient leads with sodium retention", () => {
+    expect(top({ sbp: 150, dbp: 92, drugs: 3, diuretic: true })[0]).toBe("resistant.volume");
+  });
+
+  it("M2: one crisis finding lights only its own crisis cell", () => {
+    expect(lit({ sbp: 200, dbp: 110, aortic_pain: true }).filter((id) => id.startsWith("crisis."))).toEqual(["crisis.vascular"]);
+    expect(lit({ sbp: 170, dbp: 100, pulm_edema: true }).filter((id) => id.startsWith("crisis."))).toEqual(["crisis.volume"]);
+  });
+
+  it("M3: sleep apnea outside resistant hypertension never lands on supine hypertension or stress cells", () => {
+    const r = run({ sbp: 168, dbp: 72, age: 74, osa: true });
+    expect(r.cells.find((c) => c.id === "ish.neuro")!.weight).toBe(0);
+    expect(r.overlays.map((o) => o.id)).toContain("osa");
+  });
+
+  it("M4: CKD with combined hypertension does not land on renovascular disease", () => {
+    const r = run({ sbp: 150, dbp: 92, egfr: 40 });
+    expect(r.cells.find((c) => c.id === "sdh.renal")!.weight).toBe(0);
+    expect(r.overlays.map((o) => o.id)).toContain("ckd");
+  });
+
+  it("M5: a positive PA screen is flagged at every pressure pattern", () => {
+    for (const bp of [{ sbp: 160, dbp: 70 }, { sbp: 124, dbp: 88 }, { sbp: 150, dbp: 92 }]) {
+      const r = run({ ...bp, age: 66, renin: "suppressed", aldo: "10 or more" });
+      expect(r.alerts.map((a) => a.id)).toContain("pa.screen");
+      expect(r.overlays[0].id).toBe("pa");
+      expect(r.fired.map((f) => f.id)).not.toContain("salt.aging");
+    }
+  });
+
+  it("M6: a licorice-type picture is not called primary aldosteronism", () => {
+    const r = run({ sbp: 150, dbp: 92, k: 3.0, hco3: 32, renin: "suppressed", aldo: "below 10" });
+    expect(r.overlays[0].id).toBe("nonaldo");
+    expect(r.overlays.map((o) => o.id)).not.toContain("pa");
+  });
+
+  it("M7: renin and aldosterone options carry the 2025 Endocrine Society numbers", () => {
+    const f = (id: string) => pocket.findings.find((x) => x.id === id)!;
+    expect(f("renin").label).toMatch(/PRA 1 or less, or DRC 8\.2 or less/);
+    expect(f("aldo").options).toEqual(["not measured", "10 or more", "below 10"]);
+  });
+
+  it("M8: supine hypertension is reachable", () => {
+    expect(top({ sbp: 170, dbp: 85, supine_oh: true })[0]).toBe("ish.neuro");
+  });
+
+  it("M9: severe-range pressure in pregnancy is a can't-miss alert", () => {
+    const r = run({ sbp: 164, dbp: 104, pregnant: true, age: 30, hr: 96 });
+    expect(r.alerts.map((a) => a.id)).toContain("pregnancy.severe");
+    expect(r.fired.map((f) => f.id)).not.toContain("hyperkinetic");
+  });
+
+  it("M10: paroxysms without severe pressure route to screening, not crisis", () => {
+    const r = run({ sbp: 150, dbp: 92, paroxysms: true });
+    expect(r.fired.map((f) => f.id)).toContain("pheo.screen");
+    expect(r.cells.filter((c) => c.id.startsWith("crisis.") && c.weight > 0)).toEqual([]);
+  });
+
+  it("M10: systemic sclerosis alone is not a renal crisis", () => {
+    const r = run({ sbp: 150, dbp: 92, scleroderma: true });
+    expect(r.cells.find((c) => c.id === "crisis.renal")!.weight).toBe(0);
+  });
+
+  it("breaks ties toward the better-established entity", () => {
+    const grades = Object.fromEntries(pocket.map.cells.map((c) => [c.id, c.entity]));
+    const t = run({ sbp: 150, dbp: 92, bmi: 34, egfr: 50, drugs: 4 }).top;
+    for (let i = 1; i < t.length; i++) {
+      if (t[i].weight === t[i - 1].weight) expect(grades[t[i - 1].id] <= grades[t[i].id]).toBe(true);
+    }
   });
 });

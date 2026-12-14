@@ -98,3 +98,8 @@ h1, h2, h3 { margin: 0; }
 .facts dt { color: var(--grey); }
 .facts dd { margin: 0; font-weight: 600; }
 .cards { padding-left: 1rem; font-size: 0.8rem; color: var(--grey); margin: 0; }
+
+.overlays { margin-top: 20px; }
+.overlay { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); }
+.overlay strong { font-weight: 650; color: var(--navy); }
+.overlay span { color: var(--ink); font-size: 14px; line-height: 1.45; }

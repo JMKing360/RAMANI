@@ -37,6 +37,10 @@ export interface CellResult {
   contributions: Contribution[];
 }
 
+export interface OverlayResult { id: string; score: number; contributions: Contribution[] }
+
+const gradeRank: Record<string, number> = { A: 0, B: 1, C: 2, D: 3 };
+
 export interface Profile {
   values: Values;
   fired: Rule[];
@@ -45,6 +49,8 @@ export interface Profile {
   top: CellResult[]; // up to three, highest weight first, only cells that rules moved
   rowWeight: Record<string, number>;
   colWeight: Record<string, number>;
+  activeRows: string[];
+  overlays: OverlayResult[]; // scored causes and modifiers, highest first, only those a rule touched
 }
 
 export function computeProfile(pocket: Pocket, input: Values): Profile {
@@ -62,12 +68,14 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
         else if (s.col === cell.col) contributions.push({ rule, delta: s.delta, via: "col" });
       }
     // Open slots await an owner decision and never carry weight; gated rows stay dark until switched on;
-    // a secondary cause needs its own clue (a cell or column shift), never the pressure pattern alone.
+    // a cell that needs a clue (every cell when the pocket asks for it, otherwise secondary causes)
+    // carries weight only when a rule shifts that cell or its column, never from the row alone.
     const clue = contributions.some((c) => c.via !== "row" && c.delta > 0);
+    const needsClue = pocket.map.requireClue === true || cell.kind === "secondary";
     const off =
       cell.kind === "open" ||
       (gated.has(cell.row) && !activeRows.has(cell.row)) ||
-      (cell.kind === "secondary" && !clue);
+      (needsClue && !clue);
     const raw = off ? 0 : Math.max(0, pocket.map.prior + contributions.reduce((t, c) => t + c.delta, 0));
     return { id: cell.id, raw, weight: 0, contributions };
   });
@@ -82,10 +90,24 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     colWeight[cell.col] = (colWeight[cell.col] ?? 0) + cells[i].weight;
   });
 
+  // Ties break toward the better-established entity, then by id, so ordering never rests on spelling alone.
+  const grade = new Map(pocket.map.cells.map((c) => [c.id, gradeRank[c.entity] ?? 9]));
   const top = cells
-    .filter((c) => c.contributions.some((k) => k.delta > 0) && c.weight > 0)
-    .sort((a, b) => b.weight - a.weight || a.id.localeCompare(b.id))
+    .filter((c) => c.contributions.some((k) => k.via !== "row" && k.delta > 0) && c.weight > 0)
+    .sort((a, b) => b.weight - a.weight || grade.get(a.id)! - grade.get(b.id)! || a.id.localeCompare(b.id))
     .slice(0, 3);
 
-  return { values, fired, alerts: fired.filter((r) => r.alert), cells, top, rowWeight, colWeight };
+  const overlays: OverlayResult[] = (pocket.overlays ?? [])
+    .map((o) => {
+      const contributions: Contribution[] = [];
+      for (const rule of fired) for (const s of rule.shift) if (s.overlay === o.id) contributions.push({ rule, delta: s.delta, via: "cell" });
+      return { id: o.id, score: contributions.reduce((t, c) => t + c.delta, 0), contributions };
+    })
+    .filter((o) => o.score > 0)
+    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+
+  return {
+    values, fired, alerts: fired.filter((r) => r.alert), cells, top, rowWeight, colWeight,
+    activeRows: [...activeRows], overlays,
+  };
 }

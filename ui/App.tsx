@@ -133,7 +133,14 @@ export function App() {
           ) : (
             <motion.div key="top" {...fade}>
               <h2>Leading profiles</h2>
-              {profile.top.length === 0 && <p className="muted">Enter findings or choose a composite patient.</p>}
+              {profile.top.length === 0 && profile.activeRows.length === 0 && (
+                <p className="muted">Enter findings or choose a composite patient.</p>
+              )}
+              {profile.top.length === 0 && profile.activeRows.length > 0 && (
+                <p className="muted">
+                  The pressure pattern is set, but nothing yet points to a driver. Add history, labs or bedside findings.
+                </p>
+              )}
               {profile.top.map((r, i) => {
                 const cell = cellById.get(r.id)!;
                 return (
@@ -148,6 +155,20 @@ export function App() {
                   </motion.div>
                 );
               })}
+              {profile.overlays.length > 0 && (
+                <section className="overlays">
+                  <h2>Causes and modifiers in play</h2>
+                  {profile.overlays.map((o) => {
+                    const ov = (pocket.overlays ?? []).find((x) => x.id === o.id)!;
+                    return (
+                      <motion.div key={o.id} className="overlay" layout transition={{ duration: tokens.motion.duration, ease }}>
+                        <strong>{ov.label}</strong>
+                        <span>{ov.teach}</span>
+                      </motion.div>
+                    );
+                  })}
+                </section>
+              )}
               {profile.alerts.length > 0 && (
                 <section className="alerts">
                   <h2>Next steps the findings call for</h2>

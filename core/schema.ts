@@ -47,15 +47,19 @@ export const Condition: z.ZodType<Condition> = z.lazy(() =>
   ]),
 );
 
+// A shift moves one target: a whole row, a whole column, one cell, or one overlay.
+// Overlays carry causes and modifiers that cut across the map (for example a secondary cause
+// that can occur at any pressure pattern), so they never depend on which row is active.
 export const Shift = z
   .object({
     row: z.string().optional(),
     col: z.string().optional(),
     cell: z.string().optional(),
+    overlay: z.string().optional(),
     delta: z.number(),
   })
-  .refine((s) => [s.row, s.col, s.cell].filter(Boolean).length === 1, {
-    message: "a shift targets exactly one of row, col or cell",
+  .refine((s) => [s.row, s.col, s.cell, s.overlay].filter(Boolean).length === 1, {
+    message: "a shift targets exactly one of row, col, cell or overlay",
   });
 
 export const Rule = z.object({
@@ -91,6 +95,13 @@ export const Preset = z.object({
   values: z.record(z.string(), z.union([z.boolean(), z.number(), z.string()])),
 });
 
+export const Overlay = z.object({
+  id: z.string(),
+  label: z.string(),
+  teach: z.string(),
+  cards: z.array(z.string()).min(1),
+});
+
 export const Pocket = z.object({
   id: z.string(),
   title: z.string(),
@@ -101,7 +112,11 @@ export const Pocket = z.object({
     cols: z.array(Axis).min(1),
     cells: z.array(Cell).min(1),
     prior: z.number().min(0),
+    // When true, a cell is a hypothesis that needs its own evidence: it carries weight only when
+    // a rule shifts that cell or its column. The pressure pattern alone never names a driver.
+    requireClue: z.boolean().optional(),
   }),
+  overlays: z.array(Overlay).optional(),
   findings: z.array(Finding),
   derived: z.array(Derived),
   rules: z.array(Rule),
@@ -115,6 +130,7 @@ export type Rule = z.infer<typeof Rule>;
 export type Cell = z.infer<typeof Cell>;
 export type Pocket = z.infer<typeof Pocket>;
 export type Preset = z.infer<typeof Preset>;
+export type Overlay = z.infer<typeof Overlay>;
 export type Value = boolean | number | string | undefined;
 export type Values = Record<string, Value>;
 
@@ -126,6 +142,7 @@ export function loadPocket(raw: unknown): Pocket {
   const colIds = new Set(p.map.cols.map((c) => c.id));
   const cellIds = new Set(p.map.cells.map((c) => c.id));
   const inputIds = new Set([...p.findings.map((f) => f.id), ...p.derived.map((d) => d.id)]);
+  const overlayIds = new Set((p.overlays ?? []).map((o) => o.id));
 
   const slots = new Set<string>();
   for (const c of p.map.cells) {
@@ -152,6 +169,7 @@ export function loadPocket(raw: unknown): Pocket {
       if (s.row && !rowIds.has(s.row)) problems.push(`rule ${r.id}: unknown row ${s.row}`);
       if (s.col && !colIds.has(s.col)) problems.push(`rule ${r.id}: unknown col ${s.col}`);
       if (s.cell && !cellIds.has(s.cell)) problems.push(`rule ${r.id}: unknown cell ${s.cell}`);
+      if (s.overlay && !overlayIds.has(s.overlay)) problems.push(`rule ${r.id}: unknown overlay ${s.overlay}`);
     }
     if (r.shift.length === 0 && !r.alert) problems.push(`rule ${r.id}: neither shifts nor alerts`);
   }

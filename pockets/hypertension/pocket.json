@@ -86,10 +86,9 @@
         "name": "Neurogenic supine hypertension of autonomic failure",
         "entity": "C",
         "kind": "primary",
-        "teach": "Treat at bedtime and sleep head-up; avoid lowering daytime upright pressure. Long-term benefit of treating it is unproven.",
+        "teach": "Defined as supine pressure 140/90 or higher after 5 minutes supine in someone with neurogenic orthostatic hypotension. Treat at bedtime and sleep head-up; avoid lowering daytime upright pressure. Long-term benefit of treating it is unproven.",
         "cards": [
-          "hypertension/07-matrix-audit/cell-audit",
-          "hypertension/01-measurement/orthostatic-hypotension-treated"
+          "hypertension/07-matrix-audit/cell-audit"
         ],
         "note": "The Supine Surge"
       },
@@ -100,7 +99,7 @@
         "name": "Arteriosclerotic ISH (large-artery stiffness)",
         "entity": "A",
         "kind": "primary",
-        "teach": "Treating older ISH cuts stroke. No drug class has been shown to de-stiffen arteries in a way that changes outcomes. Young-adult ISH exists too.",
+        "teach": "Arteriosclerosis here means stiffening of the aortic media, not atherosclerosis. Treating older ISH cuts stroke; no drug class has been shown to de-stiffen arteries in a way that changes outcomes. Young-adult ISH exists too.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
           "hypertension/06-physiology/06-vessels-and-stiffness",
@@ -143,7 +142,7 @@
         "name": "Metabolic ISH (diabetes-related stiffness)",
         "entity": "C",
         "kind": "primary",
-        "teach": "A mechanism-teaching cell. No diabetes-specific strategy has been shown to beat generic therapy for ISH.",
+        "teach": "A mechanism-teaching cell: diabetes and insulin resistance stiffen arteries. No diabetes-specific strategy has been shown to beat generic therapy for ISH.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit"
         ],
@@ -195,7 +194,7 @@
         "name": "Primary aldosteronism",
         "entity": "B",
         "kind": "secondary",
-        "teach": "The most common treatable secondary cause. Screen with aldosterone, renin and potassium on current drugs except an MRA; dose the MRA until renin rises, or remove a unilateral source.",
+        "teach": "The most common curable endocrine cause of hypertension. Screen with aldosterone, renin and potassium on current drugs except an MRA or amiloride; dose the MRA until renin rises, or remove a unilateral source.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
           "hypertension/04-primary-aldosteronism/diagnosis-pathway",
@@ -211,7 +210,7 @@
         "name": "Renovascular hypertension",
         "entity": "A",
         "kind": "secondary",
-        "teach": "Recognize it and treat medically. Intervene for flash pulmonary edema or progressive kidney failure; routine stenting failed in CORAL. FMD is a different disease.",
+        "teach": "Grade A, negative: routine stenting failed in CORAL. Recognize it and treat medically; intervene for flash pulmonary edema, or progressive kidney loss with bilateral stenosis or stenosis to a solitary kidney. FMD is a different disease.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
           "hypertension/05-secondary-other/2014-CORAL",
@@ -252,7 +251,7 @@
         "name": "Hyperkinetic young hypertension",
         "entity": "B",
         "kind": "primary",
-        "teach": "Fast heart rate and high output in the young. Renin-dependent patients respond to an ACE inhibitor or ARB (the AB/CD observation).",
+        "teach": "Fast heart rate and high output in the young. Younger patients responded better to A or B drugs (ACE inhibitor or beta-blocker) in the AB/CD crossover.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
           "hypertension/07-matrix-audit/1999-AB-CD-crossover"
@@ -266,7 +265,7 @@
         "name": "Resistance-artery IDH (high SVR, compliant aorta)",
         "entity": "C",
         "kind": "primary",
-        "teach": "The hemodynamic signature of IDH in young adults. It replaces Athletic IDH, which is not an established entity.",
+        "teach": "High resistance with a compliant aorta, the usual hemodynamics of isolated diastolic hypertension in young adults.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit"
         ]
@@ -318,7 +317,7 @@
         "name": "True volume-resistant hypertension",
         "entity": "A",
         "kind": "primary",
-        "teach": "Spironolactone beat bisoprolol and doxazosin as the fourth drug (PATHWAY-2); amiloride was noninferior (SPARE).",
+        "teach": "Sodium retention is the commonest driver. Spironolactone beat bisoprolol and doxazosin as the fourth drug (PATHWAY-2); amiloride was noninferior (SPARE). Baxdrostat is a new option, with no head-to-head data against spironolactone.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
           "hypertension/03-drugs-resistant/2015-PATHWAY-2",
@@ -350,7 +349,7 @@
         "name": "Stiffness-dominant resistant ISH",
         "entity": "C",
         "kind": "primary",
-        "teach": "No stiffness-specific therapy beats generic resistant-hypertension care. Watch for orthostatic hypotension as drugs are added.",
+        "teach": "No stiffness-specific therapy beats generic resistant-hypertension care. Check standing pressure as drugs are added; intensive treatment did not increase orthostatic hypotension in trials, so act on symptoms, not the reading alone.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
           "hypertension/01-measurement/orthostatic-hypotension-treated"
@@ -394,10 +393,10 @@
         "name": "Obesity-related resistant hypertension",
         "entity": "B",
         "kind": "primary",
-        "teach": "Weight-directed therapy adds to drug therapy; tirzepatide lowered systolic pressure in SURMOUNT-OSA.",
+        "teach": "Weight-directed therapy adds to drug therapy: tirzepatide lowered 24-hour systolic pressure against placebo in obesity. A GLP-1 receptor agonist as an adjunct is a weak (2b) recommendation.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
-          "hypertension/05-secondary-other/2024-SURMOUNT-OSA"
+          "hypertension/03-drugs-resistant/resistant-htn-algorithm"
         ],
         "note": "The Metabolic Lock"
       },
@@ -420,7 +419,7 @@
         "name": "Baroreflex failure and autonomic dysreflexia",
         "entity": "C",
         "kind": "emergency",
-        "teach": "Volatile pressure with hypotensive valleys. It needs specific therapy, not escalating generic drugs.",
+        "teach": "Baroreflex failure gives volatile pressure with hypotensive valleys and needs specific therapy, not escalating generic drugs. Autonomic dysreflexia follows a trigger below a spinal cord lesion; its management is not yet carded.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit"
         ],
@@ -433,7 +432,7 @@
         "name": "Acute aortic syndrome",
         "entity": "B",
         "kind": "emergency",
-        "teach": "IV beta-blocker first, then a vasodilator, to a systolic pressure below 120 and a heart rate of 60 to 80 (2022 ACC/AHA aortic guideline).",
+        "teach": "IV beta-blocker first, then a vasodilator, to a systolic pressure below 120 or the lowest pressure that maintains organ perfusion, and a heart rate of 60 to 80 (2022 ACC/AHA aortic guideline).",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit"
         ]
@@ -445,7 +444,7 @@
         "name": "Catecholamine crisis (pheochromocytoma, sympathomimetics)",
         "entity": "B",
         "kind": "emergency",
-        "teach": "Alpha before beta. Doxazosin matched phenoxybenzamine for intraoperative control (PRESCRIPT).",
+        "teach": "Alpha before beta. For preoperative preparation, doxazosin and phenoxybenzamine gave similar time outside target (PRESCRIPT), with less instability on phenoxybenzamine. Acute crisis drugs are not yet carded.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
           "hypertension/05-secondary-other/2020-PRESCRIPT",
@@ -480,12 +479,97 @@
           "hypertension/05-secondary-other/topic-pregnancy-secondary"
         ]
       }
-    ]
+    ],
+    "requireClue": true
   },
+  "overlays": [
+    {
+      "id": "pa",
+      "label": "Primary aldosteronism",
+      "teach": "Occurs at every pressure pattern and is mostly normokalemic. Screen widely; confirm or treat per the 2025 Endocrine Society guideline.",
+      "cards": [
+        "hypertension/00-guidelines/2025-EndoSoc-PA",
+        "hypertension/04-primary-aldosteronism/diagnosis-pathway",
+        "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM"
+      ]
+    },
+    {
+      "id": "nonaldo",
+      "label": "Non-aldosterone mineralocorticoid excess",
+      "teach": "Licorice, Liddle syndrome, apparent mineralocorticoid excess, cortisol or DOC excess, or fludrocortisone. Amiloride works in Liddle; spironolactone does not.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-monogenic-hypertension",
+        "hypertension/04-primary-aldosteronism/physiology"
+      ]
+    },
+    {
+      "id": "osa",
+      "label": "Sleep apnea",
+      "teach": "Common in resistant hypertension. Treat it for sleep and symptoms; CPAP lowers pressure only modestly.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-obstructive-sleep-apnea",
+        "hypertension/05-secondary-other/2020-CPAP-BP-META"
+      ]
+    },
+    {
+      "id": "ckd",
+      "label": "Chronic kidney disease",
+      "teach": "RAS blockade for albuminuria; a thiazide-like diuretic still works in stage 4.",
+      "cards": [
+        "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
+        "hypertension/03-drugs-resistant/2021-CLICK",
+        "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+      ]
+    },
+    {
+      "id": "renovascular",
+      "label": "Renovascular disease",
+      "teach": "Medical therapy first; intervene only for red flags.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+        "hypertension/05-secondary-other/2014-CORAL",
+        "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
+      ]
+    },
+    {
+      "id": "thyroid",
+      "label": "Thyroid disease",
+      "teach": "Hyperthyroidism raises output and lowers resistance; hypothyroidism raises resistance and diastolic pressure.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+      ]
+    },
+    {
+      "id": "ppgl",
+      "label": "Pheochromocytoma or paraganglioma",
+      "teach": "Plasma free metanephrines drawn supine. Up to 40% are hereditary.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma",
+        "hypertension/05-secondary-other/2002-PLASMA-METANEPHRINES"
+      ]
+    },
+    {
+      "id": "drugs",
+      "label": "Drug or substance effect",
+      "teach": "Remove the agent before calling the patient resistant.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ]
+    },
+    {
+      "id": "pregnancy",
+      "label": "Pregnancy",
+      "teach": "Changes drug choice in every cell: no ACE inhibitor, ARB or MRA.",
+      "cards": [
+        "hypertension/02-targets-outcomes/2022-CHAP",
+        "hypertension/05-secondary-other/topic-pregnancy-secondary"
+      ]
+    }
+  ],
   "findings": [
     {
       "id": "sbp",
-      "label": "Systolic",
+      "label": "Systolic (office, standardized)",
       "group": "Pressure",
       "kind": "number",
       "unit": "mm Hg",
@@ -496,7 +580,7 @@
     },
     {
       "id": "dbp",
-      "label": "Diastolic",
+      "label": "Diastolic (office, standardized)",
       "group": "Pressure",
       "kind": "number",
       "unit": "mm Hg",
@@ -537,6 +621,13 @@
       "max": 60,
       "step": 1,
       "initial": 27
+    },
+    {
+      "id": "diabetes",
+      "label": "Diabetes",
+      "group": "Patient",
+      "kind": "toggle",
+      "initial": false
     },
     {
       "id": "pregnant",
@@ -594,27 +685,26 @@
     },
     {
       "id": "renin",
-      "label": "Renin",
+      "label": "Renin (suppressed: PRA 1 or less, or DRC 8.2 or less)",
       "group": "Labs",
       "kind": "choice",
       "options": [
         "not measured",
         "suppressed",
-        "normal",
+        "not suppressed",
         "high"
       ],
       "initial": "not measured"
     },
     {
       "id": "aldo",
-      "label": "Aldosterone",
+      "label": "Aldosterone, ng/dL by immunoassay (7.5 by LC-MS/MS)",
       "group": "Labs",
       "kind": "choice",
       "options": [
         "not measured",
-        "high",
-        "normal",
-        "low"
+        "10 or more",
+        "below 10"
       ],
       "initial": "not measured"
     },
@@ -642,15 +732,16 @@
     },
     {
       "id": "tsh",
-      "label": "TSH",
+      "label": "Thyroid",
       "group": "Labs",
       "kind": "choice",
       "options": [
+        "not measured",
         "normal",
-        "low",
-        "high"
+        "overt hyperthyroidism",
+        "overt hypothyroidism"
       ],
-      "initial": "normal"
+      "initial": "not measured"
     },
     {
       "id": "osa",
@@ -675,7 +766,14 @@
     },
     {
       "id": "supine_oh",
-      "label": "Neurogenic orthostatic hypotension",
+      "label": "Supine hypertension with neurogenic orthostatic hypotension (enter the supine reading above)",
+      "group": "History",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "scleroderma",
+      "label": "Systemic sclerosis",
       "group": "History",
       "kind": "toggle",
       "initial": false
@@ -702,8 +800,8 @@
       "initial": false
     },
     {
-      "id": "renal_crisis",
-      "label": "Acute kidney injury, hemolysis or scleroderma",
+      "id": "aki_hemolysis",
+      "label": "Acute kidney injury or microangiopathic hemolysis",
       "group": "Acute",
       "kind": "toggle",
       "initial": false
@@ -818,6 +916,31 @@
       "station": 4
     },
     {
+      "id": "severe",
+      "when": {
+        "any": [
+          {
+            "f": "sbp",
+            "op": ">",
+            "v": 180
+          },
+          {
+            "f": "dbp",
+            "op": ">",
+            "v": 120
+          }
+        ]
+      },
+      "shift": [],
+      "grade": "E",
+      "because": "Systolic above 180 or diastolic above 120 is severe hypertension; the 2025 guideline replaced the term urgency.",
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "alert": "Severe hypertension: look for acute target-organ injury. Without it, oral treatment and close follow-up, not IV drugs.",
+      "station": 2
+    },
+    {
       "id": "stiffness",
       "when": {
         "all": [
@@ -835,18 +958,19 @@
       },
       "shift": [
         {
-          "col": "vascular",
-          "delta": 1.5
+          "cell": "ish.vascular",
+          "delta": 2.5
         },
         {
-          "cell": "ish.vascular",
-          "delta": 1
+          "cell": "resistant.vascular",
+          "delta": 1.5
         }
       ],
       "grade": "P",
-      "because": "A wide pulse pressure in an older patient points to large-artery stiffness. The 60 mm Hg cut-off is a teaching convenience, not a validated threshold.",
+      "because": "A wide pulse pressure after 60 points to large-artery stiffness. The 60 mm Hg pulse pressure cut-off is a teaching convenience, not a validated threshold.",
       "cards": [
         "hypertension/06-physiology/06-vessels-and-stiffness",
+        "hypertension/06-physiology/09-clinical-reasoning-map",
         "hypertension/07-matrix-audit/cell-audit"
       ],
       "station": 4
@@ -863,6 +987,12 @@
           {
             "f": "renin",
             "eq": "suppressed"
+          },
+          {
+            "not": {
+              "f": "aldo",
+              "eq": "10 or more"
+            }
           }
         ]
       },
@@ -872,12 +1002,16 @@
           "delta": 1.5
         },
         {
-          "col": "volume",
+          "cell": "sdh.volume",
+          "delta": 1
+        },
+        {
+          "cell": "resistant.volume",
           "delta": 0.5
         }
       ],
-      "grade": "E",
-      "because": "Salt sensitivity rises with age and travels with low renin.",
+      "grade": "P",
+      "because": "Salt sensitivity tends to rise with age and to travel with low renin; these are associations, not a bedside test.",
       "cards": [
         "hypertension/07-matrix-audit/cell-audit",
         "hypertension/06-physiology/01-pressure-natriuresis"
@@ -897,6 +1031,18 @@
             "f": "hr",
             "op": ">=",
             "v": 80
+          },
+          {
+            "not": {
+              "f": "pregnant",
+              "is": true
+            }
+          },
+          {
+            "not": {
+              "f": "tsh",
+              "eq": "overt hyperthyroidism"
+            }
           }
         ]
       },
@@ -904,14 +1050,10 @@
         {
           "cell": "idh.neuro",
           "delta": 2
-        },
-        {
-          "col": "neuro",
-          "delta": 0.5
         }
       ],
       "grade": "P",
-      "because": "A fast resting heart rate in a young hypertensive suggests a hyperkinetic, high-output state. Heart rate has never been tested as a drug selector.",
+      "because": "A fast resting heart rate in a young hypertensive suggests a hyperkinetic, high-output state. The age and heart rate cut-offs are teaching conveniences; heart rate has never been tested as a drug selector.",
       "cards": [
         "hypertension/06-physiology/09-clinical-reasoning-map",
         "hypertension/07-matrix-audit/cell-audit"
@@ -927,12 +1069,16 @@
       },
       "shift": [
         {
-          "col": "metabolic",
-          "delta": 1.5
+          "cell": "sdh.metabolic",
+          "delta": 2
         },
         {
-          "col": "volume",
-          "delta": 0.5
+          "cell": "idh.metabolic",
+          "delta": 2
+        },
+        {
+          "cell": "resistant.metabolic",
+          "delta": 2
         }
       ],
       "grade": "E",
@@ -944,7 +1090,34 @@
       "station": 4
     },
     {
-      "id": "pa.biochem",
+      "id": "diabetes",
+      "when": {
+        "f": "diabetes",
+        "is": true
+      },
+      "shift": [
+        {
+          "cell": "ish.metabolic",
+          "delta": 2
+        },
+        {
+          "cell": "sdh.metabolic",
+          "delta": 1
+        },
+        {
+          "cell": "resistant.metabolic",
+          "delta": 1
+        }
+      ],
+      "grade": "E",
+      "because": "Diabetes and insulin resistance are associated with arterial stiffening.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "station": 4
+    },
+    {
+      "id": "pa.screen",
       "when": {
         "all": [
           {
@@ -953,7 +1126,7 @@
           },
           {
             "f": "aldo",
-            "eq": "high"
+            "eq": "10 or more"
           }
         ]
       },
@@ -965,14 +1138,19 @@
         {
           "cell": "resistant.endocrine",
           "delta": 2
+        },
+        {
+          "overlay": "pa",
+          "delta": 3
         }
       ],
       "grade": "E",
-      "because": "Suppressed renin with high aldosterone is the biochemical signature of primary aldosteronism.",
+      "because": "Suppressed renin with aldosterone of 10 ng/dL or more is the 2025 Endocrine Society positive-screen pattern (an ARR above 20 is also required).",
       "cards": [
-        "hypertension/04-primary-aldosteronism/diagnosis-pathway",
-        "hypertension/00-guidelines/2025-EndoSoc-PA"
+        "hypertension/00-guidelines/2025-EndoSoc-PA",
+        "hypertension/04-primary-aldosteronism/diagnosis-pathway"
       ],
+      "alert": "Positive screen pattern for primary aldosteronism at any pressure pattern: confirm or treat per guideline.",
       "station": 5
     },
     {
@@ -985,16 +1163,43 @@
           },
           {
             "f": "aldo",
-            "eq": "high"
+            "eq": "10 or more"
           },
           {
-            "f": "drugs",
-            "op": ">=",
-            "v": 3
-          },
-          {
-            "f": "diuretic",
-            "is": true
+            "any": [
+              {
+                "all": [
+                  {
+                    "f": "drugs",
+                    "op": ">=",
+                    "v": 3
+                  },
+                  {
+                    "f": "diuretic",
+                    "is": true
+                  },
+                  {
+                    "any": [
+                      {
+                        "f": "sbp",
+                        "op": ">=",
+                        "v": 130
+                      },
+                      {
+                        "f": "dbp",
+                        "op": ">=",
+                        "v": 80
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "f": "drugs",
+                "op": ">=",
+                "v": 4
+              }
+            ]
           }
         ]
       },
@@ -1025,6 +1230,18 @@
             "f": "hco3",
             "op": ">",
             "v": 28
+          },
+          {
+            "not": {
+              "f": "diuretic",
+              "is": true
+            }
+          },
+          {
+            "not": {
+              "f": "aldo",
+              "eq": "below 10"
+            }
           }
         ]
       },
@@ -1038,44 +1255,51 @@
           "delta": 1
         },
         {
-          "col": "volume",
-          "delta": 0.5
+          "overlay": "pa",
+          "delta": 2
         }
       ],
       "grade": "E",
-      "because": "Low potassium with metabolic alkalosis signals mineralocorticoid excess until proven otherwise.",
+      "because": "Unprovoked low potassium with metabolic alkalosis signals mineralocorticoid excess. The 3.5 and 28 mmol/L cut-offs are teaching conveniences.",
       "cards": [
         "hypertension/06-physiology/09-clinical-reasoning-map",
         "hypertension/04-primary-aldosteronism/physiology"
       ],
-      "alert": "Correct potassium, then measure aldosterone and renin before adding drugs that distort them.",
+      "alert": "Correct potassium, then measure aldosterone and renin.",
       "station": 5
     },
     {
-      "id": "lowrenin.volume",
+      "id": "hypok.on.diuretic",
       "when": {
         "all": [
           {
-            "f": "renin",
-            "eq": "suppressed"
+            "f": "k",
+            "op": "<",
+            "v": 3.5
           },
           {
-            "f": "aldo",
-            "eq": "normal"
+            "f": "hco3",
+            "op": ">",
+            "v": 28
+          },
+          {
+            "f": "diuretic",
+            "is": true
           }
         ]
       },
       "shift": [
         {
-          "col": "volume",
-          "delta": 2
+          "overlay": "pa",
+          "delta": 1
         }
       ],
       "grade": "P",
-      "because": "Low renin with unremarkable aldosterone points to volume-dependent hypertension: thiazide-like diuretic, calcium channel blocker, consider an MRA.",
+      "because": "Low potassium with alkalosis is expected on a thiazide, but a thiazide can unmask primary aldosteronism.",
       "cards": [
         "hypertension/06-physiology/09-clinical-reasoning-map"
       ],
+      "alert": "Replete potassium and screen for primary aldosteronism.",
       "station": 5
     },
     {
@@ -1088,23 +1312,80 @@
           },
           {
             "f": "aldo",
-            "eq": "low"
+            "eq": "below 10"
+          },
+          {
+            "f": "k",
+            "op": "<",
+            "v": 3.5
           }
         ]
       },
       "shift": [
         {
+          "overlay": "nonaldo",
+          "delta": 3
+        },
+        {
           "cell": "resistant.endocrine",
           "delta": 1
         }
       ],
-      "grade": "E",
-      "because": "Low renin with low aldosterone means a mineralocorticoid other than aldosterone is driving the kidney.",
+      "grade": "P",
+      "because": "Low renin with low aldosterone and hypokalemia suggests a mineralocorticoid other than aldosterone, or an aldosterone falsely lowered by hypokalemia.",
       "cards": [
         "hypertension/06-physiology/09-clinical-reasoning-map",
-        "hypertension/05-secondary-other/topic-monogenic-hypertension"
+        "hypertension/05-secondary-other/topic-monogenic-hypertension",
+        "hypertension/04-primary-aldosteronism/physiology"
       ],
-      "alert": "Think licorice, Liddle syndrome, apparent mineralocorticoid excess or cortisol excess. Amiloride works in Liddle; spironolactone does not.",
+      "alert": "Correct potassium and repeat aldosterone. Then think licorice, Liddle, apparent mineralocorticoid excess, cortisol or DOC excess, or fludrocortisone; amiloride works in Liddle, spironolactone does not.",
+      "station": 5
+    },
+    {
+      "id": "lowrenin.volume",
+      "when": {
+        "all": [
+          {
+            "f": "renin",
+            "eq": "suppressed"
+          },
+          {
+            "f": "aldo",
+            "eq": "below 10"
+          },
+          {
+            "not": {
+              "f": "k",
+              "op": "<",
+              "v": 3.5
+            }
+          }
+        ]
+      },
+      "shift": [
+        {
+          "cell": "sdh.volume",
+          "delta": 2
+        },
+        {
+          "cell": "ish.volume",
+          "delta": 1
+        },
+        {
+          "cell": "idh.volume",
+          "delta": 1
+        },
+        {
+          "cell": "resistant.volume",
+          "delta": 1
+        }
+      ],
+      "grade": "P",
+      "because": "Low renin with aldosterone below 10 points to volume-dependent hypertension: thiazide-like diuretic, calcium channel blocker, consider an MRA. A borderline aldosterone does not exclude primary aldosteronism; repeat or confirm if suspicion is high.",
+      "cards": [
+        "hypertension/06-physiology/09-clinical-reasoning-map",
+        "hypertension/00-guidelines/2025-EndoSoc-PA"
+      ],
       "station": 5
     },
     {
@@ -1117,7 +1398,13 @@
           },
           {
             "f": "aldo",
-            "eq": "high"
+            "eq": "10 or more"
+          },
+          {
+            "not": {
+              "f": "diuretic",
+              "is": true
+            }
           }
         ]
       },
@@ -1125,34 +1412,116 @@
         {
           "cell": "sdh.renal",
           "delta": 2
+        },
+        {
+          "overlay": "renovascular",
+          "delta": 2
         }
       ],
       "grade": "P",
-      "because": "High renin with high aldosterone is secondary aldosteronism: renovascular disease, diuretic effect or volume depletion.",
+      "because": "High renin with high aldosterone off diuretics is secondary aldosteronism: renovascular disease, volume depletion or a renin-secreting tumor.",
       "cards": [
         "hypertension/06-physiology/09-clinical-reasoning-map",
         "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis"
       ],
-      "alert": "Image the renal arteries and review diuretic dose and volume status.",
+      "alert": "Check RAS-blocker effects first. Image the renal arteries when a red flag is present.",
       "station": 5
     },
     {
-      "id": "resistant",
+      "id": "secondary.aldosteronism.on.diuretic",
+      "when": {
+        "all": [
+          {
+            "f": "renin",
+            "eq": "high"
+          },
+          {
+            "f": "aldo",
+            "eq": "10 or more"
+          },
+          {
+            "f": "diuretic",
+            "is": true
+          }
+        ]
+      },
+      "shift": [
+        {
+          "overlay": "renovascular",
+          "delta": 0.5
+        }
+      ],
+      "grade": "P",
+      "because": "On a diuretic, high renin and aldosterone are expected and rarely mean renal artery disease.",
+      "cards": [
+        "hypertension/06-physiology/09-clinical-reasoning-map",
+        "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis"
+      ],
+      "alert": "Check diuretic and RAS-blocker effects first. Image the renal arteries only when a red flag is present.",
+      "station": 5
+    },
+    {
+      "id": "renin.context",
       "when": {
         "all": [
           {
             "f": "drugs",
             "op": ">=",
-            "v": 3
+            "v": 1
           },
           {
-            "f": "diuretic",
-            "is": true
+            "not": {
+              "f": "renin",
+              "eq": "not measured"
+            }
+          }
+        ]
+      },
+      "shift": [],
+      "grade": "E",
+      "because": "Antihypertensive drugs and potassium distort renin and aldosterone.",
+      "cards": [
+        "hypertension/00-guidelines/2025-EndoSoc-PA",
+        "hypertension/06-physiology/09-clinical-reasoning-map"
+      ],
+      "alert": "Beta-blockers and central agonists lower renin; diuretics, ACE inhibitors, ARBs, MRAs and SGLT2 inhibitors raise it; hypokalemia lowers aldosterone. Correct potassium first.",
+      "station": 5
+    },
+    {
+      "id": "resistant",
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "f": "drugs",
+                "op": ">=",
+                "v": 3
+              },
+              {
+                "f": "diuretic",
+                "is": true
+              },
+              {
+                "any": [
+                  {
+                    "f": "sbp",
+                    "op": ">=",
+                    "v": 130
+                  },
+                  {
+                    "f": "dbp",
+                    "op": ">=",
+                    "v": 80
+                  }
+                ]
+              }
+            ]
           },
           {
-            "f": "sbp",
+            "f": "drugs",
             "op": ">=",
-            "v": 130
+            "v": 4
           }
         ]
       },
@@ -1163,13 +1532,66 @@
         }
       ],
       "grade": "E",
-      "because": "Above target on three drugs including a diuretic defines apparent resistant hypertension.",
+      "because": "Above goal on three drugs including a diuretic, or needing four or more drugs, defines resistant hypertension.",
       "cards": [
         "hypertension/03-drugs-resistant/resistant-htn-algorithm",
-        "hypertension/01-measurement/pseudoresistance"
+        "hypertension/01-measurement/pseudoresistance",
+        "hypertension/00-guidelines/2025-AHA-ACC"
       ],
       "alert": "Before calling it resistant: confirm with home or ambulatory pressure, check adherence, and look for interfering substances.",
       "station": 8
+    },
+    {
+      "id": "resistant.sodium",
+      "when": {
+        "any": [
+          {
+            "all": [
+              {
+                "f": "drugs",
+                "op": ">=",
+                "v": 3
+              },
+              {
+                "f": "diuretic",
+                "is": true
+              },
+              {
+                "any": [
+                  {
+                    "f": "sbp",
+                    "op": ">=",
+                    "v": 130
+                  },
+                  {
+                    "f": "dbp",
+                    "op": ">=",
+                    "v": 80
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "f": "drugs",
+            "op": ">=",
+            "v": 4
+          }
+        ]
+      },
+      "shift": [
+        {
+          "cell": "resistant.volume",
+          "delta": 1.5
+        }
+      ],
+      "grade": "E",
+      "because": "Sodium retention is the commonest driver of resistant hypertension; spironolactone beat other add-ons in PATHWAY-2.",
+      "cards": [
+        "hypertension/03-drugs-resistant/2015-PATHWAY-2",
+        "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"
+      ],
+      "station": 6
     },
     {
       "id": "osa",
@@ -1179,12 +1601,12 @@
       },
       "shift": [
         {
-          "col": "neuro",
-          "delta": 1.5
+          "cell": "resistant.neuro",
+          "delta": 2.5
         },
         {
-          "cell": "resistant.neuro",
-          "delta": 1.5
+          "overlay": "osa",
+          "delta": 3
         }
       ],
       "grade": "E",
@@ -1193,6 +1615,7 @@
         "hypertension/05-secondary-other/topic-obstructive-sleep-apnea",
         "hypertension/07-matrix-audit/cell-audit"
       ],
+      "alert": "Treat sleep apnea for sleep and symptoms; CPAP lowers pressure only modestly. Screen for primary aldosteronism.",
       "station": 3
     },
     {
@@ -1203,20 +1626,26 @@
       },
       "shift": [
         {
-          "col": "neuro",
+          "cell": "resistant.neuro",
           "delta": 0.5
         },
         {
-          "col": "volume",
+          "cell": "resistant.volume",
+          "delta": 0.5
+        },
+        {
+          "overlay": "osa",
           "delta": 0.5
         }
       ],
       "grade": "E",
-      "because": "Non-dipping points to sleep apnea, volume overload, CKD or autonomic dysfunction.",
+      "because": "Non-dipping points to sleep apnea, volume overload, CKD, autonomic dysfunction, poor sleep, diabetes or cortisol excess.",
       "cards": [
         "hypertension/06-physiology/09-clinical-reasoning-map",
-        "hypertension/01-measurement/abpm"
+        "hypertension/01-measurement/abpm",
+        "hypertension/07-matrix-audit/cell-audit"
       ],
+      "alert": "Dipping status reproduces poorly: confirm on a repeat ambulatory study before acting.",
       "station": 3
     },
     {
@@ -1228,14 +1657,63 @@
       },
       "shift": [
         {
-          "col": "renal",
+          "cell": "ish.renal",
           "delta": 2
+        },
+        {
+          "cell": "idh.renal",
+          "delta": 2
+        },
+        {
+          "cell": "resistant.renal",
+          "delta": 2
+        },
+        {
+          "overlay": "ckd",
+          "delta": 3
         }
       ],
       "grade": "E",
       "because": "Reduced eGFR makes kidney-driven sodium retention likely and changes drug choice.",
       "cards": [
-        "hypertension/00-guidelines/KDIGO-2021-BP-CKD"
+        "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
+        "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+        "hypertension/06-physiology/01-pressure-natriuresis"
+      ],
+      "station": 4
+    },
+    {
+      "id": "ckd.volume",
+      "when": {
+        "all": [
+          {
+            "f": "egfr",
+            "op": "<",
+            "v": 60
+          },
+          {
+            "f": "sbp",
+            "op": ">=",
+            "v": 130
+          },
+          {
+            "f": "dbp",
+            "op": ">=",
+            "v": 80
+          }
+        ]
+      },
+      "shift": [
+        {
+          "cell": "sdh.volume",
+          "delta": 1
+        }
+      ],
+      "grade": "P",
+      "because": "Kidney disease drives sodium and volume retention.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+        "hypertension/06-physiology/01-pressure-natriuresis"
       ],
       "station": 4
     },
@@ -1248,12 +1726,24 @@
       },
       "shift": [
         {
-          "col": "renal",
+          "cell": "ish.renal",
+          "delta": 1
+        },
+        {
+          "cell": "idh.renal",
+          "delta": 1
+        },
+        {
+          "cell": "resistant.renal",
+          "delta": 1
+        },
+        {
+          "overlay": "ckd",
           "delta": 1
         }
       ],
       "grade": "E",
-      "because": "Albuminuria carries continuous risk and favors RAS blockade and SGLT2 inhibition.",
+      "because": "Albuminuria carries continuous risk and calls for RAS blockade; add SGLT2 inhibition when a CKD or diabetes indication applies.",
       "cards": [
         "hypertension/06-physiology/09-clinical-reasoning-map",
         "hypertension/00-guidelines/KDIGO-2021-BP-CKD"
@@ -1263,9 +1753,18 @@
     {
       "id": "ckd.advanced",
       "when": {
-        "f": "egfr",
-        "op": "<",
-        "v": 30
+        "all": [
+          {
+            "f": "egfr",
+            "op": "<",
+            "v": 30
+          },
+          {
+            "f": "egfr",
+            "op": ">=",
+            "v": 15
+          }
+        ]
       },
       "shift": [
         {
@@ -1274,21 +1773,25 @@
         }
       ],
       "grade": "E",
-      "because": "Thiazide-like diuretics still work below an eGFR of 30.",
+      "because": "In stage 4 CKD, chlorthalidone still lowered 24-hour pressure (CLICK).",
       "cards": [
         "hypertension/03-drugs-resistant/2021-CLICK"
       ],
       "station": 6
     },
     {
-      "id": "tsh.low",
+      "id": "thyroid.hyper",
       "when": {
         "f": "tsh",
-        "eq": "low"
+        "eq": "overt hyperthyroidism"
       },
       "shift": [
         {
           "cell": "ish.endocrine",
+          "delta": 3
+        },
+        {
+          "overlay": "thyroid",
           "delta": 3
         }
       ],
@@ -1301,19 +1804,23 @@
       "station": 5
     },
     {
-      "id": "tsh.high",
+      "id": "thyroid.hypo",
       "when": {
         "f": "tsh",
-        "eq": "high"
+        "eq": "overt hypothyroidism"
       },
       "shift": [
         {
           "cell": "idh.endocrine",
           "delta": 3
+        },
+        {
+          "overlay": "thyroid",
+          "delta": 3
         }
       ],
       "grade": "E",
-      "because": "Hypothyroidism raises vascular resistance and diastolic pressure.",
+      "because": "Overt hypothyroidism raises vascular resistance and diastolic pressure.",
       "cards": [
         "hypertension/07-matrix-audit/cell-audit",
         "hypertension/05-secondary-other/topic-thyroid-parathyroid"
@@ -1326,17 +1833,12 @@
         "f": "edema",
         "is": true
       },
-      "shift": [
-        {
-          "col": "volume",
-          "delta": 1
-        }
-      ],
-      "grade": "E",
-      "because": "Edema with normal LV function suggests volume expansion, often aldosterone-driven, or a dihydropyridine effect.",
+      "shift": [],
+      "grade": "P",
+      "because": "Edema with normal LV function is most often a dihydropyridine effect; otherwise think nephrotic syndrome, liver or venous disease. Primary aldosteronism rarely causes edema because of aldosterone escape.",
       "cards": [
-        "hypertension/06-physiology/09-clinical-reasoning-map",
-        "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"
+        "hypertension/04-primary-aldosteronism/physiology",
+        "hypertension/06-physiology/09-clinical-reasoning-map"
       ],
       "alert": "Reconsider the amlodipine dose before adding a diuretic for edema alone.",
       "station": 3
@@ -1347,7 +1849,12 @@
         "f": "substances",
         "is": true
       },
-      "shift": [],
+      "shift": [
+        {
+          "overlay": "drugs",
+          "delta": 3
+        }
+      ],
       "grade": "P",
       "because": "Many drugs and substances raise pressure; removing them is the cheapest treatment.",
       "cards": [
@@ -1364,17 +1871,20 @@
       },
       "shift": [
         {
+          "row": "ish",
+          "delta": 3
+        },
+        {
           "cell": "ish.neuro",
           "delta": 4
         }
       ],
       "grade": "E",
-      "because": "Supine hypertension with neurogenic orthostatic hypotension is a consensus-defined entity.",
+      "because": "Supine hypertension with neurogenic orthostatic hypotension is a consensus-defined entity (supine 140/90 or higher after 5 minutes).",
       "cards": [
-        "hypertension/07-matrix-audit/cell-audit",
-        "hypertension/01-measurement/orthostatic-hypotension-treated"
+        "hypertension/07-matrix-audit/cell-audit"
       ],
-      "alert": "Treat at bedtime and avoid lowering daytime upright pressure.",
+      "alert": "Treat at bedtime and sleep head-up; avoid lowering daytime upright pressure. Benefit of treating it is unproven.",
       "station": 6
     },
     {
@@ -1383,7 +1893,12 @@
         "f": "pregnant",
         "is": true
       },
-      "shift": [],
+      "shift": [
+        {
+          "overlay": "pregnancy",
+          "delta": 3
+        }
+      ],
       "grade": "E",
       "because": "Pregnancy changes drug choice in every cell, and treating mild chronic hypertension in pregnancy improved outcomes in CHAP.",
       "cards": [
@@ -1391,6 +1906,45 @@
         "hypertension/05-secondary-other/topic-pregnancy-secondary"
       ],
       "alert": "Avoid ACE inhibitors, ARBs and MRAs. Screen for preeclampsia.",
+      "station": 2
+    },
+    {
+      "id": "pregnancy.severe",
+      "when": {
+        "all": [
+          {
+            "f": "pregnant",
+            "is": true
+          },
+          {
+            "any": [
+              {
+                "f": "sbp",
+                "op": ">=",
+                "v": 160
+              },
+              {
+                "f": "dbp",
+                "op": ">=",
+                "v": 110
+              }
+            ]
+          }
+        ]
+      },
+      "shift": [
+        {
+          "overlay": "pregnancy",
+          "delta": 2
+        }
+      ],
+      "grade": "E",
+      "because": "Severe-range pressure in pregnancy is 160/110 or higher, confirmed within 15 minutes.",
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/05-secondary-other/topic-pregnancy-secondary"
+      ],
+      "alert": "Can't miss: severe-range pressure in pregnancy. Lower it below 160/110 within 30 to 60 minutes and evaluate for preeclampsia and HELLP.",
       "station": 2
     },
     {
@@ -1406,9 +1960,10 @@
           "delta": 1
         }
       ],
-      "grade": "P",
-      "because": "Hypertension under 30 deserves a search for kidney disease, coarctation and aldosterone excess.",
+      "grade": "E",
+      "because": "Onset before 30 is a guideline trigger to look for a secondary cause.",
       "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC",
         "hypertension/07-matrix-audit/cell-audit",
         "hypertension/05-secondary-other/topic-coarctation"
       ],
@@ -1418,8 +1973,17 @@
     {
       "id": "crisis.pe",
       "when": {
-        "f": "pulm_edema",
-        "is": true
+        "all": [
+          {
+            "f": "pulm_edema",
+            "is": true
+          },
+          {
+            "f": "sbp",
+            "op": ">=",
+            "v": 140
+          }
+        ]
       },
       "shift": [
         {
@@ -1432,7 +1996,7 @@
         }
       ],
       "grade": "E",
-      "because": "Severe hypertension with acute pulmonary edema is a hypertensive emergency; vasodilator first.",
+      "because": "High pressure with acute pulmonary edema is hypertensive acute heart failure; vasodilator first. The 140 cut-off separates it from pulmonary edema of other causes and is a teaching convenience.",
       "cards": [
         "hypertension/07-matrix-audit/cell-audit"
       ],
@@ -1455,8 +2019,8 @@
           "delta": 5
         }
       ],
-      "grade": "E",
-      "because": "Tearing pain or a pulse deficit with high pressure is acute aortic syndrome until imaging says otherwise.",
+      "grade": "P",
+      "because": "Tearing pain or a pulse deficit with high pressure should be treated as acute aortic syndrome until imaging says otherwise.",
       "cards": [
         "hypertension/07-matrix-audit/cell-audit"
       ],
@@ -1466,8 +2030,30 @@
     {
       "id": "crisis.pheo",
       "when": {
-        "f": "paroxysms",
-        "is": true
+        "all": [
+          {
+            "f": "paroxysms",
+            "is": true
+          },
+          {
+            "any": [
+              {
+                "f": "sbp",
+                "op": ">",
+                "v": 180
+              },
+              {
+                "f": "dbp",
+                "op": ">",
+                "v": 120
+              },
+              {
+                "f": "substances",
+                "is": true
+              }
+            ]
+          }
+        ]
       },
       "shift": [
         {
@@ -1476,22 +2062,110 @@
         },
         {
           "cell": "crisis.endocrine",
-          "delta": 3
+          "delta": 4
+        },
+        {
+          "overlay": "ppgl",
+          "delta": 2
         }
       ],
       "grade": "E",
-      "because": "Paroxysms of headache, sweating and palpitations raise pheochromocytoma or sympathomimetic excess.",
+      "because": "Paroxysms with severe pressure, or with a stimulant or MAOI trigger, are a catecholamine crisis.",
       "cards": [
-        "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+        "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma",
+        "hypertension/00-guidelines/2025-AHA-ACC"
       ],
-      "alert": "Plasma free metanephrines drawn supine. Never start a beta-blocker before alpha blockade.",
+      "alert": "Can't miss: catecholamine crisis. Never start a beta-blocker before alpha blockade.",
       "station": 2
+    },
+    {
+      "id": "pheo.screen",
+      "when": {
+        "all": [
+          {
+            "f": "paroxysms",
+            "is": true
+          },
+          {
+            "not": {
+              "any": [
+                {
+                  "f": "sbp",
+                  "op": ">",
+                  "v": 180
+                },
+                {
+                  "f": "dbp",
+                  "op": ">",
+                  "v": 120
+                },
+                {
+                  "f": "substances",
+                  "is": true
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "shift": [
+        {
+          "overlay": "ppgl",
+          "delta": 3
+        },
+        {
+          "cell": "resistant.endocrine",
+          "delta": 1
+        }
+      ],
+      "grade": "E",
+      "because": "Paroxysms of headache, sweating and palpitations are an indication to screen for pheochromocytoma.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma",
+        "hypertension/05-secondary-other/2002-PLASMA-METANEPHRINES"
+      ],
+      "alert": "Screen with plasma free metanephrines drawn supine.",
+      "station": 5
     },
     {
       "id": "crisis.renal",
       "when": {
-        "f": "renal_crisis",
-        "is": true
+        "any": [
+          {
+            "all": [
+              {
+                "f": "aki_hemolysis",
+                "is": true
+              },
+              {
+                "any": [
+                  {
+                    "f": "sbp",
+                    "op": ">",
+                    "v": 180
+                  },
+                  {
+                    "f": "dbp",
+                    "op": ">",
+                    "v": 120
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "f": "scleroderma",
+                "is": true
+              },
+              {
+                "f": "aki_hemolysis",
+                "is": true
+              }
+            ]
+          }
+        ]
       },
       "shift": [
         {
@@ -1504,7 +2178,7 @@
         }
       ],
       "grade": "E",
-      "because": "Severe pressure with acute kidney injury, hemolysis or scleroderma is a renal hypertensive crisis.",
+      "because": "Acute kidney injury or hemolysis with severe pressure, or in systemic sclerosis, is a renal hypertensive crisis.",
       "cards": [
         "hypertension/07-matrix-audit/cell-audit"
       ],
@@ -1546,7 +2220,7 @@
         "hr": 66,
         "bmi": 26,
         "renin": "suppressed",
-        "aldo": "normal",
+        "aldo": "below 10",
         "egfr": 58
       }
     },
@@ -1564,7 +2238,7 @@
         "osa": true,
         "nondipping": true,
         "renin": "suppressed",
-        "aldo": "high",
+        "aldo": "10 or more",
         "k": 3.8,
         "hco3": 27
       }
@@ -1589,7 +2263,7 @@
         "dbp": 90,
         "hr": 60,
         "bmi": 29,
-        "tsh": "high"
+        "tsh": "overt hypothyroidism"
       }
     }
   ],
