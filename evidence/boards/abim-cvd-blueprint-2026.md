@@ -18,7 +18,7 @@ Sources:
 - Normal anatomy and physiology 2%
 
 ## Hypertensive diseases subtopics [V]
-Essential (primary) hypertension; hypertensive heart disease; hypertensive chronic kidney disease; severe or resistant hypertension; urgent or emergent hypertension; secondary hypertension; hypertension in pregnancy. Hypotensive diseases: hypotensive syndrome; drug-induced hypotension.
+Essential (primary) hypertension; Hypertensive heart disease; Hypertensive chronic kidney disease; Severe or resistant hypertension; Urgent/emergent hypertension; Secondary hypertension; Hypertension in pregnancy (as rendered by a text extraction of the PDF; check slash and capitalization against the PDF before quoting on a slide). Hypotensive diseases: hypotensive syndrome; drug-induced hypotension.
 
 ## Tasks tested [V]
 Diagnosis; testing (ordering and interpreting); treatment and care decisions; risk assessment and prognosis; pathophysiology and basic science. The certification blueprint gives no task percentages.

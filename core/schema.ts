@@ -75,6 +75,9 @@ export const Rule = z.object({
   grade: Grade,
   because: z.string().min(10),
   cards: z.array(z.string()).min(1),
+  // Weakest source behind the rule's numeric cut-offs: V verified in a card, S secondary, U unsourced
+  // (a teaching convenience). Required whenever the condition compares a number. U rules never run in Present mode.
+  cutoffs: z.enum(["V", "S", "U"]).optional(),
 });
 
 export const Cell = z.object({
@@ -84,7 +87,9 @@ export const Cell = z.object({
   name: z.string(),
   note: z.string().optional(),
   entity: EntityGrade,
-  kind: z.enum(["primary", "secondary", "emergency", "open"]),
+  // "empty" is a slot left vacant on purpose, with the reason in teach. "pending" marks one still awaiting an owner decision.
+  kind: z.enum(["primary", "secondary", "emergency", "empty"]),
+  pending: z.boolean().optional(),
   teach: z.string(),
   cards: z.array(z.string()),
 });
@@ -181,6 +186,8 @@ export function loadPocket(raw: unknown): Pocket {
   const inputIds = new Set([...p.findings.map((f) => f.id), ...p.derived.map((d) => d.id)]);
   const overlayIds = new Set((p.overlays ?? []).map((o) => o.id));
   const allRuleIds = new Set(p.rules.map((r) => r.id));
+  for (const r of p.rules)
+    if (/"op":/.test(JSON.stringify(r.when)) && !r.cutoffs) problems.push(`rule ${r.id}: numeric cut-off without a cutoffs source tag`);
   for (const t of p.topics ?? [])
     for (const k of Object.keys(t.values)) if (!inputIds.has(k)) problems.push(`topic ${t.id}: unknown finding ${k}`);
   for (const c of p.changes ?? [])
@@ -219,4 +226,9 @@ export function loadPocket(raw: unknown): Pocket {
   for (const pr of p.presets) for (const k of Object.keys(pr.values)) if (!inputIds.has(k)) problems.push(`preset ${pr.id}: unknown finding ${k}`);
   if (problems.length) throw new Error(`Pocket ${p.id} failed checks:\n` + problems.join("\n"));
   return p;
+}
+
+/** Present mode runs only rules whose cut-offs are sourced: CLAUDE.md, "[U] never appears in Present mode". */
+export function presentable(p: Pocket): Pocket {
+  return { ...p, rules: p.rules.filter((r) => r.cutoffs !== "U") };
 }

@@ -56,7 +56,7 @@ Build order:
 
 | Tier | Pocket | Target |
 |---|---|---|
-| 1 | Hypertension (primary and secondary as one continuum) | Lectures 10 and 17 March 2027 |
+| 1 | Hypertension (primary and secondary as one continuum) | Lectures 10 and 17 March 2027; each a 60-minute slot with 50 minutes of material |
 | 1 | Congestion and cardiorenal | Lecture 12 May 2027 |
 | 1 | Shock | Fall 2027 |
 | 2 | The fallen patient; the rate pocket | After tier 1 |

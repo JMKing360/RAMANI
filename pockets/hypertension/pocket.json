@@ -99,11 +99,12 @@
         "name": "Arteriosclerotic ISH (large-artery stiffness)",
         "entity": "A",
         "kind": "primary",
-        "teach": "Arteriosclerosis here means stiffening of the aortic media, not atherosclerosis. Treating older ISH cuts stroke; no drug class has been shown to de-stiffen arteries in a way that changes outcomes. Young-adult ISH exists too.",
+        "teach": "Arteriosclerosis here means stiffening of the aortic media, not atherosclerosis. Treating older ISH cuts stroke; no drug class has been shown to de-stiffen arteries in a way that changes outcomes. Young-adult ISH exists too. A low diastolic marks risk but is not a reason to stop lowering the systolic: in SPRINT the benefit held in the lowest diastolic fifth.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
           "hypertension/06-physiology/06-vessels-and-stiffness",
-          "hypertension/08-history/1991-SHEP"
+          "hypertension/08-history/1991-SHEP",
+          "hypertension/02-targets-outcomes/synthesis"
         ],
         "note": "The Stiff Pipe"
       },
@@ -125,14 +126,13 @@
         "id": "ish.renal",
         "row": "ish",
         "col": "renal",
-        "name": "CKD with isolated systolic hypertension",
-        "entity": "B",
-        "kind": "primary",
-        "teach": "Drug choice follows CKD stage and albuminuria, not the ISH pattern: RAS blockade for albuminuria, and chlorthalidone still works in stage 4.",
+        "name": "Vacant: CKD is carried as a cause flag",
+        "entity": "D",
+        "kind": "empty",
+        "teach": "CKD changes drug choice by albuminuria and stage, not by the systolic pattern, so it is shown as a cause flag at every pattern. See the CKD overlay.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
-          "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
-          "hypertension/03-drugs-resistant/2021-CLICK"
+          "hypertension/00-guidelines/KDIGO-2021-BP-CKD"
         ]
       },
       {
@@ -288,10 +288,10 @@
         "id": "idh.renal",
         "row": "idh",
         "col": "renal",
-        "name": "Occult kidney disease in the young hypertensive",
-        "entity": "C",
-        "kind": "secondary",
-        "teach": "A workup rule more than a phenotype: every young hypertensive gets urinalysis, albumin-to-creatinine ratio and eGFR.",
+        "name": "Vacant: kidney workup in the young is a step, not a cell",
+        "entity": "D",
+        "kind": "empty",
+        "teach": "Every young hypertensive gets urinalysis, albumin-to-creatinine ratio and eGFR. The verified association runs the other way: diastolic hypertension in young adults predicted later CKD.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
           "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
@@ -379,12 +379,14 @@
         "name": "CKD-related resistant hypertension",
         "entity": "A",
         "kind": "primary",
-        "teach": "Thiazide-like diuretics still work in advanced CKD: chlorthalidone lowered 24-hour pressure at a mean eGFR near 23 (CLICK).",
+        "note": "The Failing Filter",
+        "teach": "The kidney archetype: impaired sodium excretion drives most of it. Chlorthalidone still lowered 24-hour pressure at a mean eGFR near 23 (CLICK). An MRA works for refractory pressure but raises potassium and can lower eGFR, most at low eGFR. RAS blockade follows albuminuria, not the pressure pattern.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
-          "hypertension/03-drugs-resistant/2021-CLICK"
-        ],
-        "note": "The Failing Filter"
+          "hypertension/03-drugs-resistant/2021-CLICK",
+          "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
+          "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+        ]
       },
       {
         "id": "resistant.metabolic",
@@ -469,14 +471,12 @@
         "id": "crisis.metabolic",
         "row": "crisis",
         "col": "metabolic",
-        "name": "Open slot: owner decision",
+        "name": "Vacant: no metabolic hypertensive emergency",
         "entity": "D",
-        "kind": "open",
-        "teach": "Preeclampsia and HELLP moved out of this slot because the mechanism is placental antiangiogenic imbalance, a vascular process. Pregnancy is handled as a modifier because it changes drug choice in every cell.",
+        "kind": "empty",
+        "teach": "The evidence base holds no hypertensive emergency driven by obesity, insulin resistance or diabetes, so this slot is left empty on purpose. Preeclampsia moved out because its mechanism is placental antiangiogenic imbalance, a vascular process; pregnancy is a modifier because it changes drug choice in every cell.",
         "cards": [
-          "hypertension/07-matrix-audit/cell-audit",
-          "hypertension/02-targets-outcomes/2022-CHAP",
-          "hypertension/05-secondary-other/topic-pregnancy-secondary"
+          "hypertension/07-matrix-audit/cell-audit"
         ]
       }
     ],
@@ -514,11 +514,12 @@
     {
       "id": "ckd",
       "label": "Chronic kidney disease",
-      "teach": "RAS blockade for albuminuria; a thiazide-like diuretic still works in stage 4.",
+      "teach": "One kidney concept at every pressure pattern. Drug choice follows albuminuria and stage, not the pattern: an ACE inhibitor or ARB for albuminuria, a thiazide-like diuretic that still works in stage 4, and sodium below 2 g a day. The systolic target below 120 applies only to standardized office readings.",
       "cards": [
         "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
         "hypertension/03-drugs-resistant/2021-CLICK",
-        "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+        "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+        "hypertension/06-physiology/01-pressure-natriuresis"
       ]
     },
     {
@@ -559,10 +560,11 @@
     {
       "id": "pregnancy",
       "label": "Pregnancy",
-      "teach": "Changes drug choice in every cell: no ACE inhibitor, ARB or MRA.",
+      "teach": "Changes drug choice in every cell: no ACE inhibitor, ARB or MRA. Preeclampsia is placental antiangiogenic imbalance, a vascular process.",
       "cards": [
         "hypertension/02-targets-outcomes/2022-CHAP",
-        "hypertension/05-secondary-other/topic-pregnancy-secondary"
+        "hypertension/05-secondary-other/topic-pregnancy-secondary",
+        "hypertension/07-matrix-audit/cell-audit"
       ]
     }
   ],
@@ -863,7 +865,8 @@
         "hypertension/00-guidelines/2025-AHA-ACC",
         "hypertension/07-matrix-audit/cell-audit"
       ],
-      "station": 4
+      "station": 4,
+      "cutoffs": "V"
     },
     {
       "id": "pattern.sdh",
@@ -892,7 +895,8 @@
       "cards": [
         "hypertension/00-guidelines/2025-AHA-ACC"
       ],
-      "station": 4
+      "station": 4,
+      "cutoffs": "V"
     },
     {
       "id": "pattern.idh",
@@ -922,7 +926,8 @@
         "hypertension/00-guidelines/2025-AHA-ACC",
         "hypertension/07-matrix-audit/cell-audit"
       ],
-      "station": 4
+      "station": 4,
+      "cutoffs": "V"
     },
     {
       "id": "severe",
@@ -948,7 +953,8 @@
       ],
       "alert": "Severe hypertension: look for acute target-organ injury. Without it, oral treatment and close follow-up, not IV drugs.",
       "station": 2,
-      "priority": 5
+      "priority": 5,
+      "cutoffs": "V"
     },
     {
       "id": "stiffness",
@@ -960,9 +966,14 @@
             "v": 60
           },
           {
-            "f": "pp",
+            "f": "sbp",
             "op": ">=",
-            "v": 60
+            "v": 130
+          },
+          {
+            "f": "dbp",
+            "op": "<",
+            "v": 80
           }
         ]
       },
@@ -977,13 +988,16 @@
         }
       ],
       "grade": "P",
-      "because": "A wide pulse pressure after 60 points to large-artery stiffness. The 60 mm Hg pulse pressure cut-off is a teaching convenience, not a validated threshold.",
+      "because": "After about 60, a systolic that keeps rising while the diastolic falls points to a stiff aorta, not to burned-out disease.",
       "cards": [
         "hypertension/06-physiology/06-vessels-and-stiffness",
         "hypertension/06-physiology/09-clinical-reasoning-map",
-        "hypertension/07-matrix-audit/cell-audit"
+        "hypertension/07-matrix-audit/cell-audit",
+        "hypertension/08-history/1991-SHEP",
+        "hypertension/00-guidelines/2025-AHA-ACC"
       ],
-      "station": 4
+      "station": 4,
+      "cutoffs": "V"
     },
     {
       "id": "salt.aging",
@@ -1026,7 +1040,8 @@
         "hypertension/07-matrix-audit/cell-audit",
         "hypertension/06-physiology/01-pressure-natriuresis"
       ],
-      "station": 4
+      "station": 4,
+      "cutoffs": "S"
     },
     {
       "id": "hyperkinetic",
@@ -1068,7 +1083,8 @@
         "hypertension/06-physiology/09-clinical-reasoning-map",
         "hypertension/07-matrix-audit/cell-audit"
       ],
-      "station": 4
+      "station": 4,
+      "cutoffs": "U"
     },
     {
       "id": "obesity",
@@ -1097,7 +1113,8 @@
         "hypertension/07-matrix-audit/cell-audit",
         "hypertension/06-physiology/07-autonomic-and-airflow"
       ],
-      "station": 4
+      "station": 4,
+      "cutoffs": "S"
     },
     {
       "id": "diabetes",
@@ -1226,7 +1243,8 @@
         "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN",
         "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM"
       ],
-      "station": 5
+      "station": 5,
+      "cutoffs": "V"
     },
     {
       "id": "hypok.alkalosis",
@@ -1277,7 +1295,8 @@
         "hypertension/04-primary-aldosteronism/physiology"
       ],
       "alert": "Correct potassium, then measure aldosterone and renin.",
-      "station": 5
+      "station": 5,
+      "cutoffs": "U"
     },
     {
       "id": "hypok.on.diuretic",
@@ -1311,7 +1330,8 @@
         "hypertension/06-physiology/09-clinical-reasoning-map"
       ],
       "alert": "Replete potassium and screen for primary aldosteronism.",
-      "station": 5
+      "station": 5,
+      "cutoffs": "U"
     },
     {
       "id": "nonaldo.mineralocorticoid",
@@ -1350,7 +1370,8 @@
         "hypertension/04-primary-aldosteronism/physiology"
       ],
       "alert": "Correct potassium and repeat aldosterone. Then think licorice, Liddle, apparent mineralocorticoid excess, cortisol or DOC excess, or fludrocortisone; amiloride works in Liddle, spironolactone does not.",
-      "station": 5
+      "station": 5,
+      "cutoffs": "U"
     },
     {
       "id": "lowrenin.volume",
@@ -1397,7 +1418,8 @@
         "hypertension/06-physiology/09-clinical-reasoning-map",
         "hypertension/00-guidelines/2025-EndoSoc-PA"
       ],
-      "station": 5
+      "station": 5,
+      "cutoffs": "U"
     },
     {
       "id": "secondary.aldosteronism",
@@ -1497,7 +1519,8 @@
       ],
       "alert": "Beta-blockers and central agonists lower renin; diuretics, ACE inhibitors, ARBs, MRAs and SGLT2 inhibitors raise it; hypokalemia lowers aldosterone. Correct potassium first.",
       "station": 5,
-      "priority": 20
+      "priority": 20,
+      "cutoffs": "V"
     },
     {
       "id": "resistant",
@@ -1552,7 +1575,8 @@
       ],
       "alert": "Before calling it resistant: confirm with home or ambulatory pressure, check adherence, and look for interfering substances.",
       "station": 5,
-      "priority": 10
+      "priority": 10,
+      "cutoffs": "V"
     },
     {
       "id": "resistant.sodium",
@@ -1604,7 +1628,8 @@
         "hypertension/03-drugs-resistant/2015-PATHWAY-2",
         "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"
       ],
-      "station": 6
+      "station": 6,
+      "cutoffs": "V"
     },
     {
       "id": "osa",
@@ -1671,14 +1696,6 @@
       },
       "shift": [
         {
-          "cell": "ish.renal",
-          "delta": 2
-        },
-        {
-          "cell": "idh.renal",
-          "delta": 2
-        },
-        {
           "cell": "resistant.renal",
           "delta": 2
         },
@@ -1688,13 +1705,14 @@
         }
       ],
       "grade": "E",
-      "because": "Reduced eGFR makes kidney-driven sodium retention likely and changes drug choice.",
+      "because": "Reduced eGFR impairs pressure natriuresis, so kidney-driven sodium retention is likely, and it changes drug choice.",
       "cards": [
         "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
         "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
         "hypertension/06-physiology/01-pressure-natriuresis"
       ],
-      "station": 4
+      "station": 4,
+      "cutoffs": "V"
     },
     {
       "id": "ckd.volume",
@@ -1729,7 +1747,8 @@
         "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
         "hypertension/06-physiology/01-pressure-natriuresis"
       ],
-      "station": 4
+      "station": 4,
+      "cutoffs": "S"
     },
     {
       "id": "albuminuria",
@@ -1740,14 +1759,6 @@
       },
       "shift": [
         {
-          "cell": "ish.renal",
-          "delta": 1
-        },
-        {
-          "cell": "idh.renal",
-          "delta": 1
-        },
-        {
           "cell": "resistant.renal",
           "delta": 1
         },
@@ -1757,12 +1768,15 @@
         }
       ],
       "grade": "E",
-      "because": "Albuminuria carries continuous risk and calls for RAS blockade; add SGLT2 inhibition when a CKD or diabetes indication applies.",
+      "because": "Albuminuria carries continuous risk and calls for RAS blockade: KDIGO 1B with severe albuminuria, 2C with moderate albuminuria without diabetes, 1B with diabetes. Add SGLT2 inhibition when a CKD or diabetes indication applies.",
       "cards": [
         "hypertension/06-physiology/09-clinical-reasoning-map",
-        "hypertension/00-guidelines/KDIGO-2021-BP-CKD"
+        "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
+        "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
       ],
-      "station": 4
+      "station": 6,
+      "alert": "Start an ACE inhibitor or ARB at the highest tolerated dose; continue it unless creatinine rises more than 30% within 4 weeks.",
+      "cutoffs": "V"
     },
     {
       "id": "ckd.advanced",
@@ -1784,6 +1798,10 @@
         {
           "cell": "resistant.renal",
           "delta": 1.5
+        },
+        {
+          "overlay": "ckd",
+          "delta": 1
         }
       ],
       "grade": "E",
@@ -1791,7 +1809,9 @@
       "cards": [
         "hypertension/03-drugs-resistant/2021-CLICK"
       ],
-      "station": 6
+      "station": 6,
+      "alert": "In stage 4, chlorthalidone still lowered 24-hour systolic pressure (CLICK). Expect more hypokalemia, reversible creatinine rises and hyperglycemia.",
+      "cutoffs": "V"
     },
     {
       "id": "thyroid.hyper",
@@ -1956,11 +1976,13 @@
       "because": "Severe-range pressure in pregnancy is 160/110 or higher, confirmed within 15 minutes.",
       "cards": [
         "hypertension/00-guidelines/2025-AHA-ACC",
-        "hypertension/05-secondary-other/topic-pregnancy-secondary"
+        "hypertension/05-secondary-other/topic-pregnancy-secondary",
+        "hypertension/00-guidelines/2023-ESH"
       ],
-      "alert": "Can't miss: severe-range pressure in pregnancy. Lower it below 160/110 within 30 to 60 minutes and evaluate for preeclampsia and HELLP.",
+      "alert": "Can't miss: severe-range pressure in pregnancy. Lower it below 160/110 within 30 to 60 minutes and evaluate for preeclampsia and HELLP. In severe preeclampsia, eclampsia or HELLP: labetalol or nicardipine plus magnesium sulfate.",
       "station": 2,
-      "priority": 1
+      "priority": 1,
+      "cutoffs": "V"
     },
     {
       "id": "young.workup",
@@ -1969,12 +1991,7 @@
         "op": "<",
         "v": 30
       },
-      "shift": [
-        {
-          "cell": "idh.renal",
-          "delta": 1
-        }
-      ],
+      "shift": [],
       "grade": "E",
       "because": "Onset before 30 is a guideline trigger to look for a secondary cause.",
       "cards": [
@@ -1984,7 +2001,8 @@
       ],
       "alert": "Urinalysis, albumin-to-creatinine ratio, eGFR, arm-leg pressures, aldosterone and renin.",
       "station": 5,
-      "priority": 40
+      "priority": 40,
+      "cutoffs": "V"
     },
     {
       "id": "crisis.pe",
@@ -2018,7 +2036,8 @@
       ],
       "alert": "Can't miss: hypertensive acute heart failure.",
       "station": 2,
-      "priority": 1
+      "priority": 1,
+      "cutoffs": "U"
     },
     {
       "id": "crisis.aas",
@@ -2095,7 +2114,8 @@
       ],
       "alert": "Can't miss: catecholamine crisis. Never start a beta-blocker before alpha blockade.",
       "station": 2,
-      "priority": 1
+      "priority": 1,
+      "cutoffs": "S"
     },
     {
       "id": "pheo.screen",
@@ -2144,7 +2164,8 @@
         "hypertension/05-secondary-other/2002-PLASMA-METANEPHRINES"
       ],
       "alert": "Screen with plasma free metanephrines drawn supine.",
-      "station": 5
+      "station": 5,
+      "cutoffs": "S"
     },
     {
       "id": "crisis.renal",
@@ -2203,7 +2224,8 @@
       ],
       "alert": "Can't miss: check smear, LDH, haptoglobin and platelets. ACE inhibitor in scleroderma renal crisis.",
       "station": 2,
-      "priority": 1
+      "priority": 1,
+      "cutoffs": "S"
     },
     {
       "id": "crisis.baroreflex",
@@ -2440,10 +2462,11 @@
       "date": "2025",
       "title": "Primary aldosteronism: screen wider, on current drugs",
       "was": "Screen only resistant or hypokalemic patients, after stopping drugs, with ARR above 30 and aldosterone above 15.",
-      "now": "Suppressed renin with aldosterone of 10 ng/dL or more is a positive screen; screen on current drugs except an MRA or amiloride and withdraw selectively only if the result is unclear.",
+      "now": "Screen on current drugs except an MRA or amiloride. The Endocrine Society (2025) calls suppressed renin with aldosterone of 10 ng/dL or more and an ARR above 20 a positive screen; the AHA/ACC guideline (2025) keeps renin activity below 1, aldosterone 10 or more and an ARR of 30. Two 2025 guidelines, two ratio cut-offs.",
       "grade": "E",
       "cards": [
-        "hypertension/00-guidelines/2025-EndoSoc-PA"
+        "hypertension/00-guidelines/2025-EndoSoc-PA",
+        "hypertension/00-guidelines/2025-AHA-ACC"
       ],
       "verified": "2026-12-14",
       "links": [

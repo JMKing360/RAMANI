@@ -140,12 +140,12 @@ export function App() {
                     className={`cell kind-${cell.kind}${selected === cell.id ? " selected" : ""}`}
                     onClick={() => setSelected(selected === cell.id ? null : cell.id)}
                     animate={{
-                      backgroundColor: cell.kind === "open" ? "rgba(255,255,255,1)" : `rgba(20,40,75,${0.04 + 0.92 * t})`,
+                      backgroundColor: cell.kind === "empty" ? "rgba(255,255,255,1)" : `rgba(20,40,75,${0.04 + 0.92 * t})`,
                       color: dark ? tokens.color.white : tokens.color.ink,
                     }}
                     transition={{ duration: tokens.motion.duration, ease }}
                   >
-                    <span className="cell-name">{cell.name}</span>
+                    <span className="cell-name">{cell.kind === "empty" ? "" : cell.name}</span>
                     {showNicknames && cell.note && <span className="cell-note">{cell.note}</span>}
                     <span className="cell-meta">
                       {cell.kind === "secondary" && <span className="badge">Secondary</span>}
@@ -368,7 +368,7 @@ function CellDetail({ cell, result, onClose }: { cell: Cell; result: { weight: n
       <p className="teach">{cell.teach}</p>
       <dl className="facts">
         <dt>Share of profile</dt><dd>{pct(result.weight)}</dd>
-        <dt>Entity grade</dt><dd>{cell.entity}{cell.kind === "open" ? ", open slot" : ""}</dd>
+        <dt>Entity grade</dt><dd>{cell.kind === "empty" ? (cell.pending ? "Pending owner decision" : "Vacant by design") : cell.entity}</dd>
         <dt>Kind</dt><dd>{cell.kind}</dd>
       </dl>
       <h3>Why it moved</h3>

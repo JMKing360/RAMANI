@@ -10,7 +10,7 @@ The idea that "essential" hypertension is several physiological types, each favo
 
 | Year | Author(s) | Framework | Axis | Evidence status | Source |
 |---|---|---|---|---|---|
-| 1940s to 1960s | Page | Mosaic theory: many interacting factors set BP | Multifactorial | Conceptual | [U] not opened (PMID not found in this pass) |
+| 1949 onward | Page | Mosaic theory: many interacting factors set BP | Multifactorial | Conceptual | Original: Page IH, JAMA 1949, DOI 10.1001/jama.1949.02900400005002 (paywalled, not opened [U]). Page's own restatements: Perspect Biol Med 1967;10:325-33 (PMID 6034593) and Hypertension 1982;4:177 (PMID 7068177) [V metadata]. Open review: Harrison DG, J Am Soc Hypertens 2013;7:68-74, PMID 23321405, PMC3646628 [V abstract: attributes the theory to Page more than 60 years earlier; genetic, environmental, adaptive, neural, mechanical and hormonal factors interlock to raise pressure] |
 | 1972 | Brunner, Laragh et al. | Renin profiling of essential hypertension; linked to heart attack and stroke | Renin (low / normal / high) | Cohort | [V record] PMID 4257928 (abstract not available; findings [U]) |
 | 1973 | Laragh | Vasoconstriction (R) vs volume (V) analysis using renin and aldosterone profiles to choose drugs | Renin-aldosterone | Conceptual plus clinical | [V] PMID 4355699 |
 | 1986 | Weinberger et al. | Salt-sensitive vs salt-resistant BP | Sodium response | Physiological protocol | [V] PMID 3522418 |

@@ -27,7 +27,7 @@ describe("hypertension pocket integrity", () => {
     expect(names).not.toMatch(/Athletic|Cushing IDH|Syndrome X|Sympathetic Storm|Rigid Vessel/);
     expect(pocket.map.cells.find((c) => c.id === "resistant.neuro")!.name).toMatch(/OSA/);
     expect(pocket.map.cells.find((c) => c.id === "idh.endocrine")!.name).toMatch(/Hypothyroid/);
-    expect(pocket.map.cells.find((c) => c.id === "crisis.metabolic")!.kind).toBe("open");
+    expect(pocket.map.cells.find((c) => c.id === "crisis.metabolic")!.kind).toBe("empty");
   });
 
   it("starts every preset from findings the pocket knows", () => {
@@ -236,5 +236,38 @@ describe("topics, practice changes and decision items", () => {
 
   it("measures freshness in months", () => {
     expect(monthsSince("2026-12-14", new Date("2027-12-20T00:00:00Z"))).toBe(12);
+  });
+});
+
+import { presentable } from "../core";
+
+describe("panel rulings, 14 Dec 2026", () => {
+  const run = (v: Record<string, unknown>, p = pocket) => computeProfile(p, v as never);
+
+  it("CKD is one concept: no CKD cell outside the resistant row, the overlay at every pattern", () => {
+    for (const bp of [{ sbp: 158, dbp: 72, age: 72 }, { sbp: 126, dbp: 88, age: 34 }, { sbp: 158, dbp: 86, age: 72 }]) {
+      const r = run({ ...bp, egfr: 25, uacr: 600 });
+      expect(r.cells.filter((c) => ["ish.renal", "idh.renal", "sdh.renal"].includes(c.id) && c.weight > 0)).toEqual([]);
+      expect(r.overlays[0].id).toBe("ckd");
+    }
+  });
+
+  it("vacant slots are declared, never undecided", () => {
+    const empty = pocket.map.cells.filter((c) => c.kind === "empty");
+    expect(empty.map((c) => c.id).sort()).toEqual(["crisis.metabolic", "idh.renal", "ish.renal"]);
+    expect(empty.every((c) => !c.pending && c.teach.length > 20)).toBe(true);
+  });
+
+  it("the stiffness rule uses no pulse pressure number", () => {
+    const rule = pocket.rules.find((r) => r.id === "stiffness")!;
+    expect(JSON.stringify(rule.when)).not.toContain('"pp"');
+    expect(run({ age: 64, sbp: 150, dbp: 84, drugs: 3, diuretic: true }).cells.find((c) => c.id === "resistant.vascular")!.weight).toBe(0);
+  });
+
+  it("Present mode drops every rule that rests on an unsourced cut-off", () => {
+    const live = presentable(pocket);
+    expect(live.rules.some((r) => r.cutoffs === "U")).toBe(false);
+    expect(live.rules.map((r) => r.id)).not.toContain("hyperkinetic");
+    expect(live.rules.map((r) => r.id)).toContain("stiffness");
   });
 });

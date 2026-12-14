@@ -62,7 +62,7 @@ h1, h2, h3 { margin: 0; }
   display: flex; flex-direction: column; justify-content: space-between; text-align: left; gap: 0.3rem;
 }
 .cell.selected { outline: 2.5px solid var(--navy); outline-offset: 2px; }
-.cell.kind-open { border-style: dashed; color: var(--grey-light) !important; }
+.cell.kind-empty { border-style: dashed; color: var(--grey-light) !important; }
 .cell-name { font-weight: 600; font-size: 0.8rem; line-height: 1.25; }
 .cell-note { font-size: 0.72rem; opacity: 0.8; font-style: italic; }
 .cell-meta { display: flex; justify-content: space-between; align-items: center; gap: 0.3rem; }

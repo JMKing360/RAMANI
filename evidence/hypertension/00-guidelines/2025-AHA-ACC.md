@@ -4,11 +4,11 @@ Citation: Jones DW, Ferdinand KC, Taler SJ, et al. 2025 AHA/ACC/AANP/AAPA/ABC/AC
 - Hypertension 2025;82(10):e212-e316. PMID 40811516. DOI 10.1161/HYP.0000000000000249 [V metadata]
 - Circulation 2025;152(11):e114-e218. PMID 40811497. DOI 10.1161/CIR.0000000000001356 [V metadata]
 - J Am Coll Cardiol 2025;86(18):1567-1678. PMID 40815242. DOI 10.1016/j.jacc.2025.05.007 [V metadata]
-- Published online 14 Aug 2025. Retires and replaces the 2017 ACC/AHA guideline [V, PubMed abstract].
-- Corrections already issued: Hypertension Dec 2025 (PMID 41259465), May 2026 (PMID 41984986), Jun 2026 (PMID 42160500); Circulation Nov 2025, Apr 2026, May 2026; JACC Nov 2025, Jun 2026 [V metadata]. Content of the corrections not reviewed [U].
+- Published online 14 Aug 2025 [V, PubMed abstract]. Retires and replaces the 2017 ACC/AHA guideline [V e115, Abstract].
+- Corrections already issued: Hypertension Dec 2025 (PMID 41259465), May 2026 (PMID 41984986), Jun 2026 (PMID 42160500); Circulation Nov 2025, Apr 2026, May 2026; JACC Nov 2025, Jun 2026 [V metadata]. Content of the corrections not reviewed [U]. The owner's Circulation PDF carries file metadata dated 20 Apr 2026, so later corrections (May 2026 onward) may not be folded in [U].
 
 ## Source status (read this first)
-The full guideline text sits behind a Cloudflare wall at ahajournals.org, jacc.org and sciencedirect.com and could not be opened from this workspace. Every recommendation below therefore comes from secondary sources and is tagged [S] with the source named. The most reliable secondary source is the Hypertension special article "Case-Based Applications of the 2025 AHA/ACC High BP Guideline" (PMID 41204807, DOI 10.1161/HYPERTENSIONAHA.125.25913, PMC12617343), which quotes COR/LOE for many items. Before any slide goes live, each COR/LOE should be checked against the guideline PDF (owner has institutional access). Items with no secondary confirmation are tagged [U].
+Verified against the full Circulation text (owner's PDF, e114-e218) on 14 Dec 2026. Page numbers below are Circulation journal pages. Recommendation tags read [V page, section, COR, LOE] exactly as printed in the recommendation tables. Items the guideline text does not address keep their original secondary-source tag and say "not in guideline text". The secondary sources listed next remain the provenance for those items only. Until the full text was available, this card relied mainly on the Hypertension special article "Case-Based Applications of the 2025 AHA/ACC High BP Guideline" (PMID 41204807, DOI 10.1161/HYPERTENSIONAHA.125.25913, PMC12617343).
 
 Key to sources used below:
 - CB = Case-based special article, Hypertension 2025 (PMC12617343)
@@ -24,163 +24,169 @@ Key to sources used below:
 ## What changed from 2017 (headline list)
 | Item | 2017 ACC/AHA | 2025 AHA/ACC | Tag |
 |---|---|---|---|
-| BP categories | Normal, elevated, stage 1, stage 2 | Unchanged | [S CCR, AMA] |
-| Risk tool for stage 1 | Pooled Cohort Equations, 10-yr ASCVD risk 10% or more | PREVENT, 10-yr total CVD risk (ASCVD plus HF) 7.5% or more | [S CCR, CB] |
-| Low-risk stage 1 | Lifestyle with periodic reassessment, no explicit drug trigger | Drug therapy if mean BP still 130/80 or higher after 3 to 6 months of lifestyle | [S CB, CCR] |
-| Goal | Below 130/80 | Below 130/80 for most, plus encouragement to reach SBP below 120 | [S CB, AMA] |
-| Initial combination | Stage 2 and BP more than 20/10 above target, Black adults (2017: COR 1, C-EO per JACC Adv 2024 review) | Stage 2: two first-line classes, preferably single-pill combination | [S CB, PMC11399577] |
-| Race-based drug choice | Thiazide or CCB preferred in Black adults | Removed | [S CCR] |
-| Urine albumin-to-creatinine ratio | Optional test | Routine in all new hypertension, COR 1 | [S ERBP, AMA] |
-| Primary aldosteronism (PA) screening | Resistant HTN, hypokalemia, adrenal mass, etc. | Resistant HTN regardless of potassium, plus OSA; may consider all stage 2; screen on current drugs except MRA | [S CB, CCR] |
-| Renal denervation | Not recommended | COR 2b, at experienced centers after multidisciplinary review | [S HUB, CCR, 2MM] |
-| "Hypertensive urgency" | Used | Replaced by "severe hypertension" | [S CCR, PT] |
-| Alcohol | Up to 2 drinks men, 1 women | Abstinence preferred; if drinking, same limits | [S CCR, HUB] |
-| Pregnancy, cognition, cuffless devices, GLP-1 RA | Not addressed or minimal | New recommendations | [S CB, GER] |
-| Inpatient asymptomatic severe BP | Not specific | Do not give IV or short-acting oral drugs only to lower a number | [S PT, CCR] |
+| BP categories | Normal, elevated, stage 1, stage 2 | Unchanged (Table 4 adapted from 2017) | [V e124, 2.1, COR 1, LOE B-NR] |
+| Risk tool for stage 1 | Pooled Cohort Equations, 10-yr ASCVD risk 10% or more | PREVENT, 10-yr total CVD risk (MI, stroke, HF) 7.5% or more | [V e117 Table 1; e121 to e122] |
+| Low-risk stage 1 | Drugs at 140/90 or higher when 10-yr ASCVD risk below 10% | Drug therapy if mean BP still 130/80 or higher after 3 to 6 months of lifestyle | [V e117 Table 1; corrected 2017 column] |
+| Goal | Below 130/80 (2017 column not in guideline text) [S CB, AMA] | Below 130/80 for all adults, with encouragement to reach SBP below 120 | [V e116, e154] |
+| Initial combination | Stage 2 and BP more than 20/10 above target, Black adults (2017: COR 1, C-EO per JACC Adv 2024 review; 2017 column not in guideline text) | Stage 2: two first-line classes of different types, ideally single-pill combination | [V e149, 5.2.4, COR 1, LOE B-R] |
+| Race-based drug choice | Thiazide or CCB preferred in Black adults (2017 column not in guideline text) [S CCR] | No race-based first-line recommendation | [V e149] |
+| Urine albumin-to-creatinine ratio | Optional test (not in guideline text) [S ERBP] | Part of routine laboratory testing for all newly diagnosed hypertension | [V e128, 3.1.2, COR 1, LOE C-EO] |
+| Primary aldosteronism (PA) screening | Resistant HTN, hypokalemia, adrenal mass, etc. | Resistant HTN regardless of potassium, plus OSA; may consider all stage 2; screen on current drugs except MRA | [V e117, e133, e135, e136] |
+| Renal denervation | Not recommended (2017 column not in guideline text) [S HUB, CCR] | COR 2b, after multidisciplinary review by a team expert in resistant HTN and RDN | [V e176, 5.6, COR 2b, LOE B-R] |
+| "Hypertensive urgency" | Used | Replaced by "severe hypertension" | [V e117 Table 1] |
+| Alcohol | Up to 2 drinks men, 1 women (2017 column not in guideline text) [S CCR] | Goal of abstinence; otherwise at most 2 per day men, 1 women | [V e141, 5.1, COR 1, LOE A] |
+| Pregnancy, cognition, cuffless devices, GLP-1 RA | Pregnancy: ACEi and direct renin inhibitor avoidance only; cognition: COR 2a for BP lowering; cuffless and GLP-1 RA not addressed | New or revised recommendations | [V e118 Table 1, e130, e160; corrected cognition] |
+| Inpatient asymptomatic severe BP | Not specific | Do not give additional IV or oral drugs intermittently to lower BP acutely | [V e118, e180, 6.2, COR 3: Harm, LOE B-NR] |
 
 ## 1. BP categories (office, average of readings)
 - Normal: SBP below 120 and DBP below 80
 - Elevated: SBP 120 to 129 and DBP below 80
 - Stage 1 hypertension: SBP 130 to 139 or DBP 80 to 89
 - Stage 2 hypertension: SBP 140 or higher or DBP 90 or higher
-- Higher category applies when SBP and DBP disagree. [S CCR, AMA]
-- Severe hypertension (nonpregnant): SBP above 180 and/or DBP above 120 without acute target-organ damage [S CCR, PT, AMA].
+- Higher category applies when SBP and DBP disagree. Categories rest on an average of 2 or more careful readings on 2 or more occasions. [V e124, Table 4; 2.1, COR 1, LOE B-NR]
+- Severe hypertension (nonpregnant): BP above 180/120 without acute target-organ damage [V e116 take-home message 10; e180].
 
 ## 2. Measurement
-- Diagnosis rests on the average of properly measured office readings (validated upper-arm device, correct cuff, back supported, arm at heart level, no talking, at least 5 minutes rest, 2 or more readings 1 minute apart) [S AFP 2026 summary, CCR].
-- Out-of-office BP (home or ambulatory) to confirm the diagnosis and detect white-coat and masked hypertension; not required when office BP is 160/100 or higher [S ERBP]. ERBP reports this as Class 1, LOE A for out-of-office measurement to evaluate response to therapy [S ERBP].
-- Home BP monitoring to confirm diagnosis and to titrate drugs: COR 1, LOE A [S CB].
-- Health information technology (synchronous or asynchronous) to improve control: COR 1, LOE B-R [S CB].
-- Cuffless devices (smartwatches etc.) should not be used to diagnose or manage hypertension: COR 3 (No Benefit), LOE C-LD [S CB].
-- The guideline gives home and ambulatory equivalents of office values (Table 7 of the guideline; home and daytime ABPM share values) [S ERBP]. Exact table values [U]: by the 2017 table these were office 130/80 = home 130/80 = daytime 130/80 = nighttime 110/65 = 24h 125/75; confirm 2025 table.
-- The guideline does not address measurement in atrial fibrillation (ESC and ESH do) [S ERBP].
+- Diagnosis rests on the average of properly measured office readings: validated device, correct cuff on a bare arm, back supported, arm at heart level, no talking, more than 5 minutes rest, 2 or more readings at least 1 minute apart, readings given to the patient [V e127 Figure 3; 3.1.1, COR 1, LOE C-LD]. Oscillometric automated device preferred over auscultation [V e126, 3.1.1, COR 2a, LOE C-EO].
+- Out-of-office BP (ABPM or HBPM) to confirm the diagnosis [V e129, 3.1.4, COR 1, LOE A]. Excluding white-coat hypertension out of office is reasonable for untreated office BP 130/80 or higher but below 160/100; at 160/100 or higher, treat promptly [V e131 to e132, 3.2.2, COR 2a, LOE B-NR]. ERBP's "Class 1, LOE A for response to therapy" matches the HBPM titration item below [V e129].
+- Home BP monitoring to monitor titration of drugs, with cointerventions: COR 1, LOE A [V e129, 3.1.4].
+- Health information technology (synchronous or asynchronous) to improve control, including titration: COR 1, LOE B-R [V e169, 5.4].
+- Cuffless devices (smartwatches etc.) not recommended to diagnose or manage high BP: COR 3: No Benefit, LOE C-LD [V e130, 3.1.4.1].
+- Home and ambulatory equivalents of office values (Table 7; home and daytime ABPM share values) [V e130 Table 7]. Values confirmed, unchanged from 2017: office 120/80 = home 120/80 = daytime 120/80 = nighttime 100/65 = 24h 115/75; office 130/80 = home 130/80 = daytime 130/80 = nighttime 110/65 = 24h 125/75; office 140/90 = home 135/85 = daytime 135/85 = nighttime 120/70 = 24h 130/80; office 160/100 = home 145/90 = daytime 145/90 = nighttime 140/85 = 24h 145/90 [V e130 Table 7]. The guideline cautions these derive mainly from European, Australian and Asian data [V e129]. High out-of-office BP is defined as awake 130/80 or higher or 24-hour 125/75 or higher [V e132 Table 9 footnote].
+- No measurement recommendation for atrial fibrillation; the text notes that device validation data in AF are limited [V e128] (ESC and ESH do address it [S ERBP]).
 
 ## 3. Initial evaluation (new diagnosis)
-- Routine tests: CBC, sodium, potassium, calcium, creatinine with eGFR, lipid profile, fasting glucose or HbA1c, TSH, urinalysis, UACR, ECG [S CB].
-- UACR in all adults with new hypertension: COR 1, LOE C (expert opinion per ERBP) [S ERBP]. The 2017 guideline listed it as optional [S ERBP]. AMA describes it as the only new routine test [S AMA].
+- Routine tests: CBC, sodium, potassium, calcium, creatinine with eGFR, lipid profile, fasting glucose or HbA1c, TSH, urinalysis, UACR (Table 6 also lists urine protein-to-creatinine ratio), ECG [V e128 Table 6].
+- UACR in all adults with new hypertension, within the laboratory-testing recommendation: COR 1, LOE C-EO [V e128, 3.1.2]. The 2017 guideline listed it as optional [S ERBP; not in guideline text]. AMA describes it as the only new routine test [S AMA; not in guideline text].
 
 ## 4. Risk assessment: PREVENT
-- PREVENT replaces the Pooled Cohort Equations. Sex-specific, race-free, derived and validated in more than 6.5 to 6.6 million US adults aged 30 to 79; estimates 10- and 30-year total CVD (ASCVD plus heart failure); includes eGFR and BMI, optional UACR, HbA1c, social deprivation index [S CB, CCR].
-- Threshold: 10-year PREVENT total CVD risk 7.5% or more = increased risk [S CB, CCR].
-- Why 7.5% and not 10%: chosen to give treatment implications broadly comparable to the old PCE 10% threshold, and described as roughly equivalent to a Framingham 15% risk (a SPRINT entry criterion) [S CCR, ERBP]. Inference: 7.5% is not "more aggressive"; PREVENT gives lower absolute estimates than PCE.
-- Do not recalculate PREVENT after treatment or lifestyle change to "update" risk; the equations were not built for that and give paradoxical results (example in CB: SBP lowered 138 to 125 raised estimated risk 9.2% to 10.5%) [S CB].
-- PREVENT is not validated above age 79 [S GER].
+- PREVENT replaces the Pooled Cohort Equations; applicable to adults aged 30 to 79; estimates total CVD (MI, stroke, HF); includes kidney function, statin use as a predictor, and social deprivation index; derived from contemporary data on 3.2 million individuals; supporting text cites development data from about 6.3 million adults across racial and ethnic groups; 30-year estimates mentioned as an aid [V e121 to e122, e146, e148; corrected population figures]. Sex-specific, race-free, BMI, optional UACR and HbA1c inputs [S CB, CCR; not in guideline text].
+- Threshold: 10-year PREVENT total CVD risk 7.5% or more = increased risk [V e146, 5.2.2 footnote].
+- Why 7.5% and not 10%: the guideline calls 7.5% equivalent to a Framingham 15% risk (a SPRINT entry criterion) and roughly equivalent to PCE 10-year ASCVD 10%; it also matches the age- and sex-specific 75th percentile in US adults with untreated SBP 130 to 139 [V e146, e148]. The guideline reports PCEs overpredicted risk about 2-fold in a contemporary sample [V e122]. Inference: 7.5% is not "more aggressive"; PREVENT gives lower absolute estimates than PCE.
+- Do not recalculate PREVENT after treatment or lifestyle change to "update" risk; the equations were not built for that and give paradoxical results (example in CB: SBP lowered 138 to 125 raised estimated risk 9.2% to 10.5%) [S CB; not in guideline text].
+- PREVENT is validated for ages 30 to 79 only [V e122, e146]. Age 80 or older: start drugs at 130/80 or higher when judgment favors benefit and it fits goals of care (no COR printed; supportive text) [V e148]. Below age 30: drug start could be considered after lifestyle if average BP stays at 130/80 or higher, data limited [V e148 to e149].
 
 ## 5. Who gets drug therapy (thresholds)
-- Average BP 140/90 or higher (stage 2): drugs plus lifestyle for all, regardless of risk: COR 1, LOE A [S CB].
-- Average BP 130/80 or higher (stage 1) with clinical CVD (CHD, stroke, HF), diabetes, CKD, or PREVENT 10-yr CVD risk 7.5% or more: drugs plus lifestyle: COR 1, LOE A [S CB].
-- Stage 1 with low risk (below 7.5%, no CVD, DM, CKD): lifestyle for 3 to 6 months, then drugs if average BP remains 130/80 or higher: COR 1, LOE B-R (based on PREVER-Prevention) [S CB].
-  - Conflict: ERBP describes this as "reasonable" rather than "recommended" [S ERBP]. Trust CB (it quotes the COR explicitly and is in the AHA journal). Verify [U].
-- Elevated BP: lifestyle, reassess [S AMA]; interval [U].
+- Average SBP 140 or higher: drugs for all adults with hypertension: COR 1, LOE A. Average DBP 90 or higher: COR 1, LOE A [V e145, 5.2.2].
+- Clinical CVD (CHD, stroke, HF): SBP 130 or higher, COR 1, LOE A; DBP 80 or higher, COR 1, LOE C-LD [V e145, 5.2.2; corrected DBP LOE].
+- No clinical CVD but diabetes, CKD, or PREVENT 10-yr CVD risk 7.5% or more: SBP 130 or higher, COR 1, LOE A; DBP 80 or higher, COR 1, LOE C-LD [V e146, 5.2.2; corrected DBP LOE].
+- Lower risk (PREVENT below 7.5%, no clinical CVD): drugs if average SBP stays 130 or higher, or DBP 80 or higher, after a 3 to 6 month lifestyle trial: COR 1, LOE B-R for each (PREVER-Prevention) [V e146, e148, 5.2.2].
+  - Conflict resolved: the guideline prints COR 1 for both rows, so ERBP's weaker wording (which implies 2a) is wrong [V e146].
+- Elevated BP: lifestyle, reassess in 3 to 6 months [V e172 Figure 7].
 
 ## 6. BP goals
-- Increased-risk adults (CVD, DM, CKD, PREVENT 7.5% or more): SBP below 130 with encouragement to reach SBP below 120: COR 1, LOE A. DBP below 80: COR 1, LOE B-R [S CB].
-- Lower-risk adults: same goals, COR 2b, LOE B-NR [S CB].
-- Individualize for pregnancy, institutional care, limited life expectancy, symptomatic orthostatic hypotension, frailty [S CCR].
-- The SBP below 120 statement is "encouragement", not a universal target, and assumes standardized measurement; no fixed conversion of SPRINT readings to routine office readings is supported [S CCR].
+- Increased-risk adults: SBP goal of at least below 130 with encouragement to reach below 120: COR 1, LOE A. DBP below 80: COR 1, LOE B-R [V e154, 5.2.7]. The table footnote defines increased risk as PREVENT 10-yr risk 7.5% or more [V e154].
+- Not increased risk: same SBP goal with the same encouragement, COR 2b, LOE B-NR; DBP below 80, COR 2b, LOE B-NR [V e154, 5.2.7].
+- Individualize for pregnancy, institutional care, limited predicted lifespan, poor tolerance or side effects, and institutionalized frailty with high comorbidity [V e116, e154]. Symptomatic orthostatic hypotension is handled in Section 6.1 rather than listed as a goal modifier [V e179].
+- The SBP below 120 statement is encouragement; the guideline notes trials measured BP more carefully than routine practice, which is why the goal is set above the SPRINT target [V e154, e162]. No fixed conversion of SPRINT readings to routine office readings is supported [S CCR; not in guideline text].
 
 ## 7. Lifestyle (selected)
-- Sodium below 2,300 mg/day, ideally below 1,500: Class 1, LOE A [S ERBP].
-- Potassium-enriched salt substitutes, unless CKD or drugs that impair potassium excretion: Class 2a, LOE A [S ERBP].
-- Potassium 3,500 to 5,000 mg/day, preferably diet, in adults without CKD: COR 1, LOE A [S CB]; expected SBP fall about 6 mmHg in hypertension [S CB, Table 12 of guideline].
-- Weight loss of at least 5% in overweight or obesity: Class 1, LOE A [S ERBP].
-- Alcohol: abstinence best; if drinking, no more than 2 per day men and 1 women [S CB Table 2, CCR]. ERBP lists "alcohol abstinence" as Class 1, LOE A [S ERBP]; exact wording [U].
-- Physical activity: Class 1, LOE A [S ERBP]. Isometric handgrip, meditation, slow breathing listed with expected effects [S CB Table 2].
-- OSA with overweight or obesity: weight loss combined with CPAP to lower BP: COR 2a, LOE B-R [S CB].
+- Sodium below 2,300 mg/day, moving toward an ideal below 1,500: COR 1, LOE A [V e141, 5.1].
+- Potassium-based salt substitutes, except with CKD or drugs that reduce potassium excretion, where potassium monitoring is indicated: COR 2a, LOE A [V e141, 5.1].
+- Moderate potassium supplementation (below 80 mmol/day), ideally from diet, in adults with elevated BP or hypertension, with the same CKD and drug caveat: COR 1, LOE A [V e141; corrected population]. Table 12 target 3,500 to 5,000 mg/day; expected SBP fall about 6 mmHg in hypertension [V e142 Table 12].
+- Weight loss of at least 5% in overweight or obesity: COR 1, LOE A [V e141, 5.1].
+- Alcohol: goal of abstinence, or at least no more than 2 per day men and 1 women: COR 1, LOE A [V e141, 5.1].
+- Physical activity (structured aerobic and/or resistance): COR 1, LOE A [V e141, 5.1]. Isometric handgrip, transcendental meditation, slow breathing listed with expected effects [V e142 Table 12]. Transcendental meditation COR 2b, LOE B-R; breathing control or yoga COR 2b, LOE B-R [V e141].
+- OSA with overweight or obesity: weight loss combined with CPAP to lower SBP: COR 2a, LOE B-R [V e140, 3.2.3.3].
 
 ## 8. Drug therapy
-- First-line classes: thiazide-type diuretics, long-acting dihydropyridine CCBs, ACE inhibitors, ARBs: COR 1, LOE A [S CB].
-- Stage 2 (and some higher-risk stage 1): start two first-line drugs from different classes, ideally a single-pill combination: COR 1, LOE B-R [S CB].
-- Stage 1 close to goal: single first-line drug with titration or later addition: COR 2a, LOE C-EO [S CB].
-- Do not combine ACEi with ARB [S CCR]; COR [U].
-- Beta-blockers: not first-line for uncomplicated hypertension; use for compelling indications (IHD, HF, arrhythmia) [S CCR].
-- No race-based first-line choice [S CCR; rationale paper Circulation 2026, PMID 41557778].
-- GLP-1 receptor agonist as adjunct in hypertension with BMI 27 or higher: COR 2b, LOE B-R [S CB].
-- SGLT2 inhibitors: for CKD, diabetes or HF indications, not for hypertension alone [S CB].
-- Expected BP effects used by the guideline team (Wang et al., Lancet 2025, 484 trials): standard-dose monotherapy about 8.7/5.6 mmHg, standard-dose dual therapy about 14.9/9.1 mmHg [S CB Table 1]. Note CB Table 1 prints the monotherapy SBP CI as 9.2 to 12.4, which cannot contain 8.7; a typo in CB or the source [U].
+- First-line classes: thiazide-type diuretics, long-acting dihydropyridine CCBs, ACE inhibitors, ARBs: COR 1, LOE A [V e149, 5.2.3].
+- Stage 2: start two first-line drugs from different classes, ideally a single-pill combination: COR 1, LOE B-R [V e149, 5.2.4]. (The recommendation box prints stage 2 with "and" between the SBP and DBP limits, unlike Table 4.) Supporting text extends initial combination to some high-risk stage 1 patients [V e152].
+- Stage 1: single first-line drug with titration and sequential addition: COR 2a, LOE C-EO [V e149, 5.2.4].
+- Do not combine ACEi, ARB and/or renin inhibitor: COR 3: Harm, LOE A [V e149, 5.2.4].
+- Beta-blockers: not first-line unless CHD or HF; reserve for compelling indications [V e149, e151 Table 13].
+- No race-based first-line choice in the recommendation [V e149]; note the supporting text names non-Hispanic Black adults among examples of high-risk stage 1 patients for initial combination [V e152]. Rationale paper Circulation 2026, PMID 41557778 [S; not in guideline text].
+- GLP-1 receptor agonist (incretin mimetics) for weight management as adjunct to lower BP with BMI 27 or higher: COR 2b, LOE B-R [V e160, 5.3.2].
+- SGLT2 inhibitors: no glucose-lowering agent is specifically indicated for BP; SGLT2i used for kidney, diabetes or HF indications [V e160, e162].
+- Expected BP effects used by the guideline team (Wang et al., Lancet 2025, 484 trials): standard-dose monotherapy about 8.7/5.6 mmHg, standard-dose dual therapy about 14.9/9.1 mmHg [S CB Table 1; not in guideline text]. Note CB Table 1 prints the monotherapy SBP CI as 9.2 to 12.4, which cannot contain 8.7; a typo in CB or the source [U].
 
 ## 9. Secondary hypertension and primary aldosteronism
-Who to evaluate for secondary causes: stage 2 hypertension, resistant hypertension, sudden loss of control, onset before age 30, target-organ damage out of proportion to duration or severity [S ERBP]. Most common causes named: CKD, PA, renovascular disease, OSA [S ERBP].
+Who to evaluate for secondary causes: stage 2 hypertension, resistant hypertension, sudden onset, loss of previous control, onset before age 30, diastolic hypertension in older adults, target-organ damage out of proportion to duration or severity [V e133, 3.2.3]. Screening when clinical suspicion is present: COR 1, LOE C-EO [V e133]. Common causes in Table 10: OSA, CKD, PA, drug or alcohol induced, renovascular disease [V e134 Table 10; corrected to add drug or alcohol]. Young adult with hypertension (age below 30) is also the listed trigger for coarctation [V e135 Table 10].
 
 PA screening (who):
-- Screening recommended in adults with hypertension and any of: resistant hypertension (regardless of serum potassium), hypokalemia (spontaneous or diuretic-induced), obstructive sleep apnea, incidental adrenal mass, family history of early-onset hypertension or stroke before age 40 [S CB, CCR].
-  - COR/LOE conflict across secondary sources: CB gives COR 1, LOE C-EO for the list; 2MM gives COR 1, LOE B-NR for the resistant hypertension item; ERBP gives Class 1, LOE B. Inference: the guideline probably has separate rows (resistant HTN with B-NR; the other risk groups with C-EO). Verify in the guideline table [U].
-- Screening may be considered in all adults with stage 2 hypertension: COR 2b, LOE C-EO [S CB].
+- Resistant hypertension regardless of potassium: COR 1, LOE B-NR [V e133, 3.2.3].
+- Hypertension plus any of: resistant hypertension (regardless of potassium), hypokalemia (spontaneous or diuretic-induced), OSA, incidental adrenal mass, family history of early-onset hypertension, or stroke at a young age (below 40): COR 1, LOE C-EO [V e135, 3.2.3.1].
+  - Conflict resolved: the guideline has two rows, as inferred: resistant HTN at B-NR (3.2.3) and the risk-group list at C-EO (3.2.3.1) [V e133, e135].
+- Screening may be considered in all adults with stage 2 hypertension: COR 2b, LOE C-EO [V e135, 3.2.3.1].
 
 PA screening (how and medications):
-- Initial test: plasma aldosterone plus renin (PRA or DRC) while continuing most antihypertensives, stopping only MRAs: COR 1 [S CB, HUB, PT]. LOE conflict: C-LD (CB) vs C-EO (2MM) [U].
-- If screening is negative or borderline and suspicion stays high and a confirmed diagnosis would change management: consider temporary withdrawal (2 to 4 weeks) of drugs that alter renin or aldosterone (beta-blockers, central alpha-agonists, ACEi, ARBs, diuretics) with substitution by noninterfering drugs (nondihydropyridine CCBs, vasodilators, peripheral alpha-blockers, possibly dihydropyridine CCBs), then retest [S CB]. Correct hypokalemia first [S CCR].
-- Numeric ARR or aldosterone cutoffs in the AHA/ACC guideline: not found in any secondary source [U]. Cross-folder note (audit, 14 Dec 2026): 04-primary-aldosteronism/diagnosis-pathway.md reports, from a hosted PDF of section 3.2.3.1, renin typically below 1 ng/mL/h, aldosterone at least 10 ng/dL and an ARR cut-off of 30 (some data support 20 or 40); the audit could not reopen the publisher text, so treat as unresolved. For cutoffs, defer to the 2025 Endocrine Society guideline (see 2025-EndoSoc-PA.md).
+- Initial test: plasma aldosterone, plasma renin activity, and their ratio: COR 1, LOE C-LD [V e136, 3.2.3.1; corrected, the guideline names renin activity, not DRC].
+- Continue most antihypertensives (other than MRA) before initial screening: COR 1, LOE C-EO [V e136, 3.2.3.1]. Conflict resolved: C-LD and C-EO belong to these two separate rows.
+- Positive screen or continued suspicion (suppressed renin, disproportionate organ damage): refer to a hypertension specialist or endocrinologist: COR 1, LOE C-EO [V e136].
+- If screening is negative or borderline, suspicion stays high, and confirmation would change management: temporarily substitute interfering drugs (beta-blockers and central alpha-agonists suppress renin and aldosterone; ACEi and ARBs raise renin; thiazide, loop, MRA and potassium-sparing diuretics raise both) with noninterfering drugs (nondihydropyridine CCBs, vasodilators, peripheral alpha-blockers, possibly dihydropyridine CCBs) for at least 2 to 4 weeks, then retest [V e138 to e139]. Potassium in the normal range, unrestricted salt, and ideally MRA withdrawn at least 4 weeks before testing [V e138; e134 Table 10 says 4 to 6 weeks].
+- Numeric cut-offs (corrected): renin activity typically below 1 ng/mL/h; plasma aldosterone at least 10 ng/dL to call the test positive; most common ARR cut-off 30 (ng/dL per ng/mL/h), with some data supporting 20 or 40 [V e138, 3.2.3.1 supportive text]. This confirms the earlier hosted-PDF report in 04-primary-aldosteronism/diagnosis-pathway.md. For a fuller cut-off framework, see 2025-EndoSoc-PA.md.
 
 ## 10. Resistant hypertension
-- Definition (as stated by the guideline chair): BP uncontrolled on three agents (ACEi or ARB, a CCB and a thiazide-type diuretic) at maximally tolerated doses, or controlled but requiring four or more drugs [S Healio interview, Dec 2025; ACC Resistant HTN Key Takeaways 2026]. Out-of-office confirmation required [S ACC Key Takeaways]. Exact guideline wording and COR [U].
-- Work-up newly emphasized: thorough evaluation for secondary causes and review of all medications and substances that raise BP, with withdrawal where possible [S PT]. PA screening regardless of potassium (above).
-- Fourth drug: add an MRA (spironolactone or eplerenone) when uncontrolled on three drugs and reversible causes are excluded [S Healio, ACC Key Takeaways]. CCR cites PATHWAY-2 as establishing spironolactone as the most effective fourth-line drug [S CCR]. COR/LOE for MRA [U].
-- Aprocitentan (FDA-approved March 2024) is listed as an add-on option for difficult-to-control hypertension [S Healio]; COR [U].
-- Renal denervation (RDN): COR 2b for selected adults with resistant hypertension uncontrolled despite optimized lifestyle and drugs, or unable to tolerate drugs, after shared decision-making [S CCR, HUB, 2MM]. Evaluation by a multidisciplinary team experienced in resistant hypertension and RDN: COR 1 [S HUB]. LOE for both [U]. Expected effect in sham-controlled trials: about 3 to 6 mmHg 24-h SBP; no outcome trial yet [S CCR].
+- Definition: BP above goal despite 3 drugs with complementary mechanisms, including a diuretic, at maximally tolerated doses, or at goal but needing 4 or more drugs [V e176]. Figure 8 prefers ACEi or ARB plus CCB plus thiazide-like diuretic [V e178 Figure 8]. The chair's interview wording matches [S Healio interview, Dec 2025; ACC Resistant HTN Key Takeaways 2026].
+- Out-of-office readings to exclude white-coat effect are a step in the Figure 8 pathway [V e178]; the formal recommendation carries COR 2a, LOE C-LD [V e131, 3.2.2; corrected from "required"].
+- Detailed evaluation for secondary causes with review and removal of interfering drugs: COR 1, LOE B-NR [V e176, 5.6].
+- Fourth drug: add an MRA when uncontrolled on ACEi or ARB plus CCB plus thiazide-like diuretic (chlorthalidone or indapamide) with eGFR 45 or higher: COR 1, LOE B-R [V e176, 5.6]. Spironolactone 25 to 50 mg/day lowered home and 24-hour SBP by 6.6 to 8.7 mmHg versus placebo, more than doxazosin or bisoprolol [V e177]. CCR names this trial as PATHWAY-2 [S CCR; trial name not in guideline text].
+- If MRA not tolerated or contraindicated: amiloride, beta-blockers, alpha-blockers, central sympatholytics, dual endothelin receptor antagonists (aprocitentan) or direct vasodilators: COR 2a, LOE B-NR [V e176, 5.6]. Amiloride 10 to 20 mg shown as effective as spironolactone [V e177]. Aprocitentan is listed as add-on therapy for BP not controlled on other drugs, lowering 24-h SBP 4 to 6 mmHg versus placebo [V e152 Table 13, e177].
+- Renal denervation: COR 2b, LOE B-R for carefully selected patients with office SBP 140 to 180 and DBP 90 or higher, eGFR 40 or higher, with resistant hypertension despite optimal treatment or intolerable side effects [V e176, 5.6]. Multidisciplinary team evaluation: COR 1, LOE B-NR; shared decision-making: COR 1, LOE C-EO [V e176]. Effect: 24-h or daytime SBP down 4 to 6 mmHg off drugs; 3 to 5 mmHg over sham on drugs in some trials; no CVD outcome trials [V e176 to e177].
 
 ## 11. Severe hypertension and hypertensive emergency
-- Severe hypertension = SBP above 180 and/or DBP above 120 without acute target-organ damage; replaces "hypertensive urgency." Outpatients: prompt oral treatment (start, restart or intensify) and close follow-up, not rapid lowering [S CCR, AMA].
-- Hospitalized nonpregnant adults without stroke: intermittent IV drugs or short-acting oral drugs only to lower an asymptomatic BP value are not recommended; treat pain, anxiety, missed doses, withdrawal, volume issues [S PT, CCR]. COR (likely 3: No Benefit) [U].
-- Hypertensive emergency = severe BP elevation with acute target-organ injury; monitored setting, usually IV therapy [S CCR].
-- Rate of lowering in emergency (first hour no more than 25%, then to 160/100 over 2 to 6 h, then normal over 24 to 48 h; SBP below 140 in first hour for severe preeclampsia/eclampsia and pheochromocytoma crisis; below 120 for aortic dissection): these were the 2017 recommendations. Whether 2025 kept them unchanged [U].
+- Severe hypertension = BP above 180/120 without acute target-organ damage; replaces "hypertensive urgency." Outpatients: timely oral treatment (start, restart or intensify), not aggressive short-term lowering or parenteral drugs [V e116 take-home message 10, e117, e180]. No numbered COR/LOE for the outpatient approach; it appears in the top take-home messages and the section synopsis [V e116, e180].
+- Hospitalized adults (noncardiac conditions) with severe BP and no acute organ damage: intermittent additional IV or oral drugs to lower BP acutely are not recommended: COR 3: Harm, LOE B-NR [V e180, 6.2; corrected from "likely No Benefit"]. Spontaneous falls of 40% to 50% occur; use standing medications and avoid as-needed doses [V e181]. Treat pain, anxiety, missed doses, withdrawal, volume issues [S PT, CCR; not in guideline text].
+- Hypertensive emergency = BP above 180 and/or above 120 with acute target-organ damage; ICU admission for monitoring and consideration of parenteral therapy: COR 1, LOE B-NR [V e180, 6.2].
+- Rate of lowering in emergency (corrected): without a compelling condition, lower SBP by no more than 25% in the first hour; then, if stable, to below 160/100 over the next 2 to 6 hours; then cautiously to SBP 130 to 140 over the next 24 to 48 hours: COR 1, LOE C-LD [V e180, 6.2]. With a compelling condition: SBP below 140 in the first hour for most, below 120 in aortic dissection: COR 1, LOE C-LD [V e180]. Pheochromocytoma crisis is not treated as a compelling indication for these first-hour targets [V e181]. Severe BP in pregnancy follows Section 12 [V e180 footnote, e171].
 
 ## 12. Pregnancy and reproductive age (new section)
-- Preferred drugs in pregnancy or when planning pregnancy: labetalol and extended-release nifedipine: COR 1, LOE A [S CB].
-- Avoid ACEi, ARBs, direct renin inhibitors, nitroprusside, MRAs and atenolol in pregnancy or when planning pregnancy: COR 3 (Harm), LOE C-LD [S CB, PT].
-- Chronic hypertension in pregnancy: treat to below 140/90: COR 1, LOE B-R (CHAP) [S CB].
-- Severe BP in pregnancy (SBP 160 or more or DBP 110 or more, confirmed within 15 minutes): lower below 160/110 within 30 to 60 minutes [S PT]. COR [U].
-- Counsel women with hypertension who plan pregnancy about aspirin to prevent preeclampsia: COR 1, LOE B-R; aspirin started between 12 and 28 weeks [S CB].
-- Gestational hypertension or preeclampsia persisting beyond about 12 weeks postpartum = chronic hypertension [S CB]. Annual BP checks after normalization; keep HDP in the record as a CVD risk marker [S CB].
-- No specific target for gestational hypertension or preeclampsia; concurs with ACOG treatment at 160/110 [S CCR].
+- Preferred drugs in pregnancy or when planning pregnancy: labetalol and extended-release nifedipine: COR 1, LOE A [V e171, 5.5].
+- Avoid atenolol, ACEi, ARBs, direct renin inhibitors, nitroprusside and MRAs in pregnancy or when planning pregnancy: COR 3: Harm, LOE C-LD [V e171, 5.5].
+- Chronic hypertension in pregnancy: treat to below 140/90: COR 1, LOE B-R (CHAP) [V e171, e173, 5.5].
+- Severe BP in pregnancy (SBP 160 or more or DBP 110 or more, confirmed on repeat within 15 minutes): lower to below 160/110 within 30 to 60 minutes: COR 1, LOE B-R [V e171, 5.5].
+- Counsel people with hypertension who plan pregnancy about low-dose (81 mg/day) aspirin to prevent preeclampsia: COR 1, LOE B-R [V e171, 5.5]. Aspirin starts from 12 weeks' gestation [V e173, e175; corrected, the 28-week upper bound is not in guideline text].
+- Gestational hypertension or preeclampsia persisting beyond about 12 weeks postpartum = chronic hypertension [S CB; not in guideline text]. BP checks at least annually after normalization; HDP counted as a sex-specific risk enhancer [V e175].
+- No specific BP target recommendation for gestational hypertension or preeclampsia; the text relays ACOG advice to manage severe-range BP (160/110 or higher) as in preeclampsia [V e174].
 
 ## 13. Older adults
-- SBP below 130 for most older adults, with lower values encouraged at elevated risk if tolerated; age alone is not a reason to accept poor control [S CCR].
-- Shared decision-making for those with limited life expectancy or institutionalized with high frailty and comorbidity burden; no explicit age-banded targets (contrast with ESH) [S ERBP, GER].
-- Orthostatic hypotension: better BP control lowers OH risk; maintain SBP below 130 in asymptomatic OH; evaluate symptomatic OH for other causes; do not deprescribe reflexively [S GER].
+- Overall goal below 130/80 for all adults; for age 80 or older, start at 130/80 or higher when benefit is judged to outweigh harm, since SPRINT showed no difference in benefit by age [V e116, e148].
+- Shared decision-making for those with limited life expectancy or institutionalized with high frailty and comorbidity burden; no age-banded targets [V e147 Figure 6 footnote, e154]. Contrast with ESH [S ERBP, GER].
+- Orthostatic hypotension: better BP control lowers OH risk, COR 1, LOE A; asymptomatic OH on intensive therapy, SBP goal below 130 is reasonable, COR 2a, LOE A; assess for symptomatic OH when starting or adding drugs, COR 2a, LOE B-R [V e179, 6.1]. Trial evidence does not support reflexive deprescribing [V e179].
 
 ## 14. CKD
-- Goal below 130/80 [S CCR].
-- ACEi or ARB recommended with eGFR below 60 or albuminuria 30 mg/g or more; consider with lower albuminuria [S PT]. ERBP notes the 2025 guideline recommends ACEi or ARB for CKD or type 2 diabetes, broadened from 2017 (which limited it to G3 to G5 or A3) [S ERBP]. COR [U].
-- Check creatinine and potassium after RAS blocker start or titration; a modest creatinine rise is expected [S CCR].
+- SBP goal below 130 for CKD (eGFR below 60 or albuminuria 30 mg/g or more): COR 1, LOE A [V e163, 5.3.8; corrected, the CKD recommendation sets SBP only].
+- ACEi or ARB (not both) for CKD with eGFR below 60 together with albuminuria 30 mg/g or more: COR 1, LOE B-R [V e163, 5.3.8; corrected from "or"]. May be considered for albuminuria below 30 mg/g on expert opinion [V e164]. For diabetes the separate recommendation uses eGFR below 60 or albuminuria 30 mg/g or more: COR 1, LOE A [V e159, 5.3.1]. The 2017 version gave ACEi COR 2a and ARB COR 2b for stage 3 or higher, or stage 1 to 2 with albuminuria 300 mg/g or more [V e117 Table 1].
+- Recheck electrolytes and creatinine 2 to 4 weeks after starting or titrating ACEi, ARB, MRA or diuretics; an eGFR dip up to 30% is expected and should not stop the drug unless persistently above 30% [V e157, e158, e164].
 
 ## 15. Diabetes
-- Treat at 130/80 or higher; goal below 130/80; SBP below 120 may be considered in selected high-risk patients (BPROAD) [S CCR]. ACEi or ARB preferred with albuminuric CKD [S CCR].
+- Type 2 diabetes: start drugs at SBP 130 or higher, goal below 130 with encouragement to reach below 120: COR 1, LOE A (BPROAD cited) [V e159, e160, 5.3.1; corrected, encouragement applies to all with T2D, not only selected high-risk patients]. DBP start at 80 or higher, goal below 80: COR 1, LOE C-LD [V e159]. All first-line classes useful: COR 1, LOE A [V e159]. ACEi or ARB with CKD (eGFR below 60 or albuminuria 30 mg/g or more): COR 1, LOE A [V e159].
 
 ## 16. Stroke and intracerebral hemorrhage
-- Acute ischemic stroke for IV thrombolysis: BP below 185/110 before and below 180/105 for 24 h [S HR].
-- After thrombectomy: below 180/105 for 24 h; lowering SBP below 140 in the first 24 to 72 h after successful reperfusion can worsen outcome and is not recommended [S HR, PT].
-- No reperfusion: treat only if above 220/120, lower about 15% in the first 24 h [S HR].
-- Acute ICH with SBP 150 to 220: lower to 130 to below 140 and keep at least 7 days; stop drugs if SBP falls below 130. SBP above 220: aim 160 to 180, avoid below 130; smooth, non-labile control [S HR, PT].
-- Secondary prevention after ischemic stroke or ICH: below 130/80; thiazide-type diuretic, ACEi or ARB recommended [S HR].
+- Acute ischemic stroke for IV thrombolysis: BP below 185/110 before and below 180/105 for at least 24 h: COR 1, LOE B-NR [V e165, 5.3.9.2].
+- After thrombectomy: 180/105 or lower during and for 24 h: COR 2a, LOE B-NR. Lowering SBP below 140 in the first 24 to 72 h after successful reperfusion can worsen outcome: COR 3: Harm, LOE A [V e165 to e166, 5.3.9.2].
+- No reperfusion: if 220/120 or higher, lowering by 15% in the first 24 h might be reasonable: COR 2b, LOE C-LD; below 220/120, starting or restarting drugs within 48 to 72 h does not help: COR 3: No Benefit, LOE A [V e165 to e166; corrected "above" to "220/120 or higher"].
+- Acute ICH with SBP 150 to 220: lower to 130 to below 140 and keep at least 7 days; stop drugs if SBP falls below 130: COR 2a, LOE A [V e165, 5.3.9.1]. Smooth, non-labile control: COR 2a, LOE B-NR [V e165]. SBP above 220: do not lower below 130, COR 3: Harm, LOE B-NR; modest lowering to 160 to 180 might be reasonable (supportive text, no COR) [V e165].
+- Secondary prevention after ischemic stroke, TIA or ICH: below 130/80, COR 1, LOE B-R; thiazide-type diuretic, ACEi or ARB, COR 1, LOE A [V e167, 5.3.9.3].
 
 ## 17. Cognition
-- SBP below 130 to reduce risk of mild cognitive impairment and dementia: COR 1, LOE A [S GER; HUB; AMA]. Cited effect: 12% to 19% lower dementia incidence [S GER, AMA].
+- SBP goal below 130 to prevent mild cognitive impairment and dementia: COR 1, LOE A [V e168, 5.3.9.4]. Cited effect: 12% to 19% lower dementia incidence in the largest meta-analysis and two large trials (not significant in SPRINT) [V e168].
 
 ## 18. Follow-up
-- Low-risk stage 1: reassess office and home BP at 3 to 6 months [S AMA].
-- Titration interval after starting or changing drugs (2017: monthly until controlled, COR 1, B-R) [U for 2025].
-- Postpartum and post-HDP: at least annual BP checks once normalized [S CB].
+- Low-risk stage 1: reassess in 3 to 6 months; normal BP in 1 year; after starting drugs, 1 month; at goal, 3 to 6 months [V e172 Figure 7].
+- Titration interval after new or intensified therapy: monthly until control: COR 1, LOE B-R [V e169, 5.4].
+- Postpartum and post-HDP: at least annual BP checks once normalized [V e175].
 
 ## Teaching
 - Board pearl: PREVENT 7.5% total CVD risk (not PCE 10% ASCVD) is the new stage 1 drug trigger, and low-risk stage 1 that persists after 3 to 6 months of lifestyle now gets a drug.
 - Board pearl: screen for PA on current drugs (except MRA); do not delay screening for a washout.
 - Misconception corrected: "Stage 1 low risk means lifestyle forever." No longer.
 - Misconception corrected: "PA screening needs hypokalemia." It does not; most PA is normokalemic.
-- Misconception corrected: "SBP below 120 is the new universal target." It is encouragement in increased-risk patients with standardized measurement.
+- Misconception corrected: "SBP below 120 is the new universal target." It is an encouragement layered on the below 130 goal, strongest (COR 1) in increased-risk patients, with careful measurement.
 - Misconception corrected: "Hypertensive urgency needs ED IV drugs." Severe hypertension without organ injury needs oral therapy and follow-up.
 - Matrix cells: none directly; informs the risk, drug-selection and secondary-cause columns of the owner's matrix (owner's framework, not a guideline classification).
 
 ## Flags against the owner's deck
-- "ARR above 30 with aldosterone above 15 ng/dL = positive screen": the AHA/ACC secondary sources give no numeric cutoffs; the guideline's emphasis is on broad screening on current drugs. The 2025 Endocrine Society thresholds are lower and differently structured (see 2025-EndoSoc-PA.md). Flag: CONTRADICTS current guidance.
-- "Spironolactone is the undisputed 4th drug": AHA/ACC names an MRA as the preferred fourth drug [S], but the COR is not confirmed [U], ESC gives spironolactone Class IIa (not I), ESH lists spironolactone among several Class II options, and a 2025 RCT found amiloride noninferior (see comparison-table.md). Flag: OVERSTATED.
+- "ARR above 30 with aldosterone above 15 ng/dL = positive screen": the guideline gives ARR 30 (some data support 20 or 40) with aldosterone at least 10 ng/dL and renin activity typically below 1 ng/mL/h [V e138], and it stresses broad screening on current drugs. The deck's aldosterone floor of 15 is stricter than the guideline's 10. The 2025 Endocrine Society thresholds are differently structured (see 2025-EndoSoc-PA.md). Flag: CONTRADICTS current guidance (aldosterone floor).
+- "Spironolactone is the undisputed 4th drug": AHA/ACC recommends adding an MRA as the fourth drug (COR 1, LOE B-R) [V e176], but names amiloride as similarly effective when MRA is not tolerated [V e177]; ESC gives spironolactone Class IIa (not I), and ESH lists spironolactone among several Class II options (see comparison-table.md). Flag: OVERSTATED ("undisputed").
 
 ## Illustration spec
-1. "2017 to 2025 shift" two-column card: left column 2017 (PCE 10% ASCVD, lifestyle-only stage 1, urgency, optional UACR, PA if hypokalemic), right column 2025 (PREVENT 7.5% total CVD, drug if stage 1 persists at 3 to 6 mo, severe hypertension, UACR for all, PA regardless of K and on current drugs). Navy text on white, arrows grey.
-2. Treatment-decision flow: box "Average BP" splits into 3 branches: below 130/80 (lifestyle), 130-139/80-89 (ask: CVD, DM, CKD or PREVENT 7.5%+? yes = drug plus lifestyle; no = lifestyle 3-6 mo, then drug if still 130/80+), 140/90+ (two-drug single pill plus lifestyle). Goal bar at bottom: "below 130/80; encourage SBP below 120 if increased risk". COR labels in small grey beside each branch (1 A; 1 B-R; 1 B-R).
+1. "2017 to 2025 shift" two-column card: left column 2017 (PCE 10% ASCVD, low-risk drug start at 140/90, urgency, UACR not routine, PA if hypokalemic), right column 2025 (PREVENT 7.5% total CVD, drug if stage 1 persists at 3 to 6 mo, severe hypertension, UACR for all, PA regardless of K and on current drugs). Navy text on white, arrows grey.
+2. Treatment-decision flow: box "Average BP" splits into 3 branches: below 130/80 (lifestyle), 130-139/80-89 (ask: CVD, DM, CKD or PREVENT 7.5%+? yes = drug plus lifestyle; no = lifestyle 3-6 mo, then drug if still 130/80+), 140/90+ (two-drug single pill plus lifestyle). Goal bar at bottom: "below 130/80; encourage SBP below 120 if increased risk". COR labels in small grey beside each branch: 130-139 with risk, 1 A (SBP) and 1 C-LD (DBP); 130-139 lower risk after lifestyle, 1 B-R; 140/90+ start, 1 A; two-drug single pill, 1 B-R.
 
 ## Sources
 - PubMed metadata: PMIDs 40811516, 40811497, 40815242 (DOIs above).
+- Full text: Circulation 2025;152:e114-e218, owner's PDF, read 14 Dec 2026.
 - CB: https://doi.org/10.1161/HYPERTENSIONAHA.125.25913 (PMC12617343)
 - CCR: https://doi.org/10.1007/s11886-026-02413-0 (PMC13550040)
 - ERBP: https://doi.org/10.1093/ndt/gfag055 (PMC13624793)
@@ -195,3 +201,39 @@ PA screening (how and medications):
 - https://www.acc.org/-/media/Non-Clinical/Files-PDFs-Excel-MS-Word-etc/Tools-and-Practice-Support/Clinical-Solutions/2026/B26080-Resistant-HTN-Key-Takeaways.pdf
 - https://www.aafp.org/afp/2026/1000/practice-guidelines-hypertension-aha-acc
 - Attempted, blocked: ahajournals.org, jacc.org, sciencedirect.com, professional.heart.org (Cloudflare 403).
+
+## Verification against full text (14 Dec 2026)
+Method: text extracted with pdftotext; Figures 3, 6, 7 and 8 and two recommendation tables checked against page images. PDF page n maps to journal page e(113 + n). No quotations from the guideline are used in this card. Clinical content stays review-pending until the owner attests it.
+
+Outcome: 99 bullets or table rows now carry [V] tags (143 page references in all); 17 corrections are listed below. 18 [S] tags remain: 10 marked not in guideline text, 5 on 2017-column entries the 2025 text does not restate, and 3 kept only as provenance for non-guideline comparisons (AF measurement in ESC/ESH, ESH age bands, chair interview). 3 [U] remain: content of issued corrections, whether the owner's PDF (metadata 20 Apr 2026) includes the May 2026 correction, and the CB Table 1 interval typo. No COR, LOE or page was inferred; every one was read from the printed table, figure or text.
+
+Corrections:
+1. Clinical CVD and increased-risk thresholds: the DBP 80 arm is COR 1, LOE C-LD; only the SBP 130 arm is LOE A (e145 to e146).
+2. Inpatient asymptomatic severe BP: COR 3: Harm, LOE B-NR, not No Benefit (e180).
+3. Emergency pacing: third step is SBP 130 to 140 over 24 to 48 h, not "normal"; compelling-condition first-hour targets are below 140 (most) and below 120 (aortic dissection); pheochromocytoma is no longer a compelling indication (e180 to e181).
+4. PA cut-offs exist in the guideline text: renin activity below 1, aldosterone at least 10 ng/dL, ARR 30 (20 or 40) (e138).
+5. PA initial test names plasma renin activity, not DRC; COR 1, LOE C-LD; continuing drugs except MRA is a separate COR 1, LOE C-EO row (e136).
+6. Resistant HTN out-of-office confirmation: a pathway step, with formal strength COR 2a, LOE C-LD, not "required" (e131, e178).
+7. CKD RAS blockade: eGFR below 60 with albuminuria 30 mg/g or more (COR 1, LOE B-R); the "or" version is the diabetes recommendation (COR 1, LOE A) (e159, e163).
+8. CKD goal recommendation sets SBP below 130 (COR 1, LOE A), no separate DBP (e163).
+9. Diabetes: encouragement to SBP below 120 is part of a COR 1, LOE A recommendation for all T2D, not "may be considered in selected" (e159).
+10. Aspirin in pregnancy: from 12 weeks; the 28-week bound is not in the guideline (e173, e175).
+11. Potassium supplementation population: adults with elevated BP or hypertension, with CKD and drug caveat (e141).
+12. PREVENT population: derived from 3.2 million; text cites about 6.3 million across groups, not 6.5 to 6.6 million (e121, e146).
+13. Acute ischemic stroke without reperfusion: threshold is 220/120 or higher (e165).
+14. Common secondary causes in Table 10 also include drug or alcohol induced (e134).
+15. Headline table, low-risk 2017 column: 2017 recommended drugs at 140/90 when ASCVD risk below 10%, not "no explicit drug trigger" (e117).
+16. Headline table, cognition: 2017 had a COR 2a recommendation, so cognition was not unaddressed (e118).
+17. Spironolactone deck flag: MRA as fourth drug is now confirmed COR 1, LOE B-R; amiloride equivalence is stated in the guideline text (e176 to e177).
+
+Engine numbers verified:
+- Severe hypertension above 180/120 without acute organ damage: e116, e180; outpatient approach has no numbered COR; inpatient intermittent IV or oral lowering COR 3: Harm, LOE B-NR (6.2).
+- Severe BP in pregnancy 160/110 confirmed within 15 min, lower below 160/110 within 30 to 60 min: e171, 5.5, COR 1, LOE B-R.
+- Drug thresholds: 140 SBP or 90 DBP, COR 1, LOE A; 130 SBP with CVD, diabetes, CKD or PREVENT 7.5% or more, COR 1, LOE A; 80 DBP in those groups, COR 1, LOE C-LD; lower risk after 3 to 6 months lifestyle, COR 1, LOE B-R (e145 to e146, 5.2.2).
+- Goal below 130/80: SBP increased risk COR 1, LOE A; DBP COR 1, LOE B-R; not increased risk COR 2b, LOE B-NR (e154, 5.2.7).
+- Out-of-office confirmation of diagnosis: COR 1, LOE A (e129, 3.1.4).
+- PA screening triggers and test: e133 (resistant, COR 1, LOE B-NR), e135 (risk groups, COR 1, LOE C-EO; stage 2, COR 2b, LOE C-EO), e136 (test COR 1, LOE C-LD); cut-offs e138.
+- Age below 30 as a secondary-cause clue: e133 (supportive text to COR 1, LOE C-EO), and Table 10 coarctation e135.
+- Resistant hypertension definition: e176, Figure 8 e178 (definition carries no COR).
+- Emergency pacing: e180, 6.2, COR 1, LOE C-LD (both pacing rows).
+- Home and ABPM equivalents: Table 7, e130, values unchanged from 2017.

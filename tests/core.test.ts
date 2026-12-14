@@ -14,7 +14,7 @@ const tiny = {
       { id: "r1.c1", row: "r1", col: "c1", name: "a", entity: "A", kind: "primary", teach: "t", cards: [] },
       { id: "r1.c2", row: "r1", col: "c2", name: "b", entity: "A", kind: "primary", teach: "t", cards: [] },
       { id: "r2.c1", row: "r2", col: "c1", name: "c", entity: "A", kind: "primary", teach: "t", cards: [] },
-      { id: "r2.c2", row: "r2", col: "c2", name: "d", entity: "D", kind: "open", teach: "t", cards: [] },
+      { id: "r2.c2", row: "r2", col: "c2", name: "d", entity: "D", kind: "empty", teach: "t", cards: [] },
     ],
   },
   findings: [
@@ -24,9 +24,9 @@ const tiny = {
   ],
   derived: [{ id: "d", label: "x minus y", op: "sub", args: ["x", "y"] }],
   rules: [
-    { id: "row", when: { f: "x", op: ">=", v: 10 }, shift: [{ row: "r1", delta: 2 }], grade: "E", because: "row rule fires", cards: ["c"] },
+    { id: "row", when: { f: "x", op: ">=", v: 10 }, shift: [{ row: "r1", delta: 2 }], grade: "E", because: "row rule fires", cards: ["c"], cutoffs: "V" },
     { id: "col", when: { f: "flag", is: true }, shift: [{ col: "c2", delta: 1 }], grade: "P", because: "col rule fires", cards: ["c"] },
-    { id: "der", when: { f: "d", op: ">", v: 5 }, shift: [{ cell: "r2.c1", delta: 4 }], grade: "C", because: "derived rule fires", cards: ["c"], alert: "a" },
+    { id: "der", when: { f: "d", op: ">", v: 5 }, shift: [{ cell: "r2.c1", delta: 4 }], grade: "C", because: "derived rule fires", cards: ["c"], alert: "a", cutoffs: "U" },
   ],
   presets: [],
   cantMiss: [],

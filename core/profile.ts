@@ -73,7 +73,7 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     const clue = contributions.some((c) => c.via !== "row" && c.delta > 0);
     const needsClue = pocket.map.requireClue === true || cell.kind === "secondary";
     const off =
-      cell.kind === "open" ||
+      cell.kind === "empty" ||
       (gated.has(cell.row) && !activeRows.has(cell.row)) ||
       (needsClue && !clue);
     const raw = off ? 0 : Math.max(0, pocket.map.prior + contributions.reduce((t, c) => t + c.delta, 0));
