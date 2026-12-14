@@ -271,3 +271,16 @@ describe("panel rulings, 14 Dec 2026", () => {
     expect(live.rules.map((r) => r.id)).toContain("stiffness");
   });
 });
+
+describe("mosaic", () => {
+  it("has Page's eight factors, every cause cites cards that exist", () => {
+    const m = pocket.mosaic!;
+    expect(m.factors.map((f) => f.label)).toEqual(["Chemical", "Reactivity", "Volume", "Vascular caliber", "Viscosity", "Cardiac output", "Elasticity", "Neural"]);
+    const ids = [...m.cards, ...m.factors.flatMap((f) => f.causes.flatMap((c) => c.cards))];
+    expect([...new Set(ids)].filter((id) => !existsSync(cardPath(id)))).toEqual([]);
+  });
+  it("never points a factor at an empty slot", () => {
+    const empty = new Set(pocket.map.cells.filter((c) => c.kind === "empty").map((c) => c.id));
+    expect(pocket.mosaic!.factors.flatMap((f) => f.profiles).filter((id) => empty.has(id))).toEqual([]);
+  });
+});

@@ -133,3 +133,23 @@ h1, h2, h3 { margin: 0; }
 .explain p { margin: 0; }
 .verdict { font-weight: 700; color: var(--navy); }
 .cards { font-size: 12px; color: var(--grey); }
+
+.tabs.view { margin: 0 0 0 auto; border: 0; }
+.mosaic { width: 100%; height: auto; max-height: 78vh; display: block; }
+.factor { cursor: pointer; outline: none; }
+.factor:focus-visible circle { stroke: var(--steel); stroke-width: 4; }
+.factor-label { font-family: var(--font-body); font-weight: 800; font-size: 24px; fill: var(--ink); }
+.mosaic-cite { font-family: var(--font-body); font-weight: 600; font-size: 13px; fill: var(--grey); }
+.hub { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px; font-family: var(--font-body); }
+.hub-title { font-family: var(--font-display); font-weight: 700; font-size: 30px; color: var(--navy); line-height: 1.1; }
+.hub-sub { font-weight: 600; font-size: 18px; color: var(--grey); }
+.hub-kicker { font-weight: 700; font-size: 15px; color: var(--steel); text-transform: uppercase; letter-spacing: 0.06em; }
+.hub-profile { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--navy); line-height: 1.2; }
+.factor-detail { display: grid; gap: 14px; }
+.factor-detail h2 { font-family: var(--font-display); font-size: 1.5rem; text-transform: none; letter-spacing: 0; color: var(--navy); margin: 0; }
+.factor-detail h3 { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--steel); margin: 0 0 6px; }
+.close { justify-self: start; }
+.profile-link { display: flex; justify-content: space-between; width: 100%; text-align: left; font: inherit; font-weight: 600; color: var(--navy); background: none; border: 0; border-top: 1px solid var(--line); padding: 8px 0; cursor: pointer; }
+.cause { display: flex; gap: 8px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
+.cause.live { font-weight: 700; }
+.inplay { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--steel); white-space: nowrap; }

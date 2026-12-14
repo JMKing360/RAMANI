@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { combineTopics, computeProfile, decisionItem, loadPocket, monthsSince, relevantChanges, type Cell, type Finding, type Rule, type Values } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 import { tokens } from "./tokens";
+import { Mosaic } from "./Mosaic";
 
 const pocket = loadPocket(raw);
 const ease = tokens.motion.ease;
@@ -22,6 +23,8 @@ export function App() {
   const [topics, setTopics] = useState<string[]>([]);
   const [tab, setTab] = useState<"profile" | "test">("profile");
   const [picked, setPicked] = useState<string | null>(null);
+  const [view, setView] = useState<"grid" | "mosaic">("grid");
+  const [pulled, setPulled] = useState<string | null>(null);
   const profile = useMemo(() => computeProfile(pocket, values), [values]);
   const maxWeight = Math.max(...profile.cells.map((c) => c.weight), 0.0001);
   const cellById = useMemo(() => new Map(pocket.map.cells.map((c) => [c.id, c])), []);
@@ -114,11 +117,20 @@ export function App() {
       <main className="map">
         <div className="map-head">
           <h1>Where this patient sits</h1>
+          {pocket.mosaic && (
+            <div className="tabs view">
+              <button className={view === "grid" ? "on" : ""} onClick={() => setView("grid")}>Map</button>
+              <button className={view === "mosaic" ? "on" : ""} onClick={() => { setView("mosaic"); setSelected(null); }}>Mosaic</button>
+            </div>
+          )}
           <label className="toggle-inline">
             <input type="checkbox" checked={showNicknames} onChange={(e) => setShowNicknames(e.target.checked)} />
             Teaching nicknames
           </label>
         </div>
+        {view === "mosaic" && pocket.mosaic ? (
+          <Mosaic pocket={pocket} profile={profile} pulled={pulled} onPull={setPulled} />
+        ) : (
         <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${pocket.map.cols.length}, 1fr)` }}>
           <div />
           {pocket.map.cols.map((c) => (
@@ -158,6 +170,7 @@ export function App() {
             </RowCells>
           ))}
         </div>
+        )}
         <p className="mix-note">
           The profile is a distribution, not a label. Most patients sit across several cells at once.
         </p>
@@ -165,7 +178,18 @@ export function App() {
 
       <aside className="reasoning">
         <AnimatePresence mode="wait">
-          {focus ? (
+          {view === "mosaic" && pulled && pocket.mosaic ? (
+            <motion.div key={"factor-" + pulled} {...fade}>
+              <FactorDetail
+                factor={pocket.mosaic.factors.find((f) => f.id === pulled)!}
+                cellName={(id) => cellById.get(id)!.name}
+                weightOf={(id) => resultById.get(id)?.weight ?? 0}
+                inPlay={new Set(profile.overlays.map((o) => o.id))}
+                onCell={(id) => { setView("grid"); setSelected(id); }}
+                onClose={() => setPulled(null)}
+              />
+            </motion.div>
+          ) : focus ? (
             <motion.div key={focus.id} {...fade}>
               <CellDetail cell={focus} result={resultById.get(focus.id)!} onClose={() => setSelected(null)} />
             </motion.div>
@@ -264,6 +288,41 @@ export function App() {
           )}
         </AnimatePresence>
       </aside>
+    </div>
+  );
+}
+
+function FactorDetail({ factor, cellName, weightOf, inPlay, onCell, onClose }: {
+  factor: NonNullable<typeof pocket.mosaic>["factors"][number];
+  cellName: (id: string) => string; weightOf: (id: string) => number; inPlay: Set<string>;
+  onCell: (id: string) => void; onClose: () => void;
+}) {
+  return (
+    <div className="factor-detail">
+      <button className="ghost close" onClick={onClose}>Put it back</button>
+      <h2>{factor.label}</h2>
+      {factor.profiles.length > 0 && (
+        <section>
+          <h3>Profiles it produces</h3>
+          {factor.profiles.map((id) => (
+            <button key={id} className="profile-link" onClick={() => onCell(id)}>
+              <span>{cellName(id)}</span>
+              {weightOf(id) > 0.005 && <span className="share">{pct(weightOf(id))}</span>}
+            </button>
+          ))}
+        </section>
+      )}
+      {factor.note && <p className="teach">{factor.note}</p>}
+      <section>
+        <h3>Causes to consider</h3>
+        {factor.causes.map((c) => (
+          <div key={c.label} className={`cause${c.overlay && inPlay.has(c.overlay) ? " live" : ""}`}>
+            <GradeChip g={c.grade} />
+            <span>{c.label}</span>
+            {c.overlay && inPlay.has(c.overlay) && <span className="inplay">In this patient</span>}
+          </div>
+        ))}
+      </section>
     </div>
   );
 }

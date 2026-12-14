@@ -139,6 +139,15 @@ export const Change = z.object({
   links: z.array(z.string()).min(1), // cell, row, overlay or rule ids that make this change relevant
 });
 
+// Page's mosaic (1949): regulators around perfusion. Each factor names the map cells it drives and the causes behind it.
+export const MosaicFactor = z.object({
+  id: z.string(),
+  label: z.string(),
+  profiles: z.array(z.string()), // cell ids
+  causes: z.array(z.object({ label: z.string(), grade: Grade, cards: z.array(z.string()).min(1), overlay: z.string().optional() })),
+  note: z.string().optional(),
+});
+
 export const Pocket = z.object({
   id: z.string(),
   title: z.string(),
@@ -161,6 +170,7 @@ export const Pocket = z.object({
   cantMiss: z.array(z.object({ id: z.string(), label: z.string(), window: z.string(), cue: z.string() })),
   topics: z.array(Topic).optional(),
   changes: z.array(Change).optional(),
+  mosaic: z.object({ hub: z.string(), sub: z.string(), cite: z.string(), cards: z.array(z.string()).min(1), factors: z.array(MosaicFactor).min(3) }).optional(),
 });
 
 export type Grade = z.infer<typeof Grade>;
@@ -171,6 +181,7 @@ export type Pocket = z.infer<typeof Pocket>;
 export type Preset = z.infer<typeof Preset>;
 export type Overlay = z.infer<typeof Overlay>;
 export type Topic = z.infer<typeof Topic>;
+export type MosaicFactor = z.infer<typeof MosaicFactor>;
 export type Change = z.infer<typeof Change>;
 export type BoardTag = z.infer<typeof BoardTag>;
 export type Value = boolean | number | string | undefined;
@@ -188,6 +199,10 @@ export function loadPocket(raw: unknown): Pocket {
   const allRuleIds = new Set(p.rules.map((r) => r.id));
   for (const r of p.rules)
     if (/"op":/.test(JSON.stringify(r.when)) && !r.cutoffs) problems.push(`rule ${r.id}: numeric cut-off without a cutoffs source tag`);
+  for (const f of p.mosaic?.factors ?? []) {
+    for (const c of f.profiles) if (!cellIds.has(c)) problems.push(`mosaic ${f.id}: unknown cell ${c}`);
+    for (const c of f.causes) if (c.overlay && !overlayIds.has(c.overlay)) problems.push(`mosaic ${f.id}: unknown overlay ${c.overlay}`);
+  }
   for (const t of p.topics ?? [])
     for (const k of Object.keys(t.values)) if (!inputIds.has(k)) problems.push(`topic ${t.id}: unknown finding ${k}`);
   for (const c of p.changes ?? [])

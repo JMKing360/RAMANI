@@ -568,6 +568,377 @@
       ]
     }
   ],
+  "mosaic": {
+    "hub": "Tissue perfusion",
+    "sub": "pressure over resistance",
+    "cite": "Original illustration after Page IH, 1949, as described in Khosla, Page and Bumpus, Biochem Pharmacol 1979",
+    "cards": [
+      "hypertension/07-matrix-audit/prior-literature"
+    ],
+    "factors": [
+      {
+        "id": "chemical",
+        "label": "Chemical",
+        "profiles": [
+          "sdh.endocrine",
+          "resistant.endocrine",
+          "ish.endocrine",
+          "idh.endocrine",
+          "crisis.endocrine"
+        ],
+        "causes": [
+          {
+            "label": "Primary aldosteronism",
+            "grade": "E",
+            "cards": [
+              "hypertension/00-guidelines/2025-EndoSoc-PA"
+            ],
+            "overlay": "pa"
+          },
+          {
+            "label": "Pheochromocytoma or paraganglioma",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+            ],
+            "overlay": "ppgl"
+          },
+          {
+            "label": "Cortisol excess",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-hypercortisolism"
+            ]
+          },
+          {
+            "label": "Hyperthyroidism or hypothyroidism",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+            ],
+            "overlay": "thyroid"
+          },
+          {
+            "label": "Primary hyperparathyroidism",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+            ]
+          },
+          {
+            "label": "Acromegaly",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-acromegaly-rare-endocrine"
+            ]
+          },
+          {
+            "label": "MAO inhibitor with tyramine",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+            ],
+            "overlay": "drugs"
+          }
+        ]
+      },
+      {
+        "id": "reactivity",
+        "label": "Reactivity",
+        "profiles": [
+          "sdh.vascular",
+          "idh.vascular"
+        ],
+        "causes": [
+          {
+            "label": "Calcineurin inhibitors",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+              "hypertension/05-secondary-other/2011-CNI-HTN"
+            ],
+            "overlay": "drugs"
+          },
+          {
+            "label": "VEGF pathway inhibitors",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+              "hypertension/05-secondary-other/2010-VEGF-INHIBITOR-HTN"
+            ],
+            "overlay": "drugs"
+          },
+          {
+            "label": "Erythropoiesis-stimulating agents",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+            ],
+            "overlay": "drugs"
+          },
+          {
+            "label": "Cocaine",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+            ],
+            "overlay": "drugs"
+          },
+          {
+            "label": "Preeclampsia",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-pregnancy-secondary"
+            ],
+            "overlay": "pregnancy"
+          }
+        ]
+      },
+      {
+        "id": "volume",
+        "label": "Volume",
+        "profiles": [
+          "sdh.volume",
+          "ish.volume",
+          "idh.volume",
+          "resistant.volume"
+        ],
+        "causes": [
+          {
+            "label": "High sodium intake with salt sensitivity",
+            "grade": "E",
+            "cards": [
+              "hypertension/06-physiology/01-pressure-natriuresis"
+            ]
+          },
+          {
+            "label": "Primary aldosteronism",
+            "grade": "E",
+            "cards": [
+              "hypertension/00-guidelines/2025-EndoSoc-PA"
+            ],
+            "overlay": "pa"
+          },
+          {
+            "label": "Chronic kidney disease",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+            ],
+            "overlay": "ckd"
+          },
+          {
+            "label": "NSAIDs",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+              "hypertension/05-secondary-other/1994-NSAID-BP-META"
+            ],
+            "overlay": "drugs"
+          },
+          {
+            "label": "Licorice, apparent mineralocorticoid excess, Liddle",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-monogenic-hypertension",
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+            ],
+            "overlay": "nonaldo"
+          },
+          {
+            "label": "Glucocorticoids",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+            ],
+            "overlay": "drugs"
+          }
+        ]
+      },
+      {
+        "id": "caliber",
+        "label": "Vascular caliber",
+        "profiles": [
+          "sdh.renal",
+          "sdh.vascular",
+          "resistant.vascular"
+        ],
+        "causes": [
+          {
+            "label": "Atherosclerotic renal artery stenosis",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+              "hypertension/05-secondary-other/2014-CORAL"
+            ],
+            "overlay": "renovascular"
+          },
+          {
+            "label": "Fibromuscular dysplasia",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
+            ],
+            "overlay": "renovascular"
+          },
+          {
+            "label": "Coarctation of the aorta",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-coarctation"
+            ]
+          },
+          {
+            "label": "Small-artery remodeling",
+            "grade": "P",
+            "cards": [
+              "hypertension/06-physiology/06-vessels-and-stiffness"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "viscosity",
+        "label": "Viscosity",
+        "profiles": [],
+        "causes": [
+          {
+            "label": "Erythropoiesis-stimulating agents raise pressure independently of viscosity",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+            ],
+            "overlay": "drugs"
+          }
+        ],
+        "note": "Page included viscosity. The evidence base holds no hypertension driven by viscosity itself: even ESAs raise pressure through vasoconstriction, independent of rheology. The smallest piece of the mosaic today."
+      },
+      {
+        "id": "output",
+        "label": "Cardiac output",
+        "profiles": [
+          "idh.neuro",
+          "ish.endocrine"
+        ],
+        "causes": [
+          {
+            "label": "Hyperkinetic state of the young",
+            "grade": "P",
+            "cards": [
+              "hypertension/07-matrix-audit/cell-audit",
+              "hypertension/06-physiology/09-clinical-reasoning-map"
+            ]
+          },
+          {
+            "label": "Hyperthyroidism",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+            ],
+            "overlay": "thyroid"
+          },
+          {
+            "label": "Anemia or AV fistula (high output)",
+            "grade": "P",
+            "cards": [
+              "hypertension/06-physiology/08-target-organs"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "elasticity",
+        "label": "Elasticity",
+        "profiles": [
+          "ish.vascular",
+          "ish.metabolic",
+          "resistant.vascular"
+        ],
+        "causes": [
+          {
+            "label": "Aging of the aorta",
+            "grade": "E",
+            "cards": [
+              "hypertension/06-physiology/06-vessels-and-stiffness"
+            ]
+          },
+          {
+            "label": "Diabetes",
+            "grade": "E",
+            "cards": [
+              "hypertension/07-matrix-audit/cell-audit"
+            ]
+          },
+          {
+            "label": "Chronic kidney disease",
+            "grade": "P",
+            "cards": [
+              "hypertension/07-matrix-audit/cell-audit"
+            ],
+            "overlay": "ckd"
+          }
+        ]
+      },
+      {
+        "id": "neural",
+        "label": "Neural",
+        "profiles": [
+          "resistant.neuro",
+          "idh.neuro",
+          "sdh.neuro",
+          "ish.neuro",
+          "crisis.neuro"
+        ],
+        "causes": [
+          {
+            "label": "Obstructive sleep apnea",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-obstructive-sleep-apnea"
+            ],
+            "overlay": "osa"
+          },
+          {
+            "label": "Stimulants, decongestants, SNRIs",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+            ],
+            "overlay": "drugs"
+          },
+          {
+            "label": "Alcohol",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+            ],
+            "overlay": "drugs"
+          },
+          {
+            "label": "Baroreflex failure",
+            "grade": "E",
+            "cards": [
+              "hypertension/07-matrix-audit/cell-audit"
+            ]
+          },
+          {
+            "label": "Autonomic failure with supine hypertension",
+            "grade": "E",
+            "cards": [
+              "hypertension/07-matrix-audit/cell-audit"
+            ]
+          },
+          {
+            "label": "Psychosocial stress",
+            "grade": "C",
+            "cards": [
+              "hypertension/07-matrix-audit/cell-audit"
+            ]
+          }
+        ]
+      }
+    ]
+  },
   "findings": [
     {
       "id": "sbp",
