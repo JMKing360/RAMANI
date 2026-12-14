@@ -57,7 +57,7 @@ phenotype-guided-therapy-evidence.md and study cards
 - Guideline status of impedance-guided therapy.
 
 prior-literature.md
-- Page mosaic theory: original JAMA 1949 paper paywalled and not opened; cite Harrison 2013 (open, PMC3646628) and Page's 1967 and 1982 restatements instead (see prior-literature.md).
+- Page mosaic theory: original JAMA 1949 paper paywalled and not opened; the 1949 date and the eight factors are verified from Page's own 1979 account (Khosla, Page, Bumpus, first page); see prior-literature.md.
 - Novelty of a BP-pattern by driver grid: one PubMed search found no comparable grid; "to my knowledge" only.
 
 defense-brief.md
