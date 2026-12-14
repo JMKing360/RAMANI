@@ -280,3 +280,7 @@ button { font-family: inherit; }
 .stair-n { font-family: var(--font-display); font-weight: 700; font-size: 26px; fill: var(--ink); }
 .stair-none { font-family: var(--font-body); font-weight: 800; font-size: 14px; fill: var(--alert); }
 .stair-y { font-family: var(--font-body); font-weight: 700; font-size: 11.5px; fill: var(--grey); }
+.unverified { font-size: 0.82rem; line-height: 1.5; color: var(--alert); border-left: 2px solid var(--alert); padding-left: 0.7rem; margin-top: 0.7rem; }
+.legend i.hollow { border: 2px dashed var(--grey); background: transparent !important; }
+/* Leader lines are decoration: they must not swallow a click meant for a neighbouring point. */
+.tp line { pointer-events: none; }

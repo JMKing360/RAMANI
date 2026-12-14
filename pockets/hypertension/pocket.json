@@ -3916,6 +3916,21 @@
         "task": "Diagnosis",
         "card": "boards/abim-cvd-blueprint-2026"
       }
+    },
+    {
+      "id": "women-1977",
+      "text": "Hypertension outcome trials included women from HDFP in 1979, twelve years after the first proof of benefit; FDA guidance kept women of childbearing potential out of early-phase drug trials from 1977 until July 1993.",
+      "why": "A threshold carries the shape of the population it was proved in, and the reader inherits that shape without seeing it. Ask of any guideline number who was in the room.",
+      "grade": "E",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/women-in-trials"
+      ],
+      "links": [
+        "1977-FDA-women",
+        "1993-women-included",
+        "hdfp"
+      ]
     }
   ],
   "history": [
@@ -3974,8 +3989,10 @@
       "agent": "Hydralazine",
       "src": "S",
       "cards": [
-        "hypertension/08-history/timeline"
-      ]
+        "hypertension/08-history/timeline",
+        "hypertension/08-history/drug-origins"
+      ],
+      "oddity": "Handed down as a malaria drug that missed. Ciba is said to have found it while hunting a treatment for malaria, and patented it in 1949. The hydrazine structure makes that plausible, but the primary trail is thin, so this is told as the account we inherited rather than as settled fact."
     },
     {
       "id": "splanchnicectomy",
@@ -3998,8 +4015,10 @@
       "detail": "Freis reported that 1.5 g a day lowered pressure. The modern era of treatment starts here.",
       "src": "V",
       "cards": [
-        "hypertension/08-history/timeline"
-      ]
+        "hypertension/08-history/timeline",
+        "hypertension/08-history/drug-origins"
+      ],
+      "oddity": "A tuned antibiotic side effect. Sulfanilamide analogues were known to inhibit carbonic anhydrase in the kidney, and a 1949 report that sulfanilamide relieved congestive heart failure by shedding sodium and water pointed the way. Beyer, Sprague, Novello and Baer at Merck Sharp and Dohme chased it and engineered the carbonic anhydrase effect out rather than keeping it."
     },
     {
       "id": "actuaries",
@@ -4062,7 +4081,7 @@
       "src": "V",
       "cards": [
         "hypertension/08-history/1979-HDFP",
-        "evidence/hypertension/08-history/women-in-trials.md"
+        "hypertension/08-history/women-in-trials"
       ],
       "oddity": "The first large hypertension outcome trial built to include women, and Black and white participants, across fourteen communities. The VA trials that proved treatment works enrolled male veterans only, so women waited twelve years from the first proof to the first trial designed to speak for them."
     },
@@ -4076,7 +4095,7 @@
       "src": "V",
       "cards": [
         "hypertension/08-history/timeline",
-        "evidence/hypertension/08-history/drug-origins.md"
+        "hypertension/08-history/drug-origins"
       ],
       "oddity": "Traced to snake venom. Ferreira described a bradykinin potentiating factor in the venom of the Brazilian pit viper Bothrops jararaca in 1965. Ondetti and Cushman turned its peptides into teprotide, which worked only by vein, then stopped extracting and designed captopril against a model of the enzyme itself. The venom found the target; the molecule that reached patients was drawn, not milked."
     },
@@ -4261,7 +4280,7 @@
       "body": "Joint National Committee, under the NHLBI",
       "src": "V",
       "cards": [
-        "evidence/hypertension/08-history/guideline-thresholds.md"
+        "hypertension/08-history/guideline-thresholds"
       ],
       "threshold": "Drugs at diastolic 105 or higher; may be considered at 90 to 104",
       "target": "Diastolic below 90",
@@ -4276,7 +4295,7 @@
       "body": "Joint National Committee, under the NHLBI",
       "src": "V",
       "cards": [
-        "evidence/hypertension/08-history/guideline-thresholds.md"
+        "hypertension/08-history/guideline-thresholds"
       ],
       "firstLine": "Thiazide diuretic",
       "detail": "Introduced mild, moderate and severe. Still no systolic pressure in the classification."
@@ -4289,7 +4308,7 @@
       "body": "Joint National Committee, under the NHLBI",
       "src": "V",
       "cards": [
-        "evidence/hypertension/08-history/guideline-thresholds.md"
+        "hypertension/08-history/guideline-thresholds"
       ],
       "threshold": "Isolated systolic hypertension defined at systolic 160 or higher",
       "firstLine": "Thiazide diuretic or beta blocker",
@@ -4304,7 +4323,7 @@
       "body": "Joint National Committee, under the NHLBI",
       "src": "V",
       "cards": [
-        "evidence/hypertension/08-history/guideline-thresholds.md"
+        "hypertension/08-history/guideline-thresholds"
       ],
       "firstLine": "Diuretic, beta blocker, ACE inhibitor or calcium channel blocker",
       "detail": "ACE inhibitors and calcium channel blockers added as initial options."
@@ -4317,7 +4336,7 @@
       "body": "Joint National Committee, under the NHLBI",
       "src": "S",
       "cards": [
-        "evidence/hypertension/08-history/guideline-thresholds.md"
+        "hypertension/08-history/guideline-thresholds"
       ],
       "threshold": "Hypertension at 140/90",
       "firstLine": "Diuretic or beta blocker unless another is indicated",
@@ -4331,7 +4350,7 @@
       "body": "Joint National Committee, under the NHLBI",
       "src": "S",
       "cards": [
-        "evidence/hypertension/08-history/guideline-thresholds.md"
+        "hypertension/08-history/guideline-thresholds"
       ],
       "threshold": "Hypertension at 140/90",
       "firstLine": "Diuretic or beta blocker",
@@ -4345,7 +4364,7 @@
       "body": "Joint National Committee, under the NHLBI",
       "src": "V",
       "cards": [
-        "evidence/hypertension/08-history/guideline-thresholds.md"
+        "hypertension/08-history/guideline-thresholds"
       ],
       "threshold": "Hypertension at 140/90",
       "target": "Below 140/90, and below 130/80 with diabetes or kidney disease",
@@ -4361,7 +4380,7 @@
       "body": "The JNC 8 panel, publishing on its own after the NHLBI withdrew",
       "src": "V",
       "cards": [
-        "evidence/hypertension/08-history/guideline-thresholds.md"
+        "hypertension/08-history/guideline-thresholds"
       ],
       "threshold": "Drugs at 150/90 from age 60, 140/90 below 60",
       "target": "Below 150/90 from age 60",
@@ -4377,8 +4396,8 @@
       "detail": "From the first guideline in 1977 until JNC 3 in 1984, no US report set a systolic threshold to treat. Systolic in the 160s was a category, not a reason for drugs, and the proof that treating it helps did not arrive until SHEP in 1991. Fourteen years sat between the first guideline and that proof.",
       "src": "V",
       "cards": [
-        "evidence/hypertension/08-history/guideline-thresholds.md",
-        "evidence/hypertension/08-history/1991-SHEP.md"
+        "hypertension/08-history/guideline-thresholds",
+        "hypertension/08-history/1991-SHEP"
       ]
     },
     {
@@ -4389,7 +4408,7 @@
       "detail": "The 1977 FDA guidance recommended keeping women of childbearing potential out of early phase drug trials except for life-threatening illness. It was read broadly, and it shaped who the evidence base described for the next sixteen years.",
       "src": "V",
       "cards": [
-        "evidence/hypertension/08-history/women-in-trials.md"
+        "hypertension/08-history/women-in-trials"
       ]
     },
     {
@@ -4400,8 +4419,87 @@
       "detail": "In July 1993 the FDA issued guidance on studying sex differences in drug evaluation, lifting the 1977 recommendation, and Congress passed the NIH Revitalization Act requiring women be included in NIH-funded clinical research.",
       "src": "V",
       "cards": [
-        "evidence/hypertension/08-history/women-in-trials.md"
+        "hypertension/08-history/women-in-trials"
       ]
+    },
+    {
+      "id": "spironolactone",
+      "date": "1960-01-01",
+      "kind": "drug",
+      "label": "Spironolactone, the first aldosterone antagonist",
+      "drugClass": "Mineralocorticoid receptor antagonists",
+      "agent": "Spironolactone",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/drug-origins"
+      ],
+      "detail": "Introduced in 1960, seven years after aldosterone was purified.",
+      "oddity": "Built against a hormone that had only just been found. Aldosterone was purified in 1953; Charles Kagawa at Searle screened candidates in adrenalectomised rats and found that 17-spirolactone steroids blocked mineralocorticoid effects while doing nothing on their own, which is what a competitive antagonist looks like. Every steroidal antagonist since sits on that same construct. The drug that won PATHWAY-2 in resistant hypertension had been on the shelf for forty years."
+    },
+    {
+      "id": "minoxidil",
+      "date": "1979-01-01",
+      "kind": "drug",
+      "label": "Minoxidil for recalcitrant hypertension",
+      "drugClass": "Direct vasodilators",
+      "agent": "Minoxidil",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/drug-origins"
+      ],
+      "oddity": "The side effect outlived the indication. Minoxidil came in during the 1970s for severe hypertension that would not yield, and physicians kept seeing hair regrow on balding patients. That observation became the topical formulation, 2% in 1986 and 5% in 1993, which is how most people now meet the drug."
+    },
+    {
+      "id": "beta-blockers",
+      "date": "1967-06-01",
+      "kind": "drug",
+      "label": "Beta blockers reach hypertension",
+      "drugClass": "Beta blockers",
+      "agent": "Propranolol",
+      "src": "U",
+      "cards": [
+        "hypertension/08-history/drug-origins"
+      ],
+      "detail": "Class is certain, year is not yet carded. Do not state this date in Present mode."
+    },
+    {
+      "id": "calcium-channel-blockers",
+      "date": "1981-06-01",
+      "kind": "drug",
+      "label": "Calcium channel blockers reach hypertension",
+      "drugClass": "Calcium channel blockers",
+      "agent": "Verapamil and nifedipine",
+      "src": "U",
+      "cards": [
+        "hypertension/08-history/drug-origins"
+      ],
+      "detail": "Class is certain, year is not yet carded. Do not state this date in Present mode."
+    },
+    {
+      "id": "loop-diuretics",
+      "date": "1966-06-01",
+      "kind": "drug",
+      "label": "Loop diuretics arrive",
+      "drugClass": "Loop diuretics",
+      "agent": "Furosemide",
+      "src": "U",
+      "cards": [
+        "hypertension/08-history/drug-origins"
+      ],
+      "detail": "Class is certain, year is not yet carded. Do not state this date in Present mode."
+    },
+    {
+      "id": "alpha-blockers",
+      "date": "1976-06-01",
+      "kind": "drug",
+      "label": "Alpha blockers arrive",
+      "drugClass": "Alpha blockers",
+      "agent": "Prazosin",
+      "src": "U",
+      "cards": [
+        "hypertension/08-history/drug-origins"
+      ],
+      "detail": "Class is certain, year is not yet carded. Do not state this date in Present mode."
     }
   ],
   "cantMiss": [

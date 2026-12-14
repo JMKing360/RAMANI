@@ -43,10 +43,18 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
     .map((s, i) => `${i === 0 ? "M" : "L"} ${x(s.year).toFixed(1)} ${yOf(s.n).toFixed(1)}`).join(" ")
     + ` L ${x(last).toFixed(1)} ${yOf(maxN).toFixed(1)}`;
 
+  // Two points in the same year would sit on the same pixel, so a cluster is nudged apart.
+  const drawX: number[] = [];
+  points.forEach((p, i) => {
+    const want = x(year(p));
+    const prev = i > 0 ? drawX[i - 1] : -99;
+    drawX.push(want - prev < 18 ? prev + 18 : want);
+  });
+
   // Labels above the rail, spread over tiers so a crowded decade stays readable.
   const taken: number[] = new Array(6).fill(-999);
-  const tiers = points.map((p) => {
-    const px = x(year(p));
+  const tiers = points.map((_p, i) => {
+    const px = drawX[i];
     let slot = taken.findIndex((lastAt) => px - lastAt >= 58);
     if (slot < 0) slot = taken.indexOf(Math.min(...taken));
     taken[slot] = px;
@@ -125,7 +133,7 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
         ))}
 
         {points.map((p, i) => {
-          const px = x(year(p));
+          const px = drawX[i];
           const on = picked === p.id;
           const ly = TOP + 14 + tiers[i] * 36;
           const r = p.kind === "guideline" ? 10 : p.kind === "drug" ? 8 : 6;
@@ -135,8 +143,11 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onPick(on ? null : p.id)}>
               <line x1={px} y1={RAIL} x2={px} y2={ly + 6} stroke={kindColor[p.kind]} strokeWidth={on ? 2 : 1} opacity={on ? 1 : 0.4} />
               <motion.circle cx={px} cy={RAIL} initial={false} animate={{ r: on ? r + 4 : r }}
-                transition={{ duration: 0.3, ease }} fill={kindColor[p.kind]} stroke={tokens.color.ground} strokeWidth={2} />
-              {p.oddity ? <circle cx={px} cy={RAIL} r={2.2} fill={tokens.color.ground} /> : null}
+                transition={{ duration: 0.3, ease }}
+                fill={p.src === "U" ? tokens.color.ground : kindColor[p.kind]}
+                stroke={p.src === "U" ? kindColor[p.kind] : tokens.color.ground}
+                strokeWidth={2} strokeDasharray={p.src === "U" ? "3 2" : undefined} />
+
               <text x={px} y={ly} textAnchor="middle" className={`tp-label${on ? " on" : ""}`}>{p.date.slice(0, 4)}</text>
             </g>
           );
@@ -146,7 +157,7 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
         {(Object.keys(kindLabel) as HistoryPoint["kind"][]).map((k) => (
           <span key={k}><i style={{ background: kindColor[k] }} />{kindLabel[k]}</span>
         ))}
-        <span><i className="hollow" />Has a story behind it</span>
+        <span><i className="hollow" />Not yet carded</span>
       </div>
     </div>
   );
@@ -178,6 +189,7 @@ export function PointDetail({ pocket, id, onClose }: { pocket: Pocket; id: strin
       {p.target && <p className="teach"><strong>Target:</strong> {p.target}</p>}
       {p.firstLine && <p className="teach"><strong>First line:</strong> {p.firstLine}</p>}
       {p.detail && <p className="teach">{p.detail}</p>}
+      {p.src === "U" && <p className="unverified">This year is not yet carded. The class is right; treat the date as a placeholder and keep it out of anything you present.</p>}
       {p.oddity && <p className="oddity"><strong>The story behind it.</strong> {p.oddity}</p>}
       <p className="cards">Source {p.src}. Evidence: {p.cards.map((c) => c.split("/").pop()).join(", ")}</p>
     </div>

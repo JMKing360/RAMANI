@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { computeProfile, loadPocket, type GridMap } from "../core";
+import { computeProfile, inventory, loadPocket, type GridMap } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 
 const pocket = loadPocket(raw);
@@ -355,12 +355,28 @@ describe("architecture rework, 14 Dec 2026", () => {
       ...pocket.rules.map((r) => r.id),
       ...[...g.rows, ...g.cols].map((l) => l.id),
       ...(pocket.mosaic?.factors ?? []).map((f) => f.id),
+      // A pearl about the evidence base anchors to a moment on the journey, not a cell.
+      ...(pocket.history ?? []).map((h) => h.id),
     ]);
     for (const p of pocket.pearls ?? []) {
       expect(p.cards.filter((c) => !existsSync(cardPath(c)))).toEqual([]);
       expect(p.links.filter((l) => !ids.has(l))).toEqual([]);
     }
     expect((pocket.pearls ?? []).length).toBeGreaterThanOrEqual(12);
+  });
+
+  it("every history point cites a card that exists, and unverified ones say so", () => {
+    for (const h of pocket.history ?? []) {
+      expect(h.cards.filter((c) => !existsSync(cardPath(c)))).toEqual([]);
+      // A point we have not carded must carry its own warning, since the year is on screen.
+      if (h.src === "U") expect(h.detail ?? "").toMatch(/not yet carded/i);
+    }
+  });
+
+  it("the class count on screen is computed, never stored", () => {
+    const inv = inventory(pocket);
+    const classes = new Set((pocket.history ?? []).filter((h) => h.drugClass).map((h) => h.drugClass));
+    expect(inv.classes.length).toBe(classes.size);
   });
 
   it("every can't-miss item is detectable by a rule that alerts", () => {

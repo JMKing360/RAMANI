@@ -154,7 +154,7 @@ export const Pearl = z.object({
   grade: Grade,
   src: Src,
   cards: z.array(z.string()).min(1),
-  links: z.array(z.string()).min(1), // node, overlay, rule, lane or mosaic factor ids where it shows
+  links: z.array(z.string()).min(1), // node, overlay, rule, lane, mosaic factor or history point ids where it shows
 });
 
 // A topic is a teachable bundle of findings. Topics combine into one composite patient.
@@ -371,7 +371,9 @@ export function loadPocket(raw: unknown): Pocket {
   const ruleIds = new Set(p.rules.map((r) => r.id));
   const factorIds = new Set((p.mosaic?.factors ?? []).map((f) => f.id));
   const inputIds = new Set([...p.findings.map((f) => f.id), ...p.derived.map((d) => d.id)]);
-  const anyId = (id: string) => nodeIds.has(id) || overlayIds.has(id) || ruleIds.has(id) || rowIds.has(id) || colIds.has(id) || factorIds.has(id);
+  // A pearl or change may anchor to a moment on the journey as well as to a place on the map.
+  const historyIds = new Set((p.history ?? []).map((h) => h.id));
+  const anyId = (id: string) => nodeIds.has(id) || overlayIds.has(id) || ruleIds.has(id) || rowIds.has(id) || colIds.has(id) || factorIds.has(id) || historyIds.has(id);
 
   dupes(p.map.cells.map((c) => c.id), "nodes");
   dupes(p.rules.map((r) => r.id), "rules");
