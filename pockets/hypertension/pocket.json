@@ -102,7 +102,7 @@
         "id": "ish.volume",
         "row": "ish",
         "col": "volume",
-        "name": "Low-renin, salt-sensitive ISH of aging",
+        "name": "Salt-sensitive ISH of aging",
         "entity": "B",
         "kind": "primary",
         "teach": "Thiazide-like diuretic or calcium channel blocker with sodium restriction. Both classes are trial-proven in older ISH; neither wins because of a volume label.",
@@ -116,7 +116,7 @@
         "id": "ish.neuro",
         "row": "ish",
         "col": "neuro",
-        "name": "Neurogenic supine hypertension of autonomic failure",
+        "name": "Supine hypertension",
         "entity": "C",
         "kind": "primary",
         "teach": "Defined as supine pressure 140/90 or higher after 5 minutes supine in someone with neurogenic orthostatic hypotension. Treat at bedtime and sleep head-up; avoid lowering daytime upright pressure. Long-term benefit of treating it is unproven.",
@@ -129,7 +129,7 @@
         "id": "ish.vascular",
         "row": "ish",
         "col": "vascular",
-        "name": "Arteriosclerotic ISH (large-artery stiffness)",
+        "name": "Stiff-aorta ISH",
         "entity": "A",
         "kind": "primary",
         "teach": "Arteriosclerosis here means stiffening of the aortic media, not atherosclerosis. Treating older ISH cuts stroke; no drug class has been shown to de-stiffen arteries in a way that changes outcomes. Young-adult ISH exists too. A low diastolic marks risk but is not a reason to stop lowering the systolic: in SPRINT the benefit held in the lowest diastolic fifth.",
@@ -159,7 +159,7 @@
         "id": "ish.renal",
         "row": "ish",
         "col": "renal",
-        "name": "Vacant: CKD is carried as a cause flag",
+        "name": "Vacant: CKD is a cause flag",
         "kind": "primary",
         "teach": "CKD changes drug choice by albuminuria and stage, not by the systolic pattern, so it is shown as a cause flag at every pattern. See the CKD overlay.",
         "cards": [
@@ -172,7 +172,7 @@
         "id": "ish.metabolic",
         "row": "ish",
         "col": "metabolic",
-        "name": "Metabolic ISH (diabetes-related stiffness)",
+        "name": "Diabetes-related stiffness",
         "entity": "C",
         "kind": "primary",
         "teach": "A mechanism-teaching cell: diabetes and insulin resistance stiffen arteries. No diabetes-specific strategy has been shown to beat generic therapy for ISH.",
@@ -199,7 +199,7 @@
         "id": "sdh.neuro",
         "row": "sdh",
         "col": "neuro",
-        "name": "Vacant: stress is not a bedside diagnosis",
+        "name": "Vacant: stress is not testable",
         "kind": "primary",
         "teach": "Stress-associated hypertension is a contested entity and no bedside finding identifies it. The neurogenic drivers you can actually measure, sleep apnea, substances, baroreflex failure and autonomic failure, live in the other cells of this column.",
         "cards": [
@@ -211,7 +211,7 @@
         "id": "sdh.vascular",
         "row": "sdh",
         "col": "vascular",
-        "name": "Resistance-vessel (high-SVR) hypertension",
+        "name": "High-resistance hypertension",
         "entity": "B",
         "kind": "primary",
         "teach": "High resistance is a small-artery property, distinct from large-artery stiffness. Vasodilating calcium channel blocker or RAS blocker; no phenotype advantage shown.",
@@ -269,7 +269,7 @@
         "id": "idh.volume",
         "row": "idh",
         "col": "volume",
-        "name": "Low-renin, salt-sensitive young adult",
+        "name": "Salt-sensitive young adult",
         "entity": "C",
         "kind": "primary",
         "teach": "Physiological inference only. There is no recognized volume-driven IDH entity.",
@@ -295,7 +295,7 @@
         "id": "idh.vascular",
         "row": "idh",
         "col": "vascular",
-        "name": "Resistance-artery IDH (high SVR, compliant aorta)",
+        "name": "Resistance-artery IDH",
         "entity": "C",
         "kind": "primary",
         "teach": "High resistance with a compliant aorta, the usual hemodynamics of isolated diastolic hypertension in young adults.",
@@ -321,7 +321,7 @@
         "id": "idh.renal",
         "row": "idh",
         "col": "renal",
-        "name": "Vacant: kidney workup in the young is a step, not a cell",
+        "name": "Vacant: a step, not a cell",
         "kind": "primary",
         "teach": "Every young hypertensive gets urinalysis, albumin-to-creatinine ratio and eGFR. The verified association runs the other way: diastolic hypertension in young adults predicted later CKD.",
         "cards": [
@@ -363,7 +363,7 @@
         "id": "resistant.neuro",
         "row": "resistant",
         "col": "neuro",
-        "name": "OSA and sympathetically driven resistant hypertension",
+        "name": "OSA and sympathetic drive",
         "entity": "B",
         "kind": "secondary",
         "teach": "Sleep apnea is the commonest companion of resistant hypertension. CPAP lowers pressure only modestly; renal denervation adds a few mm Hg with no validated selection marker.",
@@ -393,7 +393,7 @@
         "id": "resistant.endocrine",
         "row": "resistant",
         "col": "endocrine",
-        "name": "Hidden endocrine cause (screening cell)",
+        "name": "Hidden endocrine cause",
         "entity": "B",
         "kind": "secondary",
         "teach": "Screen in order: primary aldosteronism first, then cortisol excess, pheochromocytoma and thyroid disease.",
@@ -425,7 +425,7 @@
         "id": "resistant.metabolic",
         "row": "resistant",
         "col": "metabolic",
-        "name": "Obesity-related resistant hypertension",
+        "name": "Obesity-related resistance",
         "entity": "B",
         "kind": "primary",
         "teach": "Weight-directed therapy adds to drug therapy: tirzepatide lowered 24-hour systolic pressure against placebo in obesity. A GLP-1 receptor agonist as an adjunct is a weak (2b) recommendation.",
@@ -439,7 +439,7 @@
         "id": "crisis.volume",
         "row": "crisis",
         "col": "volume",
-        "name": "Hypertensive acute heart failure (flash pulmonary edema)",
+        "name": "Flash pulmonary edema",
         "entity": "A",
         "kind": "emergency",
         "teach": "Often fluid redistribution rather than retention: vasodilator first beat high-dose furosemide in a randomized trial. Bilateral renal artery stenosis predisposes.",
@@ -451,7 +451,7 @@
         "id": "crisis.neuro",
         "row": "crisis",
         "col": "neuro",
-        "name": "Baroreflex failure and autonomic dysreflexia",
+        "name": "Baroreflex failure",
         "entity": "C",
         "kind": "emergency",
         "teach": "Baroreflex failure gives volatile pressure with hypotensive valleys and needs specific therapy, not escalating generic drugs. Autonomic dysreflexia follows a trigger below a spinal cord lesion; its management is not yet carded.",
@@ -476,10 +476,10 @@
         "id": "crisis.endocrine",
         "row": "crisis",
         "col": "endocrine",
-        "name": "Catecholamine crisis (pheochromocytoma, sympathomimetics)",
+        "name": "Catecholamine crisis",
         "entity": "B",
         "kind": "emergency",
-        "teach": "Alpha before beta. For preoperative preparation, doxazosin and phenoxybenzamine gave similar time outside target (PRESCRIPT), with less instability on phenoxybenzamine. Acute crisis drugs are not yet carded.",
+        "teach": "Pheochromocytoma, paraganglioma or a sympathomimetic. Alpha before beta. For preoperative preparation, doxazosin and phenoxybenzamine gave similar time outside target (PRESCRIPT), with less instability on phenoxybenzamine. Acute crisis drugs are not yet carded.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit",
           "hypertension/05-secondary-other/2020-PRESCRIPT",
@@ -491,10 +491,10 @@
         "id": "crisis.renal",
         "row": "crisis",
         "col": "renal",
-        "name": "Renal hypertensive crisis (malignant hypertension with TMA or AKI; scleroderma renal crisis)",
+        "name": "Malignant hypertension",
         "entity": "B",
         "kind": "emergency",
-        "teach": "ACE inhibitors transformed survival in scleroderma renal crisis. Malignant hypertension with thrombotic microangiopathy needs a hemolysis workup.",
+        "teach": "Malignant hypertension with thrombotic microangiopathy or acute kidney injury, and scleroderma renal crisis. ACE inhibitors transformed survival in scleroderma renal crisis. Malignant hypertension with thrombotic microangiopathy needs a hemolysis workup.",
         "cards": [
           "hypertension/07-matrix-audit/cell-audit"
         ],
@@ -504,7 +504,7 @@
         "id": "crisis.metabolic",
         "row": "crisis",
         "col": "metabolic",
-        "name": "Vacant: no metabolic hypertensive emergency",
+        "name": "Vacant: no metabolic emergency",
         "kind": "primary",
         "teach": "The evidence base holds no hypertensive emergency driven by obesity, insulin resistance or diabetes, so this slot is left empty on purpose. Preeclampsia moved out because its mechanism is placental antiangiogenic imbalance, a vascular process; pregnancy is a modifier because it changes drug choice in every cell.",
         "cards": [
@@ -893,15 +893,44 @@
         "profiles": [],
         "causes": [
           {
-            "label": "Erythropoiesis-stimulating agents raise pressure independently of viscosity",
+            "label": "Testosterone and androgenic steroids",
             "grade": "E",
+            "src": "V",
             "cards": [
+              "hypertension/05-secondary-other/topic-erythrocytosis-viscosity"
+            ],
+            "overlay": "drugs"
+          },
+          {
+            "label": "Secondary erythrocytosis, including sleep apnea and obesity hypoventilation",
+            "grade": "P",
+            "src": "S",
+            "cards": [
+              "hypertension/05-secondary-other/topic-erythrocytosis-viscosity",
+              "hypertension/05-secondary-other/topic-obstructive-sleep-apnea"
+            ],
+            "overlay": "osa"
+          },
+          {
+            "label": "Polycythemia vera",
+            "grade": "P",
+            "src": "U",
+            "cards": [
+              "hypertension/05-secondary-other/topic-erythrocytosis-viscosity"
+            ]
+          },
+          {
+            "label": "Erythropoiesis-stimulating agents, which raise pressure without going through viscosity",
+            "grade": "E",
+            "src": "V",
+            "cards": [
+              "hypertension/05-secondary-other/topic-erythrocytosis-viscosity",
               "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
             ],
             "overlay": "drugs"
           }
         ],
-        "note": "Page included viscosity. The evidence base holds no hypertension driven by viscosity itself: even ESAs raise pressure through vasoconstriction, independent of rheology. The smallest piece of the mosaic today.",
+        "note": "Page put viscosity on the mosaic and the physics holds: viscosity sits in the resistance term. What the evidence supports is narrower than the physics. The testosterone trials are randomised and the pressure rise tracks the hematocrit rise, so check a hematocrit before and after starting it. Polycythemia vera and the erythrocytosis of sleep apnea rest on inference, not on outcome data. Erythropoietin agents raise pressure by constricting vessels, independently of red cell mass, so they argue against viscosity as the pathway rather than for it.",
         "axes": [
           "delivery"
         ]

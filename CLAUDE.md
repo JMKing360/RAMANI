@@ -17,7 +17,10 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 - Figures: redraw rather than copy, and caption every redraw "Adapted from" with the full citation, never "original". Page's 1949 mosaic is shown in its published form alongside the adaptation, with its citation, because the history is the teaching point (owner ruling, 14 Dec 2026).
 
 ## Design
-- Navy and white lead; grey for secondary; emphasis by line weight. No gold, no brown. Never Calibri.
+- RAMANI has a design system of its own and is not bound to the House of Mastery palette (owner ruling, 14 Dec 2026). House surfaces stay navy and white; this product has colour freedom.
+- Colour is the encoding, not the decoration: one hue per axis of the shared physiological state space, so the forces in play read before the words do.
+- A dark instrument ground, so the hues read as light and the room can be dark.
+- Legibility is the hard constraint, and it is tested, not eyeballed: body text stays above 7 to 1 on every node fill at every weight, secondary text and labels above 4.5 to 1. Weight is carried by the rail and the ghosted figure so text colour never changes. Never Calibri.
 - Tokens live in one file so Enkoro can inherit with its own tokens.
 - Live slides reveal one line per click; one kind of line per slide; heavy, legible text; no short word stranded on its own line.
 - Motion is smooth and restrained.
