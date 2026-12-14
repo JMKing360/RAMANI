@@ -7,26 +7,27 @@ const tiny = {
   status: "review-pending",
   disclaimer: "test",
   map: {
+    kind: "grid",
     prior: 0.1,
-    rows: [{ id: "r1", label: "R1" }, { id: "r2", label: "R2" }],
-    cols: [{ id: "c1", label: "C1" }, { id: "c2", label: "C2" }],
+    rows: [{ id: "r1", label: "R1", axes: ["volume"] }, { id: "r2", label: "R2", axes: ["pump"] }],
+    cols: [{ id: "c1", label: "C1", axes: ["tone"] }, { id: "c2", label: "C2", axes: ["rate"] }],
     cells: [
       { id: "r1.c1", row: "r1", col: "c1", name: "a", entity: "A", kind: "primary", teach: "t", cards: [] },
       { id: "r1.c2", row: "r1", col: "c2", name: "b", entity: "A", kind: "primary", teach: "t", cards: [] },
       { id: "r2.c1", row: "r2", col: "c1", name: "c", entity: "A", kind: "primary", teach: "t", cards: [] },
-      { id: "r2.c2", row: "r2", col: "c2", name: "d", entity: "D", kind: "empty", teach: "t", cards: [] },
+      { id: "r2.c2", row: "r2", col: "c2", name: "d", kind: "primary", vacant: true, teach: "vacant on purpose for the test", cards: [] },
     ],
   },
   findings: [
-    { id: "x", label: "x", group: "g", kind: "number" },
-    { id: "y", label: "y", group: "g", kind: "number" },
-    { id: "flag", label: "flag", group: "g", kind: "toggle" },
+    { id: "x", label: "x", group: "g", kind: "number", initial: 0 },
+    { id: "y", label: "y", group: "g", kind: "number", initial: 0 },
+    { id: "flag", label: "flag", group: "g", kind: "toggle", initial: false },
   ],
   derived: [{ id: "d", label: "x minus y", op: "sub", args: ["x", "y"] }],
   rules: [
     { id: "row", when: { f: "x", op: ">=", v: 10 }, shift: [{ row: "r1", delta: 2 }], grade: "E", because: "row rule fires", cards: ["c"], cutoffs: "V" },
     { id: "col", when: { f: "flag", is: true }, shift: [{ col: "c2", delta: 1 }], grade: "P", because: "col rule fires", cards: ["c"] },
-    { id: "der", when: { f: "d", op: ">", v: 5 }, shift: [{ cell: "r2.c1", delta: 4 }], grade: "C", because: "derived rule fires", cards: ["c"], alert: "a", cutoffs: "U" },
+    { id: "der", when: { f: "d", op: ">", v: 5 }, shift: [{ node: "r2.c1", delta: 4 }], grade: "C", because: "derived rule fires", cards: ["c"], alert: "a", cutoffs: "U" },
   ],
   presets: [],
   cantMiss: [],
@@ -50,20 +51,30 @@ describe("pocket loading", () => {
   it("accepts a valid pocket", () => {
     expect(() => loadPocket(tiny)).not.toThrow();
   });
-  it("rejects a rule that targets an unknown cell", () => {
+  it("rejects a rule that targets an unknown node", () => {
     const bad = structuredClone(tiny);
-    bad.rules[0].shift = [{ cell: "nope", delta: 1 } as never];
-    expect(() => loadPocket(bad)).toThrow(/unknown cell nope/);
+    bad.rules[0].shift = [{ node: "nope", delta: 1 } as never];
+    expect(() => loadPocket(bad)).toThrow(/unknown node nope/);
   });
   it("rejects a rule without a grade", () => {
     const bad = structuredClone(tiny) as { rules: Record<string, unknown>[] };
     delete bad.rules[0].grade;
     expect(() => loadPocket(bad)).toThrow();
   });
-  it("rejects two cells in the same slot", () => {
+  it("rejects a grid with a hole in it", () => {
     const bad = structuredClone(tiny);
     bad.map.cells[1].col = "c1";
-    expect(() => loadPocket(bad)).toThrow(/already used/);
+    expect(() => loadPocket(bad)).toThrow(/no node at/);
+  });
+  it("rejects a node no rule can ever light", () => {
+    const bad = structuredClone(tiny) as typeof tiny & { map: { requireClue?: boolean } };
+    bad.map.requireClue = true;
+    expect(() => loadPocket(bad)).toThrow(/no rule can light it/);
+  });
+  it("rejects a pocket that projects onto fewer than three axes", () => {
+    const bad = structuredClone(tiny);
+    for (const l of [...bad.map.rows, ...bad.map.cols]) l.axes = ["volume"];
+    expect(() => loadPocket(bad)).toThrow(/at least 3/);
   });
 });
 

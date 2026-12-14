@@ -29,7 +29,7 @@ def svg(W,H,cx,cy,R,title_y,cite_y,title_size,label_size):
         out.append(f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-family="Inter" font-weight="800" font-size="{label_size}" fill="{INK}">{f}</text>' if f!="Vascular caliber" else
                    f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-family="Inter" font-weight="800" font-size="{label_size}" fill="{INK}">Vascular caliber</text>')
     out.append(f'<text x="{W/2}" y="{title_y}" text-anchor="middle" font-family="SourceSerif" font-weight="700" font-size="{title_size}" fill="{NAVY}">Page’s mosaic, 1949</text>')
-    cite=["After Page IH, 1949, as described in Khosla, Page and Bumpus,","Biochem Pharmacol 1979. Original illustration."] if W<1500 else ["Original illustration after Page IH, 1949, as described in Khosla, Page and Bumpus, Biochem Pharmacol 1979"]
+    cite=["Adapted from Page IH, 1949, as described in Khosla,","Page and Bumpus, Biochem Pharmacol 1979."] if W<1500 else ["Adapted from Page IH, 1949, as described in Khosla, Page and Bumpus, Biochem Pharmacol 1979"]
     for k,line in enumerate(cite):
         out.append(f'<text x="{W/2}" y="{cite_y-(len(cite)-1-k)*label_size*0.95:.0f}" text-anchor="middle" font-family="Inter" font-weight="600" font-size="{label_size*0.72:.0f}" fill="{GREY}">{line}</text>')
     out.append('</svg>')

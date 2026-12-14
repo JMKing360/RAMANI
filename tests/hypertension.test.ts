@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { computeProfile, loadPocket } from "../core";
+import { computeProfile, loadPocket, type GridMap } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 
 const pocket = loadPocket(raw);
@@ -11,8 +11,8 @@ const top = (values: Record<string, unknown>) => computeProfile(pocket, values a
 
 describe("hypertension pocket integrity", () => {
   it("fills the 5 x 6 map", () => {
-    expect(pocket.map.rows).toHaveLength(5);
-    expect(pocket.map.cols).toHaveLength(6);
+    expect((pocket.map as GridMap).rows).toHaveLength(5);
+    expect((pocket.map as GridMap).cols).toHaveLength(6);
     expect(pocket.map.cells).toHaveLength(30);
   });
 
@@ -27,7 +27,7 @@ describe("hypertension pocket integrity", () => {
     expect(names).not.toMatch(/Athletic|Cushing IDH|Syndrome X|Sympathetic Storm|Rigid Vessel/);
     expect(pocket.map.cells.find((c) => c.id === "resistant.neuro")!.name).toMatch(/OSA/);
     expect(pocket.map.cells.find((c) => c.id === "idh.endocrine")!.name).toMatch(/Hypothyroid/);
-    expect(pocket.map.cells.find((c) => c.id === "crisis.metabolic")!.kind).toBe("empty");
+    expect(pocket.map.cells.find((c) => c.id === "crisis.metabolic")!.vacant).toBe(true);
   });
 
   it("starts every preset from findings the pocket knows", () => {
@@ -185,7 +185,7 @@ describe("clinical review fixes", () => {
     const grades = Object.fromEntries(pocket.map.cells.map((c) => [c.id, c.entity]));
     const t = run({ sbp: 150, dbp: 92, bmi: 34, egfr: 50, drugs: 4 }).top;
     for (let i = 1; i < t.length; i++) {
-      if (t[i].weight === t[i - 1].weight) expect(grades[t[i - 1].id] <= grades[t[i].id]).toBe(true);
+      if (t[i].weight === t[i - 1].weight) expect((grades[t[i - 1].id] ?? "D") <= (grades[t[i].id] ?? "D")).toBe(true);
     }
   });
 });
@@ -253,9 +253,9 @@ describe("panel rulings, 14 Dec 2026", () => {
   });
 
   it("vacant slots are declared, never undecided", () => {
-    const empty = pocket.map.cells.filter((c) => c.kind === "empty");
-    expect(empty.map((c) => c.id).sort()).toEqual(["crisis.metabolic", "idh.renal", "ish.renal"]);
-    expect(empty.every((c) => !c.pending && c.teach.length > 20)).toBe(true);
+    const empty = pocket.map.cells.filter((c) => c.vacant);
+    expect(empty.map((c) => c.id).sort()).toEqual(["crisis.metabolic", "idh.renal", "ish.renal", "sdh.neuro"]);
+    expect(empty.every((c) => c.entity === undefined && c.teach.length > 20)).toBe(true);
   });
 
   it("the stiffness rule uses no pulse pressure number", () => {
@@ -280,7 +280,7 @@ describe("mosaic", () => {
     expect([...new Set(ids)].filter((id) => !existsSync(cardPath(id)))).toEqual([]);
   });
   it("never points a factor at an empty slot", () => {
-    const empty = new Set(pocket.map.cells.filter((c) => c.kind === "empty").map((c) => c.id));
+    const empty = new Set(pocket.map.cells.filter((c) => c.vacant).map((c) => c.id));
     expect(pocket.mosaic!.factors.flatMap((f) => f.profiles).filter((id) => empty.has(id))).toEqual([]);
   });
 });
@@ -305,5 +305,72 @@ describe("pulling several mosaic factors", () => {
   });
   it("returns nothing when nothing is pulled", () => {
     expect(pullMosaic(pocket, [])).toEqual({ profiles: [], causes: [] });
+  });
+});
+
+import { AXES } from "../core";
+
+describe("architecture rework, 14 Dec 2026", () => {
+  const run = (v: Record<string, unknown>) => computeProfile(pocket, v as never);
+
+  it("projects every profile onto the shared axis space", () => {
+    const r = run({ sbp: 150, dbp: 92, egfr: 28, uacr: 420 });
+    expect(Object.keys(r.axisWeight).sort()).toEqual([...AXES].sort());
+    const total = Object.values(r.axisWeight).reduce((t, x) => t + x, 0);
+    expect(total).toBeGreaterThan(0.9);
+    expect(total).toBeLessThan(3.1); // rows and cols each sum to the profile, plus any overlay
+    expect(r.axisWeight.kidney).toBeGreaterThan(0);
+  });
+
+  it("names at least three axes and no lane invents one", () => {
+    const g = pocket.map as GridMap;
+    const named = new Set([...g.rows, ...g.cols].flatMap((l) => l.axes));
+    expect(named.size).toBeGreaterThanOrEqual(3);
+    expect([...named].every((a) => (AXES as readonly string[]).includes(a))).toBe(true);
+  });
+
+  it("orders alerts by the journey, so a can't-miss leads", () => {
+    const ids = run({ sbp: 198, dbp: 104, aortic_pain: true, drugs: 4, egfr: 50 }).alerts.map((a) => a.id);
+    expect(ids[0]).toBe("crisis.aas");
+    const stations = run({ sbp: 198, dbp: 104, aortic_pain: true, drugs: 4, egfr: 50 }).alerts.map((a) => a.station ?? 9);
+    expect(stations).toEqual([...stations].sort((a, b) => a - b));
+  });
+
+  it("stops the MRA and RAS advice when potassium is high", () => {
+    const r = run({ sbp: 150, dbp: 92, egfr: 24, uacr: 400, k: 5.6, drugs: 3, diuretic: true });
+    expect(r.alerts.map((a) => a.id)).toContain("hyperkalemia");
+    expect(r.alerts.find((a) => a.id === "hyperkalemia")!.alert).toMatch(/treat the potassium before/i);
+  });
+
+  it("evaluates the widened derived operators", () => {
+    expect(run({ sbp: 168, dbp: 72 }).values.pp).toBe(96);
+  });
+
+  it("every pearl cites cards that exist and links to something real", () => {
+    const g = pocket.map as GridMap;
+    const ids = new Set<string>([
+      ...pocket.map.cells.map((c) => c.id),
+      ...(pocket.overlays ?? []).map((o) => o.id),
+      ...pocket.rules.map((r) => r.id),
+      ...[...g.rows, ...g.cols].map((l) => l.id),
+      ...(pocket.mosaic?.factors ?? []).map((f) => f.id),
+    ]);
+    for (const p of pocket.pearls ?? []) {
+      expect(p.cards.filter((c) => !existsSync(cardPath(c)))).toEqual([]);
+      expect(p.links.filter((l) => !ids.has(l))).toEqual([]);
+    }
+    expect((pocket.pearls ?? []).length).toBeGreaterThanOrEqual(12);
+  });
+
+  it("every can't-miss item is detectable by a rule that alerts", () => {
+    for (const cm of pocket.cantMiss)
+      for (const id of cm.detectedBy) expect(pocket.rules.find((r) => r.id === id)?.alert).toBeTruthy();
+  });
+
+  it("CKD reaches the map outside the resistant lane", () => {
+    const r = run({ sbp: 152, dbp: 88, egfr: 28, uacr: 420 });
+    expect(r.top.length).toBeGreaterThan(0);
+    expect(r.top.map((c) => c.id)).toContain("sdh.volume");
+    expect(r.overlays[0].id).toBe("ckd");
   });
 });

@@ -13,7 +13,8 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 ## Writing
 - No em dashes or en dashes anywhere: code comments, content, scripts.
 - Clinical text is neutral and precise. Spoken scripts are written for the ear: full flowing sentences, contractions, plain words, no melodrama.
-- Paraphrase sources. At most one quote per source, under 15 words. Never reproduce published figures; illustrations are original.
+- Paraphrase sources. At most one quote per source, under 15 words.
+- Figures: redraw rather than copy, and caption every redraw "Adapted from" with the full citation, never "original". Page's 1949 mosaic is shown in its published form alongside the adaptation, with its citation, because the history is the teaching point (owner ruling, 14 Dec 2026).
 
 ## Design
 - Navy and white lead; grey for secondary; emphasis by line weight. No gold, no brown. Never Calibri.

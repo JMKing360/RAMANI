@@ -1,11 +1,12 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useMemo, useState } from "react";
-import { combineTopics, computeProfile, decisionItem, pullMosaic, loadPocket, monthsSince, relevantChanges, type Cell, type Finding, type Rule, type Values } from "../core";
+import { AXES, combineTopics, computeProfile, decisionItem, isGrid, pullMosaic, loadPocket, monthsSince, relevantChanges, type AxisId, type Cell, type Finding, type Pearl, type Rule, type Values } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
-import { tokens } from "./tokens";
+import { axisColor, axisLabel, blend, tokens } from "./tokens";
 import { Mosaic } from "./Mosaic";
 
 const pocket = loadPocket(raw);
+const grid = isGrid(pocket.map) ? pocket.map : null;
 const ease = tokens.motion.ease;
 
 function initialValues(): Values {
@@ -16,12 +17,72 @@ function initialValues(): Values {
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
+// Blend a hue towards the dark ground, so weight reads as light rather than as paint.
+function mix(base: string, hue: string, t: number): string {
+  const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const [a, b] = [rgb(base), rgb(hue)];
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * Math.min(1, t))).join(",")})`;
+}
+
+const pearlsByLink = new Map<string, Pearl[]>();
+for (const p of pocket.pearls ?? []) for (const l of p.links) pearlsByLink.set(l, [...(pearlsByLink.get(l) ?? []), p]);
+const pearlsFor = (...ids: string[]) => [...new Set(ids.flatMap((id) => pearlsByLink.get(id) ?? []))];
+
+function AxisBar({ weights }: { weights: Record<AxisId, number> }) {
+  const max = Math.max(...Object.values(weights), 0.0001);
+  return (
+    <div className="axisbar" aria-label="Forces in play">
+      {AXES.map((a) => {
+        const w = weights[a] / max;
+        return (
+          <div key={a} className={`axislane${w > 0.05 ? " live" : ""}`}>
+            <div className="bar">
+              <motion.span
+                initial={false}
+                animate={{ width: `${Math.max(2, w * 100)}%`, backgroundColor: axisColor[a], opacity: w > 0.05 ? 1 : 0.25 }}
+                transition={{ duration: tokens.motion.duration, ease }}
+              />
+            </div>
+            <span className="name">{axisLabel[a]}</span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function PearlReview({ live, all }: { live: Pearl[]; all: Pearl[] }) {
+  const rest = all.filter((p) => !live.includes(p));
+  return (
+    <div>
+      <h2>In this patient</h2>
+      {live.length === 0 && <p className="muted">Build a patient and the pearls that apply appear here first.</p>}
+      {live.map((p) => <PearlCard key={p.id} pearl={p} />)}
+      <h2 style={{ marginTop: "1.4rem" }}>The rest of the set</h2>
+      {rest.map((p) => <PearlCard key={p.id} pearl={p} />)}
+    </div>
+  );
+}
+
+function PearlCard({ pearl }: { pearl: Pearl }) {
+  return (
+    <motion.div className="pearl" initial={{ opacity: 0, y: 5 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }}>
+      <p>{pearl.text}</p>
+      {pearl.why && <p className="pearl-why">{pearl.why}</p>}
+      <span className="pearl-foot">
+        <GradeChip g={pearl.grade} />
+        {pearl.boards && <span className="pearl-board">{pearl.boards.blueprint} · {pearl.boards.task}{pearl.boards.gap ? " · gap" : ""}</span>}
+      </span>
+    </motion.div>
+  );
+}
+
 export function App() {
   const [values, setValues] = useState<Values>(initialValues);
   const [selected, setSelected] = useState<string | null>(null);
   const [showNicknames, setShowNicknames] = useState(false);
   const [topics, setTopics] = useState<string[]>([]);
-  const [tab, setTab] = useState<"profile" | "test">("profile");
+  const [tab, setTab] = useState<"profile" | "test" | "pearls">("profile");
   const [picked, setPicked] = useState<string | null>(null);
   const [view, setView] = useState<"grid" | "mosaic">("grid");
   const [pulled, setPulled] = useState<string[]>([]);
@@ -48,6 +109,11 @@ export function App() {
     setValues({ ...initialValues(), ...combineTopics(pocket, next) });
   };
   const changes = useMemo(() => relevantChanges(pocket, profile), [profile]);
+  // A pearl is live when the patient in front of you has reached whatever it is attached to.
+  const livePearls = useMemo(
+    () => pearlsFor(...profile.top.map((c) => c.id), ...profile.overlays.map((o) => o.id), ...profile.fired.map((r) => r.id), ...profile.activeRows),
+    [profile],
+  );
   const item = useMemo(() => decisionItem(pocket, profile), [profile]);
   const today = new Date();
 
@@ -131,40 +197,47 @@ export function App() {
             Teaching nicknames
           </label>
         </div>
+        <AxisBar weights={profile.axisWeight} />
         {view === "mosaic" && pocket.mosaic ? (
           <Mosaic pocket={pocket} profile={profile} pulled={pulled} onToggle={togglePull} />
         ) : (
-        <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${pocket.map.cols.length}, 1fr)` }}>
+        <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${grid!.cols.length}, 1fr)` }}>
           <div />
-          {pocket.map.cols.map((c) => (
+          {grid!.cols.map((c) => (
             <div key={c.id} className="col-head">
               {c.label}
               <Bar value={profile.colWeight[c.id] ?? 0} />
             </div>
           ))}
-          {pocket.map.rows.map((r) => (
+          {grid!.rows.map((r) => (
             <RowCells key={r.id} rowId={r.id} label={r.label} weight={profile.rowWeight[r.id] ?? 0}>
-              {pocket.map.cols.map((c) => {
+              {grid!.cols.map((c) => {
                 const cell = pocket.map.cells.find((x) => x.row === r.id && x.col === c.id)!;
                 const res = resultById.get(cell.id)!;
                 const t = Math.pow(res.weight / maxWeight, 1.6); // display contrast only; shares stay linear
-                const dark = t > 0.55;
+                const hue = blend([...(grid!.rows.find((x) => x.id === cell.row)!.axes), ...c.axes]);
+                const lit = t > 0.08;
+                const dark = t > 0.5;
+                const pearls = pearlsFor(cell.id);
                 return (
                   <motion.button
                     key={cell.id}
-                    className={`cell kind-${cell.kind}${selected === cell.id ? " selected" : ""}`}
-                    onClick={() => setSelected(selected === cell.id ? null : cell.id)}
+                    className={`cell kind-${cell.kind}${cell.vacant ? " vacant" : ""}${lit ? " lit" : ""}${selected === cell.id ? " selected" : ""}`}
+                    onClick={() => !cell.vacant && setSelected(selected === cell.id ? null : cell.id)}
                     animate={{
-                      backgroundColor: cell.kind === "empty" ? "rgba(255,255,255,1)" : `rgba(20,40,75,${0.04 + 0.92 * t})`,
-                      color: dark ? tokens.color.white : tokens.color.ink,
+                      backgroundColor: cell.vacant ? "rgba(0,0,0,0)" : mix(tokens.color.raised, hue, 0.08 + 0.92 * t),
+                      borderColor: lit ? hue : tokens.color.line,
+                      color: dark ? "#0A0F13" : tokens.color.ink,
                     }}
                     transition={{ duration: tokens.motion.duration, ease }}
                   >
-                    <span className="cell-name">{cell.kind === "empty" ? "" : cell.name}</span>
+                    {res.weight > 0.005 && <span className="cell-ghost" aria-hidden="true">{Math.round(res.weight * 100)}</span>}
+                    <span className="cell-name">{cell.vacant ? "" : cell.name}</span>
                     {showNicknames && cell.note && <span className="cell-note">{cell.note}</span>}
                     <span className="cell-meta">
-                      {cell.kind === "secondary" && <span className="badge">Secondary</span>}
-                      {cell.kind === "emergency" && <span className="badge">Emergency</span>}
+                      {cell.kind === "secondary" && !cell.vacant && <span className="badge">Secondary</span>}
+                      {cell.kind === "emergency" && !cell.vacant && <span className="badge">Emergency</span>}
+                      {pearls.length > 0 && <span className="pearlmark" title={`${pearls.length} pearl${pearls.length > 1 ? "s" : ""}`} />}
                       {res.weight > 0.005 && <span className="share">{pct(res.weight)}</span>}
                     </span>
                   </motion.button>
@@ -204,8 +277,13 @@ export function App() {
               <div className="tabs">
                 <button className={tab === "profile" ? "on" : ""} onClick={() => setTab("profile")}>Profile</button>
                 <button className={tab === "test" ? "on" : ""} onClick={() => setTab("test")}>Test me</button>
+                <button className={tab === "pearls" ? "on" : ""} onClick={() => setTab("pearls")}>
+                  Pearls<span className="pearl-count">{livePearls.length || (pocket.pearls ?? []).length}</span>
+                </button>
               </div>
-              {tab === "test" ? (
+              {tab === "pearls" ? (
+                <PearlReview live={livePearls} all={pocket.pearls ?? []} />
+              ) : tab === "test" ? (
                 <TestPanel item={item} picked={picked} onPick={setPicked} />
               ) : (
               <>
@@ -229,6 +307,7 @@ export function App() {
                     </div>
                     <p className="teach">{cell.teach}</p>
                     <Why contributions={r.contributions.filter((c) => c.via !== "row")} />
+                    {pearlsFor(r.id).map((p) => <PearlCard key={p.id} pearl={p} />)}
                   </motion.div>
                 );
               })}
@@ -428,8 +507,8 @@ function Why({ contributions }: { contributions: { rule: Rule; delta: number; vi
 }
 
 function CellDetail({ cell, result, onClose }: { cell: Cell; result: { weight: number; contributions: { rule: Rule; delta: number }[] }; onClose: () => void }) {
-  const rows = pocket.map.rows.find((r) => r.id === cell.row)!.label;
-  const cols = pocket.map.cols.find((c) => c.id === cell.col)!.label;
+  const rows = grid!.rows.find((r) => r.id === cell.row)!.label;
+  const cols = grid!.cols.find((c) => c.id === cell.col)!.label;
   return (
     <div className="detail">
       <button className="ghost back" onClick={onClose}>Back to leading profiles</button>
@@ -439,7 +518,7 @@ function CellDetail({ cell, result, onClose }: { cell: Cell; result: { weight: n
       <p className="teach">{cell.teach}</p>
       <dl className="facts">
         <dt>Share of profile</dt><dd>{pct(result.weight)}</dd>
-        <dt>Entity grade</dt><dd>{cell.kind === "empty" ? (cell.pending ? "Pending owner decision" : "Vacant by design") : cell.entity}</dd>
+        <dt>Entity grade</dt><dd>{cell.vacant ? "Vacant by design" : cell.entity}</dd>
         <dt>Kind</dt><dd>{cell.kind}</dd>
       </dl>
       <h3>Why it moved</h3>

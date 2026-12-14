@@ -1,29 +1,65 @@
-// The only place colours and type are defined. Enkoro can inherit RAMANI by replacing this file.
+// RAMANI's own design system. Colour is not decoration here: one hue per axis of the shared
+// physiological state space, so a learner reads which forces are in play before reading a word.
+// Enkoro can inherit RAMANI by replacing this one file.
+import type { AxisId } from "../core";
+
+// Eight hues tuned to read as light on a dark instrument ground, luminous without going neon.
+export const axisColor: Record<AxisId, string> = {
+  volume: "#3BA9A0",     // teal
+  kidney: "#8FA85C",     // olive
+  tone: "#E0A049",       // amber
+  rate: "#E06A5C",       // clay
+  autonomic: "#7A8FE8",  // indigo
+  hormones: "#C57BC0",   // plum
+  pump: "#5BA3D9",       // slate blue
+  delivery: "#5FBF8B",   // moss
+};
+
+export const axisLabel: Record<AxisId, string> = {
+  volume: "Volume", pump: "Pump", tone: "Tone", rate: "Rate",
+  autonomic: "Autonomic", kidney: "Kidney", hormones: "Hormones", delivery: "Delivery",
+};
+
 export const tokens = {
   color: {
-    navy: "#14284B",
-    navyMid: "#2B4A75",
-    steel: "#3E5C7A",
-    ink: "#0F1B2D",
-    grey: "#5F6B7A",
-    greyLight: "#9AA5B1",
-    line: "#D9DEE5",
-    surface: "#F4F6F9",
+    ground: "#0A0F13",   // the dark the whole instrument sits on
+    panel: "#111A20",
+    raised: "#18232B",
+    ink: "#E9EFF3",
+    inkSoft: "#A3B4C0",
+    grey: "#748794",
+    greyLight: "#52646F",
+    line: "#223038",
+    lineSoft: "#1A262E",
     white: "#FFFFFF",
+    accent: "#3BA9A0",   // the product's own voice, the volume teal
+    alert: "#E06A5C",    // clay, only where something must not be missed
+    pearl: "#E0A049",    // amber, only for a pearl
   },
   font: {
     display: "'Source Serif 4', Georgia, serif",
     body: "'Inter', system-ui, sans-serif",
   },
-  motion: { duration: 0.45, ease: [0.22, 0.61, 0.36, 1] as const },
+  // Restrained: things move because they changed, not to be noticed moving.
+  motion: { duration: 0.42, ease: [0.22, 0.61, 0.36, 1] as const, spring: { type: "spring", stiffness: 160, damping: 22 } as const },
 };
+
+// Mix a node's hue from the axes its lanes name, so a node inherits meaning rather than being painted.
+export function blend(axes: AxisId[]): string {
+  const rgb = axes.map((a) => axisColor[a]).map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+  const avg = [0, 1, 2].map((i) => Math.round(rgb.reduce((t, c) => t + c[i], 0) / rgb.length));
+  return `#${avg.map((v) => v.toString(16).padStart(2, "0")).join("")}`;
+}
 
 export function applyTokens(el: HTMLElement) {
   const c = tokens.color;
   const vars: Record<string, string> = {
-    "--navy": c.navy, "--navy-mid": c.navyMid, "--steel": c.steel, "--ink": c.ink,
-    "--grey": c.grey, "--grey-light": c.greyLight, "--line": c.line, "--surface": c.surface, "--white": c.white,
+    "--ink": c.ink, "--ink-soft": c.inkSoft, "--grey": c.grey, "--grey-light": c.greyLight,
+    "--line": c.line, "--line-soft": c.lineSoft, "--ground": c.ground, "--panel": c.panel,
+    "--raised": c.raised, "--white": c.white,
+    "--accent": c.accent, "--alert": c.alert, "--pearl": c.pearl,
     "--font-display": tokens.font.display, "--font-body": tokens.font.body,
   };
   for (const [k, v] of Object.entries(vars)) el.style.setProperty(k, v);
+  for (const [a, hex] of Object.entries(axisColor)) el.style.setProperty(`--axis-${a}`, hex);
 }

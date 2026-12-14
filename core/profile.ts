@@ -1,12 +1,28 @@
 // Deterministic profile computation. No learning, no randomness: the same findings
 // always give the same profile, and every shift can be traced to the rule that made it.
-import type { Condition, Pocket, Rule, Values, Value } from "./schema";
+import { AXES, isGrid, type AxisId, type Condition, type Lane, type Pocket, type Rule, type Values, type Value } from "./schema";
 
 export function deriveValues(pocket: Pocket, values: Values): Values {
   const out: Values = { ...values };
   for (const d of pocket.derived) {
-    const [a, b] = d.args.map((k) => out[k]);
-    out[d.id] = typeof a === "number" && typeof b === "number" ? a - b : undefined;
+    const args = d.args.map((k) => (typeof k === "number" ? k : out[k]));
+    if (!args.every((a): a is number => typeof a === "number" && !Number.isNaN(a))) {
+      out[d.id] = undefined;
+      continue;
+    }
+    const [a, b, c] = args;
+    let v: number;
+    switch (d.op) {
+      case "add": v = args.reduce((t, x) => t + x, 0); break;
+      case "sub": v = a - b; break;
+      case "mul": v = args.reduce((t, x) => t * x, 1); break;
+      case "div": v = b === 0 ? NaN : a / b; break;
+      case "min": v = Math.min(...args); break;
+      case "max": v = Math.max(...args); break;
+      case "mean": v = args.reduce((t, x) => t + x, 0) / args.length; break;
+      case "clamp": v = Math.min(Math.max(a, b), c); break;
+    }
+    out[d.id] = Number.isNaN(v) ? undefined : d.round === undefined ? v : Number(v.toFixed(d.round));
   }
   return out;
 }
@@ -28,7 +44,7 @@ export function evaluate(c: Condition, v: Values): boolean {
   }
 }
 
-export interface Contribution { rule: Rule; delta: number; via: "row" | "col" | "cell" }
+export interface Contribution { rule: Rule; delta: number; via: "row" | "col" | "node" | "overlay" }
 
 export interface CellResult {
   id: string;
@@ -41,14 +57,19 @@ export interface OverlayResult { id: string; score: number; contributions: Contr
 
 const gradeRank: Record<string, number> = { A: 0, B: 1, C: 2, D: 3 };
 
+// The journey runs complaint, can't miss, bedside data, profile, confirm, treat, monitor, rethink.
+// A step is taught in that order, and within a station by its own priority.
+export const journeyOrder = (r: Rule): [number, number] => [r.station ?? 9, r.priority ?? 50];
+
 export interface Profile {
   values: Values;
   fired: Rule[];
-  alerts: Rule[];
+  alerts: Rule[]; // in journey order, earliest station first
   cells: CellResult[]; // in pocket order
-  top: CellResult[]; // up to three, highest weight first, only cells that rules moved
+  top: CellResult[]; // up to three, highest weight first, only nodes that rules moved
   rowWeight: Record<string, number>;
   colWeight: Record<string, number>;
+  axisWeight: Record<AxisId, number>; // the projection onto the shared state space
   activeRows: string[];
   overlays: OverlayResult[]; // scored causes and modifiers, highest first, only those a rule touched
 }
@@ -56,25 +77,29 @@ export interface Profile {
 export function computeProfile(pocket: Pocket, input: Values): Profile {
   const values = deriveValues(pocket, input);
   const fired = pocket.rules.filter((r) => evaluate(r.when, values));
+  const map = pocket.map;
+  const grid = isGrid(map);
+  const rows: Lane[] = grid ? map.rows : [];
+  const cols: Lane[] = grid ? map.cols : [];
   const activeRows = new Set(fired.flatMap((r) => r.shift.filter((s) => s.row && s.delta > 0).map((s) => s.row!)));
-  const gated = new Set(pocket.map.rows.filter((r) => r.gated).map((r) => r.id));
+  const gated = new Set(rows.filter((r) => r.gated).map((r) => r.id));
 
   const cells: CellResult[] = pocket.map.cells.map((cell) => {
     const contributions: Contribution[] = [];
     for (const rule of fired)
       for (const s of rule.shift) {
-        if (s.cell === cell.id) contributions.push({ rule, delta: s.delta, via: "cell" });
-        else if (s.row === cell.row) contributions.push({ rule, delta: s.delta, via: "row" });
-        else if (s.col === cell.col) contributions.push({ rule, delta: s.delta, via: "col" });
+        if (s.node === cell.id) contributions.push({ rule, delta: s.delta, via: "node" });
+        else if (s.row && s.row === cell.row) contributions.push({ rule, delta: s.delta, via: "row" });
+        else if (s.col && s.col === cell.col) contributions.push({ rule, delta: s.delta, via: "col" });
       }
-    // Open slots await an owner decision and never carry weight; gated rows stay dark until switched on;
-    // a cell that needs a clue (every cell when the pocket asks for it, otherwise secondary causes)
-    // carries weight only when a rule shifts that cell or its column, never from the row alone.
+    // A vacant slot carries no weight; a gated lane stays dark until a rule switches it on;
+    // a node that needs a clue carries weight only when a rule shifts that node or its column,
+    // never from the lane alone.
     const clue = contributions.some((c) => c.via !== "row" && c.delta > 0);
     const needsClue = pocket.map.requireClue === true || cell.kind === "secondary";
     const off =
-      cell.kind === "empty" ||
-      (gated.has(cell.row) && !activeRows.has(cell.row)) ||
+      cell.vacant === true ||
+      (cell.row !== undefined && gated.has(cell.row) && !activeRows.has(cell.row)) ||
       (needsClue && !clue);
     const raw = off ? 0 : Math.max(0, pocket.map.prior + contributions.reduce((t, c) => t + c.delta, 0));
     return { id: cell.id, raw, weight: 0, contributions };
@@ -86,12 +111,36 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
   const rowWeight: Record<string, number> = {};
   const colWeight: Record<string, number> = {};
   pocket.map.cells.forEach((cell, i) => {
-    rowWeight[cell.row] = (rowWeight[cell.row] ?? 0) + cells[i].weight;
-    colWeight[cell.col] = (colWeight[cell.col] ?? 0) + cells[i].weight;
+    if (cell.row) rowWeight[cell.row] = (rowWeight[cell.row] ?? 0) + cells[i].weight;
+    if (cell.col) colWeight[cell.col] = (colWeight[cell.col] ?? 0) + cells[i].weight;
   });
 
+  // The projection every pocket shares. A lane that touches several axes splits its weight between them.
+  const axisWeight = Object.fromEntries(AXES.map((a) => [a, 0])) as Record<AxisId, number>;
+  if (grid) {
+    for (const lane of [...rows, ...cols]) {
+      const w = rowWeight[lane.id] ?? colWeight[lane.id] ?? 0;
+      for (const a of lane.axes) axisWeight[a] += w / lane.axes.length;
+    }
+  } else if (!isGrid(map)) {
+    const share = cells.reduce((t, c) => t + c.weight, 0) / 2;
+    for (const ax of [map.x, map.y]) for (const a of ax.axes) axisWeight[a] += share / ax.axes.length;
+  }
+
+  // A cause carried as an overlay projects too, or a kidney patient whose node sits in another
+  // lane would register nothing on the kidney axis.
+  const overlayTotal = (pocket.overlays ?? []).length;
+  if (overlayTotal) {
+    for (const o of pocket.overlays ?? []) {
+      if (!o.axes) continue;
+      const hit = fired.some((r) => r.shift.some((s) => s.overlay === o.id && s.delta > 0));
+      if (!hit) continue;
+      for (const a of o.axes) axisWeight[a] += 0.5 / o.axes.length;
+    }
+  }
+
   // Ties break toward the better-established entity, then by id, so ordering never rests on spelling alone.
-  const grade = new Map(pocket.map.cells.map((c) => [c.id, gradeRank[c.entity] ?? 9]));
+  const grade = new Map(pocket.map.cells.map((c) => [c.id, gradeRank[c.entity ?? "D"] ?? 9]));
   const top = cells
     .filter((c) => c.contributions.some((k) => k.via !== "row" && k.delta > 0) && c.weight > 0)
     .sort((a, b) => b.weight - a.weight || grade.get(a.id)! - grade.get(b.id)! || a.id.localeCompare(b.id))
@@ -100,14 +149,19 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
   const overlays: OverlayResult[] = (pocket.overlays ?? [])
     .map((o) => {
       const contributions: Contribution[] = [];
-      for (const rule of fired) for (const s of rule.shift) if (s.overlay === o.id) contributions.push({ rule, delta: s.delta, via: "cell" });
+      for (const rule of fired) for (const s of rule.shift) if (s.overlay === o.id) contributions.push({ rule, delta: s.delta, via: "overlay" });
       return { id: o.id, score: contributions.reduce((t, c) => t + c.delta, 0), contributions };
     })
     .filter((o) => o.score > 0)
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 
-  return {
-    values, fired, alerts: fired.filter((r) => r.alert), cells, top, rowWeight, colWeight,
-    activeRows: [...activeRows], overlays,
-  };
+  const alerts = fired
+    .filter((r) => r.alert)
+    .sort((a, b) => {
+      const [sa, pa] = journeyOrder(a);
+      const [sb, pb] = journeyOrder(b);
+      return sa - sb || pa - pb || pocket.rules.indexOf(a) - pocket.rules.indexOf(b);
+    });
+
+  return { values, fired, alerts, cells, top, rowWeight, colWeight, axisWeight, activeRows: [...activeRows], overlays };
 }

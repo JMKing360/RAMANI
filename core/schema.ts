@@ -3,7 +3,16 @@
 import { z } from "zod";
 
 export const Grade = z.enum(["E", "P", "C"]); // evidence, physiological inference, contested
-export const EntityGrade = z.enum(["A", "B", "C", "D"]); // matrix-audit grade for the cell as labelled
+export const EntityGrade = z.enum(["A", "B", "C", "D"]); // how well established the named entity is
+// Provenance of the numbers in a thing: V verified in a cited card, S secondary, U unsourced.
+// U never reaches a learner in live teaching.
+export const Src = z.enum(["V", "S", "U"]);
+
+// The shared physiological state space. Every pocket projects onto these eight and only these eight,
+// so a profile from one pocket can be compared with a profile from another.
+export const AXES = ["volume", "pump", "tone", "rate", "autonomic", "kidney", "hormones", "delivery"] as const;
+export const AxisId = z.enum(AXES);
+export type AxisId = (typeof AXES)[number];
 
 export const Finding = z.object({
   id: z.string().regex(/^[a-z0-9_.]+$/),
@@ -15,17 +24,24 @@ export const Finding = z.object({
   max: z.number().optional(),
   step: z.number().optional(),
   options: z.array(z.string()).optional(),
-  initial: z.union([z.boolean(), z.number(), z.string()]).optional(),
+  initial: z.union([z.boolean(), z.number(), z.string()]),
   // How topic bundles combine when two topics set the same finding: the more abnormal value wins.
   merge: z.enum(["max", "min", "last"]).optional(),
+}).refine((f) => f.kind !== "choice" || (f.options?.length ?? 0) > 1, {
+  message: "a choice finding needs at least two options",
 });
 
+// A closed expression set, evaluated in declaration order. No strings as code.
 export const Derived = z.object({
   id: z.string().regex(/^[a-z0-9_.]+$/),
   label: z.string(),
-  op: z.literal("sub"),
-  args: z.tuple([z.string(), z.string()]),
-});
+  unit: z.string().optional(),
+  op: z.enum(["add", "sub", "mul", "div", "min", "max", "mean", "clamp"]),
+  args: z.array(z.union([z.string(), z.number()])).min(1), // a finding id, an earlier derived id, or a constant
+  round: z.number().int().min(0).max(3).optional(),
+  src: Src.optional(),
+  cards: z.array(z.string()).optional(),
+}).refine((d) => d.op !== "clamp" || d.args.length === 3, { message: "clamp takes a value and two bounds" });
 
 // Conditions are plain JSON so pockets stay data.
 export type Condition =
@@ -49,19 +65,18 @@ export const Condition: z.ZodType<Condition> = z.lazy(() =>
   ]),
 );
 
-// A shift moves one target: a whole row, a whole column, one cell, or one overlay.
-// Overlays carry causes and modifiers that cut across the map (for example a secondary cause
-// that can occur at any pressure pattern), so they never depend on which row is active.
+// A shift moves one target: a lane of the map (row or column), one node, or one overlay.
+// Targeting a node id by name is what lets one engine serve a grid map and a field map alike.
 export const Shift = z
   .object({
     row: z.string().optional(),
     col: z.string().optional(),
-    cell: z.string().optional(),
+    node: z.string().optional(),
     overlay: z.string().optional(),
     delta: z.number(),
   })
-  .refine((s) => [s.row, s.col, s.cell, s.overlay].filter(Boolean).length === 1, {
-    message: "a shift targets exactly one of row, col, cell or overlay",
+  .refine((s) => [s.row, s.col, s.node, s.overlay].filter(Boolean).length === 1, {
+    message: "a shift targets exactly one of row, col, node or overlay",
   });
 
 export const Rule = z.object({
@@ -75,28 +90,37 @@ export const Rule = z.object({
   grade: Grade,
   because: z.string().min(10),
   cards: z.array(z.string()).min(1),
-  // Weakest source behind the rule's numeric cut-offs: V verified in a card, S secondary, U unsourced
-  // (a teaching convenience). Required whenever the condition compares a number. U rules never run in Present mode.
-  cutoffs: z.enum(["V", "S", "U"]).optional(),
+  // Weakest source behind the rule's numeric cut-offs. Required whenever the condition compares a
+  // number. A rule whose cut-offs are unsourced never runs in live teaching.
+  cutoffs: Src.optional(),
 });
+
+export const NodeKind = z.enum(["primary", "secondary", "emergency"]);
 
 export const Cell = z.object({
   id: z.string(),
-  row: z.string(),
-  col: z.string(),
+  row: z.string().optional(), // grid maps only
+  col: z.string().optional(),
   name: z.string(),
   note: z.string().optional(),
-  entity: EntityGrade,
-  // "empty" is a slot left vacant on purpose, with the reason in teach. "pending" marks one still awaiting an owner decision.
-  kind: z.enum(["primary", "secondary", "emergency", "empty"]),
-  pending: z.boolean().optional(),
+  entity: EntityGrade.optional(),
+  kind: NodeKind,
+  // A slot deliberately left with no entity. The reason goes in teach and is shown to the learner.
+  vacant: z.boolean().optional(),
   teach: z.string(),
+  src: Src.optional(),
   cards: z.array(z.string()),
-});
+}).refine((c) => !c.vacant || c.teach.length > 20, { message: "a vacant slot must say why" })
+  .refine((c) => c.vacant || c.entity !== undefined, { message: "a node that is not vacant needs an entity grade" });
 
-// A gated row is a state (for example resistant or crisis): its cells carry weight only when a
-// rule has switched the row on. Column shifts alone never light an emergency.
-export const Axis = z.object({ id: z.string(), label: z.string(), axis: z.string().optional(), gated: z.boolean().optional() });
+// A lane on a grid map: a row or a column. `axes` projects it onto the shared state space.
+// A gated lane is a state (resistant, crisis): its nodes carry weight only once a rule switches it on.
+export const Lane = z.object({
+  id: z.string(),
+  label: z.string(),
+  axes: z.array(AxisId).min(1),
+  gated: z.boolean().optional(),
+});
 
 export const Preset = z.object({
   id: z.string(),
@@ -107,15 +131,30 @@ export const Preset = z.object({
 export const Overlay = z.object({
   id: z.string(),
   label: z.string(),
+  // A cause that cuts across the map still belongs somewhere in the shared state space.
+  axes: z.array(AxisId).min(1).optional(),
   teach: z.string(),
   cards: z.array(z.string()).min(1),
 });
 
 export const BoardTag = z.object({
-  blueprint: z.string(), // the ABIM blueprint subtopic, verbatim
+  blueprint: z.string(), // the blueprint subtopic, as the board's own outline words it
   task: z.enum(["Diagnosis", "Testing", "Treatment", "Risk and prognosis", "Pathophysiology"]),
-  gap: z.boolean().optional(), // listed in the ABIM knowledge gaps report the card cites
+  gap: z.boolean().optional(), // named in the knowledge gaps report the card cites
   card: z.string(),
+});
+
+// A pearl is the line a fellow should still hold a year later. It surfaces wherever it applies
+// and it collects in the pearl review, so the same sentence is met again and again.
+export const Pearl = z.object({
+  id: z.string(),
+  text: z.string().min(10),
+  why: z.string().optional(),
+  boards: BoardTag.optional(),
+  grade: Grade,
+  src: Src,
+  cards: z.array(z.string()).min(1),
+  links: z.array(z.string()).min(1), // node, overlay, rule, lane or mosaic factor ids where it shows
 });
 
 // A topic is a teachable bundle of findings. Topics combine into one composite patient.
@@ -126,7 +165,7 @@ export const Topic = z.object({
   boards: BoardTag,
 });
 
-// A practice change: what clinicians did before, what the evidence now supports, and when it was last checked.
+// A practice change: what clinicians did before, what the evidence now supports, when it was checked.
 export const Change = z.object({
   id: z.string(),
   date: z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/),
@@ -136,114 +175,248 @@ export const Change = z.object({
   grade: Grade,
   cards: z.array(z.string()).min(1),
   verified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  links: z.array(z.string()).min(1), // cell, row, overlay or rule ids that make this change relevant
+  links: z.array(z.string()).min(1), // node, lane, overlay or rule ids that make this change relevant
 });
 
-// Page's mosaic (1949): regulators around perfusion. Each factor names the map cells it drives and the causes behind it.
+// Page's mosaic (1949): regulators around perfusion. Each factor names the nodes it drives
+// and the causes behind it.
 export const MosaicFactor = z.object({
   id: z.string(),
   label: z.string(),
-  profiles: z.array(z.string()), // cell ids
-  causes: z.array(z.object({ label: z.string(), grade: Grade, cards: z.array(z.string()).min(1), overlay: z.string().optional() })),
+  axes: z.array(AxisId).optional(),
+  profiles: z.array(z.string()), // node ids
+  causes: z.array(z.object({
+    label: z.string(),
+    grade: Grade,
+    src: Src.optional(),
+    cards: z.array(z.string()).min(1),
+    overlay: z.string().optional(),
+  })),
   note: z.string().optional(),
 });
+
+export const CantMiss = z.object({
+  id: z.string(),
+  label: z.string(),
+  window: z.string(),
+  cue: z.string(),
+  detectedBy: z.array(z.string()).min(1), // rule ids whose alert is this item firing
+  src: Src,
+  cards: z.array(z.string()).min(1),
+});
+
+// A map is how a pocket projects the shared axis space for the learner.
+// "grid" is rows by columns of named nodes. "field" is a continuous plane with named regions.
+export const GridMap = z.object({
+  kind: z.literal("grid"),
+  rows: z.array(Lane).min(1),
+  cols: z.array(Lane).min(1),
+  cells: z.array(Cell).min(1),
+  prior: z.number().min(0),
+  // When true, a node is a hypothesis that needs its own evidence: it carries weight only when a
+  // rule shifts that node or its column. The lane alone never names a driver.
+  requireClue: z.boolean().optional(),
+});
+
+export const FieldAxis = z.object({
+  id: z.string(),
+  label: z.string(),
+  unit: z.string(),
+  from: z.number(),
+  to: z.number(),
+  value: z.string(), // the derived or finding id that places the patient on this axis
+  axes: z.array(AxisId).min(1),
+});
+
+// A parametric curve the UI draws. The core resolves its numbers and nothing more.
+export const Curve = z.object({
+  id: z.string(),
+  label: z.string(),
+  shape: z.enum(["line", "exponential", "loop"]),
+  params: z.record(z.string(), z.string()), // every parameter is a derived or finding id
+  src: Src,
+  cards: z.array(z.string()).min(1),
+});
+
+export const FieldMap = z.object({
+  kind: z.literal("field"),
+  x: FieldAxis,
+  y: FieldAxis,
+  cells: z.array(Cell).min(1),
+  extents: z.record(z.string(), z.object({ x0: z.number(), x1: z.number(), y0: z.number(), y1: z.number() })),
+  curves: z.array(Curve).min(1),
+  prior: z.number().min(0),
+  requireClue: z.boolean().optional(),
+});
+
+export const PocketMap = z.discriminatedUnion("kind", [GridMap, FieldMap]);
 
 export const Pocket = z.object({
   id: z.string(),
   title: z.string(),
   status: z.literal("review-pending"),
   disclaimer: z.string(),
-  map: z.object({
-    rows: z.array(Axis).min(1),
-    cols: z.array(Axis).min(1),
-    cells: z.array(Cell).min(1),
-    prior: z.number().min(0),
-    // When true, a cell is a hypothesis that needs its own evidence: it carries weight only when
-    // a rule shifts that cell or its column. The pressure pattern alone never names a driver.
-    requireClue: z.boolean().optional(),
-  }),
+  map: PocketMap,
   overlays: z.array(Overlay).optional(),
+  mosaic: z.object({
+    hub: z.string(),
+    sub: z.string(),
+    cite: z.string(),
+    cards: z.array(z.string()).min(1),
+    factors: z.array(MosaicFactor).min(3),
+  }).optional(),
   findings: z.array(Finding),
   derived: z.array(Derived),
   rules: z.array(Rule),
   presets: z.array(Preset),
-  cantMiss: z.array(z.object({ id: z.string(), label: z.string(), window: z.string(), cue: z.string() })),
   topics: z.array(Topic).optional(),
   changes: z.array(Change).optional(),
-  mosaic: z.object({ hub: z.string(), sub: z.string(), cite: z.string(), cards: z.array(z.string()).min(1), factors: z.array(MosaicFactor).min(3) }).optional(),
+  pearls: z.array(Pearl).optional(),
+  cantMiss: z.array(CantMiss),
 });
 
+export type Src = z.infer<typeof Src>;
 export type Grade = z.infer<typeof Grade>;
 export type Finding = z.infer<typeof Finding>;
+export type Derived = z.infer<typeof Derived>;
 export type Rule = z.infer<typeof Rule>;
 export type Cell = z.infer<typeof Cell>;
+export type Lane = z.infer<typeof Lane>;
 export type Pocket = z.infer<typeof Pocket>;
+export type PocketMap = z.infer<typeof PocketMap>;
+export type GridMap = z.infer<typeof GridMap>;
+export type FieldMap = z.infer<typeof FieldMap>;
 export type Preset = z.infer<typeof Preset>;
 export type Overlay = z.infer<typeof Overlay>;
 export type Topic = z.infer<typeof Topic>;
-export type MosaicFactor = z.infer<typeof MosaicFactor>;
 export type Change = z.infer<typeof Change>;
+export type Pearl = z.infer<typeof Pearl>;
+export type MosaicFactor = z.infer<typeof MosaicFactor>;
 export type BoardTag = z.infer<typeof BoardTag>;
+export type CantMiss = z.infer<typeof CantMiss>;
 export type Value = boolean | number | string | undefined;
 export type Values = Record<string, Value>;
+
+export const isGrid = (m: PocketMap): m is GridMap => m.kind === "grid";
 
 /** Parse and cross-check a pocket. Throws with every problem listed. */
 export function loadPocket(raw: unknown): Pocket {
   const p = Pocket.parse(raw);
   const problems: string[] = [];
-  const rowIds = new Set(p.map.rows.map((r) => r.id));
-  const colIds = new Set(p.map.cols.map((c) => c.id));
-  const cellIds = new Set(p.map.cells.map((c) => c.id));
-  const inputIds = new Set([...p.findings.map((f) => f.id), ...p.derived.map((d) => d.id)]);
+  const dupes = (ids: string[], what: string) => {
+    const seen = new Set<string>();
+    for (const id of ids) {
+      if (seen.has(id)) problems.push(`${what}: duplicate id ${id}`);
+      seen.add(id);
+    }
+  };
+
+  const map = p.map;
+  const grid = isGrid(map);
+  const lanes: Lane[] = grid ? [...map.rows, ...map.cols] : [];
+  const rowIds = new Set<string>(grid ? map.rows.map((r) => r.id) : []);
+  const colIds = new Set<string>(grid ? map.cols.map((c) => c.id) : []);
+  const nodeIds = new Set(p.map.cells.map((c) => c.id));
   const overlayIds = new Set((p.overlays ?? []).map((o) => o.id));
-  const allRuleIds = new Set(p.rules.map((r) => r.id));
-  for (const r of p.rules)
-    if (/"op":/.test(JSON.stringify(r.when)) && !r.cutoffs) problems.push(`rule ${r.id}: numeric cut-off without a cutoffs source tag`);
-  for (const f of p.mosaic?.factors ?? []) {
-    for (const c of f.profiles) if (!cellIds.has(c)) problems.push(`mosaic ${f.id}: unknown cell ${c}`);
-    for (const c of f.causes) if (c.overlay && !overlayIds.has(c.overlay)) problems.push(`mosaic ${f.id}: unknown overlay ${c.overlay}`);
-  }
-  for (const t of p.topics ?? [])
-    for (const k of Object.keys(t.values)) if (!inputIds.has(k)) problems.push(`topic ${t.id}: unknown finding ${k}`);
-  for (const c of p.changes ?? [])
-    for (const l of c.links)
-      if (![cellIds, overlayIds, allRuleIds, rowIds].some((s) => s.has(l))) problems.push(`change ${c.id}: unknown link ${l}`);
+  const ruleIds = new Set(p.rules.map((r) => r.id));
+  const factorIds = new Set((p.mosaic?.factors ?? []).map((f) => f.id));
+  const inputIds = new Set([...p.findings.map((f) => f.id), ...p.derived.map((d) => d.id)]);
 
-  const slots = new Set<string>();
+  dupes(p.map.cells.map((c) => c.id), "nodes");
+  dupes(p.rules.map((r) => r.id), "rules");
+  dupes(p.findings.map((f) => f.id), "findings");
+  dupes([...rowIds, ...colIds], "lanes");
+
+  // Every pocket must spread across the shared state space, or it is not comparable with another.
+  const named = new Set<string>(isGrid(map) ? lanes.flatMap((l) => l.axes) : [...map.x.axes, ...map.y.axes]);
+  if (named.size < 3) problems.push(`map: names only ${named.size} axes; a pocket must project onto at least 3`);
+
   for (const c of p.map.cells) {
-    if (!rowIds.has(c.row)) problems.push(`cell ${c.id}: unknown row ${c.row}`);
-    if (!colIds.has(c.col)) problems.push(`cell ${c.id}: unknown col ${c.col}`);
-    const slot = `${c.row}|${c.col}`;
-    if (slots.has(slot)) problems.push(`cell ${c.id}: slot ${slot} already used`);
-    slots.add(slot);
+    if (grid) {
+      if (!c.row || !rowIds.has(c.row)) problems.push(`node ${c.id}: unknown row ${c.row}`);
+      if (!c.col || !colIds.has(c.col)) problems.push(`node ${c.id}: unknown col ${c.col}`);
+    }
   }
-  for (const d of p.derived) for (const a of d.args) if (!inputIds.has(a)) problems.push(`derived ${d.id}: unknown input ${a}`);
+  if (isGrid(map)) {
+    const slot = new Set(map.cells.map((c) => `${c.row}/${c.col}`));
+    for (const r of map.rows)
+      for (const c of map.cols)
+        if (!slot.has(`${r.id}/${c.id}`)) problems.push(`grid: no node at ${r.id}/${c.id}; a grid map must be full`);
+  } else {
+    for (const id of Object.keys(map.extents)) if (!nodeIds.has(id)) problems.push(`extents: unknown node ${id}`);
+    for (const c of map.curves)
+      for (const [k, v] of Object.entries(c.params))
+        if (!inputIds.has(v)) problems.push(`curve ${c.id}: parameter ${k} points at unknown value ${v}`);
+  }
 
-  const walk = (c: Condition, ruleId: string) => {
+  // Derived values resolve in declaration order, so a cycle is impossible by construction.
+  const declared = new Set(p.findings.map((f) => f.id));
+  for (const d of p.derived) {
+    for (const a of d.args)
+      if (typeof a === "string" && !declared.has(a))
+        problems.push(`derived ${d.id}: ${a} is not a finding or an earlier derived value`);
+    declared.add(d.id);
+  }
+
+  const walk = (c: Condition, ruleId: string): void => {
     if ("all" in c) c.all.forEach((x) => walk(x, ruleId));
     else if ("any" in c) c.any.forEach((x) => walk(x, ruleId));
     else if ("not" in c) walk(c.not, ruleId);
     else if (!inputIds.has(c.f)) problems.push(`rule ${ruleId}: unknown finding ${c.f}`);
   };
-  const ruleIds = new Set<string>();
+
   for (const r of p.rules) {
-    if (ruleIds.has(r.id)) problems.push(`rule ${r.id}: duplicate id`);
-    ruleIds.add(r.id);
     walk(r.when, r.id);
+    if (/"op":/.test(JSON.stringify(r.when)) && !r.cutoffs)
+      problems.push(`rule ${r.id}: numeric cut-off without a cutoffs source tag`);
+    if (r.shift.length === 0 && !r.alert) problems.push(`rule ${r.id}: shifts nothing and raises no alert`);
     for (const s of r.shift) {
       if (s.row && !rowIds.has(s.row)) problems.push(`rule ${r.id}: unknown row ${s.row}`);
       if (s.col && !colIds.has(s.col)) problems.push(`rule ${r.id}: unknown col ${s.col}`);
-      if (s.cell && !cellIds.has(s.cell)) problems.push(`rule ${r.id}: unknown cell ${s.cell}`);
+      if (s.node && !nodeIds.has(s.node)) problems.push(`rule ${r.id}: unknown node ${s.node}`);
       if (s.overlay && !overlayIds.has(s.overlay)) problems.push(`rule ${r.id}: unknown overlay ${s.overlay}`);
     }
-    if (r.shift.length === 0 && !r.alert) problems.push(`rule ${r.id}: neither shifts nor alerts`);
   }
-  for (const pr of p.presets) for (const k of Object.keys(pr.values)) if (!inputIds.has(k)) problems.push(`preset ${pr.id}: unknown finding ${k}`);
-  if (problems.length) throw new Error(`Pocket ${p.id} failed checks:\n` + problems.join("\n"));
+
+  // A node that no rule can ever reach is dead on the map: either give it a clue or declare it vacant.
+  if (p.map.requireClue) {
+    const reachable = new Set<string>(
+      p.rules.flatMap((r) => r.shift.flatMap((s) => (s.node ? [s.node] : s.col ? map.cells.filter((c) => c.col === s.col).map((c) => c.id) : []))),
+    );
+    for (const c of p.map.cells)
+      if (!c.vacant && !reachable.has(c.id)) problems.push(`node ${c.id}: no rule can light it; give it a clue or mark it vacant`);
+  }
+
+  for (const t of p.topics ?? [])
+    for (const k of Object.keys(t.values)) if (!inputIds.has(k)) problems.push(`topic ${t.id}: unknown finding ${k}`);
+
+  const anyId = (id: string) => nodeIds.has(id) || overlayIds.has(id) || ruleIds.has(id) || rowIds.has(id) || colIds.has(id) || factorIds.has(id);
+  for (const c of p.changes ?? [])
+    for (const l of c.links) if (!anyId(l)) problems.push(`change ${c.id}: unknown link ${l}`);
+  for (const pe of p.pearls ?? [])
+    for (const l of pe.links) if (!anyId(l)) problems.push(`pearl ${pe.id}: unknown link ${l}`);
+
+  for (const f of p.mosaic?.factors ?? []) {
+    for (const c of f.profiles) if (!nodeIds.has(c)) problems.push(`mosaic ${f.id}: unknown node ${c}`);
+    for (const c of f.causes) if (c.overlay && !overlayIds.has(c.overlay)) problems.push(`mosaic ${f.id}: unknown overlay ${c.overlay}`);
+  }
+
+  // A can't-miss item nothing can detect is a poster, not a safety net.
+  for (const cm of p.cantMiss)
+    for (const id of cm.detectedBy) {
+      const rule = p.rules.find((r) => r.id === id);
+      if (!rule) problems.push(`cantMiss ${cm.id}: unknown rule ${id}`);
+      else if (!rule.alert) problems.push(`cantMiss ${cm.id}: rule ${id} raises no alert`);
+    }
+
+  for (const pr of p.presets)
+    for (const k of Object.keys(pr.values)) if (!inputIds.has(k)) problems.push(`preset ${pr.id}: unknown finding ${k}`);
+
+  if (problems.length) throw new Error(`Pocket ${p.id} failed checks:\n- ${problems.join("\n- ")}`);
   return p;
 }
 
-/** Present mode runs only rules whose cut-offs are sourced: CLAUDE.md, "[U] never appears in Present mode". */
+/** Live teaching runs only rules whose cut-offs are sourced: an unsourced number never reaches a learner. */
 export function presentable(p: Pocket): Pocket {
   return { ...p, rules: p.rules.filter((r) => r.cutoffs !== "U") };
 }
