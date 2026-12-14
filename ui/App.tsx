@@ -4,6 +4,7 @@ import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergen
 import raw from "../pockets/hypertension/pocket.json";
 import { axisColor, axisLabel, blend, tokens } from "./tokens";
 import { Mosaic } from "./Mosaic";
+import { PointDetail, Timeline } from "./Timeline";
 
 const pocket = loadPocket(raw);
 const grid = isGrid(pocket.map) ? pocket.map : null;
@@ -123,7 +124,8 @@ export function App() {
   const [topics, setTopics] = useState<string[]>([]);
   const [tab, setTab] = useState<"profile" | "test" | "pearls">("profile");
   const [picked, setPicked] = useState<string | null>(null);
-  const [view, setView] = useState<"grid" | "mosaic">("grid");
+  const [view, setView] = useState<"grid" | "mosaic" | "timeline">("grid");
+  const [era, setEra] = useState<string | null>(null);
   const [pulled, setPulled] = useState<string[]>([]);
   const [standard, setStandard] = useState<string>(pocket.standards?.[0]?.id ?? "us");
   const factorOrder = (pocket.mosaic?.factors ?? []).map((f) => f.id);
@@ -238,6 +240,9 @@ export function App() {
             <div className="tabs view">
               <button className={view === "grid" ? "on" : ""} onClick={() => setView("grid")}>Map</button>
               <button className={view === "mosaic" ? "on" : ""} onClick={() => { setView("mosaic"); setSelected(null); }}>Mosaic</button>
+              {pocket.history && (
+                <button className={view === "timeline" ? "on" : ""} onClick={() => { setView("timeline"); setSelected(null); }}>Journey</button>
+              )}
             </div>
           )}
           <label className="toggle-inline">
@@ -246,7 +251,9 @@ export function App() {
           </label>
         </div>
         <AxisBar weights={profile.axisWeight} />
-        {view === "mosaic" && pocket.mosaic ? (
+        {view === "timeline" && pocket.history ? (
+          <Timeline pocket={pocket} picked={era} onPick={setEra} />
+        ) : view === "mosaic" && pocket.mosaic ? (
           <Mosaic pocket={pocket} profile={profile} pulled={pulled} onToggle={togglePull} />
         ) : (
         <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${grid!.cols.length}, 1fr)` }}>
@@ -305,14 +312,18 @@ export function App() {
           ))}
         </div>
         )}
-        <p className="mix-note">
+        {view !== "timeline" && <p className="mix-note">
           The profile is a distribution, not a label. Most patients sit across several cells at once.
-        </p>
+        </p>}
       </main>
 
       <aside className="reasoning">
         <AnimatePresence mode="wait">
-          {view === "mosaic" && pulled.length > 0 && pocket.mosaic ? (
+          {view === "timeline" && era ? (
+            <motion.div key={"era-" + era} {...fade}>
+              <PointDetail pocket={pocket} id={era} onClose={() => setEra(null)} />
+            </motion.div>
+          ) : view === "mosaic" && pulled.length > 0 && pocket.mosaic ? (
             <motion.div key={"pull-" + pulled.join("+")} {...fade}>
               <PullDetail
                 pulled={pulled}

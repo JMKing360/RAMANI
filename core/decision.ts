@@ -1,6 +1,6 @@
 // Topics, practice changes and decision items. Like the rest of the core, this file knows no disease:
 // everything it reasons about comes from the pocket.
-import type { Change, Divergence, Pocket, Rule, Values } from "./schema";
+import type { Change, Divergence, HistoryPoint, Pocket, Rule, Values } from "./schema";
 import type { Profile } from "./profile";
 
 // Combine topic bundles into one composite patient. When two topics set the same finding,
@@ -126,4 +126,61 @@ export function liveDivergences(pocket: Pocket, profile: Profile): Divergence[] 
     ...profile.fired.map((r) => r.id),
   ]);
   return (pocket.divergences ?? []).filter((d) => (d.links ?? []).some((l) => live.has(l)));
+}
+
+
+export interface Era {
+  from: number;
+  to: number | null;
+  body: string | null;      // who was responsible for guidance across this stretch
+  guideline: HistoryPoint | null;
+  points: HistoryPoint[];
+  classes: number;          // drug classes available by the end of this era, running
+  agents: number;           // named agents available, running
+  trials: number;           // trials reported by the end of this era, running
+}
+
+const year = (p: HistoryPoint) => Number(p.date.slice(0, 4));
+
+/**
+ * Group the history into eras, one per guidance report, and carry running totals.
+ * Nothing is stored: every count is computed from the points, so a figure on a slide and the
+ * evidence behind it cannot drift apart.
+ */
+export function eras(pocket: Pocket): Era[] {
+  const points = [...(pocket.history ?? [])].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  if (!points.length) return [];
+  const marks = points.filter((p) => p.kind === "guideline");
+  const bounds = marks.length ? marks.map(year) : [year(points[0])];
+  if (bounds[0] > year(points[0])) bounds.unshift(year(points[0]));
+
+  const classes = new Set<string>();
+  const agents = new Set<string>();
+  let trials = 0;
+  const out: Era[] = [];
+  for (let i = 0; i < bounds.length; i++) {
+    const from = bounds[i];
+    const to = i + 1 < bounds.length ? bounds[i + 1] : null;
+    const mine = points.filter((p) => year(p) >= from && (to === null || year(p) < to));
+    for (const p of mine) {
+      if (p.kind === "drug") {
+        if (p.drugClass) classes.add(p.drugClass);
+        if (p.agent) agents.add(p.agent);
+      }
+      if (p.kind === "trial") trials += 1;
+    }
+    const guideline = mine.find((p) => p.kind === "guideline" && year(p) === from) ?? null;
+    out.push({ from, to, body: guideline?.body ?? out[out.length - 1]?.body ?? null, guideline, points: mine, classes: classes.size, agents: agents.size, trials });
+  }
+  return out;
+}
+
+/** What is available today, counted from the same points the timeline draws. */
+export function inventory(pocket: Pocket): { classes: string[]; agents: string[]; trials: number } {
+  const points = pocket.history ?? [];
+  return {
+    classes: [...new Set(points.filter((p) => p.kind === "drug" && p.drugClass).map((p) => p.drugClass!))],
+    agents: [...new Set(points.filter((p) => p.kind === "drug" && p.agent).map((p) => p.agent!))],
+    trials: points.filter((p) => p.kind === "trial").length,
+  };
 }

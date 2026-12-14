@@ -3918,6 +3918,492 @@
       }
     }
   ],
+  "history": [
+    {
+      "id": "framingham",
+      "date": "1948",
+      "kind": "idea",
+      "label": "Framingham Heart Study begins",
+      "src": "S",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "hexamethonium",
+      "date": "1948",
+      "kind": "drug",
+      "label": "Ganglion blockade, the first potent antihypertensives",
+      "drugClass": "Ganglionic blockers",
+      "agent": "Hexamethonium",
+      "detail": "Effective and close to intolerable: severe orthostatic hypotension and bowel and bladder effects.",
+      "src": "S",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "mosaic",
+      "date": "1949",
+      "kind": "idea",
+      "label": "Page proposes the mosaic theory",
+      "detail": "Many regulators set pressure and perfusion together, and a fault in any one can raise pressure.",
+      "src": "V",
+      "cards": [
+        "hypertension/07-matrix-audit/prior-literature"
+      ]
+    },
+    {
+      "id": "reserpine",
+      "date": "1949",
+      "kind": "drug",
+      "label": "Reserpine enters use",
+      "drugClass": "Centrally acting agents",
+      "agent": "Reserpine",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "hydralazine",
+      "date": "1949",
+      "kind": "drug",
+      "label": "Hydralazine studied",
+      "drugClass": "Direct vasodilators",
+      "agent": "Hydralazine",
+      "src": "S",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "splanchnicectomy",
+      "date": "1953",
+      "kind": "trial",
+      "label": "Surgical sympathectomy reported in 1,266 cases",
+      "detail": "Smithwick and Thompson, JAMA. Treatment before there was a drug worth taking.",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "chlorothiazide",
+      "date": "1958",
+      "kind": "drug",
+      "label": "Chlorothiazide, the first well-tolerated oral antihypertensive",
+      "drugClass": "Thiazide diuretics",
+      "agent": "Chlorothiazide",
+      "detail": "Freis reported that 1.5 g a day lowered pressure. The modern era of treatment starts here.",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "actuaries",
+      "date": "1959",
+      "kind": "idea",
+      "label": "Build and Blood Pressure Study links even mild elevation to death claims",
+      "src": "S",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "hamilton",
+      "date": "1964",
+      "kind": "trial",
+      "label": "A small controlled study of pressure control, before the VA trial",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "va1",
+      "date": "1967",
+      "kind": "trial",
+      "label": "VA Cooperative I: the first proof that lowering pressure prevents events",
+      "detail": "143 men with diastolic 115 to 129. Morbid events 27 on placebo against 2 on treatment, deaths 4 against 0.",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/1967-VA-COOP-I"
+      ]
+    },
+    {
+      "id": "va2",
+      "date": "1970",
+      "kind": "trial",
+      "label": "VA Cooperative II extends the proof to diastolic 90 to 114",
+      "detail": "380 men. Events 28.9% against 11.8%, and heart failure 11 against 0.",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/1970-VA-COOP-II"
+      ]
+    },
+    {
+      "id": "nhbpep",
+      "date": "1972",
+      "kind": "idea",
+      "label": "The National High Blood Pressure Education Program is launched",
+      "src": "S",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "hdfp",
+      "date": "1979",
+      "kind": "trial",
+      "label": "HDFP: stepped care beats referred care",
+      "detail": "10,940 people. Five-year mortality 6.4 against 7.7 per 100.",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/1979-HDFP",
+        "evidence/hypertension/08-history/women-in-trials.md"
+      ],
+      "oddity": "The first large hypertension outcome trial built to include women, and Black and white participants, across fourteen communities. The VA trials that proved treatment works enrolled male veterans only, so women waited twelve years from the first proof to the first trial designed to speak for them."
+    },
+    {
+      "id": "captopril",
+      "date": "1981",
+      "kind": "drug",
+      "label": "Captopril, the first ACE inhibitor",
+      "drugClass": "ACE inhibitors",
+      "agent": "Captopril",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline",
+        "evidence/hypertension/08-history/drug-origins.md"
+      ],
+      "oddity": "Traced to snake venom. Ferreira described a bradykinin potentiating factor in the venom of the Brazilian pit viper Bothrops jararaca in 1965. Ondetti and Cushman turned its peptides into teprotide, which worked only by vein, then stopped extracting and designed captopril against a model of the enzyme itself. The venom found the target; the molecule that reached patients was drawn, not milked."
+    },
+    {
+      "id": "mrc1985",
+      "date": "1985",
+      "kind": "trial",
+      "label": "MRC mild hypertension trial",
+      "detail": "17,354 patients. Strokes 60 against 109, with no reduction in coronary events.",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "shep",
+      "date": "1991",
+      "kind": "trial",
+      "label": "SHEP: treating isolated systolic hypertension in older people",
+      "detail": "4,736 people aged 60 and over. Five-year stroke 5.2 against 8.2 per 100.",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/1991-SHEP"
+      ]
+    },
+    {
+      "id": "mrc1992",
+      "date": "1992",
+      "kind": "trial",
+      "label": "MRC in older adults: the diuretic, not atenolol, drove the benefit",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "losartan",
+      "date": "1995",
+      "kind": "drug",
+      "label": "Losartan, the first angiotensin receptor blocker",
+      "drugClass": "Angiotensin receptor blockers",
+      "agent": "Losartan",
+      "src": "S",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "allhat",
+      "date": "2002",
+      "kind": "trial",
+      "label": "ALLHAT finds no difference between three first-line classes",
+      "detail": "33,357 participants, chlorthalidone against amlodipine against lisinopril.",
+      "src": "V",
+      "cards": [
+        "hypertension/02-targets-outcomes/2002-ALLHAT"
+      ]
+    },
+    {
+      "id": "hyvet",
+      "date": "2008",
+      "kind": "trial",
+      "label": "HYVET: treating the over-eighties cuts death",
+      "src": "V",
+      "cards": [
+        "hypertension/02-targets-outcomes/2008-HYVET"
+      ]
+    },
+    {
+      "id": "sprint",
+      "date": "2015",
+      "kind": "trial",
+      "label": "SPRINT: a systolic target below 120",
+      "src": "V",
+      "cards": [
+        "hypertension/02-targets-outcomes/2015-SPRINT"
+      ]
+    },
+    {
+      "id": "acc2017",
+      "date": "2017",
+      "kind": "guideline",
+      "label": "2017 ACC/AHA guideline",
+      "body": "ACC and AHA, taking over from the Joint National Committee",
+      "threshold": "Stage 1 begins at 130/80",
+      "detail": "The committee changes hands. Hypertension is redefined downward, and the number of American adults with the label rises at a stroke.",
+      "src": "S",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ],
+      "systolicAt": 130
+    },
+    {
+      "id": "step",
+      "date": "2021",
+      "kind": "trial",
+      "label": "STEP confirms an intensive target in older Chinese adults",
+      "src": "V",
+      "cards": [
+        "hypertension/02-targets-outcomes/2021-STEP"
+      ]
+    },
+    {
+      "id": "rdn",
+      "date": "2023",
+      "kind": "device",
+      "label": "FDA approves renal denervation devices",
+      "detail": "Paradise ultrasound in November 2023; Symplicity Spyral announced the same month.",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ]
+    },
+    {
+      "id": "aprocitentan",
+      "date": "2024",
+      "kind": "drug",
+      "label": "Aprocitentan, the first endothelin receptor antagonist for hypertension",
+      "drugClass": "Endothelin receptor antagonists",
+      "agent": "Aprocitentan",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline",
+        "hypertension/03-drugs-resistant/new-agents-2026"
+      ]
+    },
+    {
+      "id": "esprit",
+      "date": "2024",
+      "kind": "trial",
+      "label": "ESPRIT: a systolic target below 120 in high-risk adults",
+      "src": "V",
+      "cards": [
+        "hypertension/02-targets-outcomes/2024-ESPRIT"
+      ]
+    },
+    {
+      "id": "bproad",
+      "date": "2025",
+      "kind": "trial",
+      "label": "BPROAD extends the intensive target to type 2 diabetes",
+      "src": "V",
+      "cards": [
+        "hypertension/02-targets-outcomes/2025-BPROAD"
+      ]
+    },
+    {
+      "id": "aha2025",
+      "date": "2025",
+      "kind": "guideline",
+      "label": "2025 AHA/ACC guideline",
+      "body": "AHA and ACC with eleven partner societies",
+      "threshold": "Drugs at 140/90, or at 130/80 with cardiovascular disease, diabetes, chronic kidney disease or a PREVENT risk of 7.5% or more",
+      "target": "Below 130/80",
+      "firstLine": "Thiazide-type diuretic, dihydropyridine calcium channel blocker, ACE inhibitor or ARB; two classes to start in stage 2, single pill preferred",
+      "detail": "Retires the 2017 guideline and the term hypertensive urgency.",
+      "src": "V",
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "systolicAt": 130
+    },
+    {
+      "id": "baxdrostat",
+      "date": "2026",
+      "kind": "drug",
+      "label": "Baxdrostat, the first aldosterone synthase inhibitor",
+      "drugClass": "Aldosterone synthase inhibitors",
+      "agent": "Baxdrostat",
+      "detail": "The newest class. Seven months old.",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline",
+        "hypertension/03-drugs-resistant/2025-BaxHTN"
+      ]
+    },
+    {
+      "id": "1977-JNC-1",
+      "date": "1977-01-01",
+      "kind": "guideline",
+      "label": "JNC 1",
+      "body": "Joint National Committee, under the NHLBI",
+      "src": "V",
+      "cards": [
+        "evidence/hypertension/08-history/guideline-thresholds.md"
+      ],
+      "threshold": "Drugs at diastolic 105 or higher; may be considered at 90 to 104",
+      "target": "Diastolic below 90",
+      "firstLine": "Thiazide diuretic",
+      "detail": "No systolic recommendation at all. A person sitting at 170 over 95 was below the threshold to treat."
+    },
+    {
+      "id": "1980-JNC-2",
+      "date": "1980-01-01",
+      "kind": "guideline",
+      "label": "JNC 2",
+      "body": "Joint National Committee, under the NHLBI",
+      "src": "V",
+      "cards": [
+        "evidence/hypertension/08-history/guideline-thresholds.md"
+      ],
+      "firstLine": "Thiazide diuretic",
+      "detail": "Introduced mild, moderate and severe. Still no systolic pressure in the classification."
+    },
+    {
+      "id": "1984-JNC-3",
+      "date": "1984-01-01",
+      "kind": "guideline",
+      "label": "JNC 3",
+      "body": "Joint National Committee, under the NHLBI",
+      "src": "V",
+      "cards": [
+        "evidence/hypertension/08-history/guideline-thresholds.md"
+      ],
+      "threshold": "Isolated systolic hypertension defined at systolic 160 or higher",
+      "firstLine": "Thiazide diuretic or beta blocker",
+      "detail": "The first report to address systolic pressure, and it entered as a category rather than a target. Systolic 140 to 159 was called borderline.",
+      "systolicAt": 160
+    },
+    {
+      "id": "1988-JNC-4",
+      "date": "1988-01-01",
+      "kind": "guideline",
+      "label": "JNC 4",
+      "body": "Joint National Committee, under the NHLBI",
+      "src": "V",
+      "cards": [
+        "evidence/hypertension/08-history/guideline-thresholds.md"
+      ],
+      "firstLine": "Diuretic, beta blocker, ACE inhibitor or calcium channel blocker",
+      "detail": "ACE inhibitors and calcium channel blockers added as initial options."
+    },
+    {
+      "id": "1993-JNC-5",
+      "date": "1993-01-01",
+      "kind": "guideline",
+      "label": "JNC 5",
+      "body": "Joint National Committee, under the NHLBI",
+      "src": "S",
+      "cards": [
+        "evidence/hypertension/08-history/guideline-thresholds.md"
+      ],
+      "threshold": "Hypertension at 140/90",
+      "firstLine": "Diuretic or beta blocker unless another is indicated",
+      "systolicAt": 140
+    },
+    {
+      "id": "1997-JNC-6",
+      "date": "1997-01-01",
+      "kind": "guideline",
+      "label": "JNC 6",
+      "body": "Joint National Committee, under the NHLBI",
+      "src": "S",
+      "cards": [
+        "evidence/hypertension/08-history/guideline-thresholds.md"
+      ],
+      "threshold": "Hypertension at 140/90",
+      "firstLine": "Diuretic or beta blocker",
+      "systolicAt": 140
+    },
+    {
+      "id": "2003-JNC-7",
+      "date": "2003-05-01",
+      "kind": "guideline",
+      "label": "JNC 7",
+      "body": "Joint National Committee, under the NHLBI",
+      "src": "V",
+      "cards": [
+        "evidence/hypertension/08-history/guideline-thresholds.md"
+      ],
+      "threshold": "Hypertension at 140/90",
+      "target": "Below 140/90, and below 130/80 with diabetes or kidney disease",
+      "firstLine": "Thiazide diuretic for most",
+      "detail": "Named the 120 to 139 over 80 to 89 band prehypertension.",
+      "systolicAt": 140
+    },
+    {
+      "id": "2014-JNC-8",
+      "date": "2014-02-01",
+      "kind": "guideline",
+      "label": "JNC 8 panel report",
+      "body": "The JNC 8 panel, publishing on its own after the NHLBI withdrew",
+      "src": "V",
+      "cards": [
+        "evidence/hypertension/08-history/guideline-thresholds.md"
+      ],
+      "threshold": "Drugs at 150/90 from age 60, 140/90 below 60",
+      "target": "Below 150/90 from age 60",
+      "firstLine": "Thiazide, ACE inhibitor, ARB or calcium channel blocker",
+      "detail": "The committee published without the sponsor that had convened every report before it, and the threshold moved up rather than down.",
+      "systolicAt": 150
+    },
+    {
+      "id": "1977-systolic-ignored",
+      "date": "1977-06-01",
+      "kind": "idea",
+      "label": "Systolic pressure carries no treatment threshold",
+      "detail": "From the first guideline in 1977 until JNC 3 in 1984, no US report set a systolic threshold to treat. Systolic in the 160s was a category, not a reason for drugs, and the proof that treating it helps did not arrive until SHEP in 1991. Fourteen years sat between the first guideline and that proof.",
+      "src": "V",
+      "cards": [
+        "evidence/hypertension/08-history/guideline-thresholds.md",
+        "evidence/hypertension/08-history/1991-SHEP.md"
+      ]
+    },
+    {
+      "id": "1977-FDA-women",
+      "date": "1977-09-01",
+      "kind": "idea",
+      "label": "FDA guidance excludes women of childbearing potential",
+      "detail": "The 1977 FDA guidance recommended keeping women of childbearing potential out of early phase drug trials except for life-threatening illness. It was read broadly, and it shaped who the evidence base described for the next sixteen years.",
+      "src": "V",
+      "cards": [
+        "evidence/hypertension/08-history/women-in-trials.md"
+      ]
+    },
+    {
+      "id": "1993-women-included",
+      "date": "1993-07-01",
+      "kind": "idea",
+      "label": "The exclusion of women is reversed",
+      "detail": "In July 1993 the FDA issued guidance on studying sex differences in drug evaluation, lifting the 1977 recommendation, and Congress passed the NIH Revitalization Act requiring women be included in NIH-funded clinical research.",
+      "src": "V",
+      "cards": [
+        "evidence/hypertension/08-history/women-in-trials.md"
+      ]
+    }
+  ],
   "cantMiss": [
     {
       "id": "aas",

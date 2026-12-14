@@ -215,6 +215,30 @@ export const Divergence = z.object({
   links: z.array(z.string()).optional(), // node, overlay, rule or lane ids that put it in play
 });
 
+// One dated point in the history of a subject. The engine counts and groups these; it never stores
+// a total, so a count on a slide can never drift from the evidence behind it.
+export const HistoryPoint = z.object({
+  id: z.string(),
+  date: z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/),
+  kind: z.enum(["drug", "trial", "guideline", "idea", "device"]),
+  label: z.string(),
+  detail: z.string().optional(),
+  // kind "drug": the class it opened, so classes can be counted as they arrive.
+  drugClass: z.string().optional(),
+  agent: z.string().optional(),
+  // kind "guideline": who was responsible, and what they required at the time.
+  body: z.string().optional(),
+  threshold: z.string().optional(),
+  target: z.string().optional(),
+  firstLine: z.string().optional(),
+  // A true aside worth telling: where a drug came from, who a trial left out.
+  oddity: z.string().optional(),
+  // Systolic number the report named, where it named one. Drives the threshold staircase.
+  systolicAt: z.number().optional(),
+  src: Src,
+  cards: z.array(z.string()).min(1),
+});
+
 export const CantMiss = z.object({
   id: z.string(),
   label: z.string(),
@@ -294,6 +318,7 @@ export const Pocket = z.object({
   pearls: z.array(Pearl).optional(),
   standards: z.array(Standard).min(2).optional(),
   divergences: z.array(Divergence).optional(),
+  history: z.array(HistoryPoint).optional(),
   cantMiss: z.array(CantMiss),
 });
 
@@ -315,6 +340,7 @@ export type Change = z.infer<typeof Change>;
 export type Pearl = z.infer<typeof Pearl>;
 export type Standard = z.infer<typeof Standard>;
 export type Divergence = z.infer<typeof Divergence>;
+export type HistoryPoint = z.infer<typeof HistoryPoint>;
 export type MosaicFactor = z.infer<typeof MosaicFactor>;
 export type BoardTag = z.infer<typeof BoardTag>;
 export type CantMiss = z.infer<typeof CantMiss>;
@@ -424,6 +450,10 @@ export function loadPocket(raw: unknown): Pocket {
     for (const k of Object.keys(d.values))
       if (!standardIds.includes(k)) problems.push(`divergence ${d.id}: unknown standard ${k}`);
     for (const l of d.links ?? []) if (!anyId(l)) problems.push(`divergence ${d.id}: unknown link ${l}`);
+  }
+  for (const h of p.history ?? []) {
+    if (h.kind === "drug" && !h.drugClass) problems.push(`history ${h.id}: a drug point must name the class it opened`);
+    if (h.kind === "guideline" && !h.body) problems.push(`history ${h.id}: a guideline point must name the body responsible`);
   }
   for (const pe of p.pearls ?? [])
     for (const l of pe.links) if (!anyId(l)) problems.push(`pearl ${pe.id}: unknown link ${l}`);

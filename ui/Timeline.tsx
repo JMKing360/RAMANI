@@ -1,0 +1,185 @@
+import { motion } from "framer-motion";
+import { eras, inventory, type HistoryPoint, type Pocket } from "../core";
+import { axisColor, tokens } from "./tokens";
+
+// The journey: what existed, who was responsible, and what they asked for, year by year.
+// Every count is computed from the points, so the number on screen and the evidence cannot drift.
+const W = 1180, H = 716, L = 56, R = 36, TOP = 120, RAIL = 376;
+const STAIR = 436, STAIRH = 132, FOOT = 672, STEP = 600;
+const ease = tokens.motion.ease;
+
+const kindColor: Record<HistoryPoint["kind"], string> = {
+  drug: axisColor.volume,
+  trial: axisColor.pump,
+  guideline: axisColor.hormones,
+  device: axisColor.delivery,
+  idea: tokens.color.grey,
+};
+const kindLabel: Record<HistoryPoint["kind"], string> = {
+  drug: "Drug class", trial: "Evidence", guideline: "Guidance", device: "Device", idea: "Idea",
+};
+
+export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: string | null; onPick: (id: string | null) => void }) {
+  const points = [...(pocket.history ?? [])].sort((a, b) => a.date.localeCompare(b.date));
+  const bands = eras(pocket);
+  const inv = inventory(pocket);
+  if (!points.length) return null;
+
+  const year = (p: HistoryPoint) => Number(p.date.slice(0, 4));
+  const first = year(points[0]);
+  const last = year(points[points.length - 1]);
+  const x = (y: number) => L + ((y - first) / (last - first)) * (W - L - R);
+
+  // How many classes a clinician could reach in any given year.
+  const seen = new Set<string>();
+  const steps: { year: number; n: number }[] = [];
+  for (const p of points) {
+    if (p.kind === "drug" && p.drugClass) seen.add(p.drugClass);
+    steps.push({ year: year(p), n: seen.size });
+  }
+  const maxN = Math.max(...steps.map((s) => s.n), 1);
+  const yOf = (n: number) => FOOT - (n / maxN) * (FOOT - STEP);
+  const path = steps.filter((s, i, a) => i === 0 || s.n !== a[i - 1].n || i === a.length - 1)
+    .map((s, i) => `${i === 0 ? "M" : "L"} ${x(s.year).toFixed(1)} ${yOf(s.n).toFixed(1)}`).join(" ")
+    + ` L ${x(last).toFixed(1)} ${yOf(maxN).toFixed(1)}`;
+
+  // Labels above the rail, spread over tiers so a crowded decade stays readable.
+  const taken: number[] = new Array(6).fill(-999);
+  const tiers = points.map((p) => {
+    const px = x(year(p));
+    let slot = taken.findIndex((lastAt) => px - lastAt >= 58);
+    if (slot < 0) slot = taken.indexOf(Math.min(...taken));
+    taken[slot] = px;
+    return slot;
+  });
+
+  // The staircase: every report that named a systolic number, plus the years before any did.
+  const guides = points.filter((p) => p.kind === "guideline").sort((a, b) => a.date.localeCompare(b.date));
+  const named = guides.filter((g) => g.systolicAt);
+  const stair: { from: number; to: number | null; mmHg: number | null; why?: string }[] = [];
+  if (guides.length) {
+    stair.push({ from: year(guides[0]), to: named.length ? year(named[0]) : null, mmHg: null });
+    named.forEach((g, i) => {
+      const prev = stair[stair.length - 1];
+      if (prev.mmHg === g.systolicAt!) { prev.to = i + 1 < named.length ? year(named[i + 1]) : null; return; }
+      stair.push({ from: year(g), to: i + 1 < named.length ? year(named[i + 1]) : null, mmHg: g.systolicAt!, why: g.label });
+    });
+  }
+
+  return (
+    <div className="timeline">
+      <div className="inventory">
+        <div><strong>{inv.classes.length}</strong><span>drug classes</span></div>
+        <div><strong>{inv.trials}</strong><span>trials and studies</span></div>
+        <div><strong>{bands.filter((b) => b.body).length}</strong><span>guideline reports</span></div>
+        <div><strong>{last - 1967}</strong><span>years since the first proof</span></div>
+      </div>
+      <svg viewBox={`0 0 ${W} ${H}`} className="timeline-svg" role="img" aria-label="The history of treating hypertension">
+        {bands.map((b, i) => {
+          const x0 = x(b.from), x1 = b.to ? x(b.to) : W - R;
+          const w = Math.max(2, x1 - x0);
+          const g = b.guideline;
+          return (
+            <g key={b.from + "-" + i}>
+              <rect x={x0} y={TOP - 72} width={w} height={RAIL - TOP + 72} rx={10}
+                fill={i % 2 ? "rgba(255,255,255,0.028)" : "rgba(255,255,255,0.012)"} />
+              <line x1={x0} y1={TOP - 72} x2={x0} y2={FOOT} stroke={tokens.color.line} strokeWidth={1} />
+              {w > 110 ? (
+                <text x={x0 + 9} y={TOP - 50} className="era-body">{fit(g ? g.label : "Before any committee", w)}</text>
+              ) : null}
+
+            </g>
+          );
+        })}
+
+        {/* The systolic number you were asked to treat, where a report named one. */}
+        <text x={L} y={STAIR - 12} className="band-k">SYSTOLIC THRESHOLD TO TREAT</text>
+        {stair.map((s, i) => {
+          const x0 = x(s.from), x1 = s.to ? x(s.to) : W - R;
+          const y = s.mmHg ? STAIR + ((180 - s.mmHg) / 60) * STAIRH : STAIR + 6;
+          return (
+            <g key={"st" + i}>
+              <line x1={x0} y1={y} x2={x1} y2={y}
+                stroke={s.mmHg ? axisColor.hormones : tokens.color.alert}
+                strokeWidth={s.mmHg ? 3 : 2.5} strokeDasharray={s.mmHg ? undefined : "7 5"} />
+              {i > 0 && s.mmHg && stair[i - 1].mmHg ? (
+                <line x1={x0} y1={STAIR + ((180 - stair[i - 1].mmHg!) / 60) * STAIRH} x2={x0} y2={y}
+                  stroke={axisColor.hormones} strokeWidth={3} opacity={0.5} />
+              ) : null}
+              {s.mmHg ? (
+                <text x={x0 + 8} y={y - 9} className="stair-n">{s.mmHg}</text>
+              ) : (
+                <text x={x0 + 8} y={y - 9} className="stair-none">no systolic number at all</text>
+              )}
+              <text x={x0 + 8} y={y + 18} className="stair-y">{s.from}{s.why ? " " + s.why.replace(/^\d{4}\s*/, "") : ""}</text>
+            </g>
+          );
+        })}
+
+        <path d={path} fill="none" stroke={axisColor.volume} strokeWidth={2.5} opacity={0.9} />
+        <text x={L} y={FOOT + 26} className="axis-note">Drug classes a clinician could reach, year by year</text>
+
+        <line x1={L} y1={RAIL} x2={W - R} y2={RAIL} stroke={tokens.color.line} strokeWidth={2} />
+        {[1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020].filter((y) => y > first && y < last).map((y) => (
+          <text key={y} x={x(y)} y={RAIL + 26} textAnchor="middle" className="tick">{y}</text>
+        ))}
+
+        {points.map((p, i) => {
+          const px = x(year(p));
+          const on = picked === p.id;
+          const ly = TOP + 14 + tiers[i] * 36;
+          const r = p.kind === "guideline" ? 10 : p.kind === "drug" ? 8 : 6;
+          return (
+            <g key={p.id} className="tp" role="button" tabIndex={0} aria-pressed={on}
+              onClick={() => onPick(on ? null : p.id)}
+              onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onPick(on ? null : p.id)}>
+              <line x1={px} y1={RAIL} x2={px} y2={ly + 6} stroke={kindColor[p.kind]} strokeWidth={on ? 2 : 1} opacity={on ? 1 : 0.4} />
+              <motion.circle cx={px} cy={RAIL} initial={false} animate={{ r: on ? r + 4 : r }}
+                transition={{ duration: 0.3, ease }} fill={kindColor[p.kind]} stroke={tokens.color.ground} strokeWidth={2} />
+              {p.oddity ? <circle cx={px} cy={RAIL} r={2.2} fill={tokens.color.ground} /> : null}
+              <text x={px} y={ly} textAnchor="middle" className={`tp-label${on ? " on" : ""}`}>{p.date.slice(0, 4)}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <div className="legend">
+        {(Object.keys(kindLabel) as HistoryPoint["kind"][]).map((k) => (
+          <span key={k}><i style={{ background: kindColor[k] }} />{kindLabel[k]}</span>
+        ))}
+        <span><i className="hollow" />Has a story behind it</span>
+      </div>
+    </div>
+  );
+}
+
+// A label only reads inside its own band, so it is cut to the width it has.
+function fit(s: string, w: number): string {
+  const max = Math.floor((w - 18) / 7.1);
+  return s.length <= max ? s : s.slice(0, Math.max(0, max - 1)) + "\u2026";
+}
+
+// Band text is small, so a long threshold sentence is cut at its first clause.
+function short(s: string): string {
+  const cut = s.split(/[;,]/)[0].trim();
+  return cut.length > 46 ? cut.slice(0, 44) + "..." : cut;
+}
+
+export function PointDetail({ pocket, id, onClose }: { pocket: Pocket; id: string; onClose: () => void }) {
+  const p = (pocket.history ?? []).find((h) => h.id === id);
+  if (!p) return null;
+  return (
+    <div className="factor-detail">
+      <button className="ghost close" onClick={onClose}>Back to the journey</button>
+      <span className="eyebrow" style={{ color: kindColor[p.kind] }}>{p.date.slice(0, 4)} · {kindLabel[p.kind]}</span>
+      <h2>{p.label}</h2>
+      {p.drugClass && <p className="teach"><strong>Class:</strong> {p.drugClass}{p.agent ? `, first as ${p.agent}` : ""}</p>}
+      {p.body && <p className="teach"><strong>Responsible:</strong> {p.body}</p>}
+      {p.threshold && <p className="teach"><strong>Treat at:</strong> {p.threshold}</p>}
+      {p.target && <p className="teach"><strong>Target:</strong> {p.target}</p>}
+      {p.firstLine && <p className="teach"><strong>First line:</strong> {p.firstLine}</p>}
+      {p.detail && <p className="teach">{p.detail}</p>}
+      {p.oddity && <p className="oddity"><strong>The story behind it.</strong> {p.oddity}</p>}
+      <p className="cards">Source {p.src}. Evidence: {p.cards.map((c) => c.split("/").pop()).join(", ")}</p>
+    </div>
+  );
+}
