@@ -16,6 +16,8 @@ export const Finding = z.object({
   step: z.number().optional(),
   options: z.array(z.string()).optional(),
   initial: z.union([z.boolean(), z.number(), z.string()]).optional(),
+  // How topic bundles combine when two topics set the same finding: the more abnormal value wins.
+  merge: z.enum(["max", "min", "last"]).optional(),
 });
 
 export const Derived = z.object({
@@ -68,6 +70,8 @@ export const Rule = z.object({
   shift: z.array(Shift),
   alert: z.string().optional(),
   station: z.number().int().min(1).max(8).optional(),
+  // Within a station, lower priority goes first (can't-miss items use 1). Default 50.
+  priority: z.number().int().min(1).max(99).optional(),
   grade: Grade,
   because: z.string().min(10),
   cards: z.array(z.string()).min(1),
@@ -102,6 +106,34 @@ export const Overlay = z.object({
   cards: z.array(z.string()).min(1),
 });
 
+export const BoardTag = z.object({
+  blueprint: z.string(), // the ABIM blueprint subtopic, verbatim
+  task: z.enum(["Diagnosis", "Testing", "Treatment", "Risk and prognosis", "Pathophysiology"]),
+  gap: z.boolean().optional(), // listed in the ABIM knowledge gaps report the card cites
+  card: z.string(),
+});
+
+// A topic is a teachable bundle of findings. Topics combine into one composite patient.
+export const Topic = z.object({
+  id: z.string(),
+  label: z.string(),
+  values: z.record(z.string(), z.union([z.boolean(), z.number(), z.string()])),
+  boards: BoardTag,
+});
+
+// A practice change: what clinicians did before, what the evidence now supports, and when it was last checked.
+export const Change = z.object({
+  id: z.string(),
+  date: z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/),
+  title: z.string(),
+  was: z.string(),
+  now: z.string(),
+  grade: Grade,
+  cards: z.array(z.string()).min(1),
+  verified: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  links: z.array(z.string()).min(1), // cell, row, overlay or rule ids that make this change relevant
+});
+
 export const Pocket = z.object({
   id: z.string(),
   title: z.string(),
@@ -122,6 +154,8 @@ export const Pocket = z.object({
   rules: z.array(Rule),
   presets: z.array(Preset),
   cantMiss: z.array(z.object({ id: z.string(), label: z.string(), window: z.string(), cue: z.string() })),
+  topics: z.array(Topic).optional(),
+  changes: z.array(Change).optional(),
 });
 
 export type Grade = z.infer<typeof Grade>;
@@ -131,6 +165,9 @@ export type Cell = z.infer<typeof Cell>;
 export type Pocket = z.infer<typeof Pocket>;
 export type Preset = z.infer<typeof Preset>;
 export type Overlay = z.infer<typeof Overlay>;
+export type Topic = z.infer<typeof Topic>;
+export type Change = z.infer<typeof Change>;
+export type BoardTag = z.infer<typeof BoardTag>;
 export type Value = boolean | number | string | undefined;
 export type Values = Record<string, Value>;
 
@@ -143,6 +180,12 @@ export function loadPocket(raw: unknown): Pocket {
   const cellIds = new Set(p.map.cells.map((c) => c.id));
   const inputIds = new Set([...p.findings.map((f) => f.id), ...p.derived.map((d) => d.id)]);
   const overlayIds = new Set((p.overlays ?? []).map((o) => o.id));
+  const allRuleIds = new Set(p.rules.map((r) => r.id));
+  for (const t of p.topics ?? [])
+    for (const k of Object.keys(t.values)) if (!inputIds.has(k)) problems.push(`topic ${t.id}: unknown finding ${k}`);
+  for (const c of p.changes ?? [])
+    for (const l of c.links)
+      if (![cellIds, overlayIds, allRuleIds, rowIds].some((s) => s.has(l))) problems.push(`change ${c.id}: unknown link ${l}`);
 
   const slots = new Set<string>();
   for (const c of p.map.cells) {

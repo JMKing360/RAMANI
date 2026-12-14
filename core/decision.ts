@@ -1,0 +1,83 @@
+// Topics, practice changes and decision items. Like the rest of the core, this file knows no disease:
+// everything it reasons about comes from the pocket.
+import type { Change, Pocket, Rule, Values } from "./schema";
+import type { Profile } from "./profile";
+
+// Combine topic bundles into one composite patient. When two topics set the same finding,
+// the finding's merge mode decides (max or min keeps the more abnormal value; default: last wins).
+export function combineTopics(pocket: Pocket, topicIds: string[]): Values {
+  const out: Values = {};
+  const mode = new Map(pocket.findings.map((f) => [f.id, f.merge ?? "last"]));
+  for (const id of topicIds) {
+    const t = (pocket.topics ?? []).find((x) => x.id === id);
+    if (!t) throw new Error(`unknown topic ${id}`);
+    for (const [k, v] of Object.entries(t.values)) {
+      const prev = out[k];
+      const m = mode.get(k);
+      if (typeof prev === "number" && typeof v === "number" && m === "max") out[k] = Math.max(prev, v);
+      else if (typeof prev === "number" && typeof v === "number" && m === "min") out[k] = Math.min(prev, v);
+      else if (typeof prev === "boolean" && typeof v === "boolean") out[k] = prev || v;
+      else out[k] = v;
+    }
+  }
+  return out;
+}
+
+// Practice changes relevant to this profile: linked to a leading cell, an active row, an overlay in play or a fired rule.
+export function relevantChanges(pocket: Pocket, profile: Profile): Change[] {
+  const live = new Set<string>([
+    ...profile.top.map((c) => c.id),
+    ...profile.activeRows,
+    ...profile.overlays.map((o) => o.id),
+    ...profile.fired.map((r) => r.id),
+  ]);
+  return (pocket.changes ?? [])
+    .filter((c) => c.links.some((l) => live.has(l)))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+// Months since a change was last checked against its sources, from a given date.
+export function monthsSince(verified: string, today: Date): number {
+  const v = new Date(verified + "T00:00:00Z");
+  return (today.getUTCFullYear() - v.getUTCFullYear()) * 12 + (today.getUTCMonth() - v.getUTCMonth());
+}
+
+export interface DecisionItem {
+  question: string;
+  options: { id: string; text: string; correct: boolean; rule: Rule; fired: boolean }[];
+  answer: Rule;
+  why: string;
+}
+
+const order = (r: Rule) => [r.station ?? 9, r.priority ?? 50] as const;
+
+// "Which step comes first?" The answer is the fired alert earliest on the journey (can't miss before
+// confirm before treat), then by priority. Distractors are later steps this patient also needs, then
+// steps the findings do not call for. Deterministic: same findings, same item.
+export function decisionItem(pocket: Pocket, profile: Profile, size = 4): DecisionItem | null {
+  const fired = profile.alerts
+    .slice()
+    .sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1] || pocket.rules.indexOf(a) - pocket.rules.indexOf(b));
+  if (fired.length === 0) return null;
+  const answer = fired[0];
+  const firedIds = new Set(profile.fired.map((r) => r.id));
+  const later = fired.slice(1, size - 1);
+  const unneeded = pocket.rules.filter((r) => r.alert && !firedIds.has(r.id) && r.station !== answer.station);
+  const pool = [answer, ...later, ...unneeded].slice(0, size);
+  // stable shuffle by id so the answer is not always first
+  const opts = pool
+    .map((r) => ({ id: r.id, text: r.alert!, correct: r.id === answer.id, rule: r, fired: firedIds.has(r.id) }))
+    .sort((a, b) => hash(a.id) - hash(b.id));
+  return {
+    question: "Which step comes first for this patient?",
+    options: opts,
+    answer,
+    why: answer.because,
+  };
+}
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
+  return h >>> 0;
+}

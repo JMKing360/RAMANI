@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useMemo, useState } from "react";
-import { computeProfile, loadPocket, type Cell, type Finding, type Rule, type Values } from "../core";
+import { combineTopics, computeProfile, decisionItem, loadPocket, monthsSince, relevantChanges, type Cell, type Finding, type Rule, type Values } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 import { tokens } from "./tokens";
 
@@ -19,6 +19,9 @@ export function App() {
   const [values, setValues] = useState<Values>(initialValues);
   const [selected, setSelected] = useState<string | null>(null);
   const [showNicknames, setShowNicknames] = useState(false);
+  const [topics, setTopics] = useState<string[]>([]);
+  const [tab, setTab] = useState<"profile" | "test">("profile");
+  const [picked, setPicked] = useState<string | null>(null);
   const profile = useMemo(() => computeProfile(pocket, values), [values]);
   const maxWeight = Math.max(...profile.cells.map((c) => c.weight), 0.0001);
   const cellById = useMemo(() => new Map(pocket.map.cells.map((c) => [c.id, c])), []);
@@ -27,8 +30,20 @@ export function App() {
   const set = (id: string, v: Values[string]) => setValues((s) => ({ ...s, [id]: v }));
   const loadPreset = (pv: Values) => {
     setSelected(null);
+    setTopics([]);
+    setPicked(null);
     setValues({ ...initialValues(), ...pv });
   };
+  const toggleTopic = (id: string) => {
+    const next = topics.includes(id) ? topics.filter((t) => t !== id) : [...topics, id];
+    setTopics(next);
+    setSelected(null);
+    setPicked(null);
+    setValues({ ...initialValues(), ...combineTopics(pocket, next) });
+  };
+  const changes = useMemo(() => relevantChanges(pocket, profile), [profile]);
+  const item = useMemo(() => decisionItem(pocket, profile), [profile]);
+  const today = new Date();
 
   const groups = useMemo(() => {
     const g = new Map<string, Finding[]>();
@@ -52,6 +67,30 @@ export function App() {
       </header>
 
       <aside className="findings">
+        <section>
+          <h2>Topics</h2>
+          <p className="hint">Pick one, or combine several into one patient.</p>
+          <div className="topics">
+            {(pocket.topics ?? []).map((t) => (
+              <button
+                key={t.id}
+                className={`topic${topics.includes(t.id) ? " on" : ""}`}
+                onClick={() => toggleTopic(t.id)}
+                title={`ABIM: ${t.boards.blueprint}, ${t.boards.task}${t.boards.gap ? ". Listed in the 2026 knowledge gaps report" : ""}`}
+              >
+                {t.label}
+                {t.boards.gap && <span className="gapdot" aria-label="ABIM 2026 knowledge gap" />}
+              </button>
+            ))}
+          </div>
+          {topics.length > 0 && (
+            <div className="boards">
+              {[...new Set((pocket.topics ?? []).filter((t) => topics.includes(t.id)).map((t) => `${t.boards.blueprint} · ${t.boards.task}${t.boards.gap ? " · 2026 gap" : ""}`))].map((b) => (
+                <span key={b} className="board">{b}</span>
+              ))}
+            </div>
+          )}
+        </section>
         <section>
           <h2>Composite patients</h2>
           <div className="presets">
@@ -131,7 +170,15 @@ export function App() {
               <CellDetail cell={focus} result={resultById.get(focus.id)!} onClose={() => setSelected(null)} />
             </motion.div>
           ) : (
-            <motion.div key="top" {...fade}>
+            <motion.div key={tab} {...fade}>
+              <div className="tabs">
+                <button className={tab === "profile" ? "on" : ""} onClick={() => setTab("profile")}>Profile</button>
+                <button className={tab === "test" ? "on" : ""} onClick={() => setTab("test")}>Test me</button>
+              </div>
+              {tab === "test" ? (
+                <TestPanel item={item} picked={picked} onPick={setPicked} />
+              ) : (
+              <>
               <h2>Leading profiles</h2>
               {profile.top.length === 0 && profile.activeRows.length === 0 && (
                 <p className="muted">Enter findings or choose a composite patient.</p>
@@ -180,6 +227,27 @@ export function App() {
                   ))}
                 </section>
               )}
+              {changes.length > 0 && (
+                <section className="changes">
+                  <h2>What changed</h2>
+                  {changes.map((c) => {
+                    const age = monthsSince(c.verified, today);
+                    return (
+                      <div key={c.id} className="change">
+                        <div className="change-head">
+                          <strong>{c.title}</strong>
+                          <span className="date">{c.date.slice(0, 4)}</span>
+                        </div>
+                        <p className="was">{c.was}</p>
+                        <p className="now">{c.now}</p>
+                        <span className={`fresh${age >= 12 ? " stale" : ""}`}>
+                          {age >= 12 ? `Recheck: verified ${c.verified}` : `Verified ${c.verified}`}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </section>
+              )}
               <section className="cantmiss">
                 <h2>Can't miss</h2>
                 {pocket.cantMiss.map((c) => (
@@ -190,10 +258,52 @@ export function App() {
                   </div>
                 ))}
               </section>
+              </>
+              )}
             </motion.div>
           )}
         </AnimatePresence>
       </aside>
+    </div>
+  );
+}
+
+const stations = ["", "Complaint", "Can't miss", "Bedside data", "Profile", "Confirm", "Treat", "Monitor", "Rethink"];
+
+function TestPanel({ item, picked, onPick }: { item: ReturnType<typeof decisionItem>; picked: string | null; onPick: (id: string) => void }) {
+  if (!item) return <p className="muted">Pick topics or findings that call for a step, and a question appears here.</p>;
+  const chosen = item.options.find((o) => o.id === picked);
+  return (
+    <div className="test">
+      <h2>{item.question}</h2>
+      {item.options.map((o) => {
+        const state = !picked ? "" : o.correct ? " right" : o.id === picked ? " wrong" : " dim";
+        return (
+          <button key={o.id} className={`option${state}`} disabled={!!picked} onClick={() => onPick(o.id)}>
+            {o.text}
+          </button>
+        );
+      })}
+      {chosen && (
+        <motion.div className="explain" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, ease }}>
+          <p className="verdict">{chosen.correct ? "Right first step." : "Not first."}</p>
+          <p>
+            Steps run in journey order: can't miss, then bedside data, then confirm, then treat. This one sits at{" "}
+            <strong>{stations[item.answer.station ?? 0] || "the earliest station"}</strong>.
+          </p>
+          <p>
+            <GradeChip g={item.answer.grade} /> {item.why}
+          </p>
+          {!chosen.correct && (
+            <p className="muted">
+              {chosen.fired
+                ? "This patient does need that step, but after the one above."
+                : "Nothing in this patient's findings calls for that step."}
+            </p>
+          )}
+          <p className="cards">Evidence: {item.answer.cards.map((c) => c.split("/").pop()).join(", ")}</p>
+        </motion.div>
+      )}
     </div>
   );
 }

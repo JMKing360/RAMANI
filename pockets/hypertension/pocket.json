@@ -576,7 +576,8 @@
       "min": 80,
       "max": 260,
       "step": 2,
-      "initial": 140
+      "initial": 140,
+      "merge": "max"
     },
     {
       "id": "dbp",
@@ -587,7 +588,8 @@
       "min": 40,
       "max": 150,
       "step": 2,
-      "initial": 90
+      "initial": 90,
+      "merge": "max"
     },
     {
       "id": "hr",
@@ -598,7 +600,8 @@
       "min": 35,
       "max": 160,
       "step": 2,
-      "initial": 74
+      "initial": 74,
+      "merge": "max"
     },
     {
       "id": "age",
@@ -620,7 +623,8 @@
       "min": 15,
       "max": 60,
       "step": 1,
-      "initial": 27
+      "initial": 27,
+      "merge": "max"
     },
     {
       "id": "diabetes",
@@ -645,7 +649,8 @@
       "min": 0,
       "max": 7,
       "step": 1,
-      "initial": 0
+      "initial": 0,
+      "merge": "max"
     },
     {
       "id": "diuretic",
@@ -670,7 +675,8 @@
       "min": 2.4,
       "max": 7,
       "step": 0.1,
-      "initial": 4.2
+      "initial": 4.2,
+      "merge": "min"
     },
     {
       "id": "hco3",
@@ -681,7 +687,8 @@
       "min": 12,
       "max": 42,
       "step": 1,
-      "initial": 25
+      "initial": 25,
+      "merge": "max"
     },
     {
       "id": "renin",
@@ -717,7 +724,8 @@
       "min": 5,
       "max": 130,
       "step": 1,
-      "initial": 85
+      "initial": 85,
+      "merge": "min"
     },
     {
       "id": "uacr",
@@ -728,7 +736,8 @@
       "min": 0,
       "max": 3000,
       "step": 5,
-      "initial": 10
+      "initial": 10,
+      "merge": "max"
     },
     {
       "id": "tsh",
@@ -938,7 +947,8 @@
         "hypertension/00-guidelines/2025-AHA-ACC"
       ],
       "alert": "Severe hypertension: look for acute target-organ injury. Without it, oral treatment and close follow-up, not IV drugs.",
-      "station": 2
+      "station": 2,
+      "priority": 5
     },
     {
       "id": "stiffness",
@@ -1151,7 +1161,8 @@
         "hypertension/04-primary-aldosteronism/diagnosis-pathway"
       ],
       "alert": "Positive screen pattern for primary aldosteronism at any pressure pattern: confirm or treat per guideline.",
-      "station": 5
+      "station": 5,
+      "priority": 30
     },
     {
       "id": "pa.in.resistant",
@@ -1485,7 +1496,8 @@
         "hypertension/06-physiology/09-clinical-reasoning-map"
       ],
       "alert": "Beta-blockers and central agonists lower renin; diuretics, ACE inhibitors, ARBs, MRAs and SGLT2 inhibitors raise it; hypokalemia lowers aldosterone. Correct potassium first.",
-      "station": 5
+      "station": 5,
+      "priority": 20
     },
     {
       "id": "resistant",
@@ -1539,7 +1551,8 @@
         "hypertension/00-guidelines/2025-AHA-ACC"
       ],
       "alert": "Before calling it resistant: confirm with home or ambulatory pressure, check adherence, and look for interfering substances.",
-      "station": 8
+      "station": 5,
+      "priority": 10
     },
     {
       "id": "resistant.sodium",
@@ -1616,7 +1629,7 @@
         "hypertension/07-matrix-audit/cell-audit"
       ],
       "alert": "Treat sleep apnea for sleep and symptoms; CPAP lowers pressure only modestly. Screen for primary aldosteronism.",
-      "station": 3
+      "station": 6
     },
     {
       "id": "nondipping",
@@ -1646,7 +1659,8 @@
         "hypertension/07-matrix-audit/cell-audit"
       ],
       "alert": "Dipping status reproduces poorly: confirm on a repeat ambulatory study before acting.",
-      "station": 3
+      "station": 5,
+      "priority": 40
     },
     {
       "id": "ckd",
@@ -1841,7 +1855,7 @@
         "hypertension/06-physiology/09-clinical-reasoning-map"
       ],
       "alert": "Reconsider the amlodipine dose before adding a diuretic for edema alone.",
-      "station": 3
+      "station": 6
     },
     {
       "id": "substances",
@@ -1945,7 +1959,8 @@
         "hypertension/05-secondary-other/topic-pregnancy-secondary"
       ],
       "alert": "Can't miss: severe-range pressure in pregnancy. Lower it below 160/110 within 30 to 60 minutes and evaluate for preeclampsia and HELLP.",
-      "station": 2
+      "station": 2,
+      "priority": 1
     },
     {
       "id": "young.workup",
@@ -1968,7 +1983,8 @@
         "hypertension/05-secondary-other/topic-coarctation"
       ],
       "alert": "Urinalysis, albumin-to-creatinine ratio, eGFR, arm-leg pressures, aldosterone and renin.",
-      "station": 3
+      "station": 5,
+      "priority": 40
     },
     {
       "id": "crisis.pe",
@@ -2001,7 +2017,8 @@
         "hypertension/07-matrix-audit/cell-audit"
       ],
       "alert": "Can't miss: hypertensive acute heart failure.",
-      "station": 2
+      "station": 2,
+      "priority": 1
     },
     {
       "id": "crisis.aas",
@@ -2025,7 +2042,8 @@
         "hypertension/07-matrix-audit/cell-audit"
       ],
       "alert": "Can't miss: acute aortic syndrome. Beta-blocker before vasodilator.",
-      "station": 2
+      "station": 2,
+      "priority": 1
     },
     {
       "id": "crisis.pheo",
@@ -2076,7 +2094,8 @@
         "hypertension/00-guidelines/2025-AHA-ACC"
       ],
       "alert": "Can't miss: catecholamine crisis. Never start a beta-blocker before alpha blockade.",
-      "station": 2
+      "station": 2,
+      "priority": 1
     },
     {
       "id": "pheo.screen",
@@ -2183,7 +2202,8 @@
         "hypertension/07-matrix-audit/cell-audit"
       ],
       "alert": "Can't miss: check smear, LDH, haptoglobin and platelets. ACE inhibitor in scleroderma renal crisis.",
-      "station": 2
+      "station": 2,
+      "priority": 1
     },
     {
       "id": "crisis.baroreflex",
@@ -2206,7 +2226,8 @@
       "cards": [
         "hypertension/07-matrix-audit/cell-audit"
       ],
-      "station": 2
+      "station": 2,
+      "priority": 1
     }
   ],
   "presets": [
@@ -2265,6 +2286,309 @@
         "bmi": 29,
         "tsh": "overt hypothyroidism"
       }
+    }
+  ],
+  "topics": [
+    {
+      "id": "primary",
+      "label": "Primary hypertension",
+      "values": {
+        "age": 52,
+        "sbp": 148,
+        "dbp": 92,
+        "bmi": 31
+      },
+      "boards": {
+        "blueprint": "Essential (primary) hypertension",
+        "task": "Treatment",
+        "card": "boards/abim-cvd-blueprint-2026"
+      }
+    },
+    {
+      "id": "stiff",
+      "label": "Older, stiff arteries",
+      "values": {
+        "age": 76,
+        "sbp": 166,
+        "dbp": 70
+      },
+      "boards": {
+        "blueprint": "Essential (primary) hypertension",
+        "task": "Pathophysiology",
+        "card": "boards/abim-cvd-blueprint-2026"
+      }
+    },
+    {
+      "id": "resistant",
+      "label": "Resistant",
+      "values": {
+        "sbp": 150,
+        "dbp": 90,
+        "drugs": 3,
+        "diuretic": true
+      },
+      "boards": {
+        "blueprint": "Severe or resistant hypertension",
+        "task": "Treatment",
+        "card": "boards/abim-cvd-blueprint-2026"
+      }
+    },
+    {
+      "id": "pa",
+      "label": "Primary aldosteronism",
+      "values": {
+        "renin": "suppressed",
+        "aldo": "10 or more",
+        "k": 3.3,
+        "hco3": 30
+      },
+      "boards": {
+        "blueprint": "Secondary hypertension",
+        "task": "Testing",
+        "card": "boards/abim-cvd-blueprint-2026",
+        "gap": true
+      }
+    },
+    {
+      "id": "osa",
+      "label": "Sleep apnea",
+      "values": {
+        "osa": true,
+        "nondipping": true,
+        "bmi": 34
+      },
+      "boards": {
+        "blueprint": "Secondary hypertension",
+        "task": "Diagnosis",
+        "card": "boards/abim-cvd-blueprint-2026"
+      }
+    },
+    {
+      "id": "ckd",
+      "label": "Chronic kidney disease",
+      "values": {
+        "egfr": 28,
+        "uacr": 420
+      },
+      "boards": {
+        "blueprint": "Hypertensive chronic kidney disease",
+        "task": "Treatment",
+        "card": "boards/abim-cvd-blueprint-2026"
+      }
+    },
+    {
+      "id": "thyroid",
+      "label": "Hypothyroidism",
+      "values": {
+        "tsh": "overt hypothyroidism",
+        "sbp": 128,
+        "dbp": 90
+      },
+      "boards": {
+        "blueprint": "Secondary hypertension",
+        "task": "Testing",
+        "card": "boards/abim-cvd-blueprint-2026",
+        "gap": true
+      }
+    },
+    {
+      "id": "pregnancy",
+      "label": "Pregnancy",
+      "values": {
+        "pregnant": true,
+        "age": 31,
+        "sbp": 164,
+        "dbp": 106
+      },
+      "boards": {
+        "blueprint": "Hypertension in pregnancy",
+        "task": "Treatment",
+        "card": "boards/abim-cvd-blueprint-2026"
+      }
+    },
+    {
+      "id": "aortic",
+      "label": "Tearing chest pain",
+      "values": {
+        "aortic_pain": true,
+        "sbp": 198,
+        "dbp": 104
+      },
+      "boards": {
+        "blueprint": "Urgent/emergent hypertension",
+        "task": "Treatment",
+        "card": "boards/abim-cvd-blueprint-2026"
+      }
+    },
+    {
+      "id": "paroxysms",
+      "label": "Paroxysms",
+      "values": {
+        "paroxysms": true
+      },
+      "boards": {
+        "blueprint": "Secondary hypertension",
+        "task": "Testing",
+        "card": "boards/abim-cvd-blueprint-2026",
+        "gap": true
+      }
+    }
+  ],
+  "changes": [
+    {
+      "id": "pa-screen-2025",
+      "date": "2025",
+      "title": "Primary aldosteronism: screen wider, on current drugs",
+      "was": "Screen only resistant or hypokalemic patients, after stopping drugs, with ARR above 30 and aldosterone above 15.",
+      "now": "Suppressed renin with aldosterone of 10 ng/dL or more is a positive screen; screen on current drugs except an MRA or amiloride and withdraw selectively only if the result is unclear.",
+      "grade": "E",
+      "cards": [
+        "hypertension/00-guidelines/2025-EndoSoc-PA"
+      ],
+      "verified": "2026-12-14",
+      "links": [
+        "pa",
+        "pa.screen",
+        "sdh.endocrine",
+        "resistant.endocrine",
+        "hypok.alkalosis"
+      ]
+    },
+    {
+      "id": "baxdrostat-2026",
+      "date": "2026-05-15",
+      "title": "Aldosterone synthase inhibition reaches the clinic",
+      "was": "After spironolactone or amiloride, the next options were alpha or beta blockade, hydralazine or minoxidil.",
+      "now": "Baxdrostat is FDA approved as add-on therapy for adults not controlled on other agents (2 mg daily, 1 mg if at risk of hyperkalemia or hyponatremia). No head-to-head data against spironolactone.",
+      "grade": "E",
+      "cards": [
+        "hypertension/03-drugs-resistant/new-agents-2026",
+        "hypertension/03-drugs-resistant/2025-BaxHTN"
+      ],
+      "verified": "2026-12-14",
+      "links": [
+        "resistant",
+        "resistant.volume",
+        "resistant.endocrine"
+      ]
+    },
+    {
+      "id": "spare-2025",
+      "date": "2025",
+      "title": "Amiloride is a real alternative to spironolactone",
+      "was": "Spironolactone was the only fourth drug with trial support.",
+      "now": "In SPARE, amiloride was noninferior to spironolactone on home systolic pressure. Spironolactone response grew with lower renin; amiloride response did not.",
+      "grade": "E",
+      "cards": [
+        "hypertension/03-drugs-resistant/2025-SPARE"
+      ],
+      "verified": "2026-12-14",
+      "links": [
+        "resistant",
+        "resistant.volume",
+        "nonaldo"
+      ]
+    },
+    {
+      "id": "dcp-2022",
+      "date": "2022",
+      "title": "Chlorthalidone does not beat hydrochlorothiazide on outcomes",
+      "was": "Switch hydrochlorothiazide to chlorthalidone for better outcomes.",
+      "now": "In the Diuretic Comparison Project, outcomes were no different at usual doses, and hypokalemia was more common on chlorthalidone (6.0% vs 4.4%).",
+      "grade": "E",
+      "cards": [
+        "hypertension/02-targets-outcomes/2022-DCP"
+      ],
+      "verified": "2026-12-14",
+      "links": [
+        "sdh.volume",
+        "ish.volume",
+        "resistant.volume",
+        "lowrenin.volume"
+      ]
+    },
+    {
+      "id": "click-2021",
+      "date": "2021",
+      "title": "Thiazide-like diuretics work in stage 4 CKD",
+      "was": "Thiazides stop working below an eGFR of 30.",
+      "now": "In CLICK, chlorthalidone lowered 24-hour systolic pressure by 10.5 mm Hg against placebo in stage 4 CKD, with more hypokalemia and reversible creatinine rises.",
+      "grade": "E",
+      "cards": [
+        "hypertension/03-drugs-resistant/2021-CLICK"
+      ],
+      "verified": "2026-12-14",
+      "links": [
+        "ckd",
+        "ckd.advanced",
+        "resistant.renal"
+      ]
+    },
+    {
+      "id": "chap-2022",
+      "date": "2022",
+      "title": "Treat chronic hypertension in pregnancy at 140/90",
+      "was": "Treat only at 160/105 or more.",
+      "now": "CHAP showed benefit from treating mild chronic hypertension in pregnancy to below 140/90.",
+      "grade": "E",
+      "cards": [
+        "hypertension/02-targets-outcomes/2022-CHAP"
+      ],
+      "verified": "2026-12-14",
+      "links": [
+        "pregnancy",
+        "pregnancy.severe"
+      ]
+    },
+    {
+      "id": "sbp120-2025",
+      "date": "2025",
+      "title": "A systolic target below 120 holds in diabetes too",
+      "was": "Intensive targets were shown in SPRINT, which excluded diabetes.",
+      "now": "ESPRIT (2024) and BPROAD (2025, type 2 diabetes) both cut cardiovascular events with a systolic target below 120, with more symptomatic hypotension and hyperkalemia.",
+      "grade": "E",
+      "cards": [
+        "hypertension/02-targets-outcomes/2024-ESPRIT",
+        "hypertension/02-targets-outcomes/2025-BPROAD"
+      ],
+      "verified": "2026-12-14",
+      "links": [
+        "pattern.sdh",
+        "pattern.ish",
+        "diabetes"
+      ]
+    },
+    {
+      "id": "bedtime-2022",
+      "date": "2022",
+      "title": "Bedtime dosing does not improve outcomes",
+      "was": "Move antihypertensives to bedtime to restore dipping and cut events.",
+      "now": "TIME (2022) and BedMed (2025) found no difference in cardiovascular outcomes between morning and bedtime dosing.",
+      "grade": "E",
+      "cards": [
+        "hypertension/02-targets-outcomes/2022-TIME",
+        "hypertension/02-targets-outcomes/2025-BedMed"
+      ],
+      "verified": "2026-12-14",
+      "links": [
+        "nondipping",
+        "osa"
+      ]
+    },
+    {
+      "id": "severe-2025",
+      "date": "2025-08-14",
+      "title": "Hypertensive urgency is retired",
+      "was": "Hypertensive urgency often triggered IV or rapid lowering.",
+      "now": "The 2025 guideline calls it severe hypertension: without acute target-organ injury, oral treatment and close follow-up, not rapid lowering.",
+      "grade": "E",
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "verified": "2026-12-14",
+      "links": [
+        "severe"
+      ]
     }
   ],
   "cantMiss": [

@@ -189,3 +189,52 @@ describe("clinical review fixes", () => {
     }
   });
 });
+
+import { combineTopics, decisionItem, relevantChanges, monthsSince } from "../core";
+
+describe("topics, practice changes and decision items", () => {
+  const profileOf = (ids: string[]) => computeProfile(pocket, combineTopics(pocket, ids));
+
+  it("every topic carries a board tag that points at the blueprint card", () => {
+    for (const t of pocket.topics ?? []) expect(existsSync(cardPath(t.boards.card))).toBe(true);
+  });
+
+  it("every practice change cites cards that exist", () => {
+    const ids = (pocket.changes ?? []).flatMap((c) => c.cards);
+    expect(ids.filter((id) => !existsSync(cardPath(id)))).toEqual([]);
+  });
+
+  it("combining topics keeps the more abnormal value", () => {
+    const v = combineTopics(pocket, ["primary", "aortic"]);
+    expect(v.sbp).toBe(198);
+    const k = combineTopics(pocket, ["pa", "ckd"]);
+    expect(k.egfr).toBe(28);
+    expect(k.k).toBe(3.3);
+  });
+
+  it("resistant plus aldosteronism plus sleep apnea: confirm resistance before anything else", () => {
+    const item = decisionItem(pocket, profileOf(["resistant", "pa", "osa"]))!;
+    expect(item.answer.id).toBe("resistant");
+    expect(item.options.filter((o) => o.correct)).toHaveLength(1);
+  });
+
+  it("pregnancy with severe-range pressure outranks every other step", () => {
+    const item = decisionItem(pocket, profileOf(["primary", "pregnancy", "pa"]))!;
+    expect(item.answer.id).toBe("pregnancy.severe");
+  });
+
+  it("an aortic presentation outranks an incidental endocrine screen", () => {
+    const item = decisionItem(pocket, profileOf(["pa", "aortic"]))!;
+    expect(item.answer.id).toBe("crisis.aas");
+  });
+
+  it("surfaces the practice changes that bear on the profile", () => {
+    const ids = relevantChanges(pocket, profileOf(["resistant", "pa"])).map((c) => c.id);
+    expect(ids).toEqual(expect.arrayContaining(["pa-screen-2025", "baxdrostat-2026", "spare-2025"]));
+    expect(ids).not.toContain("chap-2022");
+  });
+
+  it("measures freshness in months", () => {
+    expect(monthsSince("2026-12-14", new Date("2027-12-20T00:00:00Z"))).toBe(12);
+  });
+});
