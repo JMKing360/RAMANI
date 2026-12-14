@@ -2,7 +2,9 @@
 
 A teaching engine that makes cardiology multidimensional. RAMANI (Swahili: map) places a patient on a map of physiological states, shows the profile moving as findings come in, and walks the clinician through the whole journey from complaint to monitoring.
 
-Owner: Job Mogire, MD, FACP, FACC. Status: architecture spec, pre-build. All clinical content is review-pending until the owner attests it.
+Frame (owner ruling, 14 Dec 2026): every patient is a mosaic, the word Irvine Page used in 1949 for the many regulators that set pressure and perfusion. RAMANI makes that mosaic usable at the bedside: each finding changes which pieces lead and which pieces can be changed.
+
+Owner: Job Mogire, MD, FACP, FACC. Status: M1 in review (core engine, hypertension pocket, Explore screen). All clinical content is review-pending until the owner attests it.
 
 ---
 
