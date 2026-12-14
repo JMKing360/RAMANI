@@ -1,0 +1,1635 @@
+{
+  "id": "hypertension",
+  "title": "Hypertension",
+  "status": "review-pending",
+  "disclaimer": "Teaching engine. Composite patients only. Not a validated calculator and not patient-specific advice. Clinical content is pending the owner's attestation.",
+  "map": {
+    "prior": 0.15,
+    "rows": [
+      {
+        "id": "ish",
+        "label": "Isolated systolic"
+      },
+      {
+        "id": "sdh",
+        "label": "Systolic and diastolic"
+      },
+      {
+        "id": "idh",
+        "label": "Isolated diastolic"
+      },
+      {
+        "id": "resistant",
+        "label": "Resistant"
+      },
+      {
+        "id": "crisis",
+        "label": "Crisis"
+      }
+    ],
+    "cols": [
+      {
+        "id": "volume",
+        "label": "Volume",
+        "axis": "volume"
+      },
+      {
+        "id": "neuro",
+        "label": "Neurogenic",
+        "axis": "autonomic"
+      },
+      {
+        "id": "vascular",
+        "label": "Vascular",
+        "axis": "tone"
+      },
+      {
+        "id": "endocrine",
+        "label": "Endocrine",
+        "axis": "hormones"
+      },
+      {
+        "id": "renal",
+        "label": "Renal",
+        "axis": "kidney"
+      },
+      {
+        "id": "metabolic",
+        "label": "Metabolic",
+        "axis": "hormones"
+      }
+    ],
+    "cells": [
+      {
+        "id": "ish.volume",
+        "row": "ish",
+        "col": "volume",
+        "name": "Low-renin, salt-sensitive ISH of aging",
+        "entity": "B",
+        "kind": "primary",
+        "teach": "Thiazide-like diuretic or calcium channel blocker with sodium restriction. Both classes are trial-proven in older ISH; neither wins because of a volume label.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/08-history/1991-SHEP"
+        ],
+        "note": "The Salty Senior"
+      },
+      {
+        "id": "ish.neuro",
+        "row": "ish",
+        "col": "neuro",
+        "name": "Neurogenic supine hypertension of autonomic failure",
+        "entity": "C",
+        "kind": "primary",
+        "teach": "Treat at bedtime and sleep head-up; avoid lowering daytime upright pressure. Long-term benefit of treating it is unproven.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/01-measurement/orthostatic-hypotension-treated"
+        ],
+        "note": "The Supine Surge"
+      },
+      {
+        "id": "ish.vascular",
+        "row": "ish",
+        "col": "vascular",
+        "name": "Arteriosclerotic ISH (large-artery stiffness)",
+        "entity": "A",
+        "kind": "primary",
+        "teach": "Treating older ISH cuts stroke. No drug class has been shown to de-stiffen arteries in a way that changes outcomes. Young-adult ISH exists too.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/06-physiology/06-vessels-and-stiffness",
+          "hypertension/08-history/1991-SHEP"
+        ],
+        "note": "The Stiff Pipe"
+      },
+      {
+        "id": "ish.endocrine",
+        "row": "ish",
+        "col": "endocrine",
+        "name": "Hyperthyroid high-output ISH",
+        "entity": "B",
+        "kind": "secondary",
+        "teach": "High output with low vascular resistance: the opposite of stiffness ISH. Restore euthyroidism; beta-blockade for rate and symptoms.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+        ],
+        "note": "The Overclocked Heart"
+      },
+      {
+        "id": "ish.renal",
+        "row": "ish",
+        "col": "renal",
+        "name": "CKD with isolated systolic hypertension",
+        "entity": "B",
+        "kind": "primary",
+        "teach": "Drug choice follows CKD stage and albuminuria, not the ISH pattern: RAS blockade for albuminuria, and chlorthalidone still works in stage 4.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
+          "hypertension/03-drugs-resistant/2021-CLICK"
+        ]
+      },
+      {
+        "id": "ish.metabolic",
+        "row": "ish",
+        "col": "metabolic",
+        "name": "Metabolic ISH (diabetes-related stiffness)",
+        "entity": "C",
+        "kind": "primary",
+        "teach": "A mechanism-teaching cell. No diabetes-specific strategy has been shown to beat generic therapy for ISH.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ],
+        "note": "The Sweet Stiffness"
+      },
+      {
+        "id": "sdh.volume",
+        "row": "sdh",
+        "col": "volume",
+        "name": "Salt-sensitive hypertension",
+        "entity": "B",
+        "kind": "primary",
+        "teach": "Sodium reduction lowers pressure broadly. Whether the defect is renal retention or failure to relax resistance vessels is contested.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/06-physiology/01-pressure-natriuresis"
+        ],
+        "note": "The Salt Responder"
+      },
+      {
+        "id": "sdh.neuro",
+        "row": "sdh",
+        "col": "neuro",
+        "name": "Psychosocial-stress-associated hypertension",
+        "entity": "C",
+        "kind": "primary",
+        "teach": "An association, not a proven cause. No stress-targeted therapy has been shown to beat generic care.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ]
+      },
+      {
+        "id": "sdh.vascular",
+        "row": "sdh",
+        "col": "vascular",
+        "name": "Resistance-vessel (high-SVR) hypertension",
+        "entity": "B",
+        "kind": "primary",
+        "teach": "High resistance is a small-artery property, distinct from large-artery stiffness. Vasodilating calcium channel blocker or RAS blocker; no phenotype advantage shown.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ],
+        "note": "The Tight Arterioles"
+      },
+      {
+        "id": "sdh.endocrine",
+        "row": "sdh",
+        "col": "endocrine",
+        "name": "Primary aldosteronism",
+        "entity": "B",
+        "kind": "secondary",
+        "teach": "The most common treatable secondary cause. Screen with aldosterone, renin and potassium on current drugs except an MRA; dose the MRA until renin rises, or remove a unilateral source.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/04-primary-aldosteronism/diagnosis-pathway",
+          "hypertension/04-primary-aldosteronism/2018-HUNDEMER-MRA-RENIN",
+          "hypertension/00-guidelines/2025-EndoSoc-PA"
+        ],
+        "note": "The Conn Artist"
+      },
+      {
+        "id": "sdh.renal",
+        "row": "sdh",
+        "col": "renal",
+        "name": "Renovascular hypertension",
+        "entity": "A",
+        "kind": "secondary",
+        "teach": "Recognize it and treat medically. Intervene for flash pulmonary edema or progressive kidney failure; routine stenting failed in CORAL. FMD is a different disease.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/05-secondary-other/2014-CORAL",
+          "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+          "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
+        ],
+        "note": "The Stenotic System"
+      },
+      {
+        "id": "sdh.metabolic",
+        "row": "sdh",
+        "col": "metabolic",
+        "name": "Metabolic syndrome hypertension",
+        "entity": "B",
+        "kind": "primary",
+        "teach": "Weight loss is a real add-on. Choosing a drug class by this phenotype is unproven.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ],
+        "note": "The Insulin Resistant"
+      },
+      {
+        "id": "idh.volume",
+        "row": "idh",
+        "col": "volume",
+        "name": "Low-renin, salt-sensitive young adult",
+        "entity": "C",
+        "kind": "primary",
+        "teach": "Physiological inference only. There is no recognized volume-driven IDH entity.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ]
+      },
+      {
+        "id": "idh.neuro",
+        "row": "idh",
+        "col": "neuro",
+        "name": "Hyperkinetic young hypertension",
+        "entity": "B",
+        "kind": "primary",
+        "teach": "Fast heart rate and high output in the young. Renin-dependent patients respond to an ACE inhibitor or ARB (the AB/CD observation).",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/07-matrix-audit/1999-AB-CD-crossover"
+        ],
+        "note": "The Racing Engine"
+      },
+      {
+        "id": "idh.vascular",
+        "row": "idh",
+        "col": "vascular",
+        "name": "Resistance-artery IDH (high SVR, compliant aorta)",
+        "entity": "C",
+        "kind": "primary",
+        "teach": "The hemodynamic signature of IDH in young adults. It replaces Athletic IDH, which is not an established entity.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ]
+      },
+      {
+        "id": "idh.endocrine",
+        "row": "idh",
+        "col": "endocrine",
+        "name": "Hypothyroid diastolic hypertension",
+        "entity": "B",
+        "kind": "secondary",
+        "teach": "Hypothyroidism raises vascular resistance and diastolic pressure, and thyroxine restores it in a subset. It replaces Cushing IDH: the documented Cushing signature is loss of nocturnal dipping.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+        ],
+        "note": "The Sluggish Thyroid"
+      },
+      {
+        "id": "idh.renal",
+        "row": "idh",
+        "col": "renal",
+        "name": "Occult kidney disease in the young hypertensive",
+        "entity": "C",
+        "kind": "secondary",
+        "teach": "A workup rule more than a phenotype: every young hypertensive gets urinalysis, albumin-to-creatinine ratio and eGFR.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+        ]
+      },
+      {
+        "id": "idh.metabolic",
+        "row": "idh",
+        "col": "metabolic",
+        "name": "Obesity-related IDH",
+        "entity": "B",
+        "kind": "primary",
+        "teach": "The strongest cell in the row. IDH by the ACC/AHA definition carried no excess ASCVD risk in ARIC, so act on the trajectory and the weight.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ],
+        "note": "The Young Metabolic"
+      },
+      {
+        "id": "resistant.volume",
+        "row": "resistant",
+        "col": "volume",
+        "name": "True volume-resistant hypertension",
+        "entity": "A",
+        "kind": "primary",
+        "teach": "Spironolactone beat bisoprolol and doxazosin as the fourth drug (PATHWAY-2); amiloride was noninferior (SPARE).",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/03-drugs-resistant/2015-PATHWAY-2",
+          "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms",
+          "hypertension/03-drugs-resistant/2025-SPARE"
+        ],
+        "note": "The Sodium Trap"
+      },
+      {
+        "id": "resistant.neuro",
+        "row": "resistant",
+        "col": "neuro",
+        "name": "OSA and sympathetically driven resistant hypertension",
+        "entity": "B",
+        "kind": "secondary",
+        "teach": "Sleep apnea is the commonest companion of resistant hypertension. CPAP lowers pressure only modestly; renal denervation adds a few mm Hg with no validated selection marker.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/05-secondary-other/topic-obstructive-sleep-apnea",
+          "hypertension/05-secondary-other/2020-CPAP-BP-META",
+          "hypertension/03-drugs-resistant/renal-denervation"
+        ],
+        "note": "The Overdriven"
+      },
+      {
+        "id": "resistant.vascular",
+        "row": "resistant",
+        "col": "vascular",
+        "name": "Stiffness-dominant resistant ISH",
+        "entity": "C",
+        "kind": "primary",
+        "teach": "No stiffness-specific therapy beats generic resistant-hypertension care. Watch for orthostatic hypotension as drugs are added.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/01-measurement/orthostatic-hypotension-treated"
+        ],
+        "note": "The Calcified Pipe"
+      },
+      {
+        "id": "resistant.endocrine",
+        "row": "resistant",
+        "col": "endocrine",
+        "name": "Hidden endocrine cause (screening cell)",
+        "entity": "B",
+        "kind": "secondary",
+        "teach": "Screen in order: primary aldosteronism first, then cortisol excess, pheochromocytoma and thyroid disease.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM",
+          "hypertension/05-secondary-other/topic-hypercortisolism",
+          "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+        ],
+        "note": "The Hidden Hormone"
+      },
+      {
+        "id": "resistant.renal",
+        "row": "resistant",
+        "col": "renal",
+        "name": "CKD-related resistant hypertension",
+        "entity": "A",
+        "kind": "primary",
+        "teach": "Thiazide-like diuretics still work in advanced CKD: chlorthalidone lowered 24-hour pressure at a mean eGFR near 23 (CLICK).",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/03-drugs-resistant/2021-CLICK"
+        ],
+        "note": "The Failing Filter"
+      },
+      {
+        "id": "resistant.metabolic",
+        "row": "resistant",
+        "col": "metabolic",
+        "name": "Obesity-related resistant hypertension",
+        "entity": "B",
+        "kind": "primary",
+        "teach": "Weight-directed therapy adds to drug therapy; tirzepatide lowered systolic pressure in SURMOUNT-OSA.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/05-secondary-other/2024-SURMOUNT-OSA"
+        ],
+        "note": "The Metabolic Lock"
+      },
+      {
+        "id": "crisis.volume",
+        "row": "crisis",
+        "col": "volume",
+        "name": "Hypertensive acute heart failure (flash pulmonary edema)",
+        "entity": "A",
+        "kind": "emergency",
+        "teach": "Often fluid redistribution rather than retention: vasodilator first beat high-dose furosemide in a randomized trial. Bilateral renal artery stenosis predisposes.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ]
+      },
+      {
+        "id": "crisis.neuro",
+        "row": "crisis",
+        "col": "neuro",
+        "name": "Baroreflex failure and autonomic dysreflexia",
+        "entity": "C",
+        "kind": "emergency",
+        "teach": "Volatile pressure with hypotensive valleys. It needs specific therapy, not escalating generic drugs.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ],
+        "note": "The Broken Brake"
+      },
+      {
+        "id": "crisis.vascular",
+        "row": "crisis",
+        "col": "vascular",
+        "name": "Acute aortic syndrome",
+        "entity": "B",
+        "kind": "emergency",
+        "teach": "IV beta-blocker first, then a vasodilator, to a systolic pressure below 120 and a heart rate of 60 to 80 (2022 ACC/AHA aortic guideline).",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ]
+      },
+      {
+        "id": "crisis.endocrine",
+        "row": "crisis",
+        "col": "endocrine",
+        "name": "Catecholamine crisis (pheochromocytoma, sympathomimetics)",
+        "entity": "B",
+        "kind": "emergency",
+        "teach": "Alpha before beta. Doxazosin matched phenoxybenzamine for intraoperative control (PRESCRIPT).",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/05-secondary-other/2020-PRESCRIPT",
+          "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+        ],
+        "note": "The Catecholamine Crisis"
+      },
+      {
+        "id": "crisis.renal",
+        "row": "crisis",
+        "col": "renal",
+        "name": "Renal hypertensive crisis (malignant hypertension with TMA or AKI; scleroderma renal crisis)",
+        "entity": "B",
+        "kind": "emergency",
+        "teach": "ACE inhibitors transformed survival in scleroderma renal crisis. Malignant hypertension with thrombotic microangiopathy needs a hemolysis workup.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit"
+        ],
+        "note": "The Scleroderma Storm"
+      },
+      {
+        "id": "crisis.metabolic",
+        "row": "crisis",
+        "col": "metabolic",
+        "name": "Open slot: owner decision",
+        "entity": "D",
+        "kind": "open",
+        "teach": "Preeclampsia and HELLP moved out of this slot because the mechanism is placental antiangiogenic imbalance, a vascular process. Pregnancy is handled as a modifier because it changes drug choice in every cell.",
+        "cards": [
+          "hypertension/07-matrix-audit/cell-audit",
+          "hypertension/02-targets-outcomes/2022-CHAP",
+          "hypertension/05-secondary-other/topic-pregnancy-secondary"
+        ]
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "sbp",
+      "label": "Systolic",
+      "group": "Pressure",
+      "kind": "number",
+      "unit": "mm Hg",
+      "min": 80,
+      "max": 260,
+      "step": 2,
+      "initial": 140
+    },
+    {
+      "id": "dbp",
+      "label": "Diastolic",
+      "group": "Pressure",
+      "kind": "number",
+      "unit": "mm Hg",
+      "min": 40,
+      "max": 150,
+      "step": 2,
+      "initial": 90
+    },
+    {
+      "id": "hr",
+      "label": "Resting heart rate",
+      "group": "Pressure",
+      "kind": "number",
+      "unit": "bpm",
+      "min": 35,
+      "max": 160,
+      "step": 2,
+      "initial": 74
+    },
+    {
+      "id": "age",
+      "label": "Age",
+      "group": "Patient",
+      "kind": "number",
+      "unit": "years",
+      "min": 18,
+      "max": 98,
+      "step": 1,
+      "initial": 52
+    },
+    {
+      "id": "bmi",
+      "label": "BMI",
+      "group": "Patient",
+      "kind": "number",
+      "unit": "kg/m2",
+      "min": 15,
+      "max": 60,
+      "step": 1,
+      "initial": 27
+    },
+    {
+      "id": "pregnant",
+      "label": "Pregnant or postpartum",
+      "group": "Patient",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "drugs",
+      "label": "Antihypertensive drugs",
+      "group": "Treatment",
+      "kind": "number",
+      "unit": "",
+      "min": 0,
+      "max": 7,
+      "step": 1,
+      "initial": 0
+    },
+    {
+      "id": "diuretic",
+      "label": "One of them is a diuretic",
+      "group": "Treatment",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "substances",
+      "label": "NSAID, decongestant, stimulant, licorice or similar",
+      "group": "Treatment",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "k",
+      "label": "Potassium",
+      "group": "Labs",
+      "kind": "number",
+      "unit": "mmol/L",
+      "min": 2.4,
+      "max": 7,
+      "step": 0.1,
+      "initial": 4.2
+    },
+    {
+      "id": "hco3",
+      "label": "Bicarbonate",
+      "group": "Labs",
+      "kind": "number",
+      "unit": "mmol/L",
+      "min": 12,
+      "max": 42,
+      "step": 1,
+      "initial": 25
+    },
+    {
+      "id": "renin",
+      "label": "Renin",
+      "group": "Labs",
+      "kind": "choice",
+      "options": [
+        "not measured",
+        "suppressed",
+        "normal",
+        "high"
+      ],
+      "initial": "not measured"
+    },
+    {
+      "id": "aldo",
+      "label": "Aldosterone",
+      "group": "Labs",
+      "kind": "choice",
+      "options": [
+        "not measured",
+        "high",
+        "normal",
+        "low"
+      ],
+      "initial": "not measured"
+    },
+    {
+      "id": "egfr",
+      "label": "eGFR",
+      "group": "Labs",
+      "kind": "number",
+      "unit": "mL/min/1.73m2",
+      "min": 5,
+      "max": 130,
+      "step": 1,
+      "initial": 85
+    },
+    {
+      "id": "uacr",
+      "label": "Urine albumin-to-creatinine ratio",
+      "group": "Labs",
+      "kind": "number",
+      "unit": "mg/g",
+      "min": 0,
+      "max": 3000,
+      "step": 5,
+      "initial": 10
+    },
+    {
+      "id": "tsh",
+      "label": "TSH",
+      "group": "Labs",
+      "kind": "choice",
+      "options": [
+        "normal",
+        "low",
+        "high"
+      ],
+      "initial": "normal"
+    },
+    {
+      "id": "osa",
+      "label": "Sleep apnea or high suspicion",
+      "group": "History",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "nondipping",
+      "label": "Non-dipping on ambulatory BP",
+      "group": "History",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "edema",
+      "label": "Dependent edema, normal LV function",
+      "group": "History",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "supine_oh",
+      "label": "Neurogenic orthostatic hypotension",
+      "group": "History",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "pulm_edema",
+      "label": "Acute pulmonary edema",
+      "group": "Acute",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "aortic_pain",
+      "label": "Tearing chest or back pain, pulse deficit",
+      "group": "Acute",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "paroxysms",
+      "label": "Paroxysms of headache, sweating, palpitations",
+      "group": "Acute",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "renal_crisis",
+      "label": "Acute kidney injury, hemolysis or scleroderma",
+      "group": "Acute",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "baroreflex",
+      "label": "Volatile BP after neck radiation or surgery, or spinal cord injury",
+      "group": "Acute",
+      "kind": "toggle",
+      "initial": false
+    }
+  ],
+  "derived": [
+    {
+      "id": "pp",
+      "label": "Pulse pressure",
+      "op": "sub",
+      "args": [
+        "sbp",
+        "dbp"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "pattern.ish",
+      "when": {
+        "all": [
+          {
+            "f": "sbp",
+            "op": ">=",
+            "v": 130
+          },
+          {
+            "f": "dbp",
+            "op": "<",
+            "v": 80
+          }
+        ]
+      },
+      "shift": [
+        {
+          "row": "ish",
+          "delta": 3
+        }
+      ],
+      "grade": "E",
+      "because": "Systolic 130 or higher with diastolic below 80 is isolated systolic hypertension by the 2025 thresholds.",
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "station": 4
+    },
+    {
+      "id": "pattern.sdh",
+      "when": {
+        "all": [
+          {
+            "f": "sbp",
+            "op": ">=",
+            "v": 130
+          },
+          {
+            "f": "dbp",
+            "op": ">=",
+            "v": 80
+          }
+        ]
+      },
+      "shift": [
+        {
+          "row": "sdh",
+          "delta": 3
+        }
+      ],
+      "grade": "E",
+      "because": "Both systolic and diastolic pressures are at or above the 2025 thresholds.",
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "station": 4
+    },
+    {
+      "id": "pattern.idh",
+      "when": {
+        "all": [
+          {
+            "f": "sbp",
+            "op": "<",
+            "v": 130
+          },
+          {
+            "f": "dbp",
+            "op": ">=",
+            "v": 80
+          }
+        ]
+      },
+      "shift": [
+        {
+          "row": "idh",
+          "delta": 3
+        }
+      ],
+      "grade": "E",
+      "because": "Diastolic 80 or higher with systolic below 130 is isolated diastolic hypertension by the 2025 thresholds.",
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "station": 4
+    },
+    {
+      "id": "stiffness",
+      "when": {
+        "all": [
+          {
+            "f": "age",
+            "op": ">=",
+            "v": 60
+          },
+          {
+            "f": "pp",
+            "op": ">=",
+            "v": 60
+          }
+        ]
+      },
+      "shift": [
+        {
+          "col": "vascular",
+          "delta": 1.5
+        },
+        {
+          "cell": "ish.vascular",
+          "delta": 1
+        }
+      ],
+      "grade": "P",
+      "because": "A wide pulse pressure in an older patient points to large-artery stiffness. The 60 mm Hg cut-off is a teaching convenience, not a validated threshold.",
+      "cards": [
+        "hypertension/06-physiology/06-vessels-and-stiffness",
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "station": 4
+    },
+    {
+      "id": "salt.aging",
+      "when": {
+        "all": [
+          {
+            "f": "age",
+            "op": ">=",
+            "v": 60
+          },
+          {
+            "f": "renin",
+            "eq": "suppressed"
+          }
+        ]
+      },
+      "shift": [
+        {
+          "cell": "ish.volume",
+          "delta": 1.5
+        },
+        {
+          "col": "volume",
+          "delta": 0.5
+        }
+      ],
+      "grade": "E",
+      "because": "Salt sensitivity rises with age and travels with low renin.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit",
+        "hypertension/06-physiology/01-pressure-natriuresis"
+      ],
+      "station": 4
+    },
+    {
+      "id": "hyperkinetic",
+      "when": {
+        "all": [
+          {
+            "f": "age",
+            "op": "<",
+            "v": 40
+          },
+          {
+            "f": "hr",
+            "op": ">=",
+            "v": 80
+          }
+        ]
+      },
+      "shift": [
+        {
+          "cell": "idh.neuro",
+          "delta": 2
+        },
+        {
+          "col": "neuro",
+          "delta": 0.5
+        }
+      ],
+      "grade": "P",
+      "because": "A fast resting heart rate in a young hypertensive suggests a hyperkinetic, high-output state. Heart rate has never been tested as a drug selector.",
+      "cards": [
+        "hypertension/06-physiology/09-clinical-reasoning-map",
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "station": 4
+    },
+    {
+      "id": "obesity",
+      "when": {
+        "f": "bmi",
+        "op": ">=",
+        "v": 30
+      },
+      "shift": [
+        {
+          "col": "metabolic",
+          "delta": 1.5
+        },
+        {
+          "col": "volume",
+          "delta": 0.5
+        }
+      ],
+      "grade": "E",
+      "because": "Excess weight drives renal sodium retention and RAAS and sympathetic activation.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit",
+        "hypertension/06-physiology/07-autonomic-and-airflow"
+      ],
+      "station": 4
+    },
+    {
+      "id": "pa.biochem",
+      "when": {
+        "all": [
+          {
+            "f": "renin",
+            "eq": "suppressed"
+          },
+          {
+            "f": "aldo",
+            "eq": "high"
+          }
+        ]
+      },
+      "shift": [
+        {
+          "col": "endocrine",
+          "delta": 3
+        },
+        {
+          "cell": "sdh.endocrine",
+          "delta": 2
+        },
+        {
+          "cell": "resistant.endocrine",
+          "delta": 1
+        }
+      ],
+      "grade": "E",
+      "because": "Suppressed renin with high aldosterone is the biochemical signature of primary aldosteronism.",
+      "cards": [
+        "hypertension/04-primary-aldosteronism/diagnosis-pathway",
+        "hypertension/00-guidelines/2025-EndoSoc-PA"
+      ],
+      "station": 5
+    },
+    {
+      "id": "pa.in.resistant",
+      "when": {
+        "all": [
+          {
+            "f": "renin",
+            "eq": "suppressed"
+          },
+          {
+            "f": "aldo",
+            "eq": "high"
+          },
+          {
+            "f": "drugs",
+            "op": ">=",
+            "v": 3
+          },
+          {
+            "f": "diuretic",
+            "is": true
+          }
+        ]
+      },
+      "shift": [
+        {
+          "cell": "resistant.endocrine",
+          "delta": 1.5
+        }
+      ],
+      "grade": "E",
+      "because": "Resistant hypertension is where primary aldosteronism most often hides, so the screening cell leads.",
+      "cards": [
+        "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN",
+        "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM"
+      ],
+      "station": 5
+    },
+    {
+      "id": "hypok.alkalosis",
+      "when": {
+        "all": [
+          {
+            "f": "k",
+            "op": "<",
+            "v": 3.5
+          },
+          {
+            "f": "hco3",
+            "op": ">",
+            "v": 28
+          }
+        ]
+      },
+      "shift": [
+        {
+          "col": "endocrine",
+          "delta": 2
+        },
+        {
+          "col": "volume",
+          "delta": 0.5
+        }
+      ],
+      "grade": "E",
+      "because": "Low potassium with metabolic alkalosis signals mineralocorticoid excess until proven otherwise.",
+      "cards": [
+        "hypertension/06-physiology/09-clinical-reasoning-map",
+        "hypertension/04-primary-aldosteronism/physiology"
+      ],
+      "alert": "Correct potassium, then measure aldosterone and renin before adding drugs that distort them.",
+      "station": 5
+    },
+    {
+      "id": "lowrenin.volume",
+      "when": {
+        "all": [
+          {
+            "f": "renin",
+            "eq": "suppressed"
+          },
+          {
+            "f": "aldo",
+            "eq": "normal"
+          }
+        ]
+      },
+      "shift": [
+        {
+          "col": "volume",
+          "delta": 2
+        }
+      ],
+      "grade": "P",
+      "because": "Low renin with unremarkable aldosterone points to volume-dependent hypertension: thiazide-like diuretic, calcium channel blocker, consider an MRA.",
+      "cards": [
+        "hypertension/06-physiology/09-clinical-reasoning-map"
+      ],
+      "station": 5
+    },
+    {
+      "id": "nonaldo.mineralocorticoid",
+      "when": {
+        "all": [
+          {
+            "f": "renin",
+            "eq": "suppressed"
+          },
+          {
+            "f": "aldo",
+            "eq": "low"
+          }
+        ]
+      },
+      "shift": [
+        {
+          "col": "endocrine",
+          "delta": 1
+        }
+      ],
+      "grade": "E",
+      "because": "Low renin with low aldosterone means a mineralocorticoid other than aldosterone is driving the kidney.",
+      "cards": [
+        "hypertension/06-physiology/09-clinical-reasoning-map",
+        "hypertension/05-secondary-other/topic-monogenic-hypertension"
+      ],
+      "alert": "Think licorice, Liddle syndrome, apparent mineralocorticoid excess or cortisol excess. Amiloride works in Liddle; spironolactone does not.",
+      "station": 5
+    },
+    {
+      "id": "secondary.aldosteronism",
+      "when": {
+        "all": [
+          {
+            "f": "renin",
+            "eq": "high"
+          },
+          {
+            "f": "aldo",
+            "eq": "high"
+          }
+        ]
+      },
+      "shift": [
+        {
+          "cell": "sdh.renal",
+          "delta": 2
+        }
+      ],
+      "grade": "P",
+      "because": "High renin with high aldosterone is secondary aldosteronism: renovascular disease, diuretic effect or volume depletion.",
+      "cards": [
+        "hypertension/06-physiology/09-clinical-reasoning-map",
+        "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis"
+      ],
+      "alert": "Image the renal arteries and review diuretic dose and volume status.",
+      "station": 5
+    },
+    {
+      "id": "resistant",
+      "when": {
+        "all": [
+          {
+            "f": "drugs",
+            "op": ">=",
+            "v": 3
+          },
+          {
+            "f": "diuretic",
+            "is": true
+          },
+          {
+            "f": "sbp",
+            "op": ">=",
+            "v": 130
+          }
+        ]
+      },
+      "shift": [
+        {
+          "row": "resistant",
+          "delta": 3
+        }
+      ],
+      "grade": "E",
+      "because": "Above target on three drugs including a diuretic defines apparent resistant hypertension.",
+      "cards": [
+        "hypertension/03-drugs-resistant/resistant-htn-algorithm",
+        "hypertension/01-measurement/pseudoresistance"
+      ],
+      "alert": "Before calling it resistant: confirm with home or ambulatory pressure, check adherence, and look for interfering substances.",
+      "station": 8
+    },
+    {
+      "id": "osa",
+      "when": {
+        "f": "osa",
+        "is": true
+      },
+      "shift": [
+        {
+          "col": "neuro",
+          "delta": 1.5
+        },
+        {
+          "cell": "resistant.neuro",
+          "delta": 1.5
+        }
+      ],
+      "grade": "E",
+      "because": "Sleep apnea is common in resistant hypertension and drives nocturnal sympathetic surges.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-obstructive-sleep-apnea",
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "station": 3
+    },
+    {
+      "id": "nondipping",
+      "when": {
+        "f": "nondipping",
+        "is": true
+      },
+      "shift": [
+        {
+          "col": "neuro",
+          "delta": 0.5
+        },
+        {
+          "col": "volume",
+          "delta": 0.5
+        },
+        {
+          "col": "renal",
+          "delta": 0.5
+        }
+      ],
+      "grade": "E",
+      "because": "Non-dipping points to sleep apnea, volume overload, CKD or autonomic dysfunction.",
+      "cards": [
+        "hypertension/06-physiology/09-clinical-reasoning-map",
+        "hypertension/01-measurement/abpm"
+      ],
+      "station": 3
+    },
+    {
+      "id": "ckd",
+      "when": {
+        "f": "egfr",
+        "op": "<",
+        "v": 60
+      },
+      "shift": [
+        {
+          "col": "renal",
+          "delta": 2
+        }
+      ],
+      "grade": "E",
+      "because": "Reduced eGFR makes kidney-driven sodium retention likely and changes drug choice.",
+      "cards": [
+        "hypertension/00-guidelines/KDIGO-2021-BP-CKD"
+      ],
+      "station": 4
+    },
+    {
+      "id": "albuminuria",
+      "when": {
+        "f": "uacr",
+        "op": ">=",
+        "v": 30
+      },
+      "shift": [
+        {
+          "col": "renal",
+          "delta": 1
+        }
+      ],
+      "grade": "E",
+      "because": "Albuminuria carries continuous risk and favors RAS blockade and SGLT2 inhibition.",
+      "cards": [
+        "hypertension/06-physiology/09-clinical-reasoning-map",
+        "hypertension/00-guidelines/KDIGO-2021-BP-CKD"
+      ],
+      "station": 4
+    },
+    {
+      "id": "ckd.advanced",
+      "when": {
+        "f": "egfr",
+        "op": "<",
+        "v": 30
+      },
+      "shift": [
+        {
+          "cell": "resistant.renal",
+          "delta": 1.5
+        }
+      ],
+      "grade": "E",
+      "because": "Thiazide-like diuretics still work below an eGFR of 30.",
+      "cards": [
+        "hypertension/03-drugs-resistant/2021-CLICK"
+      ],
+      "station": 6
+    },
+    {
+      "id": "tsh.low",
+      "when": {
+        "f": "tsh",
+        "eq": "low"
+      },
+      "shift": [
+        {
+          "cell": "ish.endocrine",
+          "delta": 3
+        }
+      ],
+      "grade": "E",
+      "because": "Hyperthyroidism raises output and widens pulse pressure while lowering vascular resistance.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit",
+        "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+      ],
+      "station": 5
+    },
+    {
+      "id": "tsh.high",
+      "when": {
+        "f": "tsh",
+        "eq": "high"
+      },
+      "shift": [
+        {
+          "cell": "idh.endocrine",
+          "delta": 3
+        }
+      ],
+      "grade": "E",
+      "because": "Hypothyroidism raises vascular resistance and diastolic pressure.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit",
+        "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+      ],
+      "station": 5
+    },
+    {
+      "id": "edema",
+      "when": {
+        "f": "edema",
+        "is": true
+      },
+      "shift": [
+        {
+          "col": "volume",
+          "delta": 1
+        }
+      ],
+      "grade": "E",
+      "because": "Edema with normal LV function suggests volume expansion, often aldosterone-driven, or a dihydropyridine effect.",
+      "cards": [
+        "hypertension/06-physiology/09-clinical-reasoning-map",
+        "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"
+      ],
+      "alert": "Reconsider the amlodipine dose before adding a diuretic for edema alone.",
+      "station": 3
+    },
+    {
+      "id": "substances",
+      "when": {
+        "f": "substances",
+        "is": true
+      },
+      "shift": [],
+      "grade": "P",
+      "because": "Many drugs and substances raise pressure; removing them is the cheapest treatment.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ],
+      "alert": "Remove the interfering agent before calling the patient resistant.",
+      "station": 8
+    },
+    {
+      "id": "supine.oh",
+      "when": {
+        "f": "supine_oh",
+        "is": true
+      },
+      "shift": [
+        {
+          "cell": "ish.neuro",
+          "delta": 4
+        }
+      ],
+      "grade": "E",
+      "because": "Supine hypertension with neurogenic orthostatic hypotension is a consensus-defined entity.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit",
+        "hypertension/01-measurement/orthostatic-hypotension-treated"
+      ],
+      "alert": "Treat at bedtime and avoid lowering daytime upright pressure.",
+      "station": 6
+    },
+    {
+      "id": "pregnancy",
+      "when": {
+        "f": "pregnant",
+        "is": true
+      },
+      "shift": [],
+      "grade": "E",
+      "because": "Pregnancy changes drug choice in every cell, and treating mild chronic hypertension in pregnancy improved outcomes in CHAP.",
+      "cards": [
+        "hypertension/02-targets-outcomes/2022-CHAP",
+        "hypertension/05-secondary-other/topic-pregnancy-secondary"
+      ],
+      "alert": "Avoid ACE inhibitors, ARBs and MRAs. Screen for preeclampsia.",
+      "station": 2
+    },
+    {
+      "id": "young.workup",
+      "when": {
+        "f": "age",
+        "op": "<",
+        "v": 30
+      },
+      "shift": [
+        {
+          "cell": "idh.renal",
+          "delta": 1
+        }
+      ],
+      "grade": "P",
+      "because": "Hypertension under 30 deserves a search for kidney disease, coarctation and aldosterone excess.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit",
+        "hypertension/05-secondary-other/topic-coarctation"
+      ],
+      "alert": "Urinalysis, albumin-to-creatinine ratio, eGFR, arm-leg pressures, aldosterone and renin.",
+      "station": 3
+    },
+    {
+      "id": "crisis.pe",
+      "when": {
+        "f": "pulm_edema",
+        "is": true
+      },
+      "shift": [
+        {
+          "row": "crisis",
+          "delta": 2
+        },
+        {
+          "cell": "crisis.volume",
+          "delta": 4
+        }
+      ],
+      "grade": "E",
+      "because": "Severe hypertension with acute pulmonary edema is a hypertensive emergency; vasodilator first.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "alert": "Can't miss: hypertensive acute heart failure.",
+      "station": 2
+    },
+    {
+      "id": "crisis.aas",
+      "when": {
+        "f": "aortic_pain",
+        "is": true
+      },
+      "shift": [
+        {
+          "row": "crisis",
+          "delta": 2
+        },
+        {
+          "cell": "crisis.vascular",
+          "delta": 5
+        }
+      ],
+      "grade": "E",
+      "because": "Tearing pain or a pulse deficit with high pressure is acute aortic syndrome until imaging says otherwise.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "alert": "Can't miss: acute aortic syndrome. Beta-blocker before vasodilator.",
+      "station": 2
+    },
+    {
+      "id": "crisis.pheo",
+      "when": {
+        "f": "paroxysms",
+        "is": true
+      },
+      "shift": [
+        {
+          "cell": "crisis.endocrine",
+          "delta": 3
+        },
+        {
+          "col": "endocrine",
+          "delta": 1
+        }
+      ],
+      "grade": "E",
+      "because": "Paroxysms of headache, sweating and palpitations raise pheochromocytoma or sympathomimetic excess.",
+      "cards": [
+        "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+      ],
+      "alert": "Plasma free metanephrines drawn supine. Never start a beta-blocker before alpha blockade.",
+      "station": 2
+    },
+    {
+      "id": "crisis.renal",
+      "when": {
+        "f": "renal_crisis",
+        "is": true
+      },
+      "shift": [
+        {
+          "row": "crisis",
+          "delta": 2
+        },
+        {
+          "cell": "crisis.renal",
+          "delta": 4
+        }
+      ],
+      "grade": "E",
+      "because": "Severe pressure with acute kidney injury, hemolysis or scleroderma is a renal hypertensive crisis.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "alert": "Can't miss: check smear, LDH, haptoglobin and platelets. ACE inhibitor in scleroderma renal crisis.",
+      "station": 2
+    },
+    {
+      "id": "crisis.baroreflex",
+      "when": {
+        "f": "baroreflex",
+        "is": true
+      },
+      "shift": [
+        {
+          "cell": "crisis.neuro",
+          "delta": 4
+        }
+      ],
+      "grade": "P",
+      "because": "Volatile pressure after neck radiation or surgery, or with spinal cord injury, suggests baroreflex failure or autonomic dysreflexia.",
+      "cards": [
+        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "station": 2
+    }
+  ],
+  "presets": [
+    {
+      "id": "wide-pp",
+      "label": "Older woman, wide pulse pressure",
+      "values": {
+        "age": 74,
+        "sbp": 168,
+        "dbp": 72,
+        "hr": 66,
+        "bmi": 26,
+        "renin": "suppressed",
+        "aldo": "normal",
+        "egfr": 58
+      }
+    },
+    {
+      "id": "resistant-osa",
+      "label": "Resistant, snoring, low renin",
+      "values": {
+        "age": 56,
+        "sbp": 152,
+        "dbp": 92,
+        "hr": 70,
+        "bmi": 34,
+        "drugs": 3,
+        "diuretic": true,
+        "osa": true,
+        "nondipping": true,
+        "renin": "suppressed",
+        "aldo": "high",
+        "k": 3.8,
+        "hco3": 27
+      }
+    },
+    {
+      "id": "young-fast",
+      "label": "Young man, fast heart rate",
+      "values": {
+        "age": 27,
+        "sbp": 126,
+        "dbp": 88,
+        "hr": 92,
+        "bmi": 24
+      }
+    },
+    {
+      "id": "thyroid",
+      "label": "Fatigue, weight gain, high TSH",
+      "values": {
+        "age": 48,
+        "sbp": 128,
+        "dbp": 90,
+        "hr": 60,
+        "bmi": 29,
+        "tsh": "high"
+      }
+    }
+  ],
+  "cantMiss": [
+    {
+      "id": "aas",
+      "label": "Acute aortic syndrome",
+      "window": "Minutes to hours",
+      "cue": "Tearing chest or back pain, pulse or pressure deficit"
+    },
+    {
+      "id": "ahf",
+      "label": "Hypertensive acute heart failure",
+      "window": "Minutes",
+      "cue": "Acute pulmonary edema with severe pressure"
+    },
+    {
+      "id": "acs",
+      "label": "Acute coronary syndrome",
+      "window": "Minutes to hours",
+      "cue": "Chest pain, ischemic ECG, troponin rise"
+    },
+    {
+      "id": "enceph",
+      "label": "Hypertensive encephalopathy or PRES",
+      "window": "Hours",
+      "cue": "Headache, confusion, visual change, seizure"
+    },
+    {
+      "id": "preeclampsia",
+      "label": "Preeclampsia and eclampsia",
+      "window": "Hours",
+      "cue": "Pregnancy or postpartum with severe-range pressure"
+    },
+    {
+      "id": "pheo",
+      "label": "Catecholamine crisis",
+      "window": "Hours",
+      "cue": "Paroxysms, stimulant use, MAOI interaction"
+    },
+    {
+      "id": "renal",
+      "label": "Renal hypertensive crisis",
+      "window": "Hours to days",
+      "cue": "Acute kidney injury, hemolysis, scleroderma"
+    }
+  ]
+}

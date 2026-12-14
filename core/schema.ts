@@ -1,0 +1,159 @@
+// Pocket schema. The core knows no disease: everything clinical lives in a pocket file
+// that must pass this schema before it builds.
+import { z } from "zod";
+
+export const Grade = z.enum(["E", "P", "C"]); // evidence, physiological inference, contested
+export const EntityGrade = z.enum(["A", "B", "C", "D"]); // matrix-audit grade for the cell as labelled
+
+export const Finding = z.object({
+  id: z.string().regex(/^[a-z0-9_.]+$/),
+  label: z.string(),
+  group: z.string(),
+  kind: z.enum(["toggle", "number", "choice"]),
+  unit: z.string().optional(),
+  min: z.number().optional(),
+  max: z.number().optional(),
+  step: z.number().optional(),
+  options: z.array(z.string()).optional(),
+  initial: z.union([z.boolean(), z.number(), z.string()]).optional(),
+});
+
+export const Derived = z.object({
+  id: z.string().regex(/^[a-z0-9_.]+$/),
+  label: z.string(),
+  op: z.literal("sub"),
+  args: z.tuple([z.string(), z.string()]),
+});
+
+// Conditions are plain JSON so pockets stay data.
+export type Condition =
+  | { all: Condition[] }
+  | { any: Condition[] }
+  | { not: Condition }
+  | { f: string; is: boolean }
+  | { f: string; eq: string }
+  | { f: string; in: string[] }
+  | { f: string; op: ">" | ">=" | "<" | "<="; v: number };
+
+export const Condition: z.ZodType<Condition> = z.lazy(() =>
+  z.union([
+    z.object({ all: z.array(Condition).min(1) }).strict(),
+    z.object({ any: z.array(Condition).min(1) }).strict(),
+    z.object({ not: Condition }).strict(),
+    z.object({ f: z.string(), is: z.boolean() }).strict(),
+    z.object({ f: z.string(), eq: z.string() }).strict(),
+    z.object({ f: z.string(), in: z.array(z.string()).min(1) }).strict(),
+    z.object({ f: z.string(), op: z.enum([">", ">=", "<", "<="]), v: z.number() }).strict(),
+  ]),
+);
+
+export const Shift = z
+  .object({
+    row: z.string().optional(),
+    col: z.string().optional(),
+    cell: z.string().optional(),
+    delta: z.number(),
+  })
+  .refine((s) => [s.row, s.col, s.cell].filter(Boolean).length === 1, {
+    message: "a shift targets exactly one of row, col or cell",
+  });
+
+export const Rule = z.object({
+  id: z.string(),
+  when: Condition,
+  shift: z.array(Shift),
+  alert: z.string().optional(),
+  station: z.number().int().min(1).max(8).optional(),
+  grade: Grade,
+  because: z.string().min(10),
+  cards: z.array(z.string()).min(1),
+});
+
+export const Cell = z.object({
+  id: z.string(),
+  row: z.string(),
+  col: z.string(),
+  name: z.string(),
+  note: z.string().optional(),
+  entity: EntityGrade,
+  kind: z.enum(["primary", "secondary", "emergency", "open"]),
+  teach: z.string(),
+  cards: z.array(z.string()),
+});
+
+export const Axis = z.object({ id: z.string(), label: z.string(), axis: z.string().optional() });
+
+export const Preset = z.object({
+  id: z.string(),
+  label: z.string(),
+  values: z.record(z.string(), z.union([z.boolean(), z.number(), z.string()])),
+});
+
+export const Pocket = z.object({
+  id: z.string(),
+  title: z.string(),
+  status: z.literal("review-pending"),
+  disclaimer: z.string(),
+  map: z.object({
+    rows: z.array(Axis).min(1),
+    cols: z.array(Axis).min(1),
+    cells: z.array(Cell).min(1),
+    prior: z.number().min(0),
+  }),
+  findings: z.array(Finding),
+  derived: z.array(Derived),
+  rules: z.array(Rule),
+  presets: z.array(Preset),
+  cantMiss: z.array(z.object({ id: z.string(), label: z.string(), window: z.string(), cue: z.string() })),
+});
+
+export type Grade = z.infer<typeof Grade>;
+export type Finding = z.infer<typeof Finding>;
+export type Rule = z.infer<typeof Rule>;
+export type Cell = z.infer<typeof Cell>;
+export type Pocket = z.infer<typeof Pocket>;
+export type Preset = z.infer<typeof Preset>;
+export type Value = boolean | number | string | undefined;
+export type Values = Record<string, Value>;
+
+/** Parse and cross-check a pocket. Throws with every problem listed. */
+export function loadPocket(raw: unknown): Pocket {
+  const p = Pocket.parse(raw);
+  const problems: string[] = [];
+  const rowIds = new Set(p.map.rows.map((r) => r.id));
+  const colIds = new Set(p.map.cols.map((c) => c.id));
+  const cellIds = new Set(p.map.cells.map((c) => c.id));
+  const inputIds = new Set([...p.findings.map((f) => f.id), ...p.derived.map((d) => d.id)]);
+
+  const slots = new Set<string>();
+  for (const c of p.map.cells) {
+    if (!rowIds.has(c.row)) problems.push(`cell ${c.id}: unknown row ${c.row}`);
+    if (!colIds.has(c.col)) problems.push(`cell ${c.id}: unknown col ${c.col}`);
+    const slot = `${c.row}|${c.col}`;
+    if (slots.has(slot)) problems.push(`cell ${c.id}: slot ${slot} already used`);
+    slots.add(slot);
+  }
+  for (const d of p.derived) for (const a of d.args) if (!inputIds.has(a)) problems.push(`derived ${d.id}: unknown input ${a}`);
+
+  const walk = (c: Condition, ruleId: string) => {
+    if ("all" in c) c.all.forEach((x) => walk(x, ruleId));
+    else if ("any" in c) c.any.forEach((x) => walk(x, ruleId));
+    else if ("not" in c) walk(c.not, ruleId);
+    else if (!inputIds.has(c.f)) problems.push(`rule ${ruleId}: unknown finding ${c.f}`);
+  };
+  const ruleIds = new Set<string>();
+  for (const r of p.rules) {
+    if (ruleIds.has(r.id)) problems.push(`rule ${r.id}: duplicate id`);
+    ruleIds.add(r.id);
+    walk(r.when, r.id);
+    for (const s of r.shift) {
+      if (s.row && !rowIds.has(s.row)) problems.push(`rule ${r.id}: unknown row ${s.row}`);
+      if (s.col && !colIds.has(s.col)) problems.push(`rule ${r.id}: unknown col ${s.col}`);
+      if (s.cell && !cellIds.has(s.cell)) problems.push(`rule ${r.id}: unknown cell ${s.cell}`);
+    }
+    if (r.shift.length === 0 && !r.alert) problems.push(`rule ${r.id}: neither shifts nor alerts`);
+  }
+  for (const pr of p.presets) for (const k of Object.keys(pr.values)) if (!inputIds.has(k)) problems.push(`preset ${pr.id}: unknown finding ${k}`);
+  if (problems.length) throw new Error(`Pocket ${p.id} failed checks:\n` + problems.join("\n"));
+  return p;
+}

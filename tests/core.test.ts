@@ -1,0 +1,101 @@
+import { describe, expect, it } from "vitest";
+import { computeProfile, evaluate, loadPocket } from "../core";
+
+const tiny = {
+  id: "tiny",
+  title: "Tiny",
+  status: "review-pending",
+  disclaimer: "test",
+  map: {
+    prior: 0.1,
+    rows: [{ id: "r1", label: "R1" }, { id: "r2", label: "R2" }],
+    cols: [{ id: "c1", label: "C1" }, { id: "c2", label: "C2" }],
+    cells: [
+      { id: "r1.c1", row: "r1", col: "c1", name: "a", entity: "A", kind: "primary", teach: "t", cards: [] },
+      { id: "r1.c2", row: "r1", col: "c2", name: "b", entity: "A", kind: "primary", teach: "t", cards: [] },
+      { id: "r2.c1", row: "r2", col: "c1", name: "c", entity: "A", kind: "primary", teach: "t", cards: [] },
+      { id: "r2.c2", row: "r2", col: "c2", name: "d", entity: "D", kind: "open", teach: "t", cards: [] },
+    ],
+  },
+  findings: [
+    { id: "x", label: "x", group: "g", kind: "number" },
+    { id: "y", label: "y", group: "g", kind: "number" },
+    { id: "flag", label: "flag", group: "g", kind: "toggle" },
+  ],
+  derived: [{ id: "d", label: "x minus y", op: "sub", args: ["x", "y"] }],
+  rules: [
+    { id: "row", when: { f: "x", op: ">=", v: 10 }, shift: [{ row: "r1", delta: 2 }], grade: "E", because: "row rule fires", cards: ["c"] },
+    { id: "col", when: { f: "flag", is: true }, shift: [{ col: "c2", delta: 1 }], grade: "P", because: "col rule fires", cards: ["c"] },
+    { id: "der", when: { f: "d", op: ">", v: 5 }, shift: [{ cell: "r2.c1", delta: 4 }], grade: "C", because: "derived rule fires", cards: ["c"], alert: "a" },
+  ],
+  presets: [],
+  cantMiss: [],
+};
+
+describe("conditions", () => {
+  const v = { n: 5, t: true, s: "low" };
+  it("compares numbers and treats missing numbers as false", () => {
+    expect(evaluate({ f: "n", op: ">=", v: 5 }, v)).toBe(true);
+    expect(evaluate({ f: "n", op: ">", v: 5 }, v)).toBe(false);
+    expect(evaluate({ f: "missing", op: "<", v: 100 }, v)).toBe(false);
+  });
+  it("handles toggles, choices and logic", () => {
+    expect(evaluate({ all: [{ f: "t", is: true }, { f: "s", eq: "low" }] }, v)).toBe(true);
+    expect(evaluate({ any: [{ f: "t", is: false }, { f: "s", in: ["high", "low"] }] }, v)).toBe(true);
+    expect(evaluate({ not: { f: "t", is: true } }, v)).toBe(false);
+  });
+});
+
+describe("pocket loading", () => {
+  it("accepts a valid pocket", () => {
+    expect(() => loadPocket(tiny)).not.toThrow();
+  });
+  it("rejects a rule that targets an unknown cell", () => {
+    const bad = structuredClone(tiny);
+    bad.rules[0].shift = [{ cell: "nope", delta: 1 } as never];
+    expect(() => loadPocket(bad)).toThrow(/unknown cell nope/);
+  });
+  it("rejects a rule without a grade", () => {
+    const bad = structuredClone(tiny) as { rules: Record<string, unknown>[] };
+    delete bad.rules[0].grade;
+    expect(() => loadPocket(bad)).toThrow();
+  });
+  it("rejects two cells in the same slot", () => {
+    const bad = structuredClone(tiny);
+    bad.map.cells[1].col = "c1";
+    expect(() => loadPocket(bad)).toThrow(/already used/);
+  });
+});
+
+describe("profile computation", () => {
+  const p = loadPocket(tiny);
+
+  it("is uniform over non-open cells with no findings", () => {
+    const r = computeProfile(p, {});
+    const w = r.cells.map((c) => +c.weight.toFixed(4));
+    expect(w).toEqual([0.3333, 0.3333, 0.3333, 0]);
+    expect(r.top).toEqual([]);
+  });
+
+  it("sums to one and never gives weight to an open slot", () => {
+    const r = computeProfile(p, { x: 20, y: 1, flag: true });
+    const total = r.cells.reduce((t, c) => t + c.weight, 0);
+    expect(total).toBeCloseTo(1, 10);
+    expect(r.cells.find((c) => c.id === "r2.c2")!.weight).toBe(0);
+  });
+
+  it("applies row, column, cell and derived rules and traces each contribution", () => {
+    const r = computeProfile(p, { x: 20, y: 1, flag: true });
+    expect(r.fired.map((f) => f.id)).toEqual(["row", "col", "der"]);
+    const b = r.cells.find((c) => c.id === "r1.c2")!;
+    expect(b.contributions.map((c) => [c.rule.id, c.via])).toEqual([["row", "row"], ["col", "col"]]);
+    expect(r.alerts.map((a) => a.id)).toEqual(["der"]);
+    expect(r.top[0].id).toBe("r2.c1");
+  });
+
+  it("is deterministic", () => {
+    const a = computeProfile(p, { x: 12, y: 3, flag: true });
+    const b = computeProfile(p, { x: 12, y: 3, flag: true });
+    expect(a.cells.map((c) => c.weight)).toEqual(b.cells.map((c) => c.weight));
+  });
+});
