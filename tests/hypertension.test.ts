@@ -284,3 +284,26 @@ describe("mosaic", () => {
     expect(pocket.mosaic!.factors.flatMap((f) => f.profiles).filter((id) => empty.has(id))).toEqual([]);
   });
 });
+
+import { pullMosaic } from "../core";
+
+describe("pulling several mosaic factors", () => {
+  it("puts a cause that explains more than one pulled piece first", () => {
+    const r = pullMosaic(pocket, ["chemical", "output"]);
+    expect(r.causes[0].label).toMatch(/Hyperthyroidism/);
+    expect(r.causes[0].by.length).toBe(2);
+  });
+  it("puts a profile shared by the pulled pieces first", () => {
+    const r = pullMosaic(pocket, ["chemical", "output"]);
+    expect(r.profiles[0].id).toBe("ish.endocrine");
+    expect(r.profiles[0].by).toEqual(["chemical", "output"]);
+  });
+  it("merges duplicate causes across factors", () => {
+    const r = pullMosaic(pocket, ["volume", "chemical"]);
+    expect(r.causes.filter((c) => c.label === "Primary aldosteronism")).toHaveLength(1);
+    expect(r.causes[0].label).toBe("Primary aldosteronism");
+  });
+  it("returns nothing when nothing is pulled", () => {
+    expect(pullMosaic(pocket, [])).toEqual({ profiles: [], causes: [] });
+  });
+});

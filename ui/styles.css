@@ -153,3 +153,8 @@ h1, h2, h3 { margin: 0; }
 .cause { display: flex; gap: 8px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 14px; }
 .cause.live { font-weight: 700; }
 .inplay { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--steel); white-space: nowrap; }
+
+.by { display: block; font-family: var(--font-body); font-size: 12px; font-weight: 600; color: var(--grey); margin-top: 2px; }
+.profile-link.shared span:first-child, .cause.shared .cause-text { font-weight: 800; }
+.cause.shared { border-top-color: var(--navy); }
+.cause-text { flex: 1; }

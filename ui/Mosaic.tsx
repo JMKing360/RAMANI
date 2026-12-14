@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from "framer-motion";
-import type { Pocket, Profile } from "../core";
+import { pullMosaic, type Pocket, type Profile } from "../core";
 import { tokens } from "./tokens";
 
 // Page's mosaic as a live view. Each factor's node grows with how much of the current patient
@@ -7,7 +7,7 @@ import { tokens } from "./tokens";
 const W = 1000, H = 760, CX = 500, CY = 390, R = 285;
 const ease = tokens.motion.ease;
 
-export function Mosaic({ pocket, profile, pulled, onPull }: { pocket: Pocket; profile: Profile; pulled: string | null; onPull: (id: string | null) => void }) {
+export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; profile: Profile; pulled: string[]; onToggle: (id: string) => void }) {
   const m = pocket.mosaic!;
   const weight = new Map(profile.cells.map((c) => [c.id, c.weight]));
   const cellName = new Map(pocket.map.cells.map((c) => [c.id, c.name]));
@@ -18,44 +18,47 @@ export function Mosaic({ pocket, profile, pulled, onPull }: { pocket: Pocket; pr
     const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
     return { x: CX + r * Math.cos(a), y: CY + r * Math.sin(a), a };
   };
-  const pi = pulled ? m.factors.findIndex((f) => f.id === pulled) : -1;
-  const pos = m.factors.map((_, i) => at(i, i === pi ? R * 1.22 : R));
-  const focus = pi >= 0 ? m.factors[pi] : null;
-  const hubR = focus ? R * 0.56 : R * 0.42;
-  const names = focus
-    ? [...focus.profiles].sort((a, b) => (weight.get(b) ?? 0) - (weight.get(a) ?? 0)).map((id) => cellName.get(id)!)
-    : [];
+  const on = new Set(pulled);
+  const any = on.size > 0;
+  const isOn = (i: number) => on.has(m.factors[i].id);
+  const pos = m.factors.map((_, i) => at(i, isOn(i) ? R * 1.22 : R));
+  const pull = pullMosaic(pocket, pulled, profile);
+  const hubR = any ? R * 0.58 : R * 0.42;
+  const shared = pull.profiles.filter((p) => p.by.length > 1);
+  const shown = (shared.length ? shared : pull.profiles).slice(0, 4);
+  const labels = m.factors.filter((f) => on.has(f.id)).map((f) => f.label);
 
   return (
     <svg className="mosaic" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Page's mosaic of blood pressure regulation">
       {m.factors.flatMap((f, i) =>
         m.factors.slice(i + 1).map((g, k) => {
           const j = i + 1 + k;
-          const hot = i === pi || j === pi;
+          const both = isOn(i) && isOn(j);
+          const hot = isOn(i) || isOn(j);
           return (
             <motion.line key={`${f.id}-${g.id}`} initial={false}
-              animate={{ x1: pos[i].x, y1: pos[i].y, x2: pos[j].x, y2: pos[j].y, opacity: pi < 0 ? 1 : hot ? 1 : 0.35 }}
+              animate={{ x1: pos[i].x, y1: pos[i].y, x2: pos[j].x, y2: pos[j].y, opacity: !any || hot ? 1 : 0.3 }}
               transition={{ duration: 0.5, ease }}
-              stroke={hot ? tokens.color.steel : tokens.color.line} strokeWidth={hot ? 2.2 : 1.4} />
+              stroke={both ? tokens.color.navy : hot ? tokens.color.steel : tokens.color.line} strokeWidth={both ? 4 : hot ? 2 : 1.4} />
           );
         }),
       )}
       {m.factors.map((f, i) => (
         <motion.line key={`spoke-${f.id}`} initial={false}
-          animate={{ x1: pos[i].x, y1: pos[i].y, opacity: pi < 0 || i === pi ? 1 : 0.3 }}
+          animate={{ x1: pos[i].x, y1: pos[i].y, opacity: !any || isOn(i) ? 1 : 0.3 }}
           x2={CX} y2={CY} transition={{ duration: 0.5, ease }}
-          stroke={tokens.color.navy} strokeWidth={i === pi ? 5 : 2.5} />
+          stroke={tokens.color.navy} strokeWidth={isOn(i) ? 5 : 2.5} />
       ))}
       <motion.circle cx={CX} cy={CY} initial={false} animate={{ r: hubR }} transition={{ duration: 0.5, ease }}
         fill={tokens.color.white} stroke={tokens.color.navy} strokeWidth={4} />
       <foreignObject x={CX - hubR * 0.82} y={CY - hubR * 0.8} width={hubR * 1.64} height={hubR * 1.6}>
         <AnimatePresence mode="wait">
-          <motion.div key={focus?.id ?? "hub"} className="hub"
+          <motion.div key={pulled.join("+") || "hub"} className="hub"
             initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3, ease }}>
-            {focus ? (
+            {any ? (
               <>
-                <span className="hub-kicker">{focus.label} pulls toward</span>
-                {names.length ? names.slice(0, 4).map((nm) => <span key={nm} className="hub-profile">{nm}</span>)
+                <span className="hub-kicker">{labels.join(" + ")}{shared.length ? " meet at" : " pull toward"}</span>
+                {shown.length ? shown.map((p) => <span key={p.id} className="hub-profile">{cellName.get(p.id)}</span>)
                   : <span className="hub-profile muted">No profile of its own today</span>}
               </>
             ) : (
@@ -74,9 +77,9 @@ export function Mosaic({ pocket, profile, pulled, onPull }: { pocket: Pocket; pr
         const anchor = Math.abs(dx) < 0.3 ? "middle" : dx > 0 ? "start" : "end";
         return (
           <motion.g key={f.id} className="factor" role="button" tabIndex={0}
-            aria-pressed={i === pi} onClick={() => onPull(i === pi ? null : f.id)}
-            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onPull(i === pi ? null : f.id)}
-            initial={false} animate={{ opacity: pi < 0 || i === pi ? 1 : 0.45 }} transition={{ duration: 0.4, ease }}>
+            aria-pressed={isOn(i)} onClick={() => onToggle(f.id)}
+            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onToggle(f.id)}
+            initial={false} animate={{ opacity: !any || isOn(i) ? 1 : 0.45 }} transition={{ duration: 0.4, ease }}>
             <motion.circle initial={false} animate={{ cx: p.x, cy: p.y, r }} transition={{ duration: 0.5, ease }}
               fill={tokens.color.navy} />
             <motion.text initial={false} animate={{ x: p.x + dx * (r + 22), y: p.y + dy * (r + 22) + 10 }}

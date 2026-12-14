@@ -611,7 +611,15 @@
             ]
           },
           {
-            "label": "Hyperthyroidism or hypothyroidism",
+            "label": "Hyperthyroidism",
+            "grade": "E",
+            "cards": [
+              "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+            ],
+            "overlay": "thyroid"
+          },
+          {
+            "label": "Hypothyroidism",
             "grade": "E",
             "cards": [
               "hypertension/05-secondary-other/topic-thyroid-parathyroid"

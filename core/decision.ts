@@ -81,3 +81,37 @@ function hash(s: string): number {
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return h >>> 0;
 }
+
+export interface MosaicPull {
+  profiles: { id: string; by: string[] }[]; // map cells, shared ones first
+  causes: { label: string; grade: Rule["grade"]; cards: string[]; overlay?: string; by: string[] }[]; // one cause that explains several pulled pieces comes first
+}
+
+// Pull several of Page's factors at once. Profiles and causes are merged; anything that more than one
+// pulled factor points to rises to the top, because one cause that explains several pieces is the
+// parsimonious answer. Ties keep the patient's own weight, then the pocket's order.
+export function pullMosaic(pocket: Pocket, factorIds: string[], profile?: Profile): MosaicPull {
+  const factors = (pocket.mosaic?.factors ?? []).filter((f) => factorIds.includes(f.id));
+  const weight = new Map((profile?.cells ?? []).map((c) => [c.id, c.weight]));
+  const prof = new Map<string, string[]>();
+  const cause = new Map<string, MosaicPull["causes"][number]>();
+  for (const f of factors) {
+    for (const id of f.profiles) prof.set(id, [...(prof.get(id) ?? []), f.id]);
+    for (const c of f.causes) {
+      const key = c.label.toLowerCase();
+      const prev = cause.get(key);
+      if (prev) {
+        if (!prev.by.includes(f.id)) prev.by.push(f.id);
+        prev.cards = [...new Set([...prev.cards, ...c.cards])];
+      } else cause.set(key, { ...c, cards: [...c.cards], by: [f.id] });
+    }
+  }
+  const order = (pocket.mosaic?.factors ?? []).map((f) => f.id);
+  const profiles = [...prof.entries()]
+    .map(([id, by]) => ({ id, by }))
+    .sort((a, b) => b.by.length - a.by.length || (weight.get(b.id) ?? 0) - (weight.get(a.id) ?? 0));
+  const causes = [...cause.values()]
+    .map((c) => ({ ...c, by: c.by.sort((a, b) => order.indexOf(a) - order.indexOf(b)) }))
+    .sort((a, b) => b.by.length - a.by.length);
+  return { profiles, causes };
+}

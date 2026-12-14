@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useMemo, useState } from "react";
-import { combineTopics, computeProfile, decisionItem, loadPocket, monthsSince, relevantChanges, type Cell, type Finding, type Rule, type Values } from "../core";
+import { combineTopics, computeProfile, decisionItem, pullMosaic, loadPocket, monthsSince, relevantChanges, type Cell, type Finding, type Rule, type Values } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 import { tokens } from "./tokens";
 import { Mosaic } from "./Mosaic";
@@ -24,7 +24,10 @@ export function App() {
   const [tab, setTab] = useState<"profile" | "test">("profile");
   const [picked, setPicked] = useState<string | null>(null);
   const [view, setView] = useState<"grid" | "mosaic">("grid");
-  const [pulled, setPulled] = useState<string | null>(null);
+  const [pulled, setPulled] = useState<string[]>([]);
+  const factorOrder = (pocket.mosaic?.factors ?? []).map((f) => f.id);
+  const togglePull = (id: string) =>
+    setPulled((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]).sort((a, b) => factorOrder.indexOf(a) - factorOrder.indexOf(b)));
   const profile = useMemo(() => computeProfile(pocket, values), [values]);
   const maxWeight = Math.max(...profile.cells.map((c) => c.weight), 0.0001);
   const cellById = useMemo(() => new Map(pocket.map.cells.map((c) => [c.id, c])), []);
@@ -129,7 +132,7 @@ export function App() {
           </label>
         </div>
         {view === "mosaic" && pocket.mosaic ? (
-          <Mosaic pocket={pocket} profile={profile} pulled={pulled} onPull={setPulled} />
+          <Mosaic pocket={pocket} profile={profile} pulled={pulled} onToggle={togglePull} />
         ) : (
         <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${pocket.map.cols.length}, 1fr)` }}>
           <div />
@@ -178,15 +181,18 @@ export function App() {
 
       <aside className="reasoning">
         <AnimatePresence mode="wait">
-          {view === "mosaic" && pulled && pocket.mosaic ? (
-            <motion.div key={"factor-" + pulled} {...fade}>
-              <FactorDetail
-                factor={pocket.mosaic.factors.find((f) => f.id === pulled)!}
+          {view === "mosaic" && pulled.length > 0 && pocket.mosaic ? (
+            <motion.div key={"pull-" + pulled.join("+")} {...fade}>
+              <PullDetail
+                pulled={pulled}
+                labelOf={(id) => pocket.mosaic!.factors.find((f) => f.id === id)!.label}
+                pull={pullMosaic(pocket, pulled, profile)}
+                notes={pocket.mosaic.factors.filter((f) => pulled.includes(f.id) && f.note).map((f) => f.note!)}
                 cellName={(id) => cellById.get(id)!.name}
                 weightOf={(id) => resultById.get(id)?.weight ?? 0}
                 inPlay={new Set(profile.overlays.map((o) => o.id))}
                 onCell={(id) => { setView("grid"); setSelected(id); }}
-                onClose={() => setPulled(null)}
+                onClear={() => setPulled([])}
               />
             </motion.div>
           ) : focus ? (
@@ -292,37 +298,43 @@ export function App() {
   );
 }
 
-function FactorDetail({ factor, cellName, weightOf, inPlay, onCell, onClose }: {
-  factor: NonNullable<typeof pocket.mosaic>["factors"][number];
+function PullDetail({ pulled, labelOf, pull, notes, cellName, weightOf, inPlay, onCell, onClear }: {
+  pulled: string[]; labelOf: (id: string) => string; pull: ReturnType<typeof pullMosaic>; notes: string[];
   cellName: (id: string) => string; weightOf: (id: string) => number; inPlay: Set<string>;
-  onCell: (id: string) => void; onClose: () => void;
+  onCell: (id: string) => void; onClear: () => void;
 }) {
+  const many = pulled.length > 1;
+  const tag = (by: string[]) => (many ? <span className="by">{by.map(labelOf).join(" + ")}</span> : null);
   return (
     <div className="factor-detail">
-      <button className="ghost close" onClick={onClose}>Put it back</button>
-      <h2>{factor.label}</h2>
-      {factor.profiles.length > 0 && (
-        <section>
-          <h3>Profiles it produces</h3>
-          {factor.profiles.map((id) => (
-            <button key={id} className="profile-link" onClick={() => onCell(id)}>
-              <span>{cellName(id)}</span>
-              {weightOf(id) > 0.005 && <span className="share">{pct(weightOf(id))}</span>}
-            </button>
-          ))}
-        </section>
-      )}
-      {factor.note && <p className="teach">{factor.note}</p>}
+      <button className="ghost close" onClick={onClear}>{many ? "Put them all back" : "Put it back"}</button>
+      <h2>{pulled.map(labelOf).join(" + ")}</h2>
+      {many && <p className="hint">Pull another piece to add it. Causes that explain more than one piece come first.</p>}
+      {notes.map((n) => <p key={n} className="teach">{n}</p>)}
       <section>
-        <h3>Causes to consider</h3>
-        {factor.causes.map((c) => (
-          <div key={c.label} className={`cause${c.overlay && inPlay.has(c.overlay) ? " live" : ""}`}>
+        <h3>{many ? "Combined differential" : "Causes to consider"}</h3>
+        {pull.causes.map((c) => (
+          <div key={c.label} className={`cause${c.overlay && inPlay.has(c.overlay) ? " live" : ""}${many && c.by.length > 1 ? " shared" : ""}`}>
             <GradeChip g={c.grade} />
-            <span>{c.label}</span>
+            <span className="cause-text">{c.label}{tag(c.by)}</span>
             {c.overlay && inPlay.has(c.overlay) && <span className="inplay">In this patient</span>}
           </div>
         ))}
       </section>
+      {pull.profiles.length > 0 && (
+        <section>
+          <h3>{many ? "Profiles they produce" : "Profiles it produces"}</h3>
+          {(many ? pull.profiles.filter((p, i) => p.by.length > 1 || i < 3) : pull.profiles).map((p) => (
+            <button key={p.id} className={`profile-link${many && p.by.length > 1 ? " shared" : ""}`} onClick={() => onCell(p.id)}>
+              <span>{cellName(p.id)}{tag(p.by)}</span>
+              {weightOf(p.id) > 0.005 && <span className="share">{pct(weightOf(p.id))}</span>}
+            </button>
+          ))}
+          {many && pull.profiles.length > Math.max(3, pull.profiles.filter((p) => p.by.length > 1).length) && (
+            <p className="hint">Plus {pull.profiles.length - Math.max(3, pull.profiles.filter((p) => p.by.length > 1).length)} more on the map.</p>
+          )}
+        </section>
+      )}
     </div>
   );
 }
