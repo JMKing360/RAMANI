@@ -66,6 +66,21 @@ Physicians saw hair regrowth and generalised hypertrichosis in balding patients,
 observation produced the topical formulation: 2% launched in 1986, 5% in 1993.
 Source: Suchonwanit et al, Drug Des Devel Ther 2019, Minoxidil and its use in hair disorders.
 
+## Pentaquine: the antimalarial that really did become an antihypertensive
+
+[V] During the Second World War, researchers working on malaria noticed that healthy volunteers
+given high doses of pentaquine developed orthostatic hypotension. Edward Freis tried the drug in a
+patient with malignant hypertension who had been turned down for sympathectomy as too poor a
+surgical risk. The diastolic fell from 160 to 100 and the patient's headache and haematuria
+settled. Freis described it as the first time they had seen the signs of malignant hypertension
+reverse on a drug.
+Source: Moser M, J Clin Hypertens (Greenwich) 2006;8(8 Suppl 2):15-20, citing Moser,
+Am J Hypertens 1997;10:2S-8S.
+
+Note for teaching: when the antimalarial-to-antihypertensive story is told, it is usually attached
+to hydralazine, where the trail is thin. The sourced version belongs to pentaquine and to Freis,
+and it is the better story because the observation came from a side effect in healthy volunteers.
+
 ## Hydralazine: the malaria story, with a caveat
 
 [S] Ciba discovered hydralazine while looking for a treatment for malaria, and patented it in 1949;

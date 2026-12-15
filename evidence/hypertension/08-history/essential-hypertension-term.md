@@ -61,3 +61,51 @@ Owner's framework note: the 30-cell Hypertension Precision Matrix is the owner's
 - Merriam-Webster Medical Dictionary, "essential hypertension".
 - ICD-10-CM I10 (AAPC); ICD-11 BA00 (findacode).
 - Wikipedia "History of hypertension" (used only to trace citations).
+
+## The belief that the pressure was necessary, in the words of the people who held it
+
+Source throughout: Moser M, J Clin Hypertens (Greenwich) 2006;8(8 Suppl 2):15-20, with his own
+citations given.
+
+[V] J.H. Hay wrote in the BMJ in 1931 that the real danger to a man with a high pressure was that
+somebody would discover it, because then someone would try to bring it down.
+Source: Hay JH. The significance of a raised blood pressure. BMJ. 1931;2:43-47, quoted in Moser 2006.
+
+[V] Paul Dudley White wrote in the second edition of Heart Disease in 1937 that hypertension might
+be an important compensatory mechanism that should not be interfered with, even if it could be
+controlled. Source: White PD, Heart Disease, 2nd ed, 1937, p326, quoted in Moser 2006.
+
+[V] The first edition of Goodman and Gilman in 1941 carried about ten references to hypertension or
+its treatment across more than 1300 pages. The agents listed included thiocyanates, barbiturates,
+bismuth and bromides. Source: Moser 2006, citing Goodman and Gilman 1941.
+
+[V] The first edition of Harrison's Principles of Internal Medicine in 1950 held that treatment
+should follow symptoms: patients with chest pain or other overt disease should be treated, and
+others should not. Source: Moser 2006, citing Harrison 1950.
+
+[V] Evans's 1948 textbook Cardiology defined raised pressure as systolic 180 or above, or diastolic
+110 or above, on three consecutive examinations, and in the presence of clinical, radiological and
+cardiographic evidence of cardiovascular hypertrophy. Source: Moser 2006, citing Evans W,
+Hypertension, in Cardiology, 1948, p204.
+
+[V] Friedberg's late-1940s Diseases of the Heart held that mild benign hypertension, which he set
+below 200 over 100, gave no indication for hypotensive drugs; observation, reassurance, mild
+sedatives and weight reduction were what he advised. Source: Moser 2006, citing Friedberg 1949.
+
+[V] Perera reported in 1955 that in 300 patients diagnosed at an average age of about 40, most went
+many years without significant organ change and did not die until their mid-fifties. He argued the
+label was applied too readily, and should not be applied to older patients sitting between 160/80
+and 200/110. Source: Moser 2006, citing Perera, J Chronic Dis 1955;1:33-42 and Perera 1957.
+
+[V] As late as 1966 Friedberg described many symptoms of hypertensive patients as psychoneurotic
+and wrote of a personality associated with hypertension. Many experts still held that a systolic of
+age plus 100 was normal. Source: Moser 2006, citing Friedberg 1966.
+
+[V] A group of physicians Moser calls the New York Nihilists refused to accept that treating
+malignant hypertension helped, arguing the improvement might be the natural history of the disease.
+
+## The teaching use
+
+The word "essential" is not a careless label. It is the residue of a coherent position, held by the
+best cardiologists of the day, that the pressure was doing necessary work. That position was wrong,
+and it took about forty years and a run of trials to dislodge. The word outlived the belief.

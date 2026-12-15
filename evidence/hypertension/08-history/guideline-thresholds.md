@@ -51,12 +51,25 @@ Systolic entered in 1984 as a category, not a target. The proof that treating is
 hypertension prevents events came with SHEP in 1991, fourteen years after the first guideline.
 Source: Covic 2015 Table 1; SHEP, JAMA 1991.
 
-## Conflict worth knowing
+## Conflict, now resolved by the chair (14 Dec 2026)
 
-[V] Published tables disagree on JNC 1. A JACC table records threshold and goal as diastolic 90,
-while the JNC series summaries record drug therapy at 105 or higher with 90 to 104 optional. The
-difference is the definition of hypertension against the threshold to start drugs. Both are
-recorded here rather than resolved in favour of one.
+[V] Published tables disagreed on JNC 1. A JACC table recorded threshold and goal as diastolic 90,
+while the JNC series summaries recorded drug therapy at 105 or higher. Marvin Moser, who chaired
+JNC I, settles it in his own account: the first report asked for a recheck within a month at
+160/95 or above; in people 50 and under sitting between 140/90 and 160/95, a check every two to
+three months; in those over 50 in that range, a check within six to nine months; and no specific
+action was necessary unless the diastolic was 105 or above. The emphasis was on diastolic
+pressure, and there were no staging recommendations based on systolic at all.
+Source: Moser M, J Clin Hypertens (Greenwich) 2006;8(8 Suppl 2):15-20, section on 1977.
+
+The JACC table conflated the definition of hypertension with the threshold to start drugs. The
+105 figure stands as the action threshold.
+
+## How many drugs there were to choose from
+
+[V] At the time of JNC I there were fewer than 30 drugs available for managing hypertension. By
+JNC 7 in 2003 there were more than 100. Source: Moser 2006, citing Moser M, From JNC I to JNC 7,
+Prog Cardiovasc Dis 2006;48:303-315.
 
 ## Gap
 

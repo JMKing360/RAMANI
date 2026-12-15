@@ -97,3 +97,37 @@ Counterfactual, stated cautiously: randomized trials from 1967 onward showed lar
 - Freis ED 1995 chapter (NLM nlmuid-101584929X92).
 - 2025 AHA/ACC guideline abstract (PMID 40811516); AHA "Top things to know: 2025 High Blood Pressure Guideline"; 2-Minute Medicine guideline quick reference (PA and RDN classes).
 - FDA approval letters NDA 217686 and NDA 219878.
+
+## The pressure trajectory, from a first-hand review (added 14 Dec 2026)
+
+Source for this section: Moser M. Historical Perspectives on the Management of Hypertension.
+J Clin Hypertens (Greenwich). 2006;8(8 Suppl 2):15-20. Moser was a house officer in the 1940s and
+chaired JNC I, so this is a participant's account rather than a later reconstruction. His own
+sources for the readings are Bruenn 1970 and Salerian 2005.
+
+[V] 1937, age 54: 162/98. No treatment to lower it, consistent with the medical opinion of the day.
+[V] His personal physician, Admiral Ross McIntire, was an ear, nose and throat specialist by training.
+[V] 1940: 180/88. 1941: 188/105. Phenobarbital and massages were prescribed.
+[V] March 1944: cardiologist Howard Bruenn examined him at his daughter's request and found
+congestive heart failure: pulmonary edema, an enlarged heart on chest x-ray, electrocardiographic
+left ventricular hypertrophy, and proteinuria.
+[V] Bruenn gave digitalis, a low-salt diet, reduced alcohol and cigarettes, and a four-hour workday.
+[V] 1944: readings of 180 to 230 over 110 to 140, with a series of cardiovascular events.
+[V] November 1944, at re-election: 200/100.
+[V] February 1945, before Yalta: 260/150.
+[V] 12 April 1945, Warm Springs: collapsed after severe headache while sitting for a portrait.
+Bruenn recorded a pressure above 300/190 fifteen minutes later. Died at 63. No autopsy. Bruenn
+certified cerebral hemorrhage.
+
+## Why this case carries the talk
+
+[V] The point is not that his doctors were negligent. By the standard of the day they were
+conventional. Treatment was not thought appropriate unless hypertension was malignant or
+accelerated, and what existed to give him was ineffective or dangerous.
+
+[P] So the case is an experiment nobody designed: untreated hypertension in a patient observed
+closely, with readings recorded, over eight years, ending in the stroke the readings predicted.
+Because: the trajectory is documented and the exposure was uninterrupted.
+
+[V] Bruenn himself wrote later that he had often wondered how history might have run differently
+had modern control of hypertension been available.

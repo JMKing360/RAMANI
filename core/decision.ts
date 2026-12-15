@@ -154,7 +154,8 @@ const year = (p: HistoryPoint) => Number(p.date.slice(0, 4));
 export function eras(pocket: Pocket): Era[] {
   const points = [...(pocket.history ?? [])].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   if (!points.length) return [];
-  const marks = points.filter((p) => p.kind === "guideline");
+  // A textbook is guidance but not a committee, so it feeds the staircase without opening an era.
+  const marks = points.filter((p) => p.kind === "guideline" && !p.informal);
   const bounds = marks.length ? marks.map(year) : [year(points[0])];
   if (bounds[0] > year(points[0])) bounds.unshift(year(points[0]));
 
@@ -173,7 +174,7 @@ export function eras(pocket: Pocket): Era[] {
       }
       if (p.kind === "trial") trials += 1;
     }
-    const guideline = mine.find((p) => p.kind === "guideline" && year(p) === from) ?? null;
+    const guideline = mine.find((p) => p.kind === "guideline" && !p.informal && year(p) === from) ?? null;
     out.push({ from, to, body: guideline?.body ?? out[out.length - 1]?.body ?? null, guideline, points: mine, classes: classes.size, agents: agents.size, trials });
   }
   return out;

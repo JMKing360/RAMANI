@@ -4710,10 +4710,12 @@
       "cards": [
         "hypertension/08-history/guideline-thresholds"
       ],
-      "threshold": "Drugs at diastolic 105 or higher; may be considered at 90 to 104",
+      "threshold": "Recheck at 160/95; no specific action unless diastolic is 105 or above",
       "target": "Diastolic below 90",
       "firstLine": "Thiazide diuretic",
-      "detail": "No systolic recommendation at all. A person sitting at 170 over 95 was below the threshold to treat."
+      "detail": "The chair's own account: a recheck within a month at 160/95 or above, every two to three months at 140/90 to 160/95 under age 50, six to nine months over 50, and no specific action below a diastolic of 105. No staging on systolic at all.",
+      "oddity": "Marvin Moser chaired it and wrote the account that settles what it actually said. The published summary tables disagreed with each other for years.",
+      "noSystolic": true
     },
     {
       "id": "1980-JNC-2",
@@ -4726,7 +4728,8 @@
         "hypertension/08-history/guideline-thresholds"
       ],
       "firstLine": "Thiazide diuretic",
-      "detail": "Introduced mild, moderate and severe. Still no systolic pressure in the classification."
+      "detail": "Introduced mild, moderate and severe. Still no systolic pressure in the classification.",
+      "noSystolic": true
     },
     {
       "id": "1984-JNC-3",
@@ -4931,6 +4934,109 @@
       ],
       "detail": "FDA approval as Minipress in 1976 for hypertension.",
       "oddity": "ALLHAT later stopped its doxazosin arm early for excess heart failure against chlorthalidone, which is why an alpha blocker is an add-on today rather than a first choice."
+    },
+    {
+      "id": "hay-white",
+      "date": "1931-01-01",
+      "kind": "idea",
+      "label": "The pressure is doing necessary work",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/essential-hypertension-term"
+      ],
+      "detail": "Hay wrote in the BMJ in 1931 that the real danger to a man with a high pressure was that somebody would find it, because then someone would try to lower it. White wrote in 1937 that it might be a compensatory mechanism not to be interfered with even if it could be controlled.",
+      "oddity": "These were not cranks. Paul Dudley White was the most eminent American cardiologist of his generation. The word essential is the residue of their position, and the word outlived the belief by about seventy years."
+    },
+    {
+      "id": "evans-1948",
+      "date": "1948-01-01",
+      "kind": "guideline",
+      "label": "Evans, Cardiology",
+      "body": "Textbook practice, before any committee",
+      "threshold": "Systolic 180 or above, or diastolic 110 or above, on three consecutive examinations, and only with evidence of cardiovascular hypertrophy",
+      "systolicAt": 180,
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/essential-hypertension-term"
+      ],
+      "detail": "A pressure was not called raised until it reached 180 systolic and the heart already showed damage. Damage was part of the definition, not the thing the definition was meant to prevent.",
+      "informal": true
+    },
+    {
+      "id": "friedberg-1949",
+      "date": "1949-06-01",
+      "kind": "guideline",
+      "label": "Friedberg, Diseases of the Heart",
+      "body": "Textbook practice, before any committee",
+      "threshold": "No hypotensive drugs below 200/100",
+      "target": "Observation, reassurance, mild sedatives, weight reduction",
+      "systolicAt": 200,
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/essential-hypertension-term"
+      ],
+      "detail": "Below 200 over 100 he called it mild benign hypertension and treated it with reassurance. He was still describing hypertensive symptoms as psychoneurotic in 1966.",
+      "informal": true
+    },
+    {
+      "id": "kempner",
+      "date": "1944-06-01",
+      "kind": "idea",
+      "label": "The Kempner rice diet",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ],
+      "detail": "About 2000 calories of rice, fruit and juices, holding sodium to 150 mg, protein to 20 g and fat to 5 g. In 500 patients reported in 1948, pressure fell in 322, with papilledema and retinal haemorrhages clearing in some.",
+      "oddity": "Kempner did not believe sodium was the active ingredient. He credited the low protein and enzymatic effects. Grollman showed in 1945 that it was the sodium all along, so the man with the effective treatment was wrong about why it worked."
+    },
+    {
+      "id": "pentaquine",
+      "date": "1945-06-01",
+      "kind": "drug",
+      "label": "Pentaquine, the antimalarial that lowered pressure",
+      "drugClass": "Ganglionic blockers",
+      "agent": "Pentaquine",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/drug-origins"
+      ],
+      "detail": "Not a lasting treatment, but the observation that opened the door.",
+      "oddity": "Wartime malaria researchers noticed healthy volunteers on high doses of pentaquine going orthostatic. Edward Freis tried it in a malignant hypertensive who had been refused sympathectomy as too poor a surgical risk. The diastolic fell from 160 to 100 and the headache and haematuria settled. When people tell the antimalarial story they usually attach it to hydralazine; this is the sourced version."
+    },
+    {
+      "id": "sympathectomy-era",
+      "date": "1950-06-01",
+      "kind": "idea",
+      "label": "What we did before there were drugs",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/timeline"
+      ],
+      "detail": "Injections of pyrogens such as typhoid bacilli. Sympathectomy, which halted progression in as many as half of patients at the cost of severe orthostatic hypotension and three to six weeks of inpatient recovery. Later adrenalectomy. Veratrum viride, effective but with a narrow window between dose and vomiting."
+    },
+    {
+      "id": "fdr-death",
+      "date": "1945-04-12",
+      "kind": "idea",
+      "label": "Franklin Roosevelt dies at 63",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/fdr-case"
+      ],
+      "detail": "162/98 in 1937 at age 54, untreated. 188/105 by 1941, managed with phenobarbital and massages. Congestive heart failure found in 1944. 200/100 at his re-election, 260/150 before Yalta, and above 300/190 fifteen minutes after he collapsed at Warm Springs.",
+      "oddity": "His personal physician was an ear, nose and throat specialist. By the standard of the day the care was conventional, which is the point: this is not negligence, it is what the best available thinking produced."
+    },
+    {
+      "id": "jnc1-drugs",
+      "date": "2003-06-01",
+      "kind": "idea",
+      "label": "Fewer than 30 drugs, then more than 100",
+      "src": "V",
+      "cards": [
+        "hypertension/08-history/guideline-thresholds"
+      ],
+      "detail": "At JNC I in 1977 there were fewer than 30 drugs available for hypertension. By JNC 7 in 2003 there were more than 100. The chair of JNC I counted them."
     }
   ],
   "cantMiss": [
@@ -5069,11 +5175,27 @@
       "stops": [
         {
           "id": "open",
-          "beat": "The word that gives it away",
+          "beat": "The pressure was supposed to be there",
           "minutes": 3,
-          "view": "grid",
-          "say": "Let's start with a word we all say without hearing it. Essential hypertension. Essential, as in necessary. The term comes from a time when people thought the pressure had to be high, that the body was raising it on purpose to push blood through stiffened kidneys, and that lowering it would be dangerous. We stopped believing that a long time ago, but we kept the word, and the word still does work on us. It tells you there's nothing to find. So you don't look. For the next fifty minutes I want to take that word apart, and the easiest way is to show you what the man who named most of this actually thought.",
-          "topics": []
+          "view": "timeline",
+          "say": "I want to start with two sentences written by people who were not fools. In 1931 J.H. Hay wrote in the BMJ that the greatest danger to a man with a high blood pressure was its discovery, because then some fool would try to bring it down. Six years later Paul Dudley White, the most eminent cardiologist in America, wrote that hypertension might be an important compensatory mechanism that should not be tampered with, even if we could control it. That was the mainstream position. The body was raising the pressure on purpose, to push blood through stiffened kidneys, and lowering it would starve the organs. That is where the word essential comes from. Essential, as in necessary.",
+          "point": "hay-white"
+        },
+        {
+          "id": "fdr",
+          "beat": "What that belief cost one patient",
+          "minutes": 4,
+          "view": "timeline",
+          "say": "Here is what the belief looked like at the bedside. In 1937 a 54-year-old man had a pressure of 162 over 98 and was not treated, because that was correct practice. By 1940 he was at 180 over 88. By 1941, 188 over 105, and he was given phenobarbital and massages. In 1944 a cardiologist finally examined him properly and found congestive heart failure: pulmonary edema, a big heart on the film, left ventricular hypertrophy on the ECG, protein in the urine. At his re-election that November he was 200 over 100. Before Yalta, 260 over 150. On the twelfth of April 1945 he complained of a severe headache and lost consciousness, and fifteen minutes later his pressure was above 300 over 190. Franklin Roosevelt was 63. His personal physician was an ear, nose and throat surgeon.",
+          "point": "fdr-death"
+        },
+        {
+          "id": "thresholds-then",
+          "beat": "What counted as high",
+          "minutes": 3,
+          "view": "timeline",
+          "say": "And before you decide his doctors were negligent, look at what the textbooks said. Evans, in 1948, defined raised pressure as a systolic of 180 or more, or a diastolic of 110 or more, on three separate occasions, and only if the heart already showed hypertrophy on examination, x-ray and ECG. Damage was part of the definition. Friedberg, writing at the same time, said that below 200 over 100 there was no indication for drugs at all, and advised reassurance, mild sedatives and weight reduction. Look at the top line here. That is the systolic number you had to reach before anyone would act, and it starts at 180.",
+          "point": "evans-1948"
         },
         {
           "id": "mosaic",
@@ -5089,9 +5211,9 @@
         {
           "id": "journey-open",
           "beat": "How recently any of this worked",
-          "minutes": 4,
+          "minutes": 3,
           "view": "timeline",
-          "say": "Before we touch a patient, I want you to see how young this field is. Watch the bottom line. That's how many drug classes a doctor could actually reach, year by year. For the first half of this chart the answer is almost nothing, and what there was made people feel terrible. Reserpine, ganglion blockers, sympathectomy. We cut nerves out of people. The first proof that lowering pressure prevents anything at all is 1967. That is within the lifetime of people in this room's parents.",
+          "say": "Now watch the bottom line, which is how many drug classes a doctor could actually reach. For the first half of this chart it is almost nothing, and what existed was punishing. Thiocyanates, bromides, bismuth. Kempner's rice diet, two thousand calories of rice and fruit juice, which Pickering said required the asceticism of a religious zealot. Injections of typhoid bacilli as a pyrogen. Sympathectomy, which halted progression in about half of patients and left them unable to stand up. The first proof that lowering pressure prevents anything is the VA trial in 1967, and it used a diuretic, reserpine and hydralazine in men with diastolics above 105.",
           "point": "va1"
         },
         {
@@ -5099,13 +5221,13 @@
           "beat": "When the 160s were nobody's problem",
           "minutes": 4,
           "view": "timeline",
-          "say": "Now the top line, and this is the one I want you to carry out of here. That's the systolic number you were told to treat at. For the first seven years of formal American guidance there wasn't one. Not a high threshold. None. The first report in 1977 set drug therapy at a diastolic of 105 and said nothing about systolic at all. So a patient sitting in front of you at 170 over 95 was, by the guideline, not someone to treat. Systolic finally shows up in 1984, and it shows up as a category, not a target. The proof that treating it helps is SHEP, and that's 1991. Fourteen years between the first guideline and knowing that the number we now care about most was worth touching.",
+          "say": "Now the top line again, and this is the one I want you to carry out. By 1977 we had a national committee, and its first report set no systolic threshold at all. None. The chair of that committee, Marvin Moser, wrote the account himself: recheck at 160 over 95, and no specific action unless the diastolic hit 105. Nothing on staging by systolic. So a patient sitting in front of you at 170 over 95 was, by the guideline, not someone to act on. Systolic appears in 1984, and it appears as a category rather than a target. The proof that treating it helps is SHEP, 1991. And notice the step back up in 2014, because this does not only travel one way.",
           "point": "1984-JNC-3"
         },
         {
           "id": "journey-who",
           "beat": "Who the evidence was proved in",
-          "minutes": 3,
+          "minutes": 2,
           "view": "timeline",
           "say": "One more thing on this chart, and then we'll go to work. The VA trials that proved treatment works enrolled male veterans. Men only. The first big outcome trial built to include women is HDFP, and that's 1979, twelve years later. The broader fix took until 1993, when the FDA lifted a 1977 guidance that had kept women of childbearing potential out of early phase drug trials. I'm not raising that to score a point about the past. I'm raising it because every threshold you will quote today carries the shape of the population it was proved in, and your patient inherits that shape whether or not anybody mentions it.",
           "point": "hdfp"
@@ -5113,7 +5235,7 @@
         {
           "id": "measure",
           "beat": "The reading before the diagnosis",
-          "minutes": 4,
+          "minutes": 3,
           "view": "grid",
           "say": "Right. A patient. Before any of the clever work, the measurement, because everything downstream is built on it. Validated device, correct cuff, bare arm, back supported, arm at heart level, no talking, more than five minutes of rest, two readings at least a minute apart, averaged. If you did not do that, you do not have the number that the thresholds were built on, and every decision after it is being made on a different quantity than the one in the trials. And while we're here: watch readings don't count. Cuffless devices carry a Class 3, No Benefit, for diagnosing or managing this.",
           "station": 3,
@@ -5124,7 +5246,7 @@
         {
           "id": "profile",
           "beat": "Where this patient sits",
-          "minutes": 5,
+          "minutes": 4,
           "view": "grid",
           "say": "Here's the engine. Down the side is the pressure pattern you can see from the doorway. Across the top is the mechanism underneath it. And the thing I want you to notice first is that this patient isn't in one box. Look at the percentages. The profile is a distribution, not a label. When you say a patient has essential hypertension what you usually mean is that they sit across several of these at once and you haven't separated them yet. That's not a failure of the workup. That's what the disease is.",
           "topics": [
@@ -5135,7 +5257,7 @@
         {
           "id": "combine",
           "beat": "Most patients are several patients",
-          "minutes": 4,
+          "minutes": 3,
           "view": "grid",
           "say": "Let's make that concrete. I'm going to add sleep apnea and chronic kidney disease to the same person, and watch what happens to the map. Nothing gets replaced. It accumulates. This is the part that the essential versus secondary question cannot handle, because the question assumes one answer, and the patient in front of you has three. Volume, and a sympathetic drive overnight, and a kidney that has stopped letting go of sodium. You can treat all three. You just have to see all three first.",
           "topics": [
@@ -5147,7 +5269,7 @@
         {
           "id": "resistant",
           "beat": "Resistant, and what it usually is",
-          "minutes": 4,
+          "minutes": 3,
           "view": "grid",
           "say": "Now the patient everyone brings to clinic. Three drugs, still not at goal. Before you call this resistant, two questions. Is one of the three a diuretic, at a real dose. And have they been taking them. Most apparent resistance is a sodium problem or an adherence problem, and the fourth drug that works best is spironolactone, which PATHWAY-2 settled. Which brings up the thing I want you to flag before you prescribe it.",
           "topics": [
@@ -5190,7 +5312,7 @@
         {
           "id": "rethink",
           "beat": "What should send you back",
-          "minutes": 3,
+          "minutes": 2,
           "view": "grid",
           "say": "Last station. What should make you go back to the start. A patient who was controlled and stops being controlled. A potassium that drifts down without a diuretic to explain it. Target organ damage out of proportion to the pressure you've recorded, or the reverse, a pressure of 170 with a completely normal heart, which tells you either this is recent or the office reading isn't the real one. None of those are failures. They're the mosaic rearranging, and the right response is to look again rather than add a fifth drug.",
           "station": 8,

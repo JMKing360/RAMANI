@@ -118,3 +118,55 @@ See `illustration-specs.md` (Figure H1 one-slide timeline; Figure H2 years-since
 - 2017 ACC/AHA guideline full text PDF (Hypertension 2018;71:e13).
 - Saklayen and Deshpande 2016 full text (PMC4763852); Muharremi and Vyshka 2023 full text (PMC10801106).
 - Web: Elias and Goodell 2019 (PMC8030549); Wood Library-Museum Hales note; HistoryofMedicine.com Riva-Rocci record; eco-vector Korotkoff 2025 article; NHLBI 75-year timeline; National Archives Prologue blog 2020; NPS "The dying president"; Hektoen International 2017; University of Arizona HSL FDR and Wilson pages; Brown AE J Insur Med 1989; Wiehl Milbank review; NLM Profiles in Science; Medtronic release 17 Nov 2023; Healio 20 Mar 2024; AHA "Top things to know" 2025; Düsing 2016 (PMC5933674); Wikipedia "History of hypertension" (used only to locate primary citations).
+
+
+## The 1940s and 1950s, from someone who was there (added 14 Dec 2026)
+
+Source throughout: Moser M. Historical Perspectives on the Management of Hypertension.
+J Clin Hypertens (Greenwich). 2006;8(8 Suppl 2):15-20. Moser was a house officer in the 1940s,
+was among the chlorothiazide investigators, and chaired JNC I.
+
+[V] On the wards of the 1940s, every third or fourth medical bed held a middle-aged patient with a
+complication of hypertension: heart failure, stroke, accelerated hypertension or renal failure.
+
+[V] What there was to give: thiocyanates, barbiturates, bismuth and bromides, used alongside rest
+and the avoidance of stress. Potassium thiocyanate came in for hypertension in 1940 and was
+relatively ineffective at the doses used, with many potential side effects.
+
+[V] Kempner reported the rice diet in 1944: about 2000 calories of rice, fruit and juices, holding
+sodium to 150 mg, protein to 20 g and fat to 5 g. In 1948 he reported that of 500 patients,
+pressure fell in 322. Papilledema and retinal haemorrhages cleared in some, and cardiac hypertrophy
+regressed. Compliance was the problem; George Pickering described the regimen in terms that make
+clear why. Kempner himself did not credit the low sodium; Grollman showed in 1945 that sodium was
+the active part. Source: Moser 2006, citing Kempner 1944, Grollman JAMA 1945;129:533-537.
+
+[V] Low-salt diet had been proposed for hypertension as early as 1922 by Allen and Sherrill, and
+was taken up in Europe more than in the United States. Source: Moser 2006, citing J Metab Res
+1922;2:429-545.
+
+[V] Other methods tried in malignant or accelerated hypertension: injections of pyrogens such as
+typhoid bacilli; sympathectomy, which halted progression in as many as half of patients at the cost
+of severe orthostatic hypotension and three to six weeks of inpatient recovery; and later
+adrenalectomy. Veratrum viride lowered pressure effectively but had a narrow therapeutic window
+with severe nausea and vomiting.
+
+[V] Chlorothiazide trials began in the autumn of 1957, and none of the investigators expected it to
+matter. It worked orally, was better tolerated than daily mercurial injections, and lowered
+pressure as effectively as a rigid low-salt diet.
+Source: Moser 2006; Moser and Macaulay, Am J Cardiol 1959;3:214-219.
+
+[V] A case Moser followed: a 42-year-old man found at 250/150 on an insurance physical in 1953,
+asymptomatic but with left ventricular hypertrophy. He stayed above 150/100 on rauwolfia and
+hydralazine until chlorothiazide was added in 1959, after which he reached 120/80 and his
+electrocardiogram normalised. He lived another 25 years and died suddenly at 67 in 1978, chopping
+wood. Untreated, his life expectancy at 42 would have been under two years.
+
+[V] The 1967 VA Cooperative trial used a diuretic with reserpine and hydralazine, and showed
+reduced stroke, congestive heart failure and kidney damage at diastolic pressures above 105.
+
+## An integrity note on the mosaic citation
+
+[V] Moser dates Page's mosaic theory to 1957 and cites a chapter titled "The renin angiotensin
+pressor system" in Bell's Hypertension, 1957. That chapter is not the mosaic paper. Our attribution
+of the mosaic to Page's 1949 JAMA paper stands, supported by Page's own later accounts. Moser's
+citation is recorded here only so a reader who checks both is not confused.

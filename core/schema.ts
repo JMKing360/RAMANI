@@ -266,6 +266,12 @@ export const HistoryPoint = z.object({
   oddity: z.string().optional(),
   // Systolic number the report named, where it named one. Drives the threshold staircase.
   systolicAt: z.number().optional(),
+  // The report explicitly set no systolic threshold. Different from not mentioning one,
+  // which carries the previous number forward.
+  noSystolic: z.boolean().optional(),
+  // Guidance that was not a committee report: a textbook, a prevailing practice.
+  // It feeds the threshold staircase but does not open an era.
+  informal: z.boolean().optional(),
   src: Src,
   cards: z.array(z.string()).min(1),
 });

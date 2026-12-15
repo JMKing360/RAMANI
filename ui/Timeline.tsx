@@ -61,17 +61,22 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
     return slot;
   });
 
-  // The staircase: every report that named a systolic number, plus the years before any did.
-  const guides = points.filter((p) => p.kind === "guideline").sort((a, b) => a.date.localeCompare(b.date));
-  const named = guides.filter((g) => g.systolicAt);
+  // The staircase. A report that names a systolic number sets it. A report that says
+  // nothing carries the last number forward. A report that explicitly set none, as the
+  // first two did, drops the line out altogether. Silence and refusal are not the same.
+  const guides = points
+    .filter((p) => p.kind === "guideline")
+    .sort((a, b) => a.date.localeCompare(b.date));
   const stair: { from: number; to: number | null; mmHg: number | null; why?: string }[] = [];
-  if (guides.length) {
-    stair.push({ from: year(guides[0]), to: named.length ? year(named[0]) : null, mmHg: null });
-    named.forEach((g, i) => {
-      const prev = stair[stair.length - 1];
-      if (prev.mmHg === g.systolicAt!) { prev.to = i + 1 < named.length ? year(named[i + 1]) : null; return; }
-      stair.push({ from: year(g), to: i + 1 < named.length ? year(named[i + 1]) : null, mmHg: g.systolicAt!, why: g.label });
-    });
+  let level: number | null = null;
+  for (const g of guides) {
+    const next: number | null = g.noSystolic ? null : (g.systolicAt ?? level);
+    const y = year(g);
+    const prev = stair[stair.length - 1];
+    if (prev && prev.mmHg === next) continue;      // nothing changed, keep the run going
+    if (prev) prev.to = y;
+    stair.push({ from: y, to: null, mmHg: next, why: g.label });
+    level = next;
   }
 
   return (
@@ -115,11 +120,17 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
                   stroke={axisColor.hormones} strokeWidth={3} opacity={0.5} />
               ) : null}
               {s.mmHg ? (
-                <text x={x0 + 8} y={y - 9} className="stair-n">{s.mmHg}</text>
+                <text x={x0 + 6} y={y - 9} className="stair-n">{s.mmHg}</text>
               ) : (
-                <text x={x0 + 8} y={y - 9} className="stair-none">no systolic number at all</text>
+                <text x={x0 + 6} y={y - 9} className="stair-none">
+                  {x1 - x0 > 170 ? "no systolic number at all" : "none stated"}
+                </text>
               )}
-              <text x={x0 + 8} y={y + 18} className="stair-y">{s.from}{s.why ? " " + s.why.replace(/^\d{4}\s*/, "") : ""}</text>
+              {x1 - x0 > 96 && (
+                <text x={x0 + 6} y={y + (i % 2 ? 31 : 18)} className="stair-y">
+                  {s.from}{s.why ? " " + fit(s.why.replace(/^\d{4}\s*/, ""), x1 - x0) : ""}
+                </text>
+              )}
             </g>
           );
         })}
