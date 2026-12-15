@@ -1,6 +1,7 @@
 # STRONG-HF: Rapid up-titration of guideline directed therapy after acute heart failure
 Citation: Mebazaa A et al., Lancet 2022;400(10367):1938-1952. PMID: 36356631. DOI: 10.1016/S0140-6736(22)02076-1.
-Verification: PubMed record and published abstract.
+Design paper: Kimmoun A et al., Eur J Heart Fail 2019;21(11):1459-1467. PMID: 31423712. DOI: 10.1002/ejhf.1575.
+Verification: PubMed records and published abstracts of both papers.
 Era: the trial that moved the decisive work of a heart failure admission from the ward to the two weeks after discharge.
 
 ## The question
@@ -23,6 +24,14 @@ By day 90, full doses reached: renin angiotensin blockers 278 of 505 (55 percent
 Primary endpoint: 74 of 506 (15.2 percent down-weighted adjusted Kaplan-Meier estimate) versus 109 of 502 (23.3 percent). Adjusted risk difference 8.1 percent, 95 percent CI 2.9 to 13.2, P = 0.0021. Risk ratio 0.66, 95 percent CI 0.50 to 0.86. [V]
 Adverse events by 90 days: 223 of 542 (41 percent) versus 158 of 536 (29 percent). Serious adverse events 88 (16 percent) versus 92 (17 percent). Fatal adverse events 25 (5 percent) versus 32 (6 percent). [V]
 
+## The hold criteria, from the design paper
+The protocol did not up-titrate into trouble, and the published design states what stopped it. Up-titration was delayed if the patient developed worsening symptoms and signs of congestion, hyperkalaemia, hypotension, bradycardia, worsening of renal function, or a significant rise in N-terminal pro-B-type natriuretic peptide between visits. [V, PMID 31423712]
+The design paper also states the two-step schedule the main report compresses: doses were brought to 50 percent of recommended before discharge and to 100 percent within 2 weeks of discharge. [V, PMID 31423712]
+The planned sample was 900 and 1078 were randomized, so the design paper's n is not the trial's n and only the criteria and the schedule are taken from it. [V]
+
+## Why the hold criteria matter as much as the window
+The 8.1 percent absolute difference was bought by a protocol that went fast and stopped when any one of six things happened. A rule that reproduces the window without the holds is not reproducing STRONG-HF; it is reproducing half of it, and the half it drops is the half that kept the fast arm safe. Neither the design paper nor the main report puts a number on any of the six, so each has to be read through whatever the engine can see: congestion through the examination, hyperkalaemia and worsening renal function through the panel. Hypotension, bradycardia and the natriuretic peptide rise are hold criteria this pocket cannot check, because it holds no heart rate, no natriuretic peptide and no carded arterial pressure threshold. That is a gap in the pocket and it is named rather than guessed at.
+
 ## Considerations and limitations
 Open label, stopped early, and the primary endpoint was amended during the trial with earlier enrollments down-weighted as a result. The usual care arm reached full doses so rarely (2 percent for renin angiotensin blockers) that the comparison is partly a comparison with undertreatment. More adverse events in the intensive arm, but no excess of serious or fatal ones.
 
@@ -39,3 +48,4 @@ A two week timeline from discharge with the four visits marked, each carrying wh
 
 ## Sources
 PubMed PMID 36356631. DOI 10.1016/S0140-6736(22)02076-1.
+Design paper: PubMed PMID 31423712. DOI 10.1002/ejhf.1575.

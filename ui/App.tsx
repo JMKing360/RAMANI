@@ -1093,7 +1093,24 @@ function CellSlide({ cell, result, grid, onClose }: {
 
   const row = grid.rows.find((r) => r.id === cell.row)?.label ?? "";
   const col = grid.cols.find((c) => c.id === cell.col)?.label ?? "";
-  const moved = (result?.contributions ?? []).filter((c) => c.delta > 0);
+  const moved = [...(result?.contributions ?? [])].filter((c) => c.delta > 0).sort((a, b) => b.delta - a.delta);
+  /*
+   * The slide is landscape and does not scroll, so what it shows has to be
+   * bounded by the layout and not by hoping the writing stays short. It was
+   * already capped at five reasons, and a cardiorenal cell with four long ones
+   * still clipped a sentence in half. Reasons are taken strongest first until a
+   * character budget is spent, and whatever is left is counted rather than cut
+   * silently, because a learner who cannot see that there is more reads the
+   * list as complete.
+   */
+  const shownReasons: { rule: Rule; delta: number }[] = [];
+  let budget = 520;
+  for (const c of moved) {
+    if (shownReasons.length >= 5 || budget - c.rule.because.length < 0) break;
+    budget -= c.rule.because.length;
+    shownReasons.push(c);
+  }
+  const hidden = moved.length - shownReasons.length;
   const alerts = moved.map((c) => c.rule).filter((r) => r.alert);
   const cites = cell.cards
     .map((id) => ({ id, ...(CITATIONS as Record<string, { title: string; pmids: string[]; dois: string[] }>)[id] }))
@@ -1120,7 +1137,12 @@ function CellSlide({ cell, result, grid, onClose }: {
           <section>
             <h3>Why they sit here</h3>
             {moved.length > 0 ? (
-              <ul>{moved.slice(0, 5).map((c) => <li key={c.rule.id}>{c.rule.because}</li>)}</ul>
+              <>
+                <ul>{shownReasons.map((c) => <li key={c.rule.id}>{c.rule.because}</li>)}</ul>
+                {hidden > 0 && (
+                  <p className="muted">{hidden} more finding{hidden > 1 ? "s" : ""} move{hidden > 1 ? "" : "s"} this cell.</p>
+                )}
+              </>
             ) : (
               <p className="muted">No finding has moved this cell yet.</p>
             )}

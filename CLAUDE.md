@@ -70,6 +70,15 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 - A viewport unit is the wrong unit on the stage. `vh` keeps referring to the real viewport while the stage content is in scaled design units, so `max-height: 76vh` on the mosaic resolved to 547 design pixels and painted as 438 against a 554px body: the drawing stopped 116 painted pixels short and left exactly the dead band the rule below forbids. On the stage the body sets the height and a viewport cap has to get out of the way.
 - The stage fills its canvas. A graphic that stops two thirds down leaves a dead band a recording will show, and `height: 100%` only resolves if every box above it in the chain has a height of its own.
 - A weight carrier keeps its own height. An inline box ignores height, so a bar whose span is inline hands its fill's percentage to whichever ancestor does have one, which looks right until a layout stretches and then inflates into a blob.
+- A surface that does not scroll is bounded by its layout, never by hoping the writing stays short.
+  The raised cell slide was already capped at five reasons and still cut a sentence in half once a
+  cardiorenal cell had four long ones, because a count is not a budget. It now takes reasons
+  strongest first until a character budget is spent and counts what is left, since a learner who
+  cannot see that there is more reads the list as complete.
+- An agent that cannot run a gate will ship what that gate catches. The cardiorenal work was
+  partitioned away from `core/` and from `npm run build`, so it could not rebuild the citation
+  index its own new cards needed and could not see that its longer reasoning clipped the slide.
+  Whoever holds the gates runs them before the work lands.
 - `scripts/verify-surfaces.mjs` is the browser gate, run with `npm run verify`. Everything in it is a defect that shipped and was found by looking: unsanctioned word breaks, text landing on text, bars inflating, the stage half filled, a link opening the wrong pocket. None of it can be checked in jsdom, because each one asks what the browser actually laid out.
 - A phone is a real target, not a courtesy breakpoint: the owner rehearses on one. Three columns stack to one below 760px, the reading rail drops under the map below 1180px, and every view must show zero horizontal page overflow at 390, 820 and 1440 wide.
 - A wide graphic keeps its geometry and scrolls inside its own container. It never shrinks its text to fit, and it never drags the column around it sideways, and the scroll belongs to the drawing and not to the panel that holds it. A `min-width` on a drawing sets the width of every box that shares a grid with it: while the timeline svg and the four summary cards above it sat in one scrolling panel, the cards were stretched to 864px inside a 700px column and the fourth was cut through the middle of a word at rest. The surface gate checks it, that nothing beside a scroller is wider than the column they stand in.

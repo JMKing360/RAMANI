@@ -19,6 +19,11 @@ Central venous pressure after intensive therapy: 11 plus or minus 8 versus 8 plu
 Worsening renal function was less frequent in patients who reached a central venous pressure below 8 mmHg, P = 0.01. [V]
 The ability of central venous pressure to stratify risk held across the whole range of systemic blood pressure, wedge pressure, cardiac index and eGFR. [V]
 
+## Why 12 is not a threshold, and what this card can set
+A rule in the cardiorenal pocket read a central venous pressure of 12 or above as the point at which back pressure takes over, graded that claim as evidence and tagged the number as verified against this card. The number is in this card, and it is the mean of the group that did not lose renal function. Taking the healthier group's average as the cut-off is a mistake of kind rather than of degree, and it reads the paper backwards.
+The only threshold this card states is the one in the results: worsening renal function was less frequent in patients who reached a central venous pressure below 8 mmHg, P = 0.01. That is a decongestion target measured after intensive therapy and not an admission cut-point, so a rule built on it is a physiological inference and is graded P, however well evidenced the association behind it. [V for the number, P for the inference]
+The 18 against 12 separation remains what it is: a between-group difference with a P below 0.001 that held across the whole range of blood pressure, wedge pressure, cardiac index and eGFR. It is the reason the axis matters. It is not a place to cut it.
+
 ## Considerations and limitations
 Observational, single centre, in an advanced heart failure population with a mean cardiac index of 1.9 and an ejection fraction of 20 percent, so these are sick patients and the finding should not be stretched to the mildly congested ward patient without saying so. Association, not a randomized demonstration that lowering central venous pressure protects the kidney.
 

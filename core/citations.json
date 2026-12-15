@@ -6,7 +6,9 @@
  },
  "cardiorenal/01-decongestion-trials/00-INDEX": {
   "title": "Decongestion trials: index",
-  "pmids": [],
+  "pmids": [
+   "31423712"
+  ],
   "dois": []
  },
  "cardiorenal/01-decongestion-trials/2011-DOSE": {
@@ -48,10 +50,12 @@
  "cardiorenal/01-decongestion-trials/2022-STRONG-HF": {
   "title": "STRONG-HF: Rapid up-titration of guideline directed therapy after acute heart failure",
   "pmids": [
-   "36356631"
+   "36356631",
+   "31423712"
   ],
   "dois": [
-   "10.1016/S0140-6736(22)02076-1"
+   "10.1016/S0140-6736(22)02076-1",
+   "10.1002/ejhf.1575"
   ]
  },
  "cardiorenal/01-decongestion-trials/2023-CLOROTIC": {
@@ -93,6 +97,15 @@
   ],
   "dois": []
  },
+ "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure": {
+  "title": "Intra-abdominal pressure: the compartment nobody measures",
+  "pmids": [
+   "18206740"
+  ],
+  "dois": [
+   "10.1016/j.jacc.2007.09.043"
+  ]
+ },
  "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF": {
   "title": "Venous congestion, not low output, drives worsening renal function",
   "pmids": [
@@ -118,6 +131,102 @@
   ],
   "dois": [
    "10.1161/CIRCHEARTFAILURE.116.003180"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2022-chloride-bicarbonate-OPERA-HF": {
+  "title": "Chloride, bicarbonate and sodium read together: which pattern is congestion and which is decongestion",
+  "pmids": [
+   "34897402"
+  ],
+  "dois": [
+   "10.1093/ehjacc/zuab097"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/topic-potassium-in-heart-failure": {
+  "title": "Potassium in heart failure: where the risk starts and what this base does not carry",
+  "pmids": [
+   "29025765",
+   "27726855"
+  ],
+  "dois": [
+   "10.1161/CIRCULATIONAHA.117.030576",
+   "10.1016/j.amjcard.2016.08.078"
+  ]
+ },
+ "cardiorenal/03-perfusion-and-shock/00-INDEX": {
+  "title": "Perfusion and shock: index",
+  "pmids": [
+   "35115207",
+   "32469155"
+  ],
+  "dois": []
+ },
+ "cardiorenal/03-perfusion-and-shock/2003-Nohria-profiles": {
+  "title": "Nohria and Stevenson profiles: congestion and perfusion read at the bedside",
+  "pmids": [
+   "12767667"
+  ],
+  "dois": [
+   "10.1016/s0735-1097(03)00309-7"
+  ]
+ },
+ "cardiorenal/03-perfusion-and-shock/2015-CardShock": {
+  "title": "CardShock: what cardiogenic shock was defined as, and what it looked like",
+  "pmids": [
+   "25820680",
+   "26377116",
+   "31104355",
+   "35115207",
+   "31548097"
+  ],
+  "dois": [
+   "10.1002/ejhf.260",
+   "10.1002/ccd.28329",
+   "10.1016/j.jacc.2022.01.018",
+   "10.1016/j.jacc.2019.07.077"
+  ]
+ },
+ "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF": {
+  "title": "Lactate in acute heart failure: the warm patient who is already underperfused",
+  "pmids": [
+   "29431284"
+  ],
+  "dois": [
+   "10.1002/ejhf.1156"
+  ]
+ },
+ "cardiorenal/04-kidney-modifiers/00-INDEX": {
+  "title": "Kidney modifiers: index",
+  "pmids": [],
+  "dois": []
+ },
+ "cardiorenal/04-kidney-modifiers/2006-baseline-renal-function-CHARM": {
+  "title": "Baseline renal function: the modifier that decides what a creatinine rise means",
+  "pmids": [
+   "16461840"
+  ],
+  "dois": [
+   "10.1161/CIRCULATIONAHA.105.580506"
+  ]
+ },
+ "cardiorenal/04-kidney-modifiers/2010-obstruction-renal-ultrasound": {
+  "title": "Post-renal obstruction: how often it is there, and who it is there in",
+  "pmids": [
+   "21098348"
+  ],
+  "dois": [
+   "10.1001/archinternmed.2010.419"
+  ]
+ },
+ "cardiorenal/04-kidney-modifiers/topic-nephrotoxins": {
+  "title": "Nephrotoxins in the congested patient: the one with a number and the one without",
+  "pmids": [
+   "23299844",
+   "28131489"
+  ],
+  "dois": [
+   "10.1136/bmj.e8525",
+   "10.1016/j.annemergmed.2016.11.021"
   ]
  },
  "cardiorenal/BRIEF": {
