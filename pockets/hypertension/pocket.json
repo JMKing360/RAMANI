@@ -2514,38 +2514,48 @@
   {
    "id": "resistant",
    "when": {
-    "any": [
+    "all": [
      {
-      "all": [
+      "any": [
+       {
+        "all": [
+         {
+          "f": "drugs",
+          "op": ">=",
+          "v": 3
+         },
+         {
+          "f": "diuretic",
+          "is": true
+         },
+         {
+          "any": [
+           {
+            "f": "sbp",
+            "op": ">=",
+            "v": 130
+           },
+           {
+            "f": "dbp",
+            "op": ">=",
+            "v": 80
+           }
+          ]
+         }
+        ]
+       },
        {
         "f": "drugs",
         "op": ">=",
-        "v": 3
-       },
-       {
-        "f": "diuretic",
-        "is": true
-       },
-       {
-        "any": [
-         {
-          "f": "sbp",
-          "op": ">=",
-          "v": 130
-         },
-         {
-          "f": "dbp",
-          "op": ">=",
-          "v": 80
-         }
-        ]
+        "v": 4
        }
       ]
      },
      {
-      "f": "drugs",
-      "op": ">=",
-      "v": 4
+      "not": {
+       "f": "adherence",
+       "eq": "not taking"
+      }
      }
     ]
    },
@@ -2556,7 +2566,7 @@
     }
    ],
    "grade": "E",
-   "because": "Above goal on three drugs including a diuretic, or needing four or more drugs, defines resistant hypertension.",
+   "because": "Above goal on three drugs including a diuretic, or needing four or more drugs, defines resistant hypertension. A recorded 'not taking' withholds the row, because apparent resistance with nonadherence is not resistance.",
    "cards": [
     "hypertension/03-drugs-resistant/resistant-htn-algorithm",
     "hypertension/01-measurement/pseudoresistance",
@@ -2717,9 +2727,19 @@
   {
    "id": "albuminuria",
    "when": {
-    "f": "uacr",
-    "op": ">=",
-    "v": 30
+    "all": [
+     {
+      "f": "uacr",
+      "op": ">=",
+      "v": 30
+     },
+     {
+      "not": {
+       "f": "pregnant",
+       "is": true
+      }
+     }
+    ]
    },
    "shift": [
     {
@@ -2732,14 +2752,14 @@
     }
    ],
    "grade": "E",
-   "because": "Albuminuria carries continuous risk and calls for RAS blockade: KDIGO 1B with severe albuminuria, 2C with moderate albuminuria without diabetes, 1B with diabetes. Add SGLT2 inhibition when a CKD or diabetes indication applies.",
+   "because": "Albuminuria carries continuous risk and calls for RAS blockade: KDIGO 1B with severe albuminuria, 2C with moderate albuminuria without diabetes, 1B with diabetes. Add SGLT2 inhibition when a CKD or diabetes indication applies. Pregnancy is excluded because ACE inhibitors and ARBs are contraindicated there, and proteinuria in pregnancy is common.",
    "cards": [
     "hypertension/06-physiology/09-clinical-reasoning-map",
     "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
     "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
    ],
    "station": 6,
-   "alert": "Start an ACE inhibitor or ARB at the highest tolerated dose, after checking potassium and creatinine; continue it unless creatinine rises more than 30% within 4 weeks.",
+   "alert": "Albuminuria is a RAS-blocker indication in its own right, at the highest tolerated dose, with potassium and creatinine checked first. A creatinine rise up to 30 percent within four weeks is expected and is not a reason to stop.",
    "cutoffs": "V"
   },
   {
@@ -3048,10 +3068,6 @@
         "f": "dbp",
         "op": ">",
         "v": 120
-       },
-       {
-        "f": "substances",
-        "is": true
        }
       ]
      }
@@ -3072,7 +3088,7 @@
     }
    ],
    "grade": "E",
-   "because": "Paroxysms with severe pressure, or with a stimulant or MAOI trigger, are a catecholamine crisis.",
+   "because": "A catecholamine crisis is a paroxysmal presentation at severe-range pressure. A pressor substance makes the paroxysms worth screening, which is what pheo.screen is for, and it is not itself an emergency: with no pressure condition on that branch the rule called a crisis at a normal pressure.",
    "cards": [
     "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma",
     "hypertension/00-guidelines/2025-AHA-ACC"
@@ -3587,9 +3603,19 @@
    "priority": 30,
    "grade": "E",
    "when": {
-    "f": "uacr",
-    "op": ">=",
-    "v": 30
+    "all": [
+     {
+      "f": "uacr",
+      "op": ">=",
+      "v": 30
+     },
+     {
+      "not": {
+       "f": "pregnant",
+       "is": true
+      }
+     }
+    ]
    },
    "cutoffs": "V",
    "shift": [
@@ -3607,7 +3633,7 @@
     "hypertension/06-physiology/08-target-organs"
    ],
    "because": "Albuminuria at 30 mg/g or more moves both the target and the drug choice, and it carries continuous risk with no threshold below which it stops mattering.",
-   "alert": "Albuminuria changes the plan: systolic below 130, and an ACE inhibitor or ARB rather than whatever was next."
+   "alert": "Albuminuria changes the plan: systolic below 130, and a RAS blocker ahead of whatever was next."
   },
   {
    "id": "bedside.cuffless",
@@ -4233,6 +4259,22 @@
           "AF, other cause identified",
           "AF, no other cause identified"
          ]
+        },
+        {
+         "f": "tsh",
+         "eq": "overt hyperthyroidism"
+        },
+        {
+         "f": "pregnant",
+         "is": true
+        },
+        {
+         "f": "paroxysms",
+         "is": true
+        },
+        {
+         "f": "aortic_pain",
+         "is": true
         }
        ]
       }
@@ -4240,10 +4282,10 @@
     ]
    },
    "shift": [],
-   "alert": "A beta blocker with no cardiac indication: inferior for major cardiovascular events, stroke and renal failure in Ettehad's 123-trial meta-analysis, and atenolol lost to losartan in LIFE at the same pressure (stroke RR 0.75). Ask what it is doing here.",
+   "alert": "Ask what the beta blocker is doing here. With no cardiac indication it was inferior for major cardiovascular events, stroke and renal failure in Ettehad's 123-trial meta-analysis, and most of that evidence is atenolol.",
    "station": 6,
    "grade": "E",
-   "because": "Beta blockade is the one class whose ranking in uncomplicated hypertension is genuinely worse than the rest, so it needs a cardiac reason to be in the regimen.",
+   "because": "The exclusion list has to hold every indication this pocket itself teaches, or the engine contradicts its own slides: labetalol is first line in pregnancy, beta blockade treats thyrotoxic rate and symptoms, it follows alpha blockade in a catecholamine crisis, and it comes first in an acute aortic syndrome.",
    "cards": [
     "hypertension/02-targets-outcomes/2016-Ettehad-meta-analysis",
     "hypertension/03-drugs-resistant/drug-classes"
