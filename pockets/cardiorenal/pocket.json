@@ -1,0 +1,2490 @@
+{
+ "id": "cardiorenal",
+ "title": "Congestion and the cardiorenal patient",
+ "status": "review-pending",
+ "disclaimer": "RAMANI teaches reasoning. It is not a validated calculator and it issues no patient-specific orders. Every patient here is a composite. The rows and columns of this map are a draft framework proposed by the engine, not the owner's ruling and not a guideline classification, and they are review-pending along with everything else.",
+ "map": {
+  "kind": "grid",
+  "rows": [
+   {
+    "id": "congested-rising",
+    "label": "Congested, creatinine rising",
+    "axes": [
+     "volume",
+     "kidney"
+    ]
+   },
+   {
+    "id": "resistant",
+    "label": "Congested, not responding",
+    "axes": [
+     "volume",
+     "kidney",
+     "hormones"
+    ]
+   },
+   {
+    "id": "dry-rising",
+    "label": "Decongested, creatinine rising",
+    "axes": [
+     "volume",
+     "kidney"
+    ]
+   },
+   {
+    "id": "low-output",
+    "label": "Hypoperfused",
+    "axes": [
+     "pump",
+     "delivery",
+     "autonomic"
+    ],
+    "gated": true
+   }
+  ],
+  "cols": [
+   {
+    "id": "back",
+    "label": "Back pressure",
+    "axes": [
+     "volume",
+     "kidney"
+    ]
+   },
+   {
+    "id": "forward",
+    "label": "Forward flow",
+    "axes": [
+     "pump",
+     "delivery"
+    ]
+   },
+   {
+    "id": "tubular",
+    "label": "Tubular",
+    "axes": [
+     "kidney"
+    ]
+   },
+   {
+    "id": "electrolyte",
+    "label": "Electrolyte",
+    "axes": [
+     "kidney",
+     "volume"
+    ]
+   },
+   {
+    "id": "neurohormonal",
+    "label": "Neurohormonal",
+    "axes": [
+     "hormones",
+     "autonomic"
+    ]
+   },
+   {
+    "id": "intrinsic",
+    "label": "Intrinsic",
+    "axes": [
+     "kidney",
+     "tone"
+    ]
+   }
+  ],
+  "cells": [
+   {
+    "id": "cr-back",
+    "row": "congested-rising",
+    "col": "back",
+    "name": "Venous congestion nephropathy",
+    "kind": "primary",
+    "teach": "The kidney is obstructed from behind, not starved from in front. Renal perfusion pressure is the gradient between arterial inflow and venous outflow, and in the congested patient it is the outflow end that has moved.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+    ],
+    "src": "V",
+    "entity": "A",
+    "note": "CVP is the lever"
+   },
+   {
+    "id": "cr-fwd",
+    "row": "congested-rising",
+    "col": "forward",
+    "name": "Congested with a low index",
+    "kind": "primary",
+    "teach": "Both can be true at once. The teaching error is to treat a rising creatinine in this patient as proof of low output when venous pressure stratified risk across every level of cardiac index.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+    ],
+    "src": "V",
+    "entity": "B"
+   },
+   {
+    "id": "cr-tub",
+    "row": "congested-rising",
+    "col": "tubular",
+    "name": "Loop ceiling not reached",
+    "kind": "primary",
+    "teach": "A loop diuretic has a threshold below which nothing happens. An inadequate dose looks exactly like resistance. Check what left in the urine before deciding the kidney is the problem.",
+    "cards": [
+     "cardiorenal/01-decongestion-trials/2011-DOSE",
+     "cardiorenal/01-decongestion-trials/2023-PUSH-AHF"
+    ],
+    "src": "V",
+    "entity": "A"
+   },
+   {
+    "id": "cr-lyte",
+    "row": "congested-rising",
+    "col": "electrolyte",
+    "name": "Hypochloremic alkalosis",
+    "kind": "secondary",
+    "teach": "Chloride depletion is a treatable cause of the resistance being blamed on the kidney. Renin tracked chloride, not sodium, and hypochloremia carried a sevenfold odds of poor diuretic response.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+    ],
+    "src": "V",
+    "entity": "B",
+    "note": "Check the chloride"
+   },
+   {
+    "id": "cr-nh",
+    "row": "congested-rising",
+    "col": "neurohormonal",
+    "name": "Avid sodium retention",
+    "kind": "primary",
+    "teach": "A kidney reading low effective circulating volume will hold sodium whatever the total body load. This is the physiology behind a urine sodium under 70 in a visibly overloaded patient.",
+    "cards": [
+     "cardiorenal/01-decongestion-trials/2023-PUSH-AHF",
+     "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+    ],
+    "src": "V",
+    "entity": "B"
+   },
+   {
+    "id": "cr-intr",
+    "row": "congested-rising",
+    "col": "intrinsic",
+    "name": "Nephrotoxin on top",
+    "kind": "secondary",
+    "teach": "Contrast, an NSAID or a calcineurin inhibitor arriving during an admission turns a congestion problem into two problems. The history is the test.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+    ],
+    "src": "V",
+    "entity": "C"
+   },
+   {
+    "id": "rs-back",
+    "row": "resistant",
+    "col": "back",
+    "name": "Gut wall edema",
+    "kind": "secondary",
+    "teach": "An oral loop diuretic has to be absorbed across a congested bowel wall. The dose on the chart is not the dose in the plasma, which is the argument for intravenous dosing in the resistant patient rather than a bigger tablet.",
+    "cards": [
+     "cardiorenal/01-decongestion-trials/2011-DOSE"
+    ],
+    "src": "V",
+    "entity": "C",
+    "note": "Oral absorption fails"
+   },
+   {
+    "id": "rs-fwd",
+    "row": "resistant",
+    "col": "forward",
+    "name": "Delivery-limited tubule",
+    "kind": "primary",
+    "teach": "A drug that never reaches its site cannot work. Low flow lowers delivery of the diuretic to the thick ascending limb, which looks identical at the bedside to a tubule that has stopped responding.",
+    "cards": [
+     "cardiorenal/01-decongestion-trials/2011-DOSE",
+     "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+    ],
+    "src": "V",
+    "entity": "B"
+   },
+   {
+    "id": "rs-tub",
+    "row": "resistant",
+    "col": "tubular",
+    "name": "Distal nephron remodeling",
+    "kind": "primary",
+    "teach": "Chronic loop blockade hypertrophies the distal tubule, which reabsorbs what the loop lets through. This is the braking phenomenon and it is the argument for sequential blockade rather than a larger loop dose.",
+    "cards": [
+     "cardiorenal/01-decongestion-trials/2022-ADVOR",
+     "cardiorenal/01-decongestion-trials/2023-CLOROTIC"
+    ],
+    "src": "V",
+    "entity": "A",
+    "note": "The braking phenomenon"
+   },
+   {
+    "id": "rs-lyte",
+    "row": "resistant",
+    "col": "electrolyte",
+    "name": "Chloride-depleted resistance",
+    "kind": "primary",
+    "teach": "Hypochloremia was present in 31.5 percent of an outpatient loop diuretic cohort and carried a sevenfold odds of poor diuretic response. It is on the panel already and it is rarely looked at.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+    ],
+    "src": "V",
+    "entity": "B"
+   },
+   {
+    "id": "rs-nh",
+    "row": "resistant",
+    "col": "neurohormonal",
+    "name": "Vasopressin-driven water retention",
+    "kind": "secondary",
+    "teach": "Sodium can be leaving while water is retained, which is how a patient loses weight slowly and becomes hyponatremic at the same time. Urine osmolality separates it from sodium avidity.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+    ],
+    "src": "V",
+    "entity": "C"
+   },
+   {
+    "id": "rs-intr",
+    "row": "resistant",
+    "col": "intrinsic",
+    "name": "Raised intra-abdominal pressure",
+    "kind": "secondary",
+    "teach": "Tense ascites or gross bowel edema raises intra-abdominal pressure, which compresses the renal vein and the ureter. It is mechanical, it is measurable and it is missed because nobody looks for it.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+    ],
+    "src": "V",
+    "entity": "C",
+    "note": "Mechanical and reversible"
+   },
+   {
+    "id": "dr-back",
+    "row": "dry-rising",
+    "col": "back",
+    "name": "",
+    "kind": "primary",
+    "teach": "Left deliberately empty. Once the patient is genuinely decongested, back pressure is no longer available as the explanation for a rising creatinine. A cell here would let a learner keep reaching for congestion after congestion has gone.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+    ],
+    "src": "V",
+    "vacant": true
+   },
+   {
+    "id": "dr-fwd",
+    "row": "dry-rising",
+    "col": "forward",
+    "name": "Over-diuresed into low preload",
+    "kind": "primary",
+    "teach": "This is the patient the creatinine rise is usually blamed on, and it is the less common of the two readings. It needs evidence of actual hypovolemia, not just a number that moved.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
+     "cardiorenal/01-decongestion-trials/2011-DOSE"
+    ],
+    "src": "V",
+    "entity": "B"
+   },
+   {
+    "id": "dr-tub",
+    "row": "dry-rising",
+    "col": "tubular",
+    "name": "Hemoconcentration, prognosis preserved",
+    "kind": "primary",
+    "teach": "The central teaching cell. Hemoconcentration raised the odds of worsening renal function more than fivefold and cut 180 day mortality by about two thirds. The creatinine moved the wrong way in a patient doing well.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+    ],
+    "src": "V",
+    "entity": "A",
+    "note": "Keep going, watch daily"
+   },
+   {
+    "id": "dr-lyte",
+    "row": "dry-rising",
+    "col": "electrolyte",
+    "name": "Contraction alkalosis",
+    "kind": "secondary",
+    "teach": "Ongoing diuresis after the congestion has gone produces a chloride-poor alkalosis that sustains itself. The fix is chloride, not more loop diuretic and not bicarbonate.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+    ],
+    "src": "V",
+    "entity": "B"
+   },
+   {
+    "id": "dr-nh",
+    "row": "dry-rising",
+    "col": "neurohormonal",
+    "name": "Post-decongestion RAAS activation",
+    "kind": "secondary",
+    "teach": "Neurohormonal activation after successful decongestion is expected rather than alarming, and it is the window in which guideline directed therapy has to be started rather than deferred.",
+    "cards": [
+     "cardiorenal/01-decongestion-trials/2022-STRONG-HF",
+     "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+    ],
+    "src": "V",
+    "entity": "B"
+   },
+   {
+    "id": "dr-intr",
+    "row": "dry-rising",
+    "col": "intrinsic",
+    "name": "Unmasked intrinsic disease",
+    "kind": "secondary",
+    "teach": "Some of what looks like a cardiorenal problem is chronic kidney disease that was always there and only becomes visible once the hemodynamics are corrected. The trajectory after discharge tells you which.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+    ],
+    "src": "V",
+    "entity": "C"
+   },
+   {
+    "id": "lo-back",
+    "row": "low-output",
+    "col": "back",
+    "name": "Cold and wet",
+    "kind": "primary",
+    "teach": "Congestion and hypoperfusion together. The hardest patient on the map, because decongestion and perfusion pull in opposite directions and both arguments are correct.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF",
+     "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+    ],
+    "src": "V",
+    "entity": "A"
+   },
+   {
+    "id": "lo-fwd",
+    "row": "low-output",
+    "col": "forward",
+    "name": "Cardiogenic shock",
+    "kind": "emergency",
+    "teach": "Hypoperfusion with rising lactate. The kidney here is one organ among several and the problem has stopped being a diuretic problem.",
+    "cards": [
+     "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+    ],
+    "src": "V",
+    "entity": "A",
+    "note": "Stop treating the kidney"
+   },
+   {
+    "id": "lo-tub",
+    "row": "low-output",
+    "col": "tubular",
+    "name": "",
+    "kind": "primary",
+    "teach": "Left deliberately empty. At this perfusion pressure the tubule is not the lever that moves anything, and a named entity here would invite a dose change when the patient needs a different conversation.",
+    "cards": [
+     "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+    ],
+    "src": "V",
+    "vacant": true
+   },
+   {
+    "id": "lo-lyte",
+    "row": "low-output",
+    "col": "electrolyte",
+    "name": "Lactate and acidosis",
+    "kind": "secondary",
+    "teach": "A metabolic acidosis in a patient who has been alkalotic for days is a change of direction, not a new number. It usually means perfusion, not the diuretic.",
+    "cards": [
+     "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+    ],
+    "src": "V",
+    "entity": "B"
+   },
+   {
+    "id": "lo-nh",
+    "row": "low-output",
+    "col": "neurohormonal",
+    "name": "Catecholamine-dependent circulation",
+    "kind": "secondary",
+    "teach": "Low dose dopamine is not this. ROSE-AHF tested 2 micrograms/kg/min against placebo and produced 229 mL of extra urine over 72 hours with a confidence interval crossing zero.",
+    "cards": [
+     "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+    ],
+    "src": "V",
+    "entity": "B",
+    "note": "Not renal dose dopamine"
+   },
+   {
+    "id": "lo-intr",
+    "row": "low-output",
+    "col": "intrinsic",
+    "name": "Ischemic tubular injury",
+    "kind": "emergency",
+    "teach": "True acute tubular injury from sustained hypoperfusion. Rare compared with how often it is invoked, and it is a diagnosis of a patient who has actually been hypotensive, not of a creatinine that rose.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF",
+     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+    ],
+    "src": "V",
+    "entity": "B"
+   }
+  ],
+  "prior": 0.35,
+  "requireClue": true
+ },
+ "overlays": [
+  {
+   "id": "ov-nephrotoxin",
+   "label": "Nephrotoxin on board",
+   "axes": [
+    "kidney"
+   ],
+   "teach": "Contrast, an NSAID or a calcineurin inhibitor arriving during the admission. It cuts across every row, because it changes the kidney rather than the hemodynamics.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ]
+  },
+  {
+   "id": "ov-ckd",
+   "label": "Established chronic kidney disease",
+   "axes": [
+    "kidney"
+   ],
+   "teach": "A baseline that was never normal changes what a creatinine rise means and what a safe landing point looks like. It is a modifier of every cell, not a cell of its own.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+   ]
+  },
+  {
+   "id": "ov-abdominal",
+   "label": "Raised intra-abdominal pressure",
+   "axes": [
+    "volume",
+    "kidney"
+   ],
+   "teach": "Tense ascites or gross bowel edema compresses the renal vein and the ureter. Mechanical, measurable and reversible, and it explains resistance that otherwise looks tubular.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ]
+  },
+  {
+   "id": "ov-nonadherence",
+   "label": "Sodium and fluid intake",
+   "axes": [
+    "volume"
+   ],
+   "teach": "Sodium arriving faster than it leaves looks exactly like diuretic resistance on the chart. The urine sodium separates them: a high urine sodium with no weight loss means intake, not the kidney.",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2023-PUSH-AHF"
+   ]
+  }
+ ],
+ "mosaic": {
+  "hub": "Perfusion of the kidney",
+  "sub": "The regulators that set it",
+  "cite": "After Page IH, JAMA 1949;140(5):451-458, adapted from the mosaic theory of arterial hypertension.",
+  "cards": [
+   "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+  ],
+  "factors": [
+   {
+    "id": "mf-back",
+    "label": "Venous outflow",
+    "axes": [
+     "volume",
+     "kidney"
+    ],
+    "profiles": [
+     "cr-back",
+     "rs-back",
+     "lo-back"
+    ],
+    "causes": [
+     {
+      "label": "Raised central venous pressure",
+      "grade": "E",
+      "src": "V",
+      "cards": [
+       "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+      ]
+     },
+     {
+      "label": "Raised intra-abdominal pressure",
+      "grade": "P",
+      "src": "S",
+      "cards": [
+       "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+      ],
+      "overlay": "ov-abdominal"
+     }
+    ],
+    "note": "The end of the gradient that actually moves in the congested patient."
+   },
+   {
+    "id": "mf-forward",
+    "label": "Arterial inflow",
+    "axes": [
+     "pump",
+     "delivery"
+    ],
+    "profiles": [
+     "cr-fwd",
+     "rs-fwd",
+     "lo-fwd"
+    ],
+    "causes": [
+     {
+      "label": "Low cardiac output",
+      "grade": "P",
+      "src": "S",
+      "cards": [
+       "cardiorenal/01-decongestion-trials/2013-ROSE-AHF",
+       "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+      ]
+     },
+     {
+      "label": "Hypotension from vasodilators or over-diuresis",
+      "grade": "P",
+      "src": "S",
+      "cards": [
+       "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+      ]
+     }
+    ],
+    "note": "Invoked far more often than the data support as the cause of a rising creatinine."
+   },
+   {
+    "id": "mf-tubule",
+    "label": "Tubular handling",
+    "axes": [
+     "kidney"
+    ],
+    "profiles": [
+     "cr-tub",
+     "rs-tub",
+     "dr-tub"
+    ],
+    "causes": [
+     {
+      "label": "Proximal reabsorption before the loop",
+      "grade": "E",
+      "src": "V",
+      "cards": [
+       "cardiorenal/01-decongestion-trials/2022-ADVOR"
+      ]
+     },
+     {
+      "label": "Distal nephron remodeling under chronic blockade",
+      "grade": "E",
+      "src": "V",
+      "cards": [
+       "cardiorenal/01-decongestion-trials/2023-CLOROTIC",
+       "cardiorenal/01-decongestion-trials/2022-ADVOR"
+      ]
+     },
+     {
+      "label": "Chloride depletion",
+      "grade": "E",
+      "src": "V",
+      "cards": [
+       "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+      ]
+     }
+    ],
+    "note": "Where the drug acts, and where most of the recoverable ground is."
+   },
+   {
+    "id": "mf-neuro",
+    "label": "Neurohormonal drive",
+    "axes": [
+     "hormones",
+     "autonomic"
+    ],
+    "profiles": [
+     "cr-nh",
+     "rs-nh",
+     "dr-nh",
+     "lo-nh"
+    ],
+    "causes": [
+     {
+      "label": "RAAS activation sensed through chloride",
+      "grade": "E",
+      "src": "V",
+      "cards": [
+       "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+      ]
+     },
+     {
+      "label": "Vasopressin-driven water retention",
+      "grade": "P",
+      "src": "S",
+      "cards": [
+       "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+      ]
+     }
+    ],
+    "note": "The system that makes the kidney hold on, and the one the long term drugs are aimed at."
+   }
+  ]
+ },
+ "findings": [
+  {
+   "id": "creat_delta",
+   "label": "Creatinine change from baseline",
+   "group": "Labs",
+   "kind": "number",
+   "unit": "mg/dL",
+   "min": -1,
+   "max": 2,
+   "step": 0.1,
+   "initial": 0,
+   "merge": "max"
+  },
+  {
+   "id": "urine_na",
+   "label": "Spot urine sodium",
+   "group": "Labs",
+   "kind": "number",
+   "unit": "mmol/L",
+   "min": 0,
+   "max": 120,
+   "step": 5,
+   "initial": 60,
+   "merge": "max"
+  },
+  {
+   "id": "chloride",
+   "label": "Serum chloride",
+   "group": "Labs",
+   "kind": "number",
+   "unit": "mmol/L",
+   "min": 80,
+   "max": 115,
+   "step": 1,
+   "initial": 100,
+   "merge": "max"
+  },
+  {
+   "id": "bicarb",
+   "label": "Serum bicarbonate",
+   "group": "Labs",
+   "kind": "number",
+   "unit": "mmol/L",
+   "min": 15,
+   "max": 45,
+   "step": 1,
+   "initial": 26,
+   "merge": "max"
+  },
+  {
+   "id": "sodium",
+   "label": "Serum sodium",
+   "group": "Labs",
+   "kind": "number",
+   "unit": "mmol/L",
+   "min": 115,
+   "max": 150,
+   "step": 1,
+   "initial": 138,
+   "merge": "max"
+  },
+  {
+   "id": "potassium",
+   "label": "Serum potassium",
+   "group": "Labs",
+   "kind": "number",
+   "unit": "mmol/L",
+   "min": 2.5,
+   "max": 7.5,
+   "step": 0.1,
+   "initial": 4.0,
+   "merge": "max"
+  },
+  {
+   "id": "lactate",
+   "label": "Lactate",
+   "group": "Labs",
+   "kind": "number",
+   "unit": "mmol/L",
+   "min": 0.5,
+   "max": 10,
+   "step": 0.1,
+   "initial": 1.2,
+   "merge": "max"
+  },
+  {
+   "id": "urine_osm",
+   "label": "Urine osmolality",
+   "group": "Labs",
+   "kind": "number",
+   "unit": "mOsm/kg",
+   "min": 100,
+   "max": 900,
+   "step": 25,
+   "initial": 400,
+   "merge": "max"
+  },
+  {
+   "id": "sbp",
+   "label": "Systolic pressure",
+   "group": "Vitals",
+   "kind": "number",
+   "unit": "mmHg",
+   "min": 60,
+   "max": 200,
+   "step": 5,
+   "initial": 110,
+   "merge": "max"
+  },
+  {
+   "id": "dbp",
+   "label": "Diastolic pressure",
+   "group": "Vitals",
+   "kind": "number",
+   "unit": "mmHg",
+   "min": 30,
+   "max": 120,
+   "step": 5,
+   "initial": 70,
+   "merge": "max"
+  },
+  {
+   "id": "cvp",
+   "label": "Central venous pressure",
+   "group": "Vitals",
+   "kind": "number",
+   "unit": "mmHg",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "initial": 8,
+   "merge": "max"
+  },
+  {
+   "id": "loop_dose",
+   "label": "Loop dose, furosemide equivalent",
+   "group": "Treatment",
+   "kind": "number",
+   "unit": "mg/day",
+   "min": 0,
+   "max": 600,
+   "step": 20,
+   "initial": 80,
+   "merge": "max"
+  },
+  {
+   "id": "weight_delta",
+   "label": "Weight change since admission",
+   "group": "Vitals",
+   "kind": "number",
+   "unit": "kg",
+   "min": -12,
+   "max": 5,
+   "step": 0.1,
+   "initial": 0,
+   "merge": "max"
+  },
+  {
+   "id": "jvp",
+   "label": "Elevated JVP",
+   "group": "Exam",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "edema",
+   "label": "Peripheral edema",
+   "group": "Exam",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "orthopnea",
+   "label": "Orthopnea",
+   "group": "Exam",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "cold",
+   "label": "Cool peripheries",
+   "group": "Exam",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "tense_ascites",
+   "label": "Tense ascites",
+   "group": "Exam",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "hct_rise",
+   "label": "Hematocrit and protein rising",
+   "group": "Labs",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "oral_only",
+   "label": "Oral diuretic only",
+   "group": "Treatment",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "recent_contrast",
+   "label": "Contrast within 72 hours",
+   "group": "History",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "nsaid",
+   "label": "NSAID or calcineurin inhibitor",
+   "group": "History",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "bladder_residual",
+   "label": "Raised post-void residual",
+   "group": "Exam",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  }
+ ],
+ "derived": [
+  {
+   "id": "pp",
+   "label": "Pulse pressure",
+   "unit": "mmHg",
+   "op": "sub",
+   "args": [
+    "sbp",
+    "dbp"
+   ],
+   "round": 0
+  },
+  {
+   "id": "pp_prop",
+   "label": "Proportional pulse pressure",
+   "op": "div",
+   "args": [
+    "pp",
+    "sbp"
+   ],
+   "round": 2,
+   "src": "U",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+   ]
+  },
+  {
+   "id": "na_cl_gap",
+   "label": "Sodium minus chloride",
+   "unit": "mmol/L",
+   "op": "sub",
+   "args": [
+    "sodium",
+    "chloride"
+   ],
+   "round": 0
+  }
+ ],
+ "rules": [
+  {
+   "id": "r-cvp-high",
+   "when": {
+    "f": "cvp",
+    "op": ">=",
+    "v": 12
+   },
+   "shift": [
+    {
+     "col": "back",
+     "delta": 0.9
+    },
+    {
+     "node": "cr-back",
+     "delta": 0.8
+    }
+   ],
+   "grade": "E",
+   "because": "Patients who went on to lose renal function had a central venous pressure of 18 against 12 in those who did not, and the separation held across every level of cardiac index.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "station": 3,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-jvp",
+   "when": {
+    "f": "jvp",
+    "is": true
+   },
+   "shift": [
+    {
+     "col": "back",
+     "delta": 0.6
+    },
+    {
+     "row": "congested-rising",
+     "delta": 0.4
+    }
+   ],
+   "grade": "P",
+   "because": "A visibly raised venous pressure is the bedside form of the same measurement, and it is available in every patient rather than only those with a line.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "station": 3
+  },
+  {
+   "id": "r-congested-rising",
+   "when": {
+    "all": [
+     {
+      "f": "creat_delta",
+      "op": ">=",
+      "v": 0.3
+     },
+     {
+      "any": [
+       {
+        "f": "jvp",
+        "is": true
+       },
+       {
+        "f": "edema",
+        "is": true
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [
+    {
+     "row": "congested-rising",
+     "delta": 1.1
+    }
+   ],
+   "grade": "E",
+   "because": "A creatinine rise of 0.3 mg/dL or more is the definition of worsening renal function used in the venous congestion work, and in a patient who is still congested it points at back pressure before it points at volume depletion.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "station": 4,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-low-urine-na",
+   "when": {
+    "f": "urine_na",
+    "op": "<",
+    "v": 70
+   },
+   "shift": [
+    {
+     "col": "tubular",
+     "delta": 0.8
+    },
+    {
+     "col": "neurohormonal",
+     "delta": 0.5
+    },
+    {
+     "node": "cr-tub",
+     "delta": 0.6
+    }
+   ],
+   "grade": "E",
+   "because": "PUSH-AHF escalated treatment when spot urinary sodium fell below 70 mmol/L, and acting on that threshold moved 409 against 345 mmol of sodium in 24 hours.",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2023-PUSH-AHF"
+   ],
+   "station": 5,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-resistant",
+   "when": {
+    "all": [
+     {
+      "f": "urine_na",
+      "op": "<",
+      "v": 70
+     },
+     {
+      "f": "loop_dose",
+      "op": ">=",
+      "v": 160
+     }
+    ]
+   },
+   "shift": [
+    {
+     "row": "resistant",
+     "delta": 1.2
+    },
+    {
+     "node": "rs-tub",
+     "delta": 0.7
+    }
+   ],
+   "grade": "E",
+   "because": "Sodium is not leaving despite a dose well above the usual ceiling, which is the point at which adding a second site beats pushing the loop harder.",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2023-PUSH-AHF",
+    "cardiorenal/01-decongestion-trials/2022-ADVOR",
+    "cardiorenal/01-decongestion-trials/2023-CLOROTIC"
+   ],
+   "station": 8,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-hypochloremia",
+   "when": {
+    "f": "chloride",
+    "op": "<=",
+    "v": 96
+   },
+   "shift": [
+    {
+     "col": "electrolyte",
+     "delta": 0.9
+    },
+    {
+     "node": "rs-lyte",
+     "delta": 0.7
+    },
+    {
+     "node": "cr-lyte",
+     "delta": 0.5
+    }
+   ],
+   "grade": "E",
+   "because": "Hypochloremia at or below 96 mmol/L carried a sevenfold odds of poor diuretic response, and renin tracked chloride with no incremental contribution from sodium.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+   ],
+   "station": 5,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-contraction-alkalosis",
+   "when": {
+    "all": [
+     {
+      "f": "chloride",
+      "op": "<=",
+      "v": 96
+     },
+     {
+      "not": {
+       "f": "jvp",
+       "is": true
+      }
+     },
+     {
+      "not": {
+       "f": "edema",
+       "is": true
+      }
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "dr-lyte",
+     "delta": 0.8
+    }
+   ],
+   "grade": "P",
+   "because": "A chloride poor alkalosis in a patient who is no longer congested sustains itself, and the correction is chloride rather than a larger loop dose.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+   ],
+   "station": 7,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-dry-rising",
+   "when": {
+    "all": [
+     {
+      "f": "creat_delta",
+      "op": ">=",
+      "v": 0.3
+     },
+     {
+      "not": {
+       "f": "jvp",
+       "is": true
+      }
+     },
+     {
+      "not": {
+       "f": "edema",
+       "is": true
+      }
+     }
+    ]
+   },
+   "shift": [
+    {
+     "row": "dry-rising",
+     "delta": 1.1
+    }
+   ],
+   "grade": "E",
+   "because": "The same creatinine rise means something different once the congestion has gone, and congestion rather than the creatinine is what separates the two readings.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "station": 4,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-hemoconcentration",
+   "when": {
+    "all": [
+     {
+      "f": "hct_rise",
+      "is": true
+     },
+     {
+      "f": "creat_delta",
+      "op": ">=",
+      "v": 0.3
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "dr-tub",
+     "delta": 1.3
+    },
+    {
+     "row": "dry-rising",
+     "delta": 0.5
+    }
+   ],
+   "grade": "E",
+   "because": "Hemoconcentration raised the odds of worsening renal function more than fivefold and yet cut 180 day mortality by about two thirds, so this creatinine rise is not a reason to stop.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+   ],
+   "station": 7,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-overdiuresed",
+   "when": {
+    "all": [
+     {
+      "f": "creat_delta",
+      "op": ">=",
+      "v": 0.3
+     },
+     {
+      "f": "weight_delta",
+      "op": "<=",
+      "v": -5
+     },
+     {
+      "not": {
+       "f": "hct_rise",
+       "is": true
+      }
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "dr-fwd",
+     "delta": 0.9
+    }
+   ],
+   "grade": "P",
+   "because": "Genuine volume depletion needs evidence of its own, not simply a number that moved, and it is the less common of the two readings in this row.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
+    "cardiorenal/01-decongestion-trials/2011-DOSE"
+   ],
+   "station": 7,
+   "cutoffs": "U"
+  },
+  {
+   "id": "r-cold",
+   "when": {
+    "f": "cold",
+    "is": true
+   },
+   "shift": [
+    {
+     "row": "low-output",
+     "delta": 1.0
+    },
+    {
+     "col": "forward",
+     "delta": 0.8
+    }
+   ],
+   "grade": "P",
+   "because": "Cool peripheries is the bedside sign that the problem has moved from the venous side to the arterial side, and it needs no number to read.",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2013-ROSE-AHF",
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "station": 3
+  },
+  {
+   "id": "r-shock",
+   "when": {
+    "all": [
+     {
+      "f": "cold",
+      "is": true
+     },
+     {
+      "f": "lactate",
+      "op": ">=",
+      "v": 2
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "lo-fwd",
+     "delta": 1.4
+    },
+    {
+     "node": "lo-lyte",
+     "delta": 0.6
+    }
+   ],
+   "grade": "P",
+   "because": "Hypoperfusion with a rising lactate has stopped being a diuretic problem, and the lactate threshold here is conventional rather than carded.",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+   ],
+   "station": 2,
+   "priority": 1,
+   "alert": "Hypoperfusion with a rising lactate. This has stopped being a diuretic problem.",
+   "cutoffs": "U"
+  },
+  {
+   "id": "r-obstruction",
+   "when": {
+    "f": "bladder_residual",
+    "is": true
+   },
+   "shift": [
+    {
+     "col": "intrinsic",
+     "delta": 1.0
+    }
+   ],
+   "grade": "P",
+   "because": "Post-renal obstruction is mechanical, reversible and missed because nobody scans for it before escalating the diuretic.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "station": 2,
+   "priority": 2,
+   "alert": "Post-void residual is raised. Scan the bladder before escalating the diuretic."
+  },
+  {
+   "id": "r-hyperkalemia",
+   "when": {
+    "f": "potassium",
+    "op": ">=",
+    "v": 6
+   },
+   "shift": [
+    {
+     "col": "electrolyte",
+     "delta": 0.4
+    }
+   ],
+   "grade": "P",
+   "because": "A potassium at or above 6 needs an ECG before anything else, and the threshold here is conventional rather than carded in this pocket.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+   ],
+   "station": 2,
+   "priority": 1,
+   "alert": "Potassium at or above 6. Get an ECG now.",
+   "cutoffs": "U"
+  },
+  {
+   "id": "r-contrast",
+   "when": {
+    "f": "recent_contrast",
+    "is": true
+   },
+   "shift": [
+    {
+     "col": "intrinsic",
+     "delta": 0.7
+    },
+    {
+     "node": "cr-intr",
+     "delta": 0.6
+    }
+   ],
+   "grade": "P",
+   "because": "A nephrotoxin arriving during the admission turns one problem into two, and the history is the only test for it.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "station": 3
+  },
+  {
+   "id": "r-nsaid",
+   "when": {
+    "f": "nsaid",
+    "is": true
+   },
+   "shift": [
+    {
+     "col": "intrinsic",
+     "delta": 0.6
+    },
+    {
+     "col": "neurohormonal",
+     "delta": 0.4
+    }
+   ],
+   "grade": "P",
+   "because": "An NSAID or a calcineurin inhibitor blocks the prostaglandin defence the congested kidney is relying on.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "station": 3
+  },
+  {
+   "id": "r-ascites",
+   "when": {
+    "f": "tense_ascites",
+    "is": true
+   },
+   "shift": [
+    {
+     "node": "rs-intr",
+     "delta": 0.9
+    },
+    {
+     "col": "intrinsic",
+     "delta": 0.5
+    }
+   ],
+   "grade": "P",
+   "because": "Raised intra-abdominal pressure compresses the renal vein and the ureter, which is mechanical, measurable and reversible.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "station": 3
+  },
+  {
+   "id": "r-oral-only",
+   "when": {
+    "all": [
+     {
+      "f": "oral_only",
+      "is": true
+     },
+     {
+      "any": [
+       {
+        "f": "jvp",
+        "is": true
+       },
+       {
+        "f": "edema",
+        "is": true
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "rs-back",
+     "delta": 0.8
+    },
+    {
+     "col": "back",
+     "delta": 0.3
+    }
+   ],
+   "grade": "P",
+   "because": "An oral loop diuretic has to cross a congested bowel wall, so the dose on the chart is not the dose in the plasma.",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2011-DOSE"
+   ],
+   "station": 6
+  },
+  {
+   "id": "r-water-retention",
+   "when": {
+    "all": [
+     {
+      "f": "urine_osm",
+      "op": ">=",
+      "v": 500
+     },
+     {
+      "f": "sodium",
+      "op": "<=",
+      "v": 130
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "rs-nh",
+     "delta": 0.8
+    }
+   ],
+   "grade": "P",
+   "because": "A concentrated urine with a falling sodium separates water retention from sodium avidity, and the thresholds here are conventional rather than carded.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+   ],
+   "station": 5,
+   "cutoffs": "U"
+  },
+  {
+   "id": "r-uptitrate",
+   "when": {
+    "all": [
+     {
+      "f": "creat_delta",
+      "op": "<",
+      "v": 0.3
+     },
+     {
+      "not": {
+       "f": "jvp",
+       "is": true
+      }
+     },
+     {
+      "not": {
+       "f": "edema",
+       "is": true
+      }
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "dr-nh",
+     "delta": 0.7
+    }
+   ],
+   "grade": "E",
+   "because": "STRONG-HF reached full doses within two weeks of discharge with four visits in two months and cut the 180 day endpoint by 8.1 percent absolute, so this is the window rather than a later clinic.",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2022-STRONG-HF"
+   ],
+   "station": 6,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-low-pp",
+   "when": {
+    "f": "pp_prop",
+    "op": "<=",
+    "v": 0.25
+   },
+   "shift": [
+    {
+     "row": "low-output",
+     "delta": 0.8
+    },
+    {
+     "col": "forward",
+     "delta": 0.5
+    }
+   ],
+   "grade": "P",
+   "because": "A proportional pulse pressure at or below a quarter is the classic bedside surrogate for a low cardiac index, and the cut-off is not carded in this pocket.",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+   ],
+   "station": 3,
+   "cutoffs": "U"
+  }
+ ],
+ "presets": [
+  {
+   "id": "ps-fresh",
+   "label": "Fresh admission, congested",
+   "values": {
+    "jvp": true,
+    "edema": true,
+    "orthopnea": true,
+    "cvp": 16,
+    "creat_delta": 0.3,
+    "urine_na": 55,
+    "loop_dose": 80
+   }
+  },
+  {
+   "id": "ps-day3",
+   "label": "Day three, not responding",
+   "values": {
+    "jvp": true,
+    "edema": true,
+    "urine_na": 30,
+    "loop_dose": 240,
+    "chloride": 93,
+    "bicarb": 35,
+    "creat_delta": 0.5
+   }
+  },
+  {
+   "id": "ps-day5",
+   "label": "Day five, dry and creatinine up",
+   "values": {
+    "jvp": false,
+    "edema": false,
+    "hct_rise": true,
+    "creat_delta": 0.6,
+    "weight_delta": -5.5,
+    "chloride": 94
+   }
+  },
+  {
+   "id": "ps-cold",
+   "label": "Cold, wet and falling",
+   "values": {
+    "jvp": true,
+    "edema": true,
+    "cold": true,
+    "lactate": 3.1,
+    "sbp": 85,
+    "dbp": 68,
+    "creat_delta": 0.7
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "t-congested",
+   "label": "Congested on arrival",
+   "values": {
+    "jvp": true,
+    "edema": true,
+    "orthopnea": true,
+    "cvp": 16,
+    "creat_delta": 0.4
+   },
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Diagnosis",
+    "card": "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   }
+  },
+  {
+   "id": "t-resistant",
+   "label": "Diuretic resistant",
+   "values": {
+    "urine_na": 35,
+    "loop_dose": 240,
+    "jvp": true,
+    "edema": true
+   },
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "card": "cardiorenal/01-decongestion-trials/2023-PUSH-AHF",
+    "gap": true
+   }
+  },
+  {
+   "id": "t-hypochloremic",
+   "label": "Hypochloremic alkalosis",
+   "values": {
+    "chloride": 92,
+    "bicarb": 36,
+    "sodium": 132
+   },
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Diagnosis",
+    "card": "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance",
+    "gap": true
+   }
+  },
+  {
+   "id": "t-hemoconcentrating",
+   "label": "Decongesting with a rising creatinine",
+   "values": {
+    "hct_rise": true,
+    "creat_delta": 0.5,
+    "weight_delta": -4.5,
+    "jvp": false,
+    "edema": false
+   },
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "card": "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
+    "gap": true
+   }
+  },
+  {
+   "id": "t-lowoutput",
+   "label": "Cold and underperfused",
+   "values": {
+    "cold": true,
+    "lactate": 2.6,
+    "sbp": 88,
+    "dbp": 72
+   },
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Diagnosis",
+    "card": "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+   }
+  },
+  {
+   "id": "t-ckd",
+   "label": "Established CKD baseline",
+   "values": {
+    "creat_delta": 0.2,
+    "potassium": 5.4
+   },
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Risk and prognosis",
+    "card": "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+   }
+  },
+  {
+   "id": "t-nephrotoxin",
+   "label": "Nephrotoxin on board",
+   "values": {
+    "recent_contrast": true,
+    "nsaid": true
+   },
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Diagnosis",
+    "card": "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   }
+  },
+  {
+   "id": "t-ascites",
+   "label": "Tense ascites",
+   "values": {
+    "tense_ascites": true,
+    "urine_na": 30
+   },
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Pathophysiology",
+    "card": "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   }
+  },
+  {
+   "id": "t-oral",
+   "label": "Oral diuretic only",
+   "values": {
+    "oral_only": true,
+    "jvp": true,
+    "edema": true,
+    "urine_na": 45
+   },
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "card": "cardiorenal/01-decongestion-trials/2011-DOSE"
+   }
+  },
+  {
+   "id": "t-obstructed",
+   "label": "Retaining urine",
+   "values": {
+    "bladder_residual": true,
+    "creat_delta": 0.6
+   },
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Diagnosis",
+    "card": "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   }
+  }
+ ],
+ "changes": [
+  {
+   "id": "ch-dopamine",
+   "date": "2013-12",
+   "title": "Renal dose dopamine",
+   "was": "Low dose dopamine was added to protect the kidney in the congested patient with a poor eGFR.",
+   "now": "It produces no meaningful extra urine and no renal protection, and has no role here.",
+   "grade": "E",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+   ],
+   "verified": "2026-12-15",
+   "links": [
+    "lo-nh",
+    "r-cold"
+   ]
+  },
+  {
+   "id": "ch-uf",
+   "date": "2012-12",
+   "title": "Ultrafiltration first",
+   "was": "Mechanical fluid removal was offered as the gentler answer when the creatinine rose.",
+   "now": "It removed the same weight, cost creatinine and raised serious adverse events. It is a rescue option.",
+   "grade": "E",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2012-CARRESS-HF"
+   ],
+   "verified": "2026-12-15",
+   "links": [
+    "rs-tub",
+    "dr-fwd"
+   ]
+  },
+  {
+   "id": "ch-creatinine",
+   "date": "2010-07",
+   "title": "Stopping diuresis when the creatinine rises",
+   "was": "A creatinine rise during diuresis was read as kidney injury and diuresis was held.",
+   "now": "In a patient who is still congesting down, that rise carries better survival. Congestion, not creatinine, decides.",
+   "grade": "E",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "verified": "2026-12-15",
+   "links": [
+    "dr-tub",
+    "r-hemoconcentration"
+   ]
+  },
+  {
+   "id": "ch-sequential",
+   "date": "2022-09",
+   "title": "Pushing the loop harder",
+   "was": "Resistance was met with a larger loop diuretic dose.",
+   "now": "Blocking a second site decongests more patients, and the cost is measured daily rather than assumed away.",
+   "grade": "E",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2022-ADVOR",
+    "cardiorenal/01-decongestion-trials/2023-CLOROTIC"
+   ],
+   "verified": "2026-12-15",
+   "links": [
+    "rs-tub",
+    "r-resistant"
+   ]
+  },
+  {
+   "id": "ch-discharge",
+   "date": "2022-11",
+   "title": "Titrating slowly after discharge",
+   "was": "Guideline directed therapy was brought up over months in clinic.",
+   "now": "Full doses within two weeks with four visits in two months, which is where the outcome benefit sits.",
+   "grade": "E",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2022-STRONG-HF"
+   ],
+   "verified": "2026-12-15",
+   "links": [
+    "dr-nh",
+    "r-uptitrate"
+   ]
+  }
+ ],
+ "pearls": [
+  {
+   "id": "pl-cvp",
+   "text": "Central venous pressure separated who lost renal function at every level of cardiac index. The congested kidney is obstructed from behind more often than it is starved from in front.",
+   "why": "It reverses the reflex that a rising creatinine means the kidney needs more flow.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "links": [
+    "cr-back",
+    "mf-back",
+    "r-cvp-high"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Pathophysiology",
+    "card": "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   }
+  },
+  {
+   "id": "pl-hemo",
+   "text": "A creatinine that rises while a patient is genuinely decongesting carries better survival, not worse. The discriminator is whether congestion has gone, never the creatinine itself.",
+   "why": "It is the single most useful correction at the bedside and it is counterintuitive, which is why it has to be met more than once.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+   ],
+   "links": [
+    "dr-tub",
+    "r-hemoconcentration"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "gap": true,
+    "card": "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+   }
+  },
+  {
+   "id": "pl-urine-na",
+   "text": "A spot urine sodium below 70 means the current dose is not working. Urine volume does not tell you that; a litre of dilute urine is not decongestion.",
+   "why": "It converts a judgement call into a number available within the hour.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2023-PUSH-AHF"
+   ],
+   "links": [
+    "cr-tub",
+    "r-low-urine-na"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Testing",
+    "card": "cardiorenal/01-decongestion-trials/2023-PUSH-AHF"
+   }
+  },
+  {
+   "id": "pl-chloride",
+   "text": "Chloride tracked renin; sodium did not. Hypochloremia carried a sevenfold odds of poor diuretic response and it is already on the panel.",
+   "why": "The number is being printed every day and read by nobody.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+   ],
+   "links": [
+    "rs-lyte",
+    "mf-tubule",
+    "r-hypochloremia"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Diagnosis",
+    "gap": true,
+    "card": "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+   }
+  },
+  {
+   "id": "pl-braking",
+   "text": "Resistance to a loop diuretic is usually a nephron that has adapted, not a kidney that has failed. The answer is another site, not a bigger dose at the same site.",
+   "why": "It is the reasoning behind both ADVOR and CLOROTIC and it generalizes beyond either drug.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2022-ADVOR",
+    "cardiorenal/01-decongestion-trials/2023-CLOROTIC"
+   ],
+   "links": [
+    "rs-tub",
+    "mf-tubule",
+    "r-resistant"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "card": "cardiorenal/01-decongestion-trials/2022-ADVOR"
+   }
+  },
+  {
+   "id": "pl-thiazide-cost",
+   "text": "Adding a thiazide moved weight and not breathlessness, and renal impairment went from 17.2 to 46.5 percent. Sequential blockade buys sodium at a price that has to be watched daily.",
+   "why": "It keeps the enthusiasm for sequential blockade honest.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2023-CLOROTIC"
+   ],
+   "links": [
+    "rs-tub",
+    "r-resistant"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "card": "cardiorenal/01-decongestion-trials/2023-CLOROTIC"
+   }
+  },
+  {
+   "id": "pl-dopamine",
+   "text": "Low dose dopamine produced 229 mL of extra urine over 72 hours with a confidence interval crossing zero. Renal dose dopamine is not a renal manoeuvre.",
+   "why": "It is still prescribed, and the trial that killed it is rarely quoted with its numbers.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+   ],
+   "links": [
+    "lo-nh",
+    "r-cold"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "gap": true,
+    "card": "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+   }
+  },
+  {
+   "id": "pl-loop-choice",
+   "text": "Torsemide against furosemide gave 26.1 versus 26.2 percent mortality. Choose on absorption and half life, never on an expected survival benefit.",
+   "why": "A long running argument that randomization closed.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2023-TRANSFORM-HF"
+   ],
+   "links": [
+    "rs-back",
+    "r-oral-only"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "card": "cardiorenal/01-decongestion-trials/2023-TRANSFORM-HF"
+   }
+  },
+  {
+   "id": "pl-uf",
+   "text": "Ultrafiltration removed the same weight as drugs, cost creatinine and raised serious adverse events from 57 to 72 percent. It is a rescue, not a first line.",
+   "why": "It is intuitively appealing and the trial says otherwise.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2012-CARRESS-HF"
+   ],
+   "links": [
+    "rs-tub",
+    "dr-fwd"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "card": "cardiorenal/01-decongestion-trials/2012-CARRESS-HF"
+   }
+  },
+  {
+   "id": "pl-window",
+   "text": "The decisive work of a heart failure admission happens in the fortnight after discharge, not on the ward. Four visits in two months cut the 180 day endpoint by 8.1 percent absolute.",
+   "why": "It changes what the discharge summary is for.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2022-STRONG-HF"
+   ],
+   "links": [
+    "dr-nh",
+    "r-uptitrate"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "gap": true,
+    "card": "cardiorenal/01-decongestion-trials/2022-STRONG-HF"
+   }
+  },
+  {
+   "id": "pl-route",
+   "text": "Bolus and continuous infusion gave the same symptom relief and the same creatinine change. The route is not the lever people argue it is.",
+   "why": "It retires a recurring ward argument.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2011-DOSE"
+   ],
+   "links": [
+    "cr-tub",
+    "r-oral-only"
+   ],
+   "boards": {
+    "blueprint": "Heart failure and cardiomyopathy",
+    "task": "Treatment",
+    "card": "cardiorenal/01-decongestion-trials/2011-DOSE"
+   }
+  }
+ ],
+ "history": [
+  {
+   "id": "h-2009-cvp",
+   "date": "2009-02",
+   "kind": "idea",
+   "label": "Venous congestion, not low output",
+   "detail": "145 patients with a pulmonary artery catheter. CVP 18 against 12 in those who lost renal function, and the separation held at every level of cardiac index.",
+   "oddity": "The finding sat in plain sight for years because everyone was looking at the arterial end of the gradient.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ]
+  },
+  {
+   "id": "h-2010-hemo",
+   "date": "2010-07",
+   "kind": "idea",
+   "label": "Hemoconcentration carries better survival",
+   "detail": "Worsening renal function odds 5.3, and yet 180 day mortality hazard 0.31, falling to 0.16 after adjustment.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+   ]
+  },
+  {
+   "id": "h-2011-dose",
+   "date": "2011-03",
+   "kind": "trial",
+   "label": "DOSE",
+   "detail": "308 patients. Bolus against infusion and high against low dose. Neither comparison met its primary endpoint.",
+   "oddity": "The first prospective trial of how to give a drug that had been in daily use for about forty years.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2011-DOSE"
+   ]
+  },
+  {
+   "id": "h-2012-carress",
+   "date": "2012-12",
+   "kind": "trial",
+   "label": "CARRESS-HF",
+   "detail": "188 patients. Ultrafiltration inferior on the bivariate endpoint, same weight lost, serious adverse events 72 against 57 percent.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2012-CARRESS-HF"
+   ]
+  },
+  {
+   "id": "h-2013-rose",
+   "date": "2013-12",
+   "kind": "trial",
+   "label": "ROSE-AHF",
+   "detail": "360 patients. Low dose dopamine and low dose nesiritide each produced under 300 mL of extra urine over 72 hours.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+   ]
+  },
+  {
+   "id": "h-2016-chloride",
+   "date": "2016-08",
+   "kind": "idea",
+   "label": "Chloride, not sodium, is the signal",
+   "detail": "Renin correlated with chloride at minus 0.46 with no incremental contribution from sodium. Hypochloremia odds of poor diuretic response 7.3.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+   ]
+  },
+  {
+   "id": "h-2022-advor",
+   "date": "2022-09",
+   "kind": "trial",
+   "label": "ADVOR",
+   "detail": "519 patients. Successful decongestion 42.2 against 30.5 percent, risk ratio 1.46, with no signal on death or rehospitalization.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2022-ADVOR"
+   ]
+  },
+  {
+   "id": "h-2022-strong",
+   "date": "2022-11",
+   "kind": "trial",
+   "label": "STRONG-HF",
+   "detail": "1078 patients, stopped early. 180 day death or heart failure readmission 15.2 against 23.3 percent.",
+   "oddity": "Only 2 percent of the usual care arm reached full dose renin angiotensin blockade by day 90.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2022-STRONG-HF"
+   ]
+  },
+  {
+   "id": "h-2023-transform",
+   "date": "2023-01",
+   "kind": "trial",
+   "label": "TRANSFORM-HF",
+   "detail": "2859 patients. Torsemide against furosemide, mortality 26.1 against 26.2 percent, hazard ratio 1.02.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2023-TRANSFORM-HF"
+   ]
+  },
+  {
+   "id": "h-2023-clorotic",
+   "date": "2023-02",
+   "kind": "trial",
+   "label": "CLOROTIC",
+   "detail": "230 patients, median age 83. More weight lost, no change in breathlessness, renal impairment 46.5 against 17.2 percent.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2023-CLOROTIC"
+   ]
+  },
+  {
+   "id": "h-2023-push",
+   "date": "2023-10",
+   "kind": "trial",
+   "label": "PUSH-AHF",
+   "detail": "310 patients. Escalation below a spot urine sodium of 70 mmol/L. Natriuresis 409 against 345 mmol, outcomes unchanged.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2023-PUSH-AHF"
+   ]
+  }
+ ],
+ "cantMiss": [
+  {
+   "id": "cm-shock",
+   "label": "Cardiogenic shock",
+   "window": "Recognize within the hour and escalate; this is no longer a diuretic decision",
+   "cue": "Cool peripheries with a rising lactate",
+   "detectedBy": [
+    "r-shock"
+   ],
+   "src": "U",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+   ]
+  },
+  {
+   "id": "cm-obstruction",
+   "label": "Post-renal obstruction",
+   "window": "Before the next diuretic escalation",
+   "cue": "Raised post-void residual in a patient whose creatinine is climbing",
+   "detectedBy": [
+    "r-obstruction"
+   ],
+   "src": "S",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ]
+  },
+  {
+   "id": "cm-hyperkalemia",
+   "label": "Hyperkalemia",
+   "window": "ECG now, before the next dose of anything",
+   "cue": "Potassium at or above 6",
+   "detectedBy": [
+    "r-hyperkalemia"
+   ],
+   "src": "U",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+   ]
+  }
+ ],
+ "journey": [
+  {
+   "id": 1,
+   "label": "Complaint",
+   "does": "Breathless, swollen, or simply not making urine. The complaint tells you which end of the circulation to look at first."
+  },
+  {
+   "id": 2,
+   "label": "Can't miss",
+   "does": "Hypoperfusion, obstruction and a dangerous potassium. Each one changes the next hour rather than the next day."
+  },
+  {
+   "id": 3,
+   "label": "Bedside data",
+   "does": "Venous pressure, peripheries, weight, and the panel that has to be repeated daily rather than on admission alone."
+  },
+  {
+   "id": 4,
+   "label": "Profile",
+   "does": "Which mechanism is limiting this kidney right now. Most patients sit in more than one cell and the mix changes by the day."
+  },
+  {
+   "id": 5,
+   "label": "Confirm",
+   "does": "The spot urine sodium and the chloride. Both come back within the hour and both change the next dose."
+  },
+  {
+   "id": 6,
+   "label": "Treat",
+   "does": "Reach the ceiling, then block a second site. Decide what the target is and what the cost is going to be."
+  },
+  {
+   "id": 7,
+   "label": "Monitor",
+   "does": "Daily renal function and electrolytes, and the difference between a creatinine rise that is expected and one that is not."
+  },
+  {
+   "id": 8,
+   "label": "Rethink",
+   "does": "Intake, absorption, a second site, the chloride, the abdomen, and whether this was ever a congestion problem."
+  }
+ ],
+ "runs": [
+  {
+   "id": "cardiorenal-2027",
+   "title": "Congestion and the cardiorenal patient",
+   "date": "2027-05-12",
+   "audience": "Cardiology fellows, core lecture",
+   "stops": [
+    {
+     "id": "s1",
+     "beat": "The dichotomy in the room",
+     "section": "frame",
+     "minutes": 2,
+     "view": "grid",
+     "say": "We talk about cardiorenal syndrome as if it were five types with numbers, and then we meet a patient and none of the numbers help us decide anything. So I want to start somewhere else. The question at the bedside is never which type this is. It is which mechanism is limiting this kidney right now, and whether that mechanism is one we can move today."
+    },
+    {
+     "id": "s2",
+     "beat": "Three things we keep getting wrong",
+     "section": "frame",
+     "minutes": 2,
+     "view": "grid",
+     "say": "There are three habits I want to go after. We diurese for days without looking at renal function daily. We watch a hypochloremic alkalosis sit on the panel and do nothing about it. And we recognize low output late, usually after the creatinine has already told us a story we misread. Every one of those has evidence behind it, and we will take them one at a time."
+    },
+    {
+     "id": "s3",
+     "beat": "DOSE, and how little we knew",
+     "section": "ground",
+     "minutes": 3,
+     "view": "timeline",
+     "point": "h-2011-dose",
+     "say": "Furosemide had been in daily use for about forty years before anybody randomized how to give it. DOSE did that in 2011, and the honest summary is that neither comparison met its primary endpoint. Bolus and infusion came out the same. High and low dose came out the same on symptoms and on creatinine. So the arguments we have on rounds about the route are arguments about something the trial could not find."
+    },
+    {
+     "id": "s4",
+     "beat": "CARRESS and the appeal of a machine",
+     "section": "ground",
+     "minutes": 2,
+     "view": "timeline",
+     "point": "h-2012-carress",
+     "say": "When the creatinine climbs and the patient is still wet, pulling the fluid off mechanically feels like the gentler answer. CARRESS tested that. Ultrafiltration removed the same weight, cost more creatinine, and serious adverse events went from fifty seven to seventy two percent. It did not become the first line. It became the rescue."
+    },
+    {
+     "id": "s5",
+     "beat": "ROSE and renal dose dopamine",
+     "section": "ground",
+     "minutes": 2.5,
+     "view": "timeline",
+     "point": "h-2013-rose",
+     "say": "Renal dose dopamine is still prescribed, so it is worth knowing the numbers that should have ended it. Three hundred and sixty patients, all with an eGFR between fifteen and sixty. Dopamine produced two hundred and twenty nine millilitres more urine over three days, with a confidence interval that comfortably crosses zero. The kidney in that patient was congested, not short of dopamine."
+    },
+    {
+     "id": "s6",
+     "beat": "Chloride stops being invisible",
+     "section": "ground",
+     "minutes": 2.5,
+     "view": "timeline",
+     "point": "h-2016-chloride",
+     "say": "This is the one I want you to take away from the history. Renin tracked chloride, not sodium. When they put sodium into the same model it added nothing. And hypochloremia carried a sevenfold odds of poor diuretic response. That number is on the panel we order every morning, and most of us have never once changed a decision because of it."
+    },
+    {
+     "id": "s7",
+     "beat": "PUSH and treating the urine",
+     "section": "ground",
+     "minutes": 2,
+     "view": "timeline",
+     "point": "h-2023-push",
+     "say": "The most recent step is the simplest. Check what is actually leaving. If the spot urine sodium is under seventy, the dose is not working, and PUSH showed that acting on that moves more sodium. It did not change outcomes, and I want to be straight about that. But it gives us a number instead of an impression."
+    },
+    {
+     "id": "s8",
+     "beat": "The gradient, both ends",
+     "section": "mechanism",
+     "minutes": 2.5,
+     "view": "mosaic",
+     "factors": [
+      "mf-back",
+      "mf-forward"
+     ],
+     "say": "Renal perfusion pressure is a gradient, and a gradient has two ends. We spend almost all our attention on the arterial end, and in the congested patient it is the venous end that has moved. Mullens put a catheter in a hundred and forty five of these patients. The ones who lost renal function had a venous pressure of eighteen against twelve, and that held at every level of cardiac index."
+    },
+    {
+     "id": "s9",
+     "beat": "The tubule and the drive behind it",
+     "section": "mechanism",
+     "minutes": 2.5,
+     "view": "mosaic",
+     "factors": [
+      "mf-tubule",
+      "mf-neuro"
+     ],
+     "say": "The other two pieces are the tubule and what is driving it. A loop diuretic works at one site, and the nephron adapts around that site when you block it for long enough. So resistance is usually a nephron that has remodelled, not a kidney that has failed. That is why the answer is another site rather than a bigger dose at the same one."
+    },
+    {
+     "id": "s10",
+     "beat": "The patient arrives",
+     "section": "patient",
+     "minutes": 3,
+     "view": "grid",
+     "topics": [
+      "t-congested"
+     ],
+     "station": 3,
+     "say": "Here is a patient on the day of admission. Raised venous pressure, edema, orthopnea, and a creatinine already up by four tenths. Watch what the map does. It is not giving you a diagnosis. It is telling you which mechanisms are in play and how much of each, and the biggest piece here sits behind the kidney rather than in front of it."
+    },
+    {
+     "id": "s11",
+     "beat": "Day three, and nothing is leaving",
+     "section": "patient",
+     "minutes": 3,
+     "view": "grid",
+     "topics": [
+      "t-congested",
+      "t-resistant"
+     ],
+     "node": "rs-tub",
+     "say": "Now add day three. Still congested, urine sodium down at thirty five, and the loop dose has been pushed to two forty. The profile moves into the resistant row, and the cell that lights is the tubule. Before you reach for more furosemide, notice that the map is telling you the site is saturated, not that the kidney has given up."
+    },
+    {
+     "id": "s12",
+     "beat": "The creatinine that rises on a good day",
+     "section": "patient",
+     "minutes": 3,
+     "view": "grid",
+     "topics": [
+      "t-hemoconcentrating"
+     ],
+     "node": "dr-tub",
+     "station": 7,
+     "say": "Different patient, day five. The venous pressure has come down, the edema has gone, the hematocrit and the protein are climbing, and the creatinine is up by half a point. Every instinct says stop. Testani looked at exactly this group. Worsening renal function odds up more than fivefold, and a hundred and eighty day mortality cut by about two thirds. The creatinine moved the wrong way in a patient who was doing well."
+    },
+    {
+     "id": "s13",
+     "beat": "The one you cannot miss",
+     "section": "patient",
+     "minutes": 2,
+     "view": "grid",
+     "topics": [
+      "t-lowoutput"
+     ],
+     "node": "lo-fwd",
+     "station": 2,
+     "say": "And this is the patient we recognize late. Cool peripheries, a lactate of two point six, systolic in the eighties. The map drops into the bottom row and the whole conversation changes. This has stopped being a diuretic problem, and the thing that catches it is a hand on a foot rather than a number on a screen."
+    },
+    {
+     "id": "s14",
+     "beat": "Reach the ceiling first",
+     "section": "decide",
+     "minutes": 3,
+     "view": "grid",
+     "node": "cr-tub",
+     "station": 6,
+     "say": "So what do we actually do. First, reach the ceiling. A loop diuretic has a threshold below which nothing happens, and an inadequate dose looks exactly like resistance. Give the dose, then check the urine sodium a couple of hours later. If it is under seventy, you have your answer and you have it the same morning."
+    },
+    {
+     "id": "s15",
+     "beat": "Then block a second site",
+     "section": "decide",
+     "minutes": 3.5,
+     "view": "grid",
+     "node": "rs-tub",
+     "station": 6,
+     "say": "If the ceiling is reached and sodium is still not leaving, block somewhere else. ADVOR added acetazolamide and took successful decongestion from thirty to forty two percent. CLOROTIC added a thiazide and moved weight. But CLOROTIC also took renal impairment from seventeen to forty six percent in a population with a median age of eighty three, so this is a daily labs decision, not a set and forget one."
+    },
+    {
+     "id": "s16",
+     "beat": "The fortnight that matters",
+     "section": "decide",
+     "minutes": 3.5,
+     "view": "grid",
+     "node": "dr-nh",
+     "station": 6,
+     "say": "And here is the part we hand off badly. STRONG-HF brought guideline directed therapy to full dose within two weeks of discharge, with four visits in two months, and cut the hundred and eighty day endpoint by eight percent absolute. In the usual care arm, two percent of patients were on a full dose renin angiotensin blocker at ninety days. Two percent. The decisive work of this admission happens after the patient leaves."
+    },
+    {
+     "id": "s17",
+     "beat": "What you check every day",
+     "section": "watch",
+     "minutes": 2.5,
+     "view": "grid",
+     "node": "dr-tub",
+     "station": 7,
+     "say": "Daily renal function and daily electrolytes, for as long as you are diuresing. Not because the creatinine tells you to stop, but because you cannot tell the two stories apart without watching the congestion alongside it. The question each morning is the same one. Is this patient still congested. The creatinine does not answer that."
+    },
+    {
+     "id": "s18",
+     "beat": "The number nobody reads",
+     "section": "watch",
+     "minutes": 2.5,
+     "view": "grid",
+     "node": "rs-lyte",
+     "station": 7,
+     "say": "And look at the chloride. If it is at or below ninety six and the bicarbonate is drifting up, you are watching a chloride depleted alkalosis that will keep the diuretic from working. It is already printed on the panel in front of you. All I am asking is that somebody reads it before day four."
+    },
+    {
+     "id": "s19",
+     "beat": "Three to carry out",
+     "section": "close",
+     "minutes": 3,
+     "view": "grid",
+     "station": 8,
+     "say": "Three things. The congested kidney is obstructed from behind more often than it is starved from in front, so stop reaching for flow. A creatinine that rises while a patient is genuinely decongesting carries better survival, and congestion rather than creatinine is what tells you which patient you have. And the chloride is on the panel every morning, so read it. Next time we take the same map into shock, where the bottom row becomes the whole talk."
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "frame",
+   "label": "The frame",
+   "intent": "The idea in the room that is wrong, named out loud before anything else.",
+   "typical": 4
+  },
+  {
+   "id": "ground",
+   "label": "Where it came from",
+   "intent": "The history that explains why the wrong idea is reasonable, so correcting it is not a scolding.",
+   "typical": 12
+  },
+  {
+   "id": "mechanism",
+   "label": "What replaces it",
+   "intent": "The physiology or the model that does the work the wrong idea was doing.",
+   "typical": 5
+  },
+  {
+   "id": "patient",
+   "label": "The patient in front of you",
+   "intent": "The engine. Measurement, where this patient sits, and what happens when conditions combine.",
+   "typical": 11
+  },
+  {
+   "id": "decide",
+   "label": "What you do",
+   "intent": "Thresholds, targets, drug choice, and the trap that costs most people something.",
+   "typical": 10
+  },
+  {
+   "id": "watch",
+   "label": "What you watch",
+   "intent": "Monitoring intervals, expected changes against alarming ones, and what sends you back to the start.",
+   "typical": 5
+  },
+  {
+   "id": "close",
+   "label": "What to carry out",
+   "intent": "Three things, said plainly, and the link to the next talk in the series.",
+   "typical": 3
+  }
+ ]
+}
