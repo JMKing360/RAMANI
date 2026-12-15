@@ -339,6 +339,7 @@ export function App() {
         ) : view === "mosaic" && pocket.mosaic ? (
           <Mosaic pocket={pocket} profile={profile} pulled={pulled} onToggle={togglePull} />
         ) : (
+        <div className="scroller">
         <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${grid!.cols.length}, 1fr)` }}>
           <div />
           {grid!.cols.map((c) => (
@@ -393,6 +394,7 @@ export function App() {
               })}
             </RowCells>
           ))}
+        </div>
         </div>
         )}
         {view !== "timeline" && <p className="mix-note">

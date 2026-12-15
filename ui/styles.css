@@ -10,6 +10,7 @@ button { font-family: inherit; }
   grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas: "top top top" "findings map reasoning";
   min-height: 100vh;
+  min-height: 100dvh;   /* mobile browser chrome eats vh, not dvh */
 }
 
 /* Header */
@@ -319,3 +320,100 @@ button { font-family: inherit; }
 .run-start { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; background: var(--raised); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.5rem 0.6rem; cursor: pointer; color: var(--ink); font-size: 0.86rem; font-weight: 700; text-align: left; }
 .run-start:hover { border-color: var(--accent); }
 .run-when { font-size: 0.7rem; font-weight: 600; color: var(--grey); white-space: nowrap; }
+
+
+/* ---------------------------------------------------------------------------
+   Narrow screens. The owner rehearses on a phone, so this is not a courtesy
+   breakpoint: it is the second real target. Three columns become one stack,
+   ordered by what a person reading alone needs first. The matrix and the
+   journey keep their true width and scroll sideways rather than shrinking
+   their text, because legibility is the constraint that does not bend.
+   --------------------------------------------------------------------------- */
+
+/* Tablet and small laptop: the reading rail drops under the map. */
+@media (max-width: 1180px) {
+  .app {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-areas: "top top" "findings map" "findings reasoning";
+    grid-template-rows: auto auto auto;
+  }
+  .reasoning { border-left: 1px solid var(--line); border-top: 1px solid var(--line); }
+  .disclaimer { display: none; }
+}
+
+/* Phone. One column, content before controls. */
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "top" "map" "reasoning" "findings";
+    grid-template-rows: auto;
+  }
+
+  .top { flex-wrap: wrap; gap: 0.6rem 0.9rem; padding: 0.7rem 0.9rem; }
+  .status { margin-left: 0; width: 100%; gap: 0.6rem; flex-wrap: wrap; }
+
+  .map { padding: 0.9rem 0.9rem 1.5rem; }
+  .map-head { flex-wrap: wrap; gap: 0.5rem; }
+  .map-head h1 { font-size: 1.25rem; width: 100%; }
+
+  .findings, .reasoning { border-left: 0; border-right: 0; padding: 1rem 0.9rem 2.5rem; }
+  .reasoning { border-top: 1px solid var(--line); }
+  .findings { border-top: 1px solid var(--line); }
+
+  /* Touch targets. Anything you tap while talking has to be hittable. */
+  .topics button, .presets button, .tabs button, .tabs.view button,
+  .station, .run-start, .standards button { min-height: 2.75rem; }
+  .ghost { min-height: 2.5rem; padding-left: 0.7rem; padding-right: 0.7rem; }
+
+  /* The run bar is how a talk is driven, so it gets room and bigger controls. */
+  .runbar { padding: 0.6rem 0.7rem; }
+  .run-top { flex-wrap: wrap; gap: 0.4rem 0.7rem; }
+  .run-ticks { order: 10; width: 100%; flex-basis: 100%; }
+  .run-nav { gap: 0.5rem; }
+  .run-nav .ghost { min-width: 4.5rem; }
+  .run-beat { font-size: 0.9rem; }
+  .run-say { font-size: 1rem; line-height: 1.62; }
+
+  .rail-stations { gap: 0.3rem; }
+  .rail-stations li { flex: 1 1 8.5rem; }
+  .inventory { grid-template-columns: repeat(2, 1fr); }
+  .legend { gap: 0.6rem; font-size: 0.7rem; }
+}
+
+/* A cell name must wrap inside its box rather than run past the edge. */
+.cell-name, .cell-note { overflow-wrap: anywhere; }
+
+/* When the matrix scrolls sideways, the row label has to stay put, or you lose
+   which pressure pattern you are looking at the moment you scroll. */
+.row-head { position: sticky; left: 0; z-index: 2; background: var(--ground); padding-right: 0.6rem; }
+
+/* Only the wide graphic scrolls, never the column around it. Scrolling the whole
+   main area took the heading and the station rail sideways with the matrix. */
+.scroller { overflow-x: auto; overscroll-behavior-x: contain; }
+.grid { min-width: 46rem; }
+.timeline { overflow-x: auto; overscroll-behavior-x: contain; }
+.timeline-svg { min-width: 54rem; }
+.mosaic svg, .mosaic-svg { min-width: 30rem; }
+
+@media (max-width: 760px) {
+  /* Eight axes will not sit in one row on a phone without truncating their
+     names, and a truncated axis name is a dead encoding. Two rows of four. */
+  .axisbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem 0.4rem; }
+  .axislane .name { font-size: 0.6rem; letter-spacing: 0.04em; }
+
+  /* Run bar controls: the two text buttons belong together on the first row,
+     the progress ticks get the full width, and Back and Next get real targets. */
+  /* The talk's name is redundant on a phone: he knows which talk he is in.
+     Dropping it lets the clock and both controls sit on one row. */
+  .run-top > .eyebrow { display: none; }
+  .run-top { gap: 0.4rem 0.6rem; }
+  .run-top > .ghost { margin-left: 0; padding-left: 0.5rem; padding-right: 0.5rem; }
+  .run-nav { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; }
+  .run-nav .ghost { min-height: 2.75rem; border: 1px solid var(--line); border-radius: 0.5rem; }
+  .run-beat { padding: 0 0.6rem; }
+  .run-mins { display: block; margin-left: 0; margin-top: 0.1rem; }
+
+  /* A scrollable graphic needs to say so, or it reads as cut off. */
+  .scroll-hint { display: block; font-size: 0.72rem; color: var(--grey); margin: 0.1rem 0 0.5rem; }
+}
+.scroll-hint { display: none; }

@@ -22,6 +22,8 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 - A dark instrument ground, so the hues read as light and the room can be dark.
 - Legibility is the hard constraint, and it is tested, not eyeballed: body text stays above 7 to 1 on every node fill at every weight, secondary text and labels above 4.5 to 1. Weight is carried by the rail and the ghosted figure so text colour never changes. Never Calibri.
 - Tokens live in one file so Enkoro can inherit with its own tokens.
+- A phone is a real target, not a courtesy breakpoint: the owner rehearses on one. Three columns stack to one below 760px, the reading rail drops under the map below 1180px, and every view must show zero horizontal page overflow at 390, 820 and 1440 wide.
+- A wide graphic keeps its geometry and scrolls inside its own container. It never shrinks its text to fit, and it never drags the column around it sideways.
 - Live slides reveal one line per click; one kind of line per slide; heavy, legible text; no short word stranded on its own line.
 - Motion is smooth and restrained.
 
