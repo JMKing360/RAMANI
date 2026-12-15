@@ -157,6 +157,35 @@ const probe = (SHY) => {
   }
 
   /*
+   * The same question, asked of every drawing.
+   *
+   * The probe below looks inside map cells only, so no SVG text was ever
+   * checked. Raising the timeline type to clear the camera's painted floor
+   * then put "SYSTOLIC THRESHOLD TO TREAT" on top of 180 and on the 1949
+   * label, at every width, and the suite stayed green: the owner found it by
+   * looking at the screen. Type size is a constraint on layout, and a gate
+   * that checks the size without checking what the size does to the layout is
+   * half a gate.
+   */
+  for (const svg of document.querySelectorAll("svg")) {
+    const texts = [...svg.querySelectorAll("text, tspan")].filter(
+      (el) => (el.textContent || "").trim() && shown(el),
+    );
+    for (let i = 0; i < texts.length; i++) {
+      for (let j = i + 1; j < texts.length; j++) {
+        const a = texts[i], b = texts[j];
+        if (a.contains(b) || b.contains(a)) continue;
+        const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        if (ra.width < 0.5 || rb.width < 0.5 || ra.height < 0.5 || rb.height < 0.5) continue;
+        if (hit(ra, rb))
+          out.collisions.push(
+            `${(a.textContent || "").trim().slice(0, 18)} on ${(b.textContent || "").trim().slice(0, 18)}`,
+          );
+      }
+    }
+  }
+
+  /*
    * No text in a node may overlap any other text in it. Every text against
    * every other, in every cell: the old probe started from the ghosted figure,
    * so a cell under the weight threshold carried no figure, was never looked at

@@ -5433,8 +5433,8 @@
   },
   {
    "id": "chlorthalidone",
-   "text": "Chlorthalidone has no outcome advantage over hydrochlorothiazide, and it still works at an eGFR near 23. Those are two different questions.",
-   "why": "The Diuretic Comparison Project answered the first and CLICK answered the second; neither answers the other.",
+   "text": "In 13,523 veterans chlorthalidone and hydrochlorothiazide gave the same event rate, hazard ratio 1.04, with more hypokalemia on chlorthalidone. In stage 4 CKD chlorthalidone still lowered 24 hour systolic by 10.5 mmHg.",
+   "why": "Two trials asking two things. The Diuretic Comparison Project compared outcomes between the agents; CLICK tested whether a thiazide-like agent still works at a mean eGFR of 23. Equivalence on outcomes is not a reason to avoid chlorthalidone in advanced CKD.",
    "grade": "E",
    "src": "V",
    "cards": [
@@ -5496,7 +5496,7 @@
   {
    "id": "ckd-not-pattern",
    "text": "In chronic kidney disease, drug choice follows albuminuria and stage, never the pressure pattern.",
-   "why": "RAS blockade is for the albuminuria and the thiazide-like diuretic is for the sodium; neither decision reads the systolic.",
+   "why": "In chronic kidney disease the systolic pattern does not choose the drug. RAS blockade follows the albuminuria and the thiazide-like diuretic follows the sodium.",
    "grade": "E",
    "src": "V",
    "cards": [
@@ -5556,7 +5556,7 @@
   {
    "id": "pregnancy-140",
    "text": "Treat chronic hypertension in pregnancy to below 140 over 90. Severe range is 160 over 110, and it comes down within 30 to 60 minutes.",
-   "why": "CHAP settled the first question; the second is a can't-miss with a clock on it.",
+   "why": "CHAP showed that treating chronic hypertension in pregnancy to below 140 over 90 improved outcomes without restricting fetal growth. Severe-range pressure is a separate problem with a clock on it: 160 over 110 is treated within 30 to 60 minutes.",
    "grade": "E",
    "src": "V",
    "cards": [

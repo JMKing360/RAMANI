@@ -323,7 +323,7 @@ button { font-family: inherit; }
 .factor { cursor: pointer; outline: none; }
 .factor:focus-visible circle { stroke: var(--ink); stroke-width: 4; }
 .factor-label { font-family: var(--font-body); font-weight: 700; font-size: 24px; fill: var(--ink); }
-.mosaic-cite { font-family: var(--font-body); font-weight: 600; font-size: 16px; fill: var(--grey); }
+.mosaic-cite { font-family: var(--font-body); font-weight: 600; font-size: 19px; fill: var(--grey); }
 .hub { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.35rem; font-family: var(--font-body); }
 .hub-title { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.1; color: var(--ink); }
 .hub-sub { font-weight: 600; font-size: 17px; color: var(--grey); }
@@ -398,20 +398,20 @@ button { font-family: inherit; }
  * sits at 18. Measured by the stage walk in scripts/verify-surfaces.mjs, which
  * reads the real scale from getScreenCTM rather than assuming one.
  */
-.era-body { font-family: var(--font-body); font-weight: 700; font-size: 17px; fill: var(--ink); }
+.era-body { font-family: var(--font-body); font-weight: 700; font-size: 19px; fill: var(--ink); }
 .era-count { font-family: var(--font-body); font-weight: 600; font-size: 12px; fill: var(--grey); }
-.axis-note { font-family: var(--font-body); font-weight: 600; font-size: 17px; fill: var(--grey); }
-.tick { font-family: var(--font-body); font-weight: 700; font-size: 17px; fill: var(--grey); }
+.axis-note { font-family: var(--font-body); font-weight: 600; font-size: 19px; fill: var(--grey); }
+.tick { font-family: var(--font-body); font-weight: 700; font-size: 19px; fill: var(--grey); }
 .tp { cursor: pointer; outline: none; }
 .tp:focus-visible circle { stroke: var(--ink); stroke-width: 3; }
-.tp-label { font-family: var(--font-body); font-weight: 700; font-size: 16px; fill: var(--grey); }
+.tp-label { font-family: var(--font-body); font-weight: 700; font-size: 19px; fill: var(--grey); }
 .tp-label.on { fill: var(--ink); font-weight: 700; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.74rem; font-weight: 700; color: var(--grey); }
 .legend i { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: 0.02rem; }
 /* These four are SVG text, which the stage scales on top of its own scale, so a
    declared px is not a painted px. Raised against measured painted sizes on the
    1280x720 OBS target, where they arrived between 5.9 and 7.8 against a 9px floor. */
-.band-k { font-family: var(--font-body); font-weight: 700; font-size: 18px; letter-spacing: 0.09em; fill: var(--grey); }
+.band-k { font-family: var(--font-body); font-weight: 700; font-size: 21px; letter-spacing: 0.09em; fill: var(--grey); }
 .band-v { font-family: var(--font-body); font-weight: 700; font-size: 13px; fill: var(--ink); }
 .band-none { font-family: var(--font-body); font-weight: 600; font-size: 11px; fill: var(--grey-light); }
 .gap-note { font-family: var(--font-body); font-weight: 700; font-size: 12.5px; fill: var(--ink-soft); }
@@ -419,8 +419,8 @@ button { font-family: inherit; }
 .oddity { font-size: 0.86rem; line-height: 1.55; color: var(--ink-soft); border-left: 2px solid var(--pearl); padding-left: 0.7rem; margin-top: 0.7rem; }
 .oddity strong { color: var(--pearl); }
 .stair-n { font-family: var(--font-display); font-weight: 700; font-size: 26px; fill: var(--ink); }
-.stair-none { font-family: var(--font-body); font-weight: 700; font-size: 17px; fill: var(--alert); }
-.stair-y { font-family: var(--font-body); font-weight: 700; font-size: 16px; fill: var(--grey); }
+.stair-none { font-family: var(--font-body); font-weight: 700; font-size: 19px; fill: var(--alert); }
+.stair-y { font-family: var(--font-body); font-weight: 700; font-size: 19px; fill: var(--grey); }
 .unverified { font-size: 0.82rem; line-height: 1.5; color: var(--alert); border-left: 2px solid var(--alert); padding-left: 0.7rem; margin-top: 0.7rem; }
 .legend i.hollow { border: 2px dashed var(--grey); background: transparent !important; }
 /* Decoration must not swallow a click meant for a point: the leader lines, and the
@@ -862,3 +862,7 @@ html.staged .badge { font-size: 0.8rem; letter-spacing: 0.05em; }
  * the height; the cap only has to get out of the way.
  */
 html.staged .mosaic { max-height: none; height: 100%; }
+
+/* A drug class arriving on the path. Sized by the same rule as the rest of the
+   timeline: 19 user units clears the 9px painted floor at the 720p stage. */
+.arrival { font-family: var(--font-body); font-weight: 700; font-size: 19px; fill: var(--ink-soft); }

@@ -22,7 +22,14 @@ const W = 1000, H = 760, CX = 500, CY = 390, R = 285;
  * measures the drawn box rather than guessing at it.
  */
 const CITE_BAND = 46;   // the foot of the figure, where the citation sits
-const LINE = 21;
+/*
+ * Leading for a wrapped factor label. It was 21 against a 24px face, so the
+ * two lines of "Vascular caliber" were set tighter than the type is tall and
+ * sat inside each other at every width and on every ground. Nothing caught it
+ * because the overlap probe looked only inside map cells and never at an SVG.
+ * Leading is a function of the size it carries, not a number chosen once.
+ */
+const LINE = 30;
 
 /** A long name over two lines, split as near the middle as a word boundary allows. */
 function wrapLabel(label: string): string[] {

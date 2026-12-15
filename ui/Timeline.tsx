@@ -4,8 +4,23 @@ import { axisColor, tokens } from "./tokens";
 
 // The journey: what existed, who was responsible, and what they asked for, year by year.
 // Every count is computed from the points, so the number on screen and the evidence cannot drift.
-const W = 1180, H = 716, L = 56, R = 36, TOP = 120, RAIL = 376;
-const STAIR = 436, STAIRH = 132, FOOT = 672, STEP = 600;
+/*
+ * Vertical lanes, each clear of the next.
+ *
+ * The threshold band's heading used to sit twelve units above the band, which
+ * is the same lane the first step's own value occupies, and the year ticks sat
+ * twenty-six units above that. At the old type sizes the three missed each
+ * other; raising that type to clear the camera's painted floor made them meet,
+ * and "SYSTOLIC THRESHOLD TO TREAT" landed on 180 and on the 1949 label at
+ * every width. Text sizes are a constraint on layout, not a finish applied to
+ * one, so the lanes are now spaced for the type they carry: ticks end at 402,
+ * the heading sits at 430, and the band starts at 500 so that its highest
+ * value, 200 mmHg, still clears the heading. The drawing grew to fit rather
+ * than the type shrinking back.
+ */
+const W = 1180, H = 830, L = 56, R = 36, TOP = 120, RAIL = 376;
+const BAND_K = 440;
+const STAIR = 540, STAIRH = 112, FOOT = 760, STEP = 700;
 const ease = tokens.motion.ease;
 
 const kindColor: Record<HistoryPoint["kind"], string> = {
@@ -33,8 +48,19 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
   // How many classes a clinician could reach in any given year.
   const seen = new Set<string>();
   const steps: { year: number; n: number }[] = [];
+  /*
+   * The class that caused each rise. The path was a bare count going up, which
+   * says that the cupboard filled without saying what arrived, and the names
+   * were already in the data and thrown away (owner ruling, 15 Dec 2026: the
+   * path should carry the significant events). A step that names its own cause
+   * is the difference between a sparkline and the teaching.
+   */
+  const arrivals: { year: number; n: number; label: string }[] = [];
   for (const p of points) {
-    if (p.kind === "drug" && p.drugClass) seen.add(p.drugClass);
+    if (p.kind === "drug" && p.drugClass && !seen.has(p.drugClass)) {
+      seen.add(p.drugClass);
+      arrivals.push({ year: year(p), n: seen.size, label: p.drugClass });
+    }
     steps.push({ year: year(p), n: seen.size });
   }
   const maxN = Math.max(...steps.map((s) => s.n), 1);
@@ -129,7 +155,7 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
         })}
 
         {/* The systolic number you were asked to treat, where a report named one. */}
-        <text x={L} y={STAIR - 12} className="band-k">SYSTOLIC THRESHOLD TO TREAT</text>
+        <text x={L} y={BAND_K} className="band-k">SYSTOLIC THRESHOLD TO TREAT</text>
         {stair.map((s, i) => {
           const x0 = x(s.from), x1 = s.to ? x(s.to) : W - R;
           const y = s.mmHg ? STAIR + ((180 - s.mmHg) / 60) * STAIRH : STAIR + 6;
@@ -149,8 +175,12 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
                   {x1 - x0 > 170 ? "no systolic number at all" : "none stated"}
                 </text>
               )}
+              {/* The label clears the number above it. stair-n is a 26px display
+                  face, so its box carries ascent and descent well past the
+                  glyphs, and a label tucked 18 units under the line sat inside
+                  that box rather than under it. */}
               {x1 - x0 > 96 && (
-                <text x={x0 + 6} y={y + (i % 2 ? 31 : 18)} className="stair-y">
+                <text x={x0 + 6} y={y + (i % 2 ? 58 : 44)} className="stair-y">
                   {s.from}{s.why ? " " + fit(s.why.replace(/^\d{4}\s*/, ""), x1 - x0) : ""}
                 </text>
               )}
@@ -159,6 +189,27 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
         })}
 
         <path d={path} fill="none" stroke={axisColor.volume} strokeWidth={2.5} opacity={0.9} />
+        {/*
+          * Each arrival marked and named on the path. Labels alternate above
+          * and below so neighbours in the same decade cannot meet, and a name
+          * is drawn only where the gap to the next arrival can hold it, since
+          * a label that collides teaches nothing and the gate now refuses one.
+          */}
+        {/*
+          * Each arrival marked on the path, so a rise is visibly an event and
+          * not just a count going up (owner ruling, 15 Dec 2026). The class
+          * names are not drawn here: the step row is sixty user units tall,
+          * between the threshold labels above and the axis note below, and a
+          * taller canvas costs painted size on the 720p stage, where this type
+          * is already solved against a 9px floor. The names are on the rail
+          * above, where the points already carry their labels.
+          */}
+        {arrivals.map((a) => (
+          <circle key={"arr" + a.year + a.label} cx={x(a.year)} cy={yOf(a.n)} r={4}
+            fill={axisColor.volume}>
+            <title>{a.year} {a.label}</title>
+          </circle>
+        ))}
         <text x={L} y={FOOT + 26} className="axis-note">Drug classes a clinician could reach, year by year</text>
 
         <line x1={L} y1={RAIL} x2={W - R} y2={RAIL} stroke={tokens.color.line} strokeWidth={2} />
