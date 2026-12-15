@@ -630,9 +630,23 @@ export function loadPocket(raw: unknown): Pocket {
  */
 export function presentable(p: Pocket): Pocket {
   const keep = <T extends { src?: Src }>(xs: T[] | undefined) => (xs ?? []).filter((x) => x.src !== "U");
+  const rules = p.rules.filter((r) => r.cutoffs !== "U");
+  const live = new Set(rules.map((r) => r.id));
   return {
     ...p,
-    rules: p.rules.filter((r) => r.cutoffs !== "U"),
+    rules,
+    /*
+     * A can't-miss item is only as good as the rule that fires it. Stripping a
+     * U-tagged rule used to leave its alert standing on the lecture surface
+     * with nothing behind it: in the cardiorenal pocket that was cardiogenic
+     * shock and hyperkalemia, two of the three, printed to a room and
+     * undetectable. An alert that cannot fire is worse than an absent one,
+     * because it reads as cover. Its own U tag is dropped here too, which the
+     * rule about U never reaching Present mode already required.
+     */
+    cantMiss: p.cantMiss.filter(
+      (cm) => cm.src !== "U" && cm.detectedBy.some((id) => live.has(id)),
+    ),
     history: keep(p.history),
     pearls: keep(p.pearls),
     divergences: keep(p.divergences),
