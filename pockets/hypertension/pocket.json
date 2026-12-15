@@ -1255,7 +1255,8 @@
    "options": [
     "standardized",
     "unrested, talking or arm unsupported",
-    "undersized cuff"
+    "undersized cuff",
+    "cuffless or wrist device"
    ],
    "initial": "standardized"
   },
@@ -1806,6 +1807,21 @@
    "src": "S",
    "cards": [
     "hypertension/01-measurement/abpm"
+   ]
+  },
+  {
+   "id": "sbp_range",
+   "label": "Visit-to-visit systolic range",
+   "unit": "mm Hg",
+   "op": "sub",
+   "args": [
+    "peak_sbp",
+    "nadir_sbp"
+   ],
+   "round": 0,
+   "src": "S",
+   "cards": [
+    "hypertension/01-measurement/bp-variability"
    ]
   }
  ],
@@ -3536,15 +3552,15 @@
    "grade": "E",
    "when": {
     "f": "sbp",
-    "op": ">",
-    "v": 0
+    "op": ">=",
+    "v": 130
    },
    "cutoffs": "V",
    "shift": [],
    "cards": [
     "hypertension/00-guidelines/2025-AHA-ACC"
    ],
-   "because": "Diagnosis rests on the average of properly measured readings: validated device, correct cuff on a bare arm, back supported, arm at heart level, no talking, more than five minutes of rest, two or more readings a minute apart.",
+   "because": "Diagnosis rests on the average of properly measured readings: validated device, correct cuff on a bare arm, back supported, arm at heart level, no talking, more than five minutes of rest, two or more readings a minute apart. It is said here because this is the reading a threshold is about to be applied to.",
    "alert": "Technique first. A reading taken any other way is not the number the guideline thresholds were built on."
   },
   {
@@ -3599,11 +3615,9 @@
    "priority": 60,
    "grade": "E",
    "when": {
-    "f": "sbp",
-    "op": ">",
-    "v": 0
+    "f": "technique",
+    "eq": "cuffless or wrist device"
    },
-   "cutoffs": "V",
    "shift": [],
    "cards": [
     "hypertension/00-guidelines/2025-AHA-ACC"
@@ -4769,6 +4783,33 @@
     "hypertension/06-physiology/08-target-organs"
    ],
    "alert": "Can't miss: look at the fundus. Hemorrhages, exudates or papilledema at this pressure is a hypertensive emergency, and the patient may have no symptoms at all."
+  },
+  {
+   "id": "variability.range",
+   "when": {
+    "all": [
+     {
+      "f": "peak_sbp",
+      "op": ">",
+      "v": 0
+     },
+     {
+      "f": "nadir_sbp",
+      "op": ">",
+      "v": 0
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Visit-to-visit range recorded. A wide range earns a measurement and adherence check before it earns a drug. Maximum systolic reached was itself predictive in UK-TIA after adjusting for mean systolic, and across 389 trials calcium channel blockers and non-loop diuretics reduced variability while ACE inhibitors, ARBs and beta blockers raised it.",
+   "station": 3,
+   "grade": "P",
+   "cutoffs": "S",
+   "because": "Long-term variability predicts events independently of mean pressure, but no millimetre cut-off separates a wide range from a narrow one, so the engine reads the range out and refuses to grade it. Variability is partly measurement noise and partly nonadherence, which is why those are checked first, and no trial has shown that targeting variability rather than the mean improves outcomes.",
+   "cards": [
+    "hypertension/01-measurement/bp-variability",
+    "hypertension/01-measurement/2010-ROTHWELL-VVV"
+   ]
   }
  ],
  "presets": [

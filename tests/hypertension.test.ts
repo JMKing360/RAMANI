@@ -536,11 +536,29 @@ describe("the pressure picture", () => {
     expect(run({ sbp: 134, dbp: 84, night_sbp: 112 }).alerts.map((a) => a.id)).not.toContain("nocturnal.htn");
   });
 
-  it("carries nadir and peak as recorded values with no rule behind them", () => {
-    for (const id of ["nadir_sbp", "peak_sbp"]) {
-      expect(pocket.findings.find((f) => f.id === id)).toBeTruthy();
-      expect(pocket.rules.filter((r) => JSON.stringify(r.when).includes(`"${id}"`))).toEqual([]);
-    }
+  /*
+   * This test used to assert that nadir and peak were read by nothing, which
+   * recorded the defect as the specification and protected two sliders that
+   * did nothing whichever way they were moved. The card for visit-to-visit
+   * variability was in the base the whole time, including the finding that
+   * maximum systolic reached predicted stroke after adjusting for the mean.
+   */
+  it("reads the visit-to-visit range once both ends are recorded", () => {
+    expect(run({ sbp: 142, dbp: 88, nadir_sbp: 128, peak_sbp: 186 }).alerts.map((a) => a.id))
+      .toContain("variability.range");
+  });
+
+  it("says nothing while only one end is recorded, because a range needs two", () => {
+    for (const v of [{ peak_sbp: 186 }, { nadir_sbp: 128 }, {}])
+      expect(run({ sbp: 142, dbp: 88, ...v }).alerts.map((a) => a.id)).not.toContain("variability.range");
+  });
+
+  it("reads the range out and grades it with no millimetre cut-off anywhere", () => {
+    const r = pocket.rules.find((x) => x.id === "variability.range")!;
+    const nums = JSON.stringify(r.when).match(/"v":\s*(-?\d+(?:\.\d+)?)/g) ?? [];
+    // The only numbers in the condition are the zero that means not recorded.
+    expect(nums.every((n) => /:\s*0$/.test(n))).toBe(true);
+    expect(pocket.derived?.some((d) => d.id === "sbp_range")).toBe(true);
   });
 });
 
