@@ -1,18 +1,19 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useMemo, useState } from "react";
-import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type Pearl, type Rule, type Values } from "../core";
+import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type Pearl, type Rule, type Values } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 import { axisColor, axisLabel, blend, tokens } from "./tokens";
 import { Mosaic } from "./Mosaic";
 import { PointDetail, Timeline } from "./Timeline";
 
-const pocket = loadPocket(raw);
-const grid = isGrid(pocket.map) ? pocket.map : null;
+const base = loadPocket(raw);
+// Lanes are never filtered, so their labels are safe to read from the unfiltered pocket.
+const baseGrid = isGrid(base.map) ? base.map : null;
 const ease = tokens.motion.ease;
 
 function initialValues(): Values {
   const v: Values = {};
-  for (const f of pocket.findings) v[f.id] = f.initial;
+  for (const f of base.findings) v[f.id] = f.initial;
   return v;
 }
 
@@ -25,9 +26,6 @@ function mix(base: string, hue: string, t: number): string {
   return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * Math.min(1, t))).join(",")})`;
 }
 
-const pearlsByLink = new Map<string, Pearl[]>();
-for (const p of pocket.pearls ?? []) for (const l of p.links) pearlsByLink.set(l, [...(pearlsByLink.get(l) ?? []), p]);
-const pearlsFor = (...ids: string[]) => [...new Set(ids.flatMap((id) => pearlsByLink.get(id) ?? []))];
 
 // Derived pressure values. They are read, never entered, so they sit apart from the inputs.
 function Readout({ values }: { values: Values }) {
@@ -124,6 +122,15 @@ export function App() {
   const [topics, setTopics] = useState<string[]>([]);
   const [tab, setTab] = useState<"profile" | "test" | "pearls">("profile");
   const [picked, setPicked] = useState<string | null>(null);
+  // Present mode strips everything we cannot card, so a room never sees a placeholder.
+  const [present, setPresent] = useState(false);
+  const pocket = useMemo(() => (present ? presentable(base) : base), [present]);
+  const grid = useMemo(() => (isGrid(pocket.map) ? pocket.map : null), [pocket]);
+  const pearlsFor = useMemo(() => {
+    const byLink = new Map<string, Pearl[]>();
+    for (const p of pocket.pearls ?? []) for (const l of p.links) byLink.set(l, [...(byLink.get(l) ?? []), p]);
+    return (...ids: string[]) => [...new Set(ids.flatMap((id) => byLink.get(id) ?? []))];
+  }, [pocket]);
   const [view, setView] = useState<"grid" | "mosaic" | "timeline">("grid");
   const [era, setEra] = useState<string | null>(null);
   const [pulled, setPulled] = useState<string[]>([]);
@@ -131,9 +138,9 @@ export function App() {
   const factorOrder = (pocket.mosaic?.factors ?? []).map((f) => f.id);
   const togglePull = (id: string) =>
     setPulled((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]).sort((a, b) => factorOrder.indexOf(a) - factorOrder.indexOf(b)));
-  const profile = useMemo(() => computeProfile(pocket, values), [values]);
+  const profile = useMemo(() => computeProfile(pocket, values), [pocket, values]);
   const maxWeight = Math.max(...profile.cells.map((c) => c.weight), 0.0001);
-  const cellById = useMemo(() => new Map(pocket.map.cells.map((c) => [c.id, c])), []);
+  const cellById = useMemo(() => new Map(pocket.map.cells.map((c) => [c.id, c])), [pocket]);
   const resultById = new Map(profile.cells.map((c) => [c.id, c]));
 
   const set = (id: string, v: Values[string]) => setValues((s) => ({ ...s, [id]: v }));
@@ -150,9 +157,9 @@ export function App() {
     setPicked(null);
     setValues({ ...initialValues(), ...combineTopics(pocket, next) });
   };
-  const changes = useMemo(() => relevantChanges(pocket, profile), [profile]);
+  const changes = useMemo(() => relevantChanges(pocket, profile), [pocket, profile]);
   // A pearl is live when the patient in front of you has reached whatever it is attached to.
-  const divergences = useMemo(() => liveDivergences(pocket, profile), [profile]);
+  const divergences = useMemo(() => liveDivergences(pocket, profile), [pocket, profile]);
   const livePearls = useMemo(
     () => pearlsFor(...profile.top.map((c) => c.id), ...profile.overlays.map((o) => o.id), ...profile.fired.map((r) => r.id), ...profile.activeRows),
     [profile],
@@ -186,6 +193,10 @@ export function App() {
             </div>
           )}
           <span className="chip">Review pending</span>
+          <button className={`present-toggle${present ? " on" : ""}`} onClick={() => setPresent(!present)}
+            title="Present mode hides every item we have not been able to card">
+            {present ? "PRESENT" : "WORKING"}
+          </button>
           <span className="disclaimer">{pocket.disclaimer}</span>
         </div>
       </header>
@@ -584,8 +595,8 @@ function Why({ contributions }: { contributions: { rule: Rule; delta: number; vi
 }
 
 function CellDetail({ cell, result, onClose }: { cell: Cell; result: { weight: number; contributions: { rule: Rule; delta: number }[] }; onClose: () => void }) {
-  const rows = grid!.rows.find((r) => r.id === cell.row)!.label;
-  const cols = grid!.cols.find((c) => c.id === cell.col)!.label;
+  const rows = baseGrid!.rows.find((r) => r.id === cell.row)!.label;
+  const cols = baseGrid!.cols.find((c) => c.id === cell.col)!.label;
   return (
     <div className="detail">
       <button className="ghost back" onClick={onClose}>Back to leading profiles</button>

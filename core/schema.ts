@@ -481,6 +481,22 @@ export function loadPocket(raw: unknown): Pocket {
 }
 
 /** Live teaching runs only rules whose cut-offs are sourced: an unsourced number never reaches a learner. */
+/**
+ * Present mode. Nothing unverified reaches a room: a cut-off we cannot card, a
+ * history point whose year is a placeholder, a pearl or a practice change resting
+ * on a secondary reading. The owner's rule is that [U] never appears in Present
+ * mode, so this strips it rather than dimming it.
+ */
 export function presentable(p: Pocket): Pocket {
-  return { ...p, rules: p.rules.filter((r) => r.cutoffs !== "U") };
+  const keep = <T extends { src?: Src }>(xs: T[] | undefined) => (xs ?? []).filter((x) => x.src !== "U");
+  return {
+    ...p,
+    rules: p.rules.filter((r) => r.cutoffs !== "U"),
+    history: keep(p.history),
+    pearls: keep(p.pearls),
+    divergences: keep(p.divergences),
+    mosaic: p.mosaic
+      ? { ...p.mosaic, factors: p.mosaic.factors.map((f) => ({ ...f, causes: keep(f.causes) })) }
+      : p.mosaic,
+  };
 }

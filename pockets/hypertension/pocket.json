@@ -4451,55 +4451,58 @@
     },
     {
       "id": "beta-blockers",
-      "date": "1967-06-01",
+      "date": "1967-11-13",
       "kind": "drug",
-      "label": "Beta blockers reach hypertension",
+      "label": "Propranolol, the first beta blocker in US use",
       "drugClass": "Beta blockers",
       "agent": "Propranolol",
-      "src": "U",
+      "src": "V",
       "cards": [
         "hypertension/08-history/drug-origins"
       ],
-      "detail": "Class is certain, year is not yet carded. Do not state this date in Present mode."
+      "detail": "FDA approval 13 November 1967. Widely cited 1964 dates are the UK, not the US.",
+      "oddity": "The class arrived as an angina and arrhythmia drug and grew into hypertension, which is part of why the 1984 report could add beta blockers to diuretics as a first choice."
     },
     {
       "id": "calcium-channel-blockers",
-      "date": "1981-06-01",
+      "date": "1981-08-11",
       "kind": "drug",
-      "label": "Calcium channel blockers reach hypertension",
+      "label": "Verapamil, the first calcium channel blocker in US use",
       "drugClass": "Calcium channel blockers",
-      "agent": "Verapamil and nifedipine",
-      "src": "U",
+      "agent": "Verapamil",
+      "src": "V",
       "cards": [
         "hypertension/08-history/drug-origins"
       ],
-      "detail": "Class is certain, year is not yet carded. Do not state this date in Present mode."
+      "detail": "FDA approval August 1981. Nifedipine followed the same year.",
+      "oddity": "It was the first of the class released in the United States, and by then it had already been in clinical use elsewhere in the world for more than fifteen years. The class was not new; the US approval was."
     },
     {
       "id": "loop-diuretics",
-      "date": "1966-06-01",
+      "date": "1966-07-01",
       "kind": "drug",
-      "label": "Loop diuretics arrive",
+      "label": "Furosemide arrives",
       "drugClass": "Loop diuretics",
       "agent": "Furosemide",
-      "src": "U",
+      "src": "S",
       "cards": [
         "hypertension/08-history/drug-origins"
       ],
-      "detail": "Class is certain, year is not yet carded. Do not state this date in Present mode."
+      "detail": "A 1966 first approval is recorded in FDA approval databases but has not been checked against a primary source. Treat the year as provisional."
     },
     {
       "id": "alpha-blockers",
-      "date": "1976-06-01",
+      "date": "1976-06-23",
       "kind": "drug",
-      "label": "Alpha blockers arrive",
+      "label": "Prazosin, the first selective alpha-1 blocker",
       "drugClass": "Alpha blockers",
       "agent": "Prazosin",
-      "src": "U",
+      "src": "V",
       "cards": [
         "hypertension/08-history/drug-origins"
       ],
-      "detail": "Class is certain, year is not yet carded. Do not state this date in Present mode."
+      "detail": "FDA approval as Minipress in 1976 for hypertension.",
+      "oddity": "ALLHAT later stopped its doxazosin arm early for excess heart failure against chlorthalidone, which is why an alpha blocker is an add-on today rather than a first choice."
     }
   ],
   "cantMiss": [

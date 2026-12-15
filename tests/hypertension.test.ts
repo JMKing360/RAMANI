@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { computeProfile, inventory, loadPocket, type GridMap } from "../core";
+import { computeProfile, inventory, loadPocket, presentable, type GridMap } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 
 const pocket = loadPocket(raw);
@@ -239,7 +239,6 @@ describe("topics, practice changes and decision items", () => {
   });
 });
 
-import { presentable } from "../core";
 
 describe("panel rulings, 14 Dec 2026", () => {
   const run = (v: Record<string, unknown>, p = pocket) => computeProfile(p, v as never);
@@ -377,6 +376,53 @@ describe("architecture rework, 14 Dec 2026", () => {
     const inv = inventory(pocket);
     const classes = new Set((pocket.history ?? []).filter((h) => h.drugClass).map((h) => h.drugClass));
     expect(inv.classes.length).toBe(classes.size);
+  });
+
+  describe("Present mode", () => {
+    const shown = presentable(pocket);
+
+    it("carries nothing unverified on any surface", () => {
+      expect(shown.rules.filter((r) => r.cutoffs === "U")).toEqual([]);
+      expect((shown.history ?? []).filter((h) => h.src === "U")).toEqual([]);
+      expect((shown.pearls ?? []).filter((p) => p.src === "U")).toEqual([]);
+      expect((shown.divergences ?? []).filter((d) => d.src === "U")).toEqual([]);
+      for (const f of shown.mosaic?.factors ?? []) {
+        expect(f.causes.filter((c) => c.src === "U")).toEqual([]);
+      }
+    });
+
+    it("drops something, or the gate is not doing any work", () => {
+      // Which surface still carries unverified content changes as cards get written.
+      // What must not change is that the gate removes whatever is there.
+      const countU = (p: typeof pocket) =>
+        p.rules.filter((r) => r.cutoffs === "U").length
+        + (p.history ?? []).filter((h) => h.src === "U").length
+        + (p.pearls ?? []).filter((x) => x.src === "U").length
+        + (p.divergences ?? []).filter((d) => d.src === "U").length
+        + (p.mosaic?.factors ?? []).reduce((n, f) => n + f.causes.filter((c) => c.src === "U").length, 0);
+      expect(countU(pocket)).toBeGreaterThan(0);
+      expect(countU(shown)).toBe(0);
+    });
+
+    it("keeps the map whole, so no cell goes missing mid-talk", () => {
+      expect(shown.map.cells.length).toBe(pocket.map.cells.length);
+      expect(shown.findings.length).toBe(pocket.findings.length);
+    });
+
+    it("leaves every surviving pearl and history point still anchored", () => {
+      const ids = new Set<string>([
+        ...shown.map.cells.map((c) => c.id),
+        ...(shown.overlays ?? []).map((o) => o.id),
+        ...shown.rules.map((r) => r.id),
+        ...(shown.mosaic?.factors ?? []).map((f) => f.id),
+        ...(shown.history ?? []).map((h) => h.id),
+      ]);
+      const g = shown.map as GridMap;
+      for (const l of [...g.rows, ...g.cols]) ids.add(l.id);
+      for (const p of shown.pearls ?? []) {
+        expect(p.links.some((l) => ids.has(l))).toBe(true);
+      }
+    });
   });
 
   it("every can't-miss item is detectable by a rule that alerts", () => {

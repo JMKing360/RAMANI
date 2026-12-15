@@ -83,3 +83,27 @@ that the primary trail is thin. That distinction is itself worth teaching.
 
 Beta blockers, calcium channel blockers, loop diuretics and alpha blockers carry [U] points on the
 timeline: the class is right, the first-approval year is not yet carded. Verify before Present mode.
+
+## The four classes that were missing, now dated
+
+[V] **Propranolol, 13 November 1967.** First US approval of a beta blocker. Dates of 1964 that
+appear in secondary sources are the United Kingdom, not the United States.
+Source: FDA, Drug Therapeutics and Regulation in the US history exhibit; NCATS Inxight Drugs,
+propranolol, NDA 016419; PubChem.
+Note: the FDA exhibit names Smith Kline and French as James Black's employer at the time of the
+discovery. Other accounts place him at ICI. The employer is not recorded here because the sources
+conflict and the approval date does not depend on it.
+
+[V] **Verapamil, August 1981.** First calcium channel blocker released for clinical use in the
+United States, after more than fifteen years of clinical use in other countries.
+Source: Mayo Clin Proc 1982;57:495-510, The clinical use of verapamil; Wikidata 11 August 1981.
+
+[V] **Nifedipine, 1981.** First approval the same year, NDA 018482.
+Source: NCATS Inxight Drugs, nifedipine.
+
+[V] **Prazosin, 23 June 1976.** Approved as Minipress for hypertension.
+Source: McComb, Chao and Ng, J Cardiovasc Pharmacol Ther 2016 (SAGE), Direct Vasodilators and
+Sympatholytic Agents; CDEK approval record.
+
+[S] **Furosemide, 1 July 1966.** A 1966 first approval appears in FDA approval databases through a
+commercial mirror. Not checked against a primary FDA record. The year stays provisional.

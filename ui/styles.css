@@ -284,3 +284,5 @@ button { font-family: inherit; }
 .legend i.hollow { border: 2px dashed var(--grey); background: transparent !important; }
 /* Leader lines are decoration: they must not swallow a click meant for a neighbouring point. */
 .tp line { pointer-events: none; }
+.present-toggle { background: transparent; border: 1px solid var(--line); color: var(--grey); border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; cursor: pointer; }
+.present-toggle.on { border-color: var(--accent); color: var(--accent); }
