@@ -4,7 +4,7 @@ import { AXES, combineTopics, computeProfile, applyCouples, decisionItem, isGrid
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
-import { axisColor, axisLabel, blend, ghost, tokens } from "./tokens";
+import { THEMES, applyTokens, axisColor, axisLabel, blend, ghost, setTheme, tokens, type ThemeId } from "./tokens";
 import { Mosaic } from "./Mosaic";
 import { PointDetail, Timeline } from "./Timeline";
 import { JourneyRail } from "./JourneyRail";
@@ -138,6 +138,14 @@ export function App() {
   const [present, setPresent] = useState(false);
   // Which pocket is in hand. The core still knows no disease: this picks one of
   // the pocket files, which the same schema has already checked.
+  // The ground, read from the link. mix() and ghost() take tokens.color at render,
+  // so this has to be set before the first paint or the node fills stay painted
+  // for the ground they were written against.
+  const [theme, setThemeId] = useState<ThemeId>(() => {
+    const t = new URLSearchParams(window.location.hash.slice(1)).get("theme");
+    return (THEMES as string[]).includes(t ?? "") ? (t as ThemeId) : "instrument";
+  });
+  useEffect(() => { setTheme(theme); applyTokens(document.documentElement); }, [theme]);
   const [pocketId, setPocketId] = useState<string>(DEFAULT_POCKET);
   const base = useMemo(() => pocketById(pocketId), [pocketId]);
   const pocket = useMemo(() => (present ? presentable(base) : base), [present, base]);
@@ -230,6 +238,8 @@ export function App() {
       // currently loaded, so every id below is checked against the right pocket
       // in one pass. Reading them against the old pocket and waiting for a second
       // pass would drop a node or a topic that the link did name.
+      const th = q.get("theme");
+      if ((THEMES as string[]).includes(th ?? "")) setThemeId(th as ThemeId);
       const p = pocketById(q.get("pocket"));
       setPocketId(p.id);
       setStandard(p.standards?.[0]?.id ?? "");
@@ -259,6 +269,7 @@ export function App() {
   useEffect(() => {
     const q = new URLSearchParams();
     if (pocketId !== DEFAULT_POCKET) q.set("pocket", pocketId);
+    if (theme !== "instrument") q.set("theme", theme);
     if (run) { q.set("run", run.id); q.set("stop", String(stopAt + 1)); }
     else {
       if (view !== "grid") q.set("view", view);
@@ -276,7 +287,7 @@ export function App() {
       // Some viewers serve the page from a null origin, where this is not allowed.
       // The address is a convenience; losing it must never take the engine down.
     }
-  }, [pocketId, run, stopAt, view, topics, era, selected, present, stage]);
+  }, [pocketId, theme, run, stopAt, view, topics, era, selected, present, stage]);
 
   useStageLink(stage, runId, stopAt, raised, revealed, useCallback(
     (r: string | null, i: number, raisedId: string | null, shown: number) => {
@@ -453,7 +464,12 @@ export function App() {
           ) : (
             <span className="pocket">{pocket.title}</span>
           )}
-          {POCKETS.length > 1 && <span className="pocket-title">{pocket.title}</span>}
+          {/* Only when it says something the chip does not. The hypertension pocket's
+              title is the word on its own chip, and printing it twice is the clutter
+              the short labels were introduced to remove. */}
+          {POCKETS.length > 1 && pocket.title !== (pocket.short ?? pocket.title) && (
+            <span className="pocket-title">{pocket.title}</span>
+          )}
         </div>
         <div className="status">
           {pocket.standards && (
@@ -465,6 +481,14 @@ export function App() {
               ))}
             </div>
           )}
+          {/* The ground, in the teacher's window only. The stage carries no
+              chrome, so the room never sees this. */}
+          <div className="standards" role="group" aria-label="Which ground">
+            <button className={theme === "paper" ? "on" : ""} onClick={() => setThemeId("paper")}
+              title="Paper ground, for a lit room or a printed handout">PAPER</button>
+            <button className={theme !== "paper" ? "on" : ""} onClick={() => setThemeId("quiet")}
+              title="Dark ground, for a dark room">DARK</button>
+          </div>
           <span className="chip">Review pending</span>
           <button className={`present-toggle${present ? " on" : ""}`} onClick={() => setPresent(!present)}
             title="Present mode hides every item we have not been able to card">
@@ -866,7 +890,13 @@ function FindingInput({ f, value, onChange }: { f: Finding; value: Values[string
   return (
     <div className={`finding number${unset ? " unrecorded" : ""}`}>
       <span className="label">{f.label}</span>
-      <input type="range" min={f.min} max={f.max} step={f.step} value={Number(value ?? f.min)} onChange={(e) => onChange(Number(e.target.value))} />
+      {/* The filled share is handed to CSS as a number, because the browser's
+          own track colour is derived from accent-color and ignores the ground:
+          on paper it stayed dark. A projected instrument should not leave that
+          to the user agent. */}
+      <input type="range" min={f.min} max={f.max} step={f.step} value={Number(value ?? f.min)}
+        style={{ ["--fill" as string]: `${((Number(value ?? f.min) - f.min!) / Math.max(1e-9, f.max! - f.min!)) * 100}%` }}
+        onChange={(e) => onChange(Number(e.target.value))} />
       <span className="num">
         {Number(value) === 0 && f.min === 0 ? <em className="unset">not recorded</em> : <>{String(value ?? "")}<small>{f.unit ? ` ${f.unit}` : ""}</small></>}
       </span>

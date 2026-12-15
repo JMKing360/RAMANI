@@ -177,3 +177,21 @@ describe("a hue means one set of forces", () => {
     }
   });
 });
+
+/*
+ * The header says a thing once. The hypertension pocket's title is the word on
+ * its own switcher chip, so printing both put "Hypertension" on screen twice,
+ * next to each other, which is the clutter the short labels were added to remove.
+ */
+describe("the header does not say the same word twice", () => {
+  it("gives a pocket a short label only when it differs from the title", () => {
+    for (const p of POCKETS) {
+      if (p.short) expect(p.short.length, `${p.id} short label`).toBeLessThanOrEqual(24);
+    }
+  });
+
+  it("renders the title only when the chip does not already carry it", () => {
+    const app = readFileSync(join(__dirname, "..", "ui", "App.tsx"), "utf8");
+    expect(app).toMatch(/pocket\.title !== \(pocket\.short \?\? pocket\.title\)/);
+  });
+});

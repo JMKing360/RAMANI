@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BREAKS, MIN_AFTER, MIN_BEFORE, SHY, offsets, spelled, withBreaks, withoutBreaks } from "../core/breaks";
+import { BREAKS, MIN_AFTER, MIN_BEFORE, NBSP, SHY, noWidow, offsets, spelled, withBreaks, withoutBreaks } from "../core/breaks";
 import { POCKETS } from "../ui/pockets";
 
 // Where a word breaks is a legibility question, so it is tested rather than
@@ -141,5 +141,23 @@ describe("every long name word has break points", () => {
       if (!BREAKS[word]) missing.push(`${word}  (in "${whole}")`);
     }
     expect(missing, "add these to core/breaks.ts, with break points you have checked").toEqual([]);
+  });
+});
+
+describe("a short word is never left alone on a line", () => {
+  it("binds the last two words when the last one is short", () => {
+    expect(noWidow("The regulators that set it")).toBe(`The regulators that set${NBSP}it`);
+    expect(noWidow("Perfusion of the kidney")).toBe("Perfusion of the kidney");
+  });
+
+  it("changes nothing a reader can see", () => {
+    for (const t of ["The regulators that set it", "one two a", "single"]) {
+      expect(noWidow(t).replace(/ /g, " ")).toBe(t);
+    }
+  });
+
+  it("leaves a text with no space alone", () => {
+    expect(noWidow("Hypertension")).toBe("Hypertension");
+    expect(noWidow("")).toBe("");
   });
 });

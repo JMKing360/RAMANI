@@ -82,6 +82,47 @@ const probe = (SHY) => {
   const bars = [...document.querySelectorAll(".bar")].map((e) => e.getBoundingClientRect().height);
   out.tallestBar = bars.length ? Math.round(Math.max(...bars)) : 0;
 
+  // A short word alone on a line reads as a mistake, and it is one the line
+  // breaker makes rather than the writer. core/breaks.ts binds the last two words
+  // where that can happen; this catches where it was not applied.
+  out.widows = [];
+  // Prose surfaces only. A matrix cell is deliberately tight and its trailing
+  // token is usually the term itself ("Hyperthyroid high-output ISH"), and a
+  // non-breaking space cannot hold it there anyway: overflow-wrap: break-word,
+  // which is the safety net for a word longer than its box, treats the bound
+  // pair as one word and splits it.
+  for (const el of document.querySelectorAll(".hub span, .slide-title, .slide-line p")) {
+    const node = el.firstChild;
+    if (!node || node.nodeType !== 3) continue;
+    const txt = node.textContent || "";
+    if (!txt.includes(" ")) continue;
+    const rng = document.createRange();
+    const lines = new Map();
+    let i = 0;
+    for (const word of txt.split(/(\s+)/)) {
+      if (word.trim()) {
+        rng.setStart(node, i);
+        rng.setEnd(node, i + word.length);
+        const top = Math.round(rng.getBoundingClientRect().top);
+        lines.set(top, [...(lines.get(top) ?? []), word]);
+      }
+      i += word.length;
+    }
+    const rows = [...lines.entries()].sort((a, b) => a[0] - b[0]);
+    if (rows.length > 1) {
+      const last = rows[rows.length - 1][1];
+      if (last.length === 1 && last[0].replace(/\u00A0/g, "").length <= 4)
+        out.widows.push(`"${txt.slice(0, 34)}" ends on "${last[0]}"`);
+    }
+  }
+
+  // An axis name is the name of the encoding. Truncated to an ellipsis it tells
+  // a room nothing, and "AUTONO..." and "HORMON..." were on screen at the width
+  // the owner presents at. The lane wraps the word instead of cutting it.
+  out.cutNames = [...document.querySelectorAll(".axisbar .name")]
+    .filter((n) => n.scrollWidth > n.clientWidth + 1)
+    .map((n) => n.textContent);
+
   // A wide graphic scrolls inside its own container and drags nothing with it.
   // The timeline svg carries a min-width so its years stay legible; while that
   // svg and the summary cards above it shared one scrolling box, the min-width
@@ -131,6 +172,8 @@ for (const state of STATES) {
     if (r.tallestBar > 20) bad.push(`weight bar ${r.tallestBar}px, which is a blob and not a bar`);
     if (r.stageFill !== null && r.stageFill < 92) bad.push(`stage only ${r.stageFill}% filled`);
     if (r.wideDrag?.length) bad.push(`a wide graphic dragged a sibling: ${[...new Set(r.wideDrag)].join("; ")}`);
+    if (r.cutNames?.length) bad.push(`axis name cut to an ellipsis: ${r.cutNames.join(", ")}`);
+    if (r.widows?.length) bad.push(`a short word stranded on its own line: ${[...new Set(r.widows)].join("; ")}`);
 
     const tag = `${label.padEnd(6)} ${(state || "default").padEnd(52)}`;
     if (bad.length) {

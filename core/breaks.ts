@@ -169,3 +169,22 @@ export function withBreaks(text: string, needs: (word: string) => boolean = () =
 
 /** The text as a reader sees it, with the invisible breaks taken back out. */
 export const withoutBreaks = (text: string): string => text.split(SHY).join("");
+
+/** A non-breaking space, so a line breaker cannot put what follows on its own line. */
+export const NBSP = "\u00A0";
+
+/**
+ * The same text with its last space made unbreakable when the final word is short.
+ *
+ * A short word alone on a line reads as a mistake, and it is one the line breaker
+ * makes rather than the writer: "The regulators that set / it". Binding the last
+ * two words together moves the pair down instead of stranding one of them.
+ */
+export function noWidow(text: string, shortest = 4): string {
+  if (!text) return text;
+  const at = text.trimEnd().lastIndexOf(" ");
+  if (at < 0) return text;
+  const last = text.slice(at + 1).trim();
+  if (!last || last.length > shortest) return text;
+  return text.slice(0, at) + NBSP + text.slice(at + 1);
+}
