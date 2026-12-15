@@ -383,8 +383,11 @@ button { font-family: inherit; }
   .legend { gap: 0.6rem; font-size: 0.7rem; }
 }
 
-/* A cell name must wrap inside its box rather than run past the edge. */
-.cell-name, .cell-note { overflow-wrap: anywhere; }
+/* A cell name must wrap inside its box rather than run past the edge, but
+   "anywhere" breaks mid-word and renders "hypertensio n", which is worse than
+   the overflow it fixed. Break only when a word genuinely cannot fit, and
+   hyphenate properly when it has to. */
+.cell-name, .cell-note { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
 
 /* When the matrix scrolls sideways, the row label has to stay put, or you lose
    which pressure pattern you are looking at the moment you scroll. */
@@ -393,7 +396,7 @@ button { font-family: inherit; }
 /* Only the wide graphic scrolls, never the column around it. Scrolling the whole
    main area took the heading and the station rail sideways with the matrix. */
 .scroller { overflow-x: auto; overscroll-behavior-x: contain; }
-.grid { min-width: 46rem; }
+.grid { min-width: 62rem; }   /* long words fit; what still breaks is properly hyphenated */   /* wide enough that "hypertension" fits a cell without breaking */
 .timeline { overflow-x: auto; overscroll-behavior-x: contain; }
 .timeline-svg { min-width: 54rem; }
 .mosaic svg, .mosaic-svg { min-width: 30rem; }
