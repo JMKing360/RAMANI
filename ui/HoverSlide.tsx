@@ -5,26 +5,42 @@ import { tokens } from "./tokens";
 // A slide that rises over the surface when the teacher clicks an element.
 // It is not a modal: there is no chrome, no close button in a corner, no box
 // shadow. The surface behind dims and settles back a little, the slide comes up
-// from just below, and it leaves the way it came. Click anywhere, or press any
-// of the usual keys, and it goes.
+// from just below, and it leaves the way it came.
+//
+// It reveals one line per click. The room reads ahead of the teacher otherwise,
+// and then listens to nothing. The click that raised the slide is the click that
+// reveals the first line, so a raise never shows an empty card, and the click
+// after the last line is the one that dismisses it: the teacher drives the whole
+// thing with a single repeated gesture rather than having to aim at a control.
 export function HoverSlide({
-  open, eyebrow, title, source, onClose, children,
+  open, eyebrow, title, source, revealed, lines, onAdvance, onBack, onClose,
 }: {
   open: boolean;
   eyebrow?: string;
   title: string;
   source?: string;
+  revealed: number;
+  lines: React.ReactNode[];
+  onAdvance: () => void;
+  onBack: () => void;
   onClose: () => void;
-  children: React.ReactNode;
 }) {
+  const done = revealed >= lines.length;
+
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => {
-      if (e.key === "Escape" || e.key === "Backspace") { e.preventDefault(); onClose(); }
+      // Escape leaves at once, whatever is still unsaid. The rest drive the reveal.
+      if (e.key === "Escape") { e.preventDefault(); onClose(); return; }
+      if (e.key === "Backspace" || e.key === "ArrowLeft") { e.preventDefault(); onBack(); return; }
+      if (e.key === " " || e.key === "ArrowRight" || e.key === "Enter") {
+        e.preventDefault();
+        if (done) onClose(); else onAdvance();
+      }
     };
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
-  }, [open, onClose]);
+  }, [open, done, onAdvance, onBack, onClose]);
 
   const ease = tokens.motion.ease;
   return (
@@ -43,7 +59,9 @@ export function HoverSlide({
         >
           <motion.article
             className="slide-card"
-            onClick={(e) => e.stopPropagation()}
+            // Clicking the ground closes. Clicking the slide itself advances it,
+            // and advances past the end into closing.
+            onClick={(e) => { e.stopPropagation(); if (done) onClose(); else onAdvance(); }}
             initial={{ opacity: 0, y: 26, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 14, scale: 0.99 }}
@@ -51,8 +69,29 @@ export function HoverSlide({
           >
             {eyebrow && <span className="slide-eyebrow">{eyebrow}</span>}
             <h2 className="slide-title">{title}</h2>
-            <div className="slide-body">{children}</div>
-            {source && <p className="slide-source">{source}</p>}
+            <div className="slide-body">
+              {lines.slice(0, Math.max(1, revealed)).map((line, i) => (
+                <motion.div
+                  key={i}
+                  className="slide-line"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: tokens.motion.duration, ease }}
+                >
+                  {line}
+                </motion.div>
+              ))}
+            </div>
+            {/* How much is left, without a control to aim at. It disappears once
+                everything is out, so the last state on camera carries no chrome. */}
+            {!done && lines.length > 1 && (
+              <div className="slide-left" aria-hidden="true">
+                {lines.map((_, i) => (
+                  <span key={i} className={i < revealed ? "on" : ""} />
+                ))}
+              </div>
+            )}
+            {source && done && <p className="slide-source">{source}</p>}
           </motion.article>
         </motion.div>
       )}

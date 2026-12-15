@@ -122,6 +122,74 @@ for (const state of STATES) {
     await page.close();
   }
 }
+// The raised slide reveals one line per click, and the click after the last line
+// dismisses it, so the teacher drives the whole thing with one repeated gesture.
+// Timing matters in the reading: a card part way through its exit animation is
+// still in the DOM, and reading it too early says the slide is still open.
+{
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  const errs = [];
+  page.on("pageerror", (e) => errs.push(String(e)));
+  await page.goto(dist + "#run=htn-2027&stop=9&stage=1");
+  await page.waitForTimeout(900);
+  const read = () =>
+    page.evaluate(() => ({
+      open: !!document.querySelector(".slide-card"),
+      shown: document.querySelectorAll(".slide-line").length,
+      pips: [...document.querySelectorAll(".slide-left span")].filter((e) => e.className).length,
+    }));
+  // A cell carrying several pearls, so there is more than one line to reveal.
+  await page.evaluate(() =>
+    document.querySelector('[data-raise="resistant.volume"]')?.dispatchEvent(new MouseEvent("click", { bubbles: true })),
+  );
+  await page.waitForTimeout(700);
+  const seen = [await read()];
+  for (let i = 0; i < 8 && seen[seen.length - 1].open; i++) {
+    await page.evaluate(() => document.querySelector(".slide-card")?.dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    await page.waitForTimeout(800);
+    seen.push(await read());
+  }
+  const bad = [];
+  if (seen[0].shown !== 1) bad.push(`raise showed ${seen[0].shown} lines, not one`);
+  if (seen.length < 3) bad.push("the slide did not reveal more than one line");
+  for (let i = 1; i < seen.length; i++) {
+    if (seen[i].open && seen[i].shown !== seen[i - 1].shown + 1)
+      bad.push(`click ${i} went from ${seen[i - 1].shown} lines to ${seen[i].shown}`);
+  }
+  if (seen[seen.length - 1].open) bad.push("the slide never closed");
+  if (errs.length) bad.push(`console: ${errs[0].slice(0, 100)}`);
+  if (bad.length) {
+    failures++;
+    console.log(`  FAIL one line per click: ${bad.join(" | ")}`);
+  } else {
+    console.log(`  ok   one line per click                                     ${seen.length - 1} clicks, ${seen[seen.length - 2].shown} lines`);
+  }
+  await page.close();
+}
+
+// The stage and the teacher's window talk over BroadcastChannel, and an effect
+// there that takes anything but primitives turns into a message loop that
+// re-renders the surface continuously. This counts repaints at rest.
+{
+  const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+  await page.goto(dist + "#run=htn-2027&stop=9&stage=1");
+  await page.waitForTimeout(900);
+  await page.evaluate(() => {
+    window.__frames = 0;
+    const tick = () => { window.__frames++; requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    const target = document.querySelector(".stage-body") || document.body;
+    window.__mutations = 0;
+    new MutationObserver((ms) => { window.__mutations += ms.length; }).observe(target, { subtree: true, childList: true, attributes: true });
+  });
+  await page.waitForTimeout(2000);
+  const m = await page.evaluate(() => window.__mutations);
+  // At rest the stage should be still. A render loop produces thousands.
+  if (m > 200) { failures++; console.log(`  FAIL stage at rest: ${m} DOM mutations in 2s, which is a render loop`); }
+  else console.log(`  ok   stage at rest                                         ${m} DOM mutations in 2s`);
+  await page.close();
+}
+
 await browser.close();
 console.log(failures ? `\nfailures: ${failures}` : "\nfailures: none");
 process.exit(failures ? 1 : 0);

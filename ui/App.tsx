@@ -139,6 +139,7 @@ export function App() {
     setTopics([]);
     setSelected(null);
     setRaised(null);
+    setRevealed(1);
     setPicked(null);
     setEra(null);
     setRunId(null);
@@ -162,6 +163,16 @@ export function App() {
   const run = useMemo(() => (pocket.runs ?? []).find((r) => r.id === runId) ?? null, [pocket, runId]);
   // What a stop highlights, and what the teacher has clicked to raise, are different things.
   const [raised, setRaised] = useState<string | null>(null);
+  // How much of the raised slide is out. The click that raised it counts as the
+  // first reveal, so a slide never comes up empty.
+  const [revealed, setRevealed] = useState(1);
+  const advance = useCallback(() => setRevealed((n) => n + 1), []);
+  const back = useCallback(() => setRevealed((n) => Math.max(1, n - 1)), []);
+  // Raising something starts its slide from the top. This is deliberately not an
+  // effect on `raised`: the stage receives a raise and a reveal count together,
+  // and an effect would fire on the raise and reset the count it had just been
+  // given. The reset belongs to the local gesture, not to the state changing.
+  const raise = useCallback((id: string | null) => { setRaised(id); setRevealed(1); }, []);
   const [station, setStation] = useState<number | null>(null);
   const [view, setView] = useState<"grid" | "mosaic" | "timeline">("grid");
   const [era, setEra] = useState<string | null>(null);
@@ -248,16 +259,17 @@ export function App() {
     }
   }, [pocketId, run, stopAt, view, topics, era, selected, present, stage]);
 
-  useStageLink(stage, runId, stopAt, useCallback((r: string | null, i: number) => {
-    setRunId(r); setStopAt(i);
-  }, []));
+  useStageLink(stage, runId, stopAt, raised, revealed, useCallback(
+    (r: string | null, i: number, raisedId: string | null, shown: number) => {
+      setRunId(r); setStopAt(i); setRaised(raisedId); setRevealed(shown);
+    }, []));
 
   // One stop drives the whole room, so the teacher presses Next and nothing else.
   useEffect(() => {
     const s = run?.stops[stopAt];
     if (!s) return;
     setView(s.view);
-    setRaised(null);   // a raised slide must never survive into the next stop
+    raise(null);   // a raised slide must never survive into the next stop
     setStation(s.station ?? null);
     setSelected(s.node ?? null);
     setEra(s.point ?? null);
@@ -354,35 +366,53 @@ export function App() {
   if (stage) {
     const openCell = raised ? cellById.get(raised) : undefined;
     const openPoint = raised ? (pocket.history ?? []).find((h) => h.id === raised) : undefined;
+    // One line per click, so the slide is a list of lines rather than a block of
+    // markup. Each entry is one reveal, and a slide with one line behaves as it
+    // always did: it comes up whole and the next click dismisses it.
+    const cellLines: React.ReactNode[] = openCell
+      ? [
+          <p key="teach">{openCell.teach}</p>,
+          ...pearlsFor(raised ?? "").map((p) => <p key={p.id}><strong>Pearl.</strong> {p.text}</p>),
+        ]
+      : [];
+    const pointLines: React.ReactNode[] = openPoint
+      ? [
+          openPoint.threshold ? <p key="t"><strong>Treat at:</strong> {openPoint.threshold}</p> : null,
+          openPoint.target ? <p key="g"><strong>Target:</strong> {openPoint.target}</p> : null,
+          openPoint.detail ? <p key="d">{openPoint.detail}</p> : null,
+          openPoint.oddity ? <p key="o" className="oddity">{openPoint.oddity}</p> : null,
+        ].filter(Boolean)
+      : [];
     return (
       <>
         <Stage pocket={pocket} run={run} index={stopAt}>
           <div onClickCapture={(e) => {
             const el = (e.target as HTMLElement).closest("[data-raise]");
             const id = el?.getAttribute("data-raise");
-            if (id) setRaised(id);
+            if (id) raise(id);
           }}>{visual}</div>
         </Stage>
         <HoverSlide
           open={Boolean(openCell)}
           eyebrow={openCell ? `${baseGrid!.rows.find((r) => r.id === openCell.row)?.label} by ${baseGrid!.cols.find((c) => c.id === openCell.col)?.label}` : ""}
           title={openCell?.name ?? ""}
-          onClose={() => setRaised(null)}
-        >
-          <p>{openCell?.teach}</p>
-          {pearlsFor(raised ?? "").map((p) => <p key={p.id}><strong>Pearl.</strong> {p.text}</p>)}
-        </HoverSlide>
+          revealed={revealed}
+          lines={cellLines}
+          onAdvance={advance}
+          onBack={back}
+          onClose={() => raise(null)}
+        />
         <HoverSlide
           open={Boolean(openPoint)}
           eyebrow={openPoint ? openPoint.date.slice(0, 4) : ""}
           title={openPoint?.label ?? ""}
           source={openPoint ? `Source ${openPoint.src}` : undefined}
-          onClose={() => setRaised(null)}
-        >
-          {openPoint?.threshold && <p><strong>Treat at:</strong> {openPoint.threshold}</p>}
-          {openPoint?.target && <p><strong>Target:</strong> {openPoint.target}</p>}
-          {openPoint?.detail && <p>{openPoint.detail}</p>}
-        </HoverSlide>
+          revealed={revealed}
+          lines={pointLines}
+          onAdvance={advance}
+          onBack={back}
+          onClose={() => raise(null)}
+        />
       </>
     );
   }

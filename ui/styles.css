@@ -587,3 +587,15 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
   color: var(--ink-soft); background: var(--panel); border: 1px solid var(--line); border-radius: 0.5rem;
   padding: 0.7rem; margin: 0; }
 .boundary-hint { color: var(--grey); font-size: 0.86rem; margin: 0; }
+
+/* One line per click. Each reveal is its own block so the motion applies to the
+   line arriving rather than to the card, and the lines keep the card's rhythm
+   rather than collapsing into a paragraph. */
+.slide-line + .slide-line { margin-top: 0.6rem; }
+.slide-line p { margin: 0; }
+
+/* How much is left, with nothing to aim at. It is a reading, not a control, and
+   it leaves once everything is out so the last frame on camera carries no chrome. */
+.slide-left { display: flex; gap: 0.3rem; margin-top: 1.1rem; }
+.slide-left span { width: 1.4rem; height: 0.2rem; border-radius: 999px; background: var(--line); }
+.slide-left span.on { background: var(--accent); }
