@@ -60,3 +60,33 @@ describe("what the patient cannot have", () => {
     }
   });
 });
+
+/*
+ * Impossibility reached cells, overlays and can't-miss items but not alerts, so
+ * with sex recorded male the engine withdrew preeclampsia from the list and
+ * printed "evaluate for preeclampsia and HELLP" on the same screen. A rule is
+ * withheld when every entity it concerns is impossible, and never when only
+ * some are, and the condition stays declared once, on the entity.
+ */
+describe("impossibility reaches the alerts too", () => {
+  const run = (v: object) => computeProfile(htn, v as never);
+  const said = (v: object) => run(v).alerts.map((a) => a.alert ?? "").join(" | ");
+
+  it("says nothing about preeclampsia to a man, anywhere on the screen", () => {
+    const v = { ...base, sex: "male", pregnant: true, sbp: 166, dbp: 112 };
+    expect(said(v)).not.toMatch(/preeclampsia|HELLP|postpartum/i);
+    expect(run(v).fired.map((r) => r.id)).not.toContain("pregnancy.severe");
+  });
+
+  it("still says it when the patient can be pregnant", () => {
+    const v = { ...base, sex: "female", pregnant: true, sbp: 166, dbp: 112 };
+    expect(said(v)).toMatch(/preeclampsia/i);
+  });
+
+  it("withholds a rule only when every entity it concerns is impossible", () => {
+    // hypok.alkalosis concerns primary aldosteronism and other mineralocorticoid
+    // excess; a non-suppressed renin excludes the first but not the second.
+    const v = { ...base, renin: "high", aldo: "10 or more", k: 3.1, hco3: 32, sbp: 160, dbp: 100 };
+    expect(run(v).fired.map((r) => r.id)).toContain("hypok.alkalosis");
+  });
+});

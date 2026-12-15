@@ -133,7 +133,21 @@ export interface Profile {
 
 export function computeProfile(pocket: Pocket, input: Values): Profile {
   const values = deriveValues(pocket, input);
-  const fired = pocket.rules.filter((r) => evaluate(r.when, values));
+  // Impossibility has to reach the alerts, or the engine withdraws an entity and
+  // recommends looking for it in the same breath. A rule is withheld when every
+  // entity it concerns is impossible, and never when only some are.
+  const cannot = new Map<string, boolean>();
+  for (const c of pocket.map.cells) cannot.set(c.id, c.impossibleWhen !== undefined && evaluate(c.impossibleWhen, values));
+  for (const o of pocket.overlays ?? []) cannot.set(o.id, o.impossibleWhen !== undefined && evaluate(o.impossibleWhen, values));
+  for (const c of pocket.cantMiss) cannot.set(c.id, c.impossibleWhen !== undefined && evaluate(c.impossibleWhen, values));
+  const moot = (r: Rule) => {
+    const targets = [
+      ...(r.about ?? []),
+      ...r.shift.map((s) => s.node ?? s.overlay).filter((x): x is string => !!x),
+    ];
+    return targets.length > 0 && targets.every((t) => cannot.get(t) === true);
+  };
+  const fired = pocket.rules.filter((r) => evaluate(r.when, values) && !moot(r));
   const map = pocket.map;
   const grid = isGrid(map);
   const rows: Lane[] = grid ? map.rows : [];

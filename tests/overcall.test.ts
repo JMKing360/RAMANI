@@ -120,3 +120,16 @@ describe("a recorded non-suppressed renin excludes primary aldosteronism", () =>
       expect(run({ ...hypok, renin }).ruledOut.some((r) => /aldosteron/i.test(r.label))).toBe(false);
   });
 });
+
+describe("supine hypertension does not assume the pattern", () => {
+  it("does not force the isolated systolic row at a recorded raised diastolic", () => {
+    // Supine hypertension is defined at 140/90 or higher, so it includes this patient.
+    const p = run({ sbp: 176, dbp: 108, supine_oh: true });
+    expect(p.top[0]?.id).not.toBe("ish.neuro");
+    expect(p.fired.map((r) => r.id)).not.toContain("supine.oh");
+  });
+
+  it("still reaches it when the pattern really is isolated systolic", () => {
+    expect(run({ sbp: 170, dbp: 85, supine_oh: true }).top[0]?.id).toBe("ish.neuro");
+  });
+});

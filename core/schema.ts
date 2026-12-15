@@ -116,6 +116,15 @@ export const Rule = z.object({
   station: z.number().int().min(1).max(8).optional(),
   // Within a station, lower priority goes first (can't-miss items use 1). Default 50.
   priority: z.number().int().min(1).max(99).optional(),
+  /*
+   * Entity ids this rule is about, for a rule whose alert concerns something the
+   * patient may be unable to have. Impossibility reached cells, overlays and
+   * can't-miss items but not alerts, so with sex recorded male the engine
+   * withdrew preeclampsia from the list and printed "evaluate for preeclampsia
+   * and HELLP" on the same screen. The condition stays declared once, on the
+   * entity, and the rule points at it, so the two cannot drift apart.
+   */
+  about: z.array(z.string()).optional(),
   grade: Grade,
   because: z.string().min(10),
   cards: z.array(z.string()).min(1),

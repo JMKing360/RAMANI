@@ -2185,12 +2185,12 @@
     }
    ],
    "grade": "E",
-   "because": "Suppressed renin with aldosterone of 10 ng/dL or more is the 2025 Endocrine Society positive-screen pattern (an ARR above 20 is also required).",
+   "because": "Renin suppression with a raised aldosterone is the pattern that earns the ratio, not a positive screen on its own. At an aldosterone of 10 with a PRA of 1.0, both permitted by these options, the ratio is 10 and the screen is negative by the Endocrine Society and by the AHA/ACC ratio of 30.",
    "cards": [
     "hypertension/00-guidelines/2025-EndoSoc-PA",
     "hypertension/04-primary-aldosteronism/diagnosis-pathway"
    ],
-   "alert": "Positive screen pattern for primary aldosteronism at any pressure pattern: confirm or treat per guideline.",
+   "alert": "Suppressed renin with an aldosterone at or above 10: the first of the two Endocrine Society screening criteria. The second is an aldosterone-to-renin ratio above 20, which this engine does not hold, because renin here is recorded as a state and not a value. Get the ratio before calling the screen positive.",
    "station": 5,
    "priority": 30
   },
@@ -2872,8 +2872,18 @@
   {
    "id": "edema",
    "when": {
-    "f": "edema",
-    "is": true
+    "all": [
+     {
+      "f": "edema",
+      "is": true
+     },
+     {
+      "not": {
+       "f": "dhp",
+       "is": true
+      }
+     }
+    ]
    },
    "shift": [],
    "grade": "P",
@@ -2882,7 +2892,7 @@
     "hypertension/04-primary-aldosteronism/physiology",
     "hypertension/06-physiology/09-clinical-reasoning-map"
    ],
-   "alert": "Reconsider the amlodipine dose before adding a diuretic for edema alone.",
+   "alert": "Oedema with no calcium blocker on the list: look for a cause before reaching for a diuretic, because a diuretic given for oedema alone treats the sign rather than what is producing it.",
    "station": 6
   },
   {
@@ -2908,8 +2918,17 @@
   {
    "id": "supine.oh",
    "when": {
-    "f": "supine_oh",
-    "is": true
+    "all": [
+     {
+      "f": "supine_oh",
+      "is": true
+     },
+     {
+      "f": "dbp",
+      "op": "<",
+      "v": 90
+     }
+    ]
    },
    "shift": [
     {
@@ -2922,12 +2941,13 @@
     }
    ],
    "grade": "E",
-   "because": "Supine hypertension with neurogenic orthostatic hypotension is a consensus-defined entity (supine 140/90 or higher after 5 minutes).",
+   "because": "Supine hypertension with neurogenic orthostatic hypotension is a consensus-defined entity (supine 140/90 or higher after 5 minutes). The isolated systolic node is reached only when the diastolic is actually below 90: supine hypertension is defined at 140/90 or higher and includes patients with a raised diastolic, so the autonomic column carries the finding and the pattern is not assumed. The consensus definition is supine systolic 140 or higher and/or diastolic 90 or higher after five minutes supine, so it covers patients with a raised diastolic and cannot be used to assume an isolated systolic pattern.",
    "cards": [
     "hypertension/07-matrix-audit/cell-audit"
    ],
    "alert": "Treat at bedtime and sleep head-up; avoid lowering daytime upright pressure. Benefit of treating it is unproven.",
-   "station": 6
+   "station": 6,
+   "cutoffs": "S"
   },
   {
    "id": "pregnancy",
@@ -2948,7 +2968,10 @@
     "hypertension/05-secondary-other/topic-pregnancy-secondary"
    ],
    "alert": "Avoid ACE inhibitors, ARBs and MRAs. Screen for preeclampsia.",
-   "station": 2
+   "station": 2,
+   "about": [
+    "pregnancy"
+   ]
   },
   {
    "id": "pregnancy.severe",
@@ -2990,7 +3013,10 @@
    "alert": "Can't miss: severe-range pressure in pregnancy. Lower it below 160/110 within 30 to 60 minutes and evaluate for preeclampsia and HELLP. In severe preeclampsia, eclampsia or HELLP: labetalol or nicardipine plus magnesium sulfate.",
    "station": 2,
    "priority": 1,
-   "cutoffs": "V"
+   "cutoffs": "V",
+   "about": [
+    "pregnancy"
+   ]
   },
   {
    "id": "young.workup",
@@ -3504,10 +3530,7 @@
      },
      {
       "f": "orthostasis",
-      "in": [
-       "not asked",
-       "none"
-      ]
+      "eq": "none"
      }
     ]
    },
@@ -3515,7 +3538,7 @@
    "cards": [
     "hypertension/00-guidelines/2025-AHA-ACC"
    ],
-   "because": "Hypertension is overwhelmingly silent, so an absent complaint carries no reassurance and the diagnosis rests on measurement rather than on how the patient feels.",
+   "because": "The orthostasis finding separates 'not asked' from 'none', and this rule did not, so the line 'no symptoms, and that changes nothing' printed for a history nobody had taken, including beside a severe-range pregnancy emergency.",
    "alert": "No symptoms. That is the usual case and it changes nothing: the reading, not the story, makes this diagnosis."
   },
   {
@@ -3755,7 +3778,10 @@
     "hypertension/00-guidelines/2025-AHA-ACC"
    ],
    "because": "After a hypertensive disorder of pregnancy, blood pressure is checked at least annually once it has normalised, because the cardiovascular risk does not normalise with the reading.",
-   "alert": "Postpartum is not discharge. At least annual checks once the pressure settles."
+   "alert": "Postpartum is not discharge. At least annual checks once the pressure settles.",
+   "about": [
+    "pregnancy"
+   ]
   },
   {
    "id": "hhd.present",
@@ -4878,6 +4904,55 @@
    "cards": [
     "hypertension/01-measurement/bp-variability",
     "hypertension/01-measurement/2010-ROTHWELL-VVV"
+   ]
+  },
+  {
+   "id": "preeclampsia.proteinuria",
+   "when": {
+    "all": [
+     {
+      "f": "pregnant",
+      "is": true
+     },
+     {
+      "f": "uacr",
+      "op": ">=",
+      "v": 30
+     },
+     {
+      "any": [
+       {
+        "f": "sbp",
+        "op": ">=",
+        "v": 140
+       },
+       {
+        "f": "dbp",
+        "op": ">=",
+        "v": 90
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [
+    {
+     "overlay": "pregnancy",
+     "delta": 2
+    }
+   ],
+   "about": [
+    "pregnancy"
+   ],
+   "alert": "Can't miss: preeclampsia. New proteinuria with a pressure at or above 140 over 90 after 20 weeks meets the diagnosis without severe-range readings, and severe features can arrive before the pressure does. Check platelets, transaminases, creatinine and for epigastric pain.",
+   "station": 2,
+   "priority": 1,
+   "grade": "E",
+   "cutoffs": "V",
+   "because": "Preeclampsia at 140 to 159 over 90 to 109 with new proteinuria is the commoner presentation, and the only route to this item needed 160 over 110, so a pregnant patient at 150 over 95 with a urine ACR of 400 raised the drug-choice alert and no can't-miss item at all.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-pregnancy-secondary",
+    "hypertension/00-guidelines/2025-AHA-ACC"
    ]
   }
  ],
@@ -6603,7 +6678,8 @@
    "window": "Hours",
    "cue": "Pregnancy or postpartum with severe-range pressure",
    "detectedBy": [
-    "pregnancy.severe"
+    "pregnancy.severe",
+    "preeclampsia.proteinuria"
    ],
    "src": "S",
    "cards": [
