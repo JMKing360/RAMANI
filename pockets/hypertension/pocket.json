@@ -3831,10 +3831,11 @@
         "eu": "140/90 or higher"
       },
       "note": "Same patients get drugs either way. What changes is who carries the label, and the ESC calls 120 to 139 over 70 to 89 elevated while the ESH calls 120 to 129 normal.",
-      "src": "S",
+      "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
-        "hypertension/00-guidelines/2025-AHA-ACC"
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "pattern.sdh",
@@ -3849,9 +3850,10 @@
         "us": "PREVENT, total cardiovascular risk including heart failure",
         "eu": "SCORE2 and SCORE2-OP"
       },
-      "src": "S",
+      "src": "V",
       "cards": [
-        "hypertension/00-guidelines/comparison-table"
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "pattern.sdh"
@@ -3864,10 +3866,11 @@
         "us": "140/90, or 130/80 after three to six months of lifestyle change in low-risk stage 1",
         "eu": "140/90 confirmed"
       },
-      "src": "S",
+      "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
-        "hypertension/00-guidelines/2025-AHA-ACC"
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "severe"
@@ -3878,12 +3881,13 @@
       "topic": "On-treatment target",
       "values": {
         "us": "Below 130/80 for most, and systolic below 120 encouraged",
-        "eu": "ESC sets systolic 120 to 129; ESH does not aim below 120"
+        "eu": "ESC sets systolic 120 to 129, I A, if tolerated; the ESH claim is not yet verified"
       },
       "note": "Four societies, four systolic floors. Name the one you are using.",
       "src": "S",
       "cards": [
-        "hypertension/00-guidelines/comparison-table"
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "pattern.sdh"
@@ -3894,11 +3898,12 @@
       "topic": "First-line drug classes",
       "values": {
         "us": "Thiazide-type, dihydropyridine calcium blocker, ACE inhibitor, ARB; a beta-blocker only with a compelling indication",
-        "eu": "ESH keeps beta-blockers among the first-line classes"
+        "eu": "ESC does not consider beta-blockers first-line; first-line is ACE inhibitor, ARB, dihydropyridine CCB or thiazide-type diuretic, I A. The ESH keeping them is not yet verified"
       },
       "src": "S",
       "cards": [
-        "hypertension/00-guidelines/comparison-table"
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "resistant"
@@ -3909,16 +3914,18 @@
       "topic": "How strongly the fourth drug is recommended",
       "values": {
         "us": "An MRA is preferred",
-        "eu": "ESC gives spironolactone IIa, ESH II B alongside beta-blockers, alpha-1 blockers, clonidine and amiloride, because there is no outcome trial in resistant hypertension"
+        "eu": "ESC gives spironolactone IIa, downgraded from the Class I it held in 2018, because the MRA trials were not done in general samples of primary hypertension"
       },
       "src": "S",
       "cards": [
-        "hypertension/00-guidelines/comparison-table"
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "resistant.sodium",
         "resistant.volume"
-      ]
+      ],
+      "note": "The ESC is explicit that IIa is still an endorsement. The downgrade is about the evidence base, not about the drug. The ESH side of this comparison is still a secondary reading."
     },
     {
       "id": "pa.who",
@@ -3927,11 +3934,12 @@
         "us": "Resistant hypertension whatever the potassium, hypokalemia, sleep apnea, adrenal mass, family history of early hypertension or stroke; consider all stage 2",
         "eu": "ESC says probably all confirmed hypertension, IIa B; the Endocrine Society screens wider still"
       },
-      "src": "S",
+      "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
         "hypertension/00-guidelines/2025-AHA-ACC",
-        "hypertension/00-guidelines/2025-EndoSoc-PA"
+        "hypertension/00-guidelines/2025-EndoSoc-PA",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "pa",
@@ -3950,7 +3958,8 @@
       "cards": [
         "hypertension/00-guidelines/2025-AHA-ACC",
         "hypertension/00-guidelines/2025-EndoSoc-PA",
-        "hypertension/00-guidelines/comparison-table"
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "pa.screen"
@@ -3963,9 +3972,10 @@
         "us": "Continue all except an MRA",
         "eu": "ESC: test on drugs and interpret, or withdraw the interfering ones; the ESH normalizes potassium and interrupts spironolactone and beta-blockers"
       },
-      "src": "S",
+      "src": "V",
       "cards": [
-        "hypertension/00-guidelines/comparison-table"
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "pa.screen",
@@ -3979,10 +3989,11 @@
         "us": "Above 180/120 with acute target-organ damage; urgency is retired in favour of severe hypertension",
         "eu": "ESC: 180/110 or higher with acute target-organ damage"
       },
-      "src": "S",
+      "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
-        "hypertension/00-guidelines/2025-AHA-ACC"
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "severe",
@@ -4002,7 +4013,8 @@
       "cards": [
         "hypertension/00-guidelines/comparison-table",
         "hypertension/00-guidelines/2023-ESH",
-        "hypertension/00-guidelines/2025-AHA-ACC"
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "pregnancy.severe",
@@ -4016,12 +4028,32 @@
         "us": "2b, after multidisciplinary review",
         "eu": "ESC IIb B when resistant on three drugs, IIb A at high risk on fewer than three, and not below an eGFR of 40"
       },
-      "src": "S",
+      "src": "V",
       "cards": [
-        "hypertension/00-guidelines/comparison-table"
+        "hypertension/00-guidelines/comparison-table",
+        "hypertension/00-guidelines/2024-ESC-verification"
       ],
       "links": [
         "resistant"
+      ]
+    },
+    {
+      "id": "ckd.target",
+      "topic": "The target in chronic kidney disease",
+      "values": {
+        "us": "Systolic below 130 at eGFR under 60 or albuminuria 30 mg/g or more",
+        "eu": "Systolic 120 to 129 at eGFR 30 or above; individualized targets below 30"
+      },
+      "note": "Both push lower. The ESC names a floor as well as a ceiling, and makes an eGFR of 30 the point where the target stops being a number and becomes a judgement. The AHA/ACC sets no such break point.",
+      "src": "V",
+      "cards": [
+        "hypertension/00-guidelines/2026-ESC-CKD",
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "links": [
+        "ckd",
+        "ckd.advanced",
+        "resistant.renal"
       ]
     }
   ],
@@ -4358,6 +4390,21 @@
       "links": [
         "hhd",
         "hhd.geometry"
+      ]
+    },
+    {
+      "id": "secondary-prevalence",
+      "text": "The ESC puts secondary hypertension at 10 to 35 percent of all hypertensive patients, and up to 50 percent of resistant hypertension.",
+      "why": "The essential-versus-secondary split is taught as a rare exception against a common rule. On the guideline's own numbers it is not rare, and in resistant hypertension it is closer to a coin toss.",
+      "grade": "E",
+      "src": "V",
+      "cards": [
+        "hypertension/00-guidelines/2024-ESC-verification"
+      ],
+      "links": [
+        "resistant",
+        "pa",
+        "resistant.volume"
       ]
     }
   ],
@@ -5346,7 +5393,7 @@
           "beat": "The question that is wrong",
           "minutes": 3,
           "view": "grid",
-          "say": "Last week I said the word essential does work on us. Today I want to go after its twin. Secondary hypertension. We teach it as a list you rule out, usually in the young, usually once, usually never again. And the framing is wrong in three separate ways. It's wrong about who. It's wrong about when. And it's wrong about whether a patient gets to have only one.",
+          "say": "Last week I said the word essential does work on us. Today I want to go after its twin. Secondary hypertension. We teach it as a short list you rule out, usually in the young, usually once, usually never again. So here is a number from the European guideline, not from a position paper. Depending on the definition and the cohort, secondary hypertension runs between ten and thirty-five percent of all hypertensive patients, and up to half of resistant hypertension. Hold that against how we teach it. We teach it as the rare exception to a common rule, and on the guideline's own figures it is neither rare nor an exception. The framing is wrong about who, wrong about when, and wrong about whether a patient gets to have only one.",
           "topics": []
         },
         {
