@@ -526,7 +526,7 @@
     "col": "metabolic",
     "name": "Vacant: no metabolic emergency",
     "kind": "primary",
-    "teach": "The evidence base holds no hypertensive emergency driven by obesity, insulin resistance or diabetes, so this slot is left empty on purpose. Preeclampsia moved out because its mechanism is placental antiangiogenic imbalance, a vascular process; pregnancy is a modifier because it changes drug choice in every cell.",
+    "teach": "The evidence base holds no hypertensive emergency driven by obesity, insulin resistance or diabetes, so this slot is left empty on purpose. The metabolic axis acts over years and produces the rows above; when a metabolically driven patient does crash, the crash runs through another column. The emergencies people reach for here each have a home already: thyroid storm and catecholamine crisis are endocrine, scleroderma renal crisis and malignant hypertension are renal, flash pulmonary edema is volume. Preeclampsia moved out because its mechanism is placental antiangiogenic imbalance, a vascular process; pregnancy is a modifier because it changes drug choice in every cell.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit"
     ],
