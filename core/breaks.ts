@@ -31,6 +31,7 @@ export const SHY = "­";
  * punctuation inside a drug or disease name.
  */
 export const BREAKS: Record<string, string> = {
+  longitudinal: "lon|gi|tu|dinal",
   aldosterone: "al|dos|ter|one",
   aldosteronism: "al|dos|ter|on|ism",
   alternative: "al|ter|na|tive",

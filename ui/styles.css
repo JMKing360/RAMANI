@@ -662,3 +662,8 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
   background: var(--raised); color: var(--grey);
 }
 .ground button.on { background: var(--raised); border-color: var(--accent); color: var(--accent); }
+
+/* End-organ damage, kept visually apart from the causes above it. */
+.damage h2 { color: var(--ink); }
+.damage .beds { margin: 0 0 0.5rem; font-size: 0.82rem; color: var(--ink-soft); font-weight: var(--weight-soft, 600); }
+.damage .beds strong { font-size: 1.05rem; color: var(--ink); font-variant-numeric: tabular-nums; }

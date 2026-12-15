@@ -1449,6 +1449,71 @@
     "eccentric hypertrophy",
     "concentric hypertrophy"
    ]
+  },
+  {
+   "id": "sex",
+   "label": "Sex",
+   "group": "Patient",
+   "kind": "choice",
+   "initial": "not recorded",
+   "options": [
+    "not recorded",
+    "female",
+    "male"
+   ]
+  },
+  {
+   "id": "gls",
+   "label": "Global longitudinal strain",
+   "group": "Target organs",
+   "kind": "choice",
+   "initial": "not measured",
+   "options": [
+    "not measured",
+    "normal",
+    "borderline",
+    "reduced"
+   ]
+  },
+  {
+   "id": "diastolic",
+   "label": "Diastolic function on echo",
+   "group": "Target organs",
+   "kind": "choice",
+   "initial": "not assessed",
+   "options": [
+    "not assessed",
+    "normal",
+    "indeterminate",
+    "grade 1",
+    "grade 2 or higher"
+   ]
+  },
+  {
+   "id": "retinopathy",
+   "label": "Fundus",
+   "group": "Target organs",
+   "kind": "choice",
+   "initial": "not examined",
+   "options": [
+    "not examined",
+    "normal",
+    "mild (narrowing, nicking)",
+    "haemorrhages or exudates",
+    "papilloedema"
+   ]
+  },
+  {
+   "id": "wmh",
+   "label": "White matter disease or lacunes on brain imaging",
+   "group": "Target organs",
+   "kind": "choice",
+   "initial": "not imaged",
+   "options": [
+    "not imaged",
+    "none",
+    "present"
+   ]
   }
  ],
  "derived": [
@@ -3442,6 +3507,195 @@
    ],
    "because": "A high office pressure with normal geometry, no albuminuria and a normal fundus suggests the exposure has not been long, which argues for white coat hypertension or recent onset.",
    "alert": "High pressure with an undamaged heart is a clue, not a reassurance: either it is recent, or the office reading is not the real one."
+  },
+  {
+   "id": "dm.heart.geometry",
+   "when": {
+    "f": "lvh",
+    "in": [
+     "concentric remodelling",
+     "eccentric hypertrophy",
+     "concentric hypertrophy"
+    ]
+   },
+   "shift": [
+    {
+     "damage": "dm-heart",
+     "delta": 1
+    }
+   ],
+   "grade": "E",
+   "cutoffs": "S",
+   "station": 3,
+   "because": "An abnormal left ventricular geometry is structural hypertensive heart disease.",
+   "cards": [
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "dm.heart.strain",
+   "when": {
+    "f": "gls",
+    "eq": "reduced"
+   },
+   "shift": [
+    {
+     "damage": "dm-heart",
+     "delta": 1
+    },
+    {
+     "overlay": "hhd",
+     "delta": 0.9
+    }
+   ],
+   "grade": "P",
+   "cutoffs": "U",
+   "station": 3,
+   "because": "Reduced longitudinal strain is hypertensive heart disease whether or not the wall is thick. The threshold is vendor-dependent and not carded, so this is taught as a state and never as a number.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2019-hypertensive-heart-disease-imaging",
+    "hypertension/09-end-organ-damage/2018-aldosterone-GLS"
+   ],
+   "alert": "Hypertensive heart disease without hypertrophy. Mass is one feature of the disease and not its definition."
+  },
+  {
+   "id": "dm.heart.diastolic",
+   "when": {
+    "f": "diastolic",
+    "eq": "grade 2 or higher"
+   },
+   "shift": [
+    {
+     "damage": "dm-heart",
+     "delta": 1
+    },
+    {
+     "overlay": "hhd",
+     "delta": 0.9
+    }
+   ],
+   "grade": "P",
+   "cutoffs": "U",
+   "station": 3,
+   "because": "A grade 2 or higher filling pattern is hypertensive heart disease reaching the point where it limits the patient. The individual cut-offs are not carded here.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2019-HFA-PEFF",
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "dm.kidney.acr",
+   "when": {
+    "f": "uacr",
+    "op": ">=",
+    "v": 30
+   },
+   "shift": [
+    {
+     "damage": "dm-kidney",
+     "delta": 1
+    }
+   ],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 3,
+   "because": "Albuminuria at or above 30 mg/g is end-organ evidence, and it adds more to cardiovascular and heart failure prediction than eGFR does.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2015-CKD-PC-egfr-albuminuria",
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "dm.kidney.egfr",
+   "when": {
+    "f": "egfr",
+    "op": "<",
+    "v": 60
+   },
+   "shift": [
+    {
+     "damage": "dm-kidney",
+     "delta": 1
+    }
+   ],
+   "grade": "E",
+   "cutoffs": "S",
+   "station": 3,
+   "because": "A reduced filtration rate is end-organ evidence. Chronicity needs three months and the engine holds one reading, so this is a flag and not a diagnosis of chronic kidney disease.",
+   "cards": [
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "dm.retina.mild",
+   "when": {
+    "f": "retinopathy",
+    "eq": "mild (narrowing, nicking)"
+   },
+   "shift": [
+    {
+     "damage": "dm-retina",
+     "delta": 1
+    }
+   ],
+   "grade": "P",
+   "cutoffs": "U",
+   "station": 3,
+   "because": "Arteriolar narrowing and nicking are hypertensive damage. Interobserver agreement on mild signs is poor, which is why this is a state and carries no number.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2007-eye-in-hypertension",
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "dm.retina.severe",
+   "when": {
+    "f": "retinopathy",
+    "in": [
+     "haemorrhages or exudates",
+     "papilloedema"
+    ]
+   },
+   "shift": [
+    {
+     "damage": "dm-retina",
+     "delta": 2
+    },
+    {
+     "row": "crisis",
+     "delta": 1
+    }
+   ],
+   "grade": "E",
+   "cutoffs": "S",
+   "station": 2,
+   "priority": 1,
+   "because": "Haemorrhages, exudates or papilloedema are acute target-organ injury, which is what separates an emergency from severe hypertension. This is the one finding that does it with no symptom at all.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2007-eye-in-hypertension",
+    "hypertension/06-physiology/08-target-organs"
+   ],
+   "alert": "Can't miss: look at the fundus. Haemorrhages, exudates or papilloedema make this an emergency whatever the number says."
+  },
+  {
+   "id": "dm.brain",
+   "when": {
+    "f": "wmh",
+    "eq": "present"
+   },
+   "shift": [
+    {
+     "damage": "dm-brain",
+     "delta": 1
+    }
+   ],
+   "grade": "E",
+   "cutoffs": "S",
+   "station": 3,
+   "because": "White matter hyperintensities and lacunes are hypertensive small vessel disease.",
+   "cards": [
+    "hypertension/06-physiology/08-target-organs"
+   ]
   }
  ],
  "presets": [
@@ -5640,6 +5894,43 @@
    "src": "V",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/1989-proportional-pulse-pressure"
+   ]
+  }
+ ],
+ "damage": [
+  {
+   "id": "dm-heart",
+   "label": "Heart",
+   "teach": "Mass is one feature of hypertensive heart disease and not its definition. Fibrosis, impaired longitudinal function and a stiff filling pattern are the same disease without the wall thickness.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2019-hypertensive-heart-disease-imaging",
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "dm-kidney",
+   "label": "Kidney",
+   "teach": "Albuminuria is cardiovascular evidence, not only a kidney test. It adds more to cardiovascular and heart failure prediction than eGFR does.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2015-CKD-PC-egfr-albuminuria",
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "dm-retina",
+   "label": "Retina",
+   "teach": "The one vascular bed you can see without a machine. Haemorrhages, exudates or papilloedema reclassify the visit whatever the reading says.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2007-eye-in-hypertension",
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "dm-brain",
+   "label": "Brain",
+   "teach": "White matter disease and lacunes are hypertensive damage that the patient and the chart are both usually silent about.",
+   "cards": [
+    "hypertension/06-physiology/08-target-organs"
    ]
   }
  ]

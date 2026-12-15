@@ -185,6 +185,17 @@ export function App() {
     setRunId(null);
     setStopAt(0);
     setView("grid");
+    /*
+     * A pulled mosaic factor and a raised station belong to one pocket and mean
+     * nothing in another, and these two were the ones the reset forgot. Pull a
+     * factor, switch pocket, open the mosaic, and the engine went to the error
+     * boundary: the held id was a hypertension factor being looked up in the
+     * cardiorenal mosaic. "Switching pocket resets everything" has to include
+     * everything, and the list grows every time state is added, which is why
+     * tests/pockets.test.ts now counts the setters instead of trusting this.
+     */
+    setPulled([]);
+    setStation(null);
     setStandard(next.standards?.[0]?.id ?? "");
   }, []);
   // A cell name is marked for breaking only if the word will not fit the cell,
@@ -216,7 +227,19 @@ export function App() {
   const [station, setStation] = useState<number | null>(null);
   const [view, setView] = useState<"grid" | "mosaic" | "timeline">("grid");
   const [era, setEra] = useState<string | null>(null);
-  const [pulled, setPulled] = useState<string[]>([]);
+  const [pulledRaw, setPulled] = useState<string[]>([]);
+  /*
+   * Only factors this pocket actually has. A pulled id belongs to one pocket,
+   * and a link can carry one in from anywhere, so filtering here is the one
+   * place that cannot be forgotten: a reset that misses a setter, or a pasted
+   * link, used to reach a non-null assertion on .find() and take the whole
+   * engine to the error boundary. Correctness by construction beats a guard at
+   * each of the three lookup sites.
+   */
+  const pulled = useMemo(
+    () => pulledRaw.filter((id) => (pocket.mosaic?.factors ?? []).some((f) => f.id === id)),
+    [pulledRaw, pocket],
+  );
   const [standard, setStandard] = useState<string>(pocket.standards?.[0]?.id ?? "us");
   const factorOrder = (pocket.mosaic?.factors ?? []).map((f) => f.id);
   const togglePull = (id: string) =>
@@ -324,9 +347,25 @@ export function App() {
     setPulled(s.factors ?? []);
     if (s.topics) {
       setTopics(s.topics);
-      setValues({ ...initialValues(base), ...combineTopics(pocket, s.topics) });
+      setValues(applyCouples(base, { ...initialValues(base), ...combineTopics(base, s.topics), ...(s.values ?? {}) }));
+    } else if (s.values) {
+      /*
+       * A stop with a patch and no topics walks the patient already on screen
+       * through a change, rather than swapping in a new one. That is the whole
+       * point of the patch: the room watches one person's profile travel across
+       * the map as a number moves, which is the argument the talk is making.
+       */
+      setValues((v) => applyCouples(base, { ...v, ...s.values }));
     }
-  }, [run, stopAt, pocket]);
+    /*
+     * base, not pocket. pocket is a fresh object every time the PRESENT toggle
+     * flips, so naming it here re-ran this effect and rebuilt the patient from
+     * initial values: a systolic dragged to 210 mid-run snapped back to the
+     * stop's own 166 the moment the teacher pressed PRESENT, and any raised
+     * slide was dismissed with it. The fourth outing for one mistake in this
+     * project, and the first three are already written down.
+     */
+  }, [run, stopAt, base, raise]);
 
   const changes = useMemo(() => relevantChanges(pocket, profile), [pocket, profile]);
   // A pearl is live when the patient in front of you has reached whatever it is attached to.
@@ -673,6 +712,32 @@ export function App() {
                       <motion.div key={o.id} className="overlay" layout transition={{ duration: tokens.motion.duration, ease }}>
                         <strong>{ov.label}</strong>
                         <span>{ov.teach}</span>
+                      </motion.div>
+                    );
+                  })}
+                </section>
+              )}
+              {/*
+                * Damage has its own heading, well away from the causes. The
+                * right rail calls overlays "Causes and modifiers in play", and
+                * end-organ damage filed there would teach a consequence as a
+                * cause, which is the error the whole layer exists to prevent.
+                * The count leads, because how many beds are hit is what dates
+                * the disease, and the owner's "sometimes not LVH" point is only
+                * legible once the heart can be hit without the geometry.
+                */}
+              {profile.damage.length > 0 && (
+                <section className="damage">
+                  <h2>What the pressure has already done</h2>
+                  <p className="beds">
+                    <strong>{profile.bedsHit}</strong> of {profile.bedsTotal} organ beds affected
+                  </p>
+                  {profile.damage.map((dmg) => {
+                    const bed = (pocket.damage ?? []).find((x) => x.id === dmg.id)!;
+                    return (
+                      <motion.div key={dmg.id} className="overlay" layout transition={{ duration: tokens.motion.duration, ease }}>
+                        <strong>{bed.label}</strong>
+                        <span>{bed.teach}</span>
                       </motion.div>
                     );
                   })}

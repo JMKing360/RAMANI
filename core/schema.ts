@@ -73,11 +73,40 @@ export const Shift = z
     col: z.string().optional(),
     node: z.string().optional(),
     overlay: z.string().optional(),
+    /*
+     * A bed of end-organ damage. Damage is a consequence of the exposure and
+     * not a driver of which cell the patient sits in, and until this existed
+     * the only vessels available were a node, which teaches a consequence as a
+     * cause, and an overlay, which the right rail prints under the heading
+     * "Causes and modifiers in play". So the engine could not say hypertensive
+     * heart disease without also saying it was what put the patient where they
+     * are, and it could not reach that state at all without hypertrophy, since
+     * the geometry choice was the only thing wired to raise it. The owner's
+     * teaching point is that hypertensive heart disease is often not
+     * hypertrophy, and the engine argued against him.
+     *
+     * Damage sits outside the distribution: it never competes for profile
+     * weight, so recording a damaged kidney cannot move a patient toward the
+     * renal column.
+     */
+    damage: z.string().optional(),
     delta: z.number(),
   })
-  .refine((s) => [s.row, s.col, s.node, s.overlay].filter(Boolean).length === 1, {
-    message: "a shift targets exactly one of row, col, node or overlay",
+  .refine((s) => [s.row, s.col, s.node, s.overlay, s.damage].filter(Boolean).length === 1, {
+    message: "a shift targets exactly one of row, col, node, overlay or damage",
   });
+
+/**
+ * One bed of end-organ damage: the heart, the kidney, the retina, the brain,
+ * the large vessels. A pocket declares its own; the core knows none of them.
+ */
+export const Damage = z.object({
+  id: z.string(),
+  label: z.string(),
+  /** How a cardiologist would look at this bed, for the teaching line. */
+  teach: z.string(),
+  cards: z.array(z.string()).min(1),
+});
 
 export const Rule = z.object({
   id: z.string(),
@@ -270,6 +299,23 @@ export const Stop = z.object({
   station: z.number().int().min(1).max(8).optional(),
   point: z.string().optional(),      // a history point id, for timeline stops
   factors: z.array(z.string()).optional(), // mosaic factor ids to pull
+  /*
+   * A patch over the patient already on screen, not a replacement.
+   *
+   * The engine could show conditions accumulating and could not show a dial
+   * moving, because a stop carried only topics and loading topics rebuilt the
+   * whole patient from initial values. So the one thing this engine can do that
+   * no slide can, raise the systolic by twenty and watch the mosaic re-weight
+   * in front of the room, could not be driven from a run: the teacher had to
+   * leave the run and drag a slider, losing the stage clock and breaking the
+   * single repeated gesture the live slides are built on.
+   *
+   * With topics, the patch lands on top of the topics. Without them, it lands
+   * on whoever is on screen, so a run can walk one patient through a change
+   * rather than swapping in a new one. Couples are applied after, so a patch
+   * can never put the diastolic above the systolic.
+   */
+  values: z.record(z.string(), z.union([z.boolean(), z.number(), z.string()])).optional(),
   say: z.string().min(40),
 });
 
@@ -403,6 +449,8 @@ export const Pocket = z.object({
   journey: z.array(Station).optional(),
   history: z.array(HistoryPoint).optional(),
   cantMiss: z.array(CantMiss),
+  /** The organ beds this pocket can record damage in. */
+  damage: z.array(Damage).optional(),
 });
 
 export type Src = z.infer<typeof Src>;
@@ -466,6 +514,26 @@ export function loadPocket(raw: unknown): Pocket {
     let last = "";
     for (const st of r.stops) {
       if (secs.size && !secs.has(st.section)) problems.push(`run ${r.id}: stop ${st.id} has unknown section ${st.section}`);
+      /*
+       * A patch that names a finding the pocket does not have, or puts a number
+       * outside the range its own slider declares, is a stop that cannot be
+       * taught from. Caught at load, because the alternative is finding it in
+       * front of a room.
+       */
+      for (const [fid, v] of Object.entries(st.values ?? {})) {
+        const f = p.findings.find((x) => x.id === fid);
+        if (!f) { problems.push(`run ${r.id}: stop ${st.id} sets unknown finding ${fid}`); continue; }
+        if (f.kind === "number" && typeof v === "number") {
+          if (f.min !== undefined && v < f.min) problems.push(`run ${r.id}: stop ${st.id} sets ${fid} to ${v}, below its minimum of ${f.min}`);
+          if (f.max !== undefined && v > f.max) problems.push(`run ${r.id}: stop ${st.id} sets ${fid} to ${v}, above its maximum of ${f.max}`);
+          if (f.step && f.min !== undefined && Math.abs(((v - f.min) / f.step) % 1) > 1e-9)
+            problems.push(`run ${r.id}: stop ${st.id} sets ${fid} to ${v}, which is off its step of ${f.step}`);
+        }
+        if (f.kind === "choice" && typeof v === "string" && f.options && !f.options.includes(v))
+          problems.push(`run ${r.id}: stop ${st.id} sets ${fid} to "${v}", which is not one of its options`);
+        if (f.kind === "toggle" && typeof v !== "boolean")
+          problems.push(`run ${r.id}: stop ${st.id} sets toggle ${fid} to a non-boolean`);
+      }
       if (st.section !== last) {
         if (seen.has(st.section)) problems.push(`run ${r.id}: section ${st.section} is split, so the talk doubles back`);
         seen.add(st.section);

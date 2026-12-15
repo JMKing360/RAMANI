@@ -85,7 +85,9 @@ export function evaluate(c: Condition, v: Values): boolean {
   }
 }
 
-export interface Contribution { rule: Rule; delta: number; via: "row" | "col" | "node" | "overlay" }
+export interface Contribution { rule: Rule; delta: number; via: "row" | "col" | "node" | "overlay" | "damage" }
+
+export type DamageResult = { id: string; score: number; contributions: Contribution[] };
 
 export interface CellResult {
   id: string;
@@ -113,6 +115,9 @@ export interface Profile {
   axisWeight: Record<AxisId, number>; // the projection onto the shared state space
   activeRows: string[];
   overlays: OverlayResult[]; // scored causes and modifiers, highest first, only those a rule touched
+  damage: DamageResult[];    // end-organ beds a rule has recorded damage in, outside the distribution
+  bedsHit: number;           // how many beds, which dates the disease
+  bedsTotal: number;         // how many this pocket can record at all
 }
 
 export function computeProfile(pocket: Pocket, input: Values): Profile {
@@ -196,6 +201,28 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     .filter((o) => o.score > 0)
     .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
 
+  /*
+   * Damage, scored outside the distribution.
+   *
+   * Nothing here touches cells, rows, columns or axes, which is the whole
+   * point: a damaged kidney is evidence that the exposure has been long, not a
+   * reason to think the kidney is driving the pressure. Two readings come out
+   * of it, because those are the two a cardiologist actually uses: how many
+   * beds are hit, which dates the disease, and whether the damage matches the
+   * pressure on record, which is the only one that changes the next move.
+   */
+  const damage: DamageResult[] = (pocket.damage ?? [])
+    .map((d) => {
+      const contributions: Contribution[] = [];
+      for (const rule of fired) for (const s of rule.shift) if (s.damage === d.id) contributions.push({ rule, delta: s.delta, via: "damage" });
+      return { id: d.id, score: contributions.reduce((t, c) => t + c.delta, 0), contributions };
+    })
+    .filter((d) => d.score > 0)
+    .sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+
+  const bedsHit = damage.length;
+  const bedsTotal = (pocket.damage ?? []).length;
+
   const alerts = fired
     .filter((r) => r.alert)
     .sort((a, b) => {
@@ -204,5 +231,5 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
       return sa - sb || pa - pb || pocket.rules.indexOf(a) - pocket.rules.indexOf(b);
     });
 
-  return { values, fired, alerts, cells, top, rowWeight, colWeight, axisWeight, activeRows: [...activeRows], overlays };
+  return { values, fired, alerts, cells, top, rowWeight, colWeight, axisWeight, activeRows: [...activeRows], overlays, damage, bedsHit, bedsTotal };
 }
