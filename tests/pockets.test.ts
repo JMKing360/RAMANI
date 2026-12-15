@@ -62,20 +62,18 @@ for (const pocket of POCKETS) {
       expect(missing).toEqual([]);
     });
 
-    it("resolves in the compiled index every card that carries a reference", () => {
+    it("resolves every cited card in the compiled index", () => {
       /*
-       * core/citations.json is built from the cards by scripts/build-citations.mjs,
-       * which indexes a card only when it holds a PMID or a DOI: a narrative
-       * history card legitimately holds neither and legitimately has no entry.
-       * So the question is not whether every cited card is in the index, it is
-       * whether every cited card that has a reference to show on a slide got one.
+       * core/citations.json is built from the cards by scripts/build-citations.mjs
+       * and holds every card, including a synthesis or a verification note that
+       * carries nothing to cite. That is deliberate: the slide needs the PMIDs of
+       * the cards that have them, and this gate needs an entry for every card, or
+       * a card that was renamed or deleted still looks present (owner's build
+       * script, 15 Dec 2026).
        */
       const index = CITATIONS as Record<string, { title: string }>;
-      const missing = [...new Set(citedCards(pocket))]
-        .filter((id) => existsSync(cardPath(id)))
-        .filter((id) => /\bPMID[:\s]|\bDOI[:\s]/i.test(readFileSync(cardPath(id), "utf8")))
-        .filter((id) => !index[id]?.title);
-      expect(missing).toEqual([]);
+      const unresolved = [...new Set(citedCards(pocket))].filter((id) => !index[id]?.title);
+      expect(unresolved).toEqual([]);
     });
 
     it("starts every composite patient from findings the pocket knows", () => {
@@ -232,12 +230,26 @@ describe("the compiled citation index", () => {
     expect(stale).toEqual([]);
   });
 
-  it("carries a title and at least one reference on every entry", () => {
-    const thin = Object.entries(CITATIONS as Record<string, { title: string; pmids: string[]; dois: string[] }>)
-      .filter(([, c]) => !c.title || (c.pmids.length === 0 && c.dois.length === 0))
-      .map(([id]) => id);
-    expect(thin).toEqual([]);
+  it("carries a title on every entry, and every reference its card holds", () => {
+    /*
+     * Not "at least one reference": a card with nothing to cite still needs an
+     * entry, or the gate above cannot tell a reference-free card from a deleted
+     * one. What has to hold is that the index never drops a reference the card
+     * does carry, which is the half a slide reads out.
+     */
+    const index = CITATIONS as Record<string, { title: string; pmids: string[]; dois: string[] }>;
+    const bad: string[] = [];
+    for (const [id, c] of Object.entries(index)) {
+      if (!c.title) bad.push(`${id}: no title`);
+      if (!existsSync(cardPath(id))) continue;
+      const text = readFileSync(cardPath(id), "utf8");
+      const pmids = new Set([...text.matchAll(/\bPMID[:\s]*(\d{6,9})\b/gi)].map((m) => m[1]));
+      const missed = [...pmids].filter((pm) => !c.pmids.includes(pm));
+      if (missed.length) bad.push(`${id}: the card holds PMID ${missed.join(", ")} and the index does not`);
+    }
+    expect(bad).toEqual([]);
   });
+
 });
 
 describe("house rules", () => {

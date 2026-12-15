@@ -1104,6 +1104,112 @@
  },
  "findings": [
   {
+   "id": "age",
+   "label": "Age",
+   "group": "Patient",
+   "kind": "number",
+   "unit": "years",
+   "min": 18,
+   "max": 98,
+   "step": 1,
+   "initial": 52
+  },
+  {
+   "id": "sex",
+   "label": "Sex",
+   "group": "Patient",
+   "kind": "choice",
+   "options": [
+    "not recorded",
+    "female",
+    "male"
+   ],
+   "initial": "not recorded"
+  },
+  {
+   "id": "pregnant",
+   "label": "Pregnant or postpartum",
+   "group": "Patient",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "headache",
+   "label": "Headache, flushing or visual blurring",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "dyspnea",
+   "label": "Exertional dyspnea",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "orthostasis",
+   "label": "Orthostatic symptoms",
+   "group": "Presentation",
+   "kind": "choice",
+   "options": [
+    "not asked",
+    "none",
+    "light-headedness on standing",
+    "syncope or near-syncope on standing"
+   ],
+   "initial": "not asked"
+  },
+  {
+   "id": "weakness_cramps",
+   "label": "Weakness, cramps or polyuria",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "paroxysms",
+   "label": "Paroxysmal headache, diaphoresis, palpitations",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "neuro_sx",
+   "label": "Encephalopathic features: confusion, seizure, acute visual loss",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "pulm_edema",
+   "label": "Acute pulmonary edema",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "aortic_pain",
+   "label": "Tearing chest or interscapular pain with pulse deficit",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "aki_hemolysis",
+   "label": "AKI or microangiopathic hemolysis",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "baroreflex",
+   "label": "Labile BP after neck irradiation, carotid surgery or cord injury",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
    "id": "sbp",
    "label": "Systolic (office, standardized)",
    "group": "Pressure",
@@ -1128,15 +1234,39 @@
    "merge": "max"
   },
   {
-   "id": "hr",
-   "label": "Resting heart rate",
+   "id": "technique",
+   "label": "Office technique",
+   "group": "Pressure",
+   "kind": "choice",
+   "options": [
+    "standardized",
+    "unrested, talking or arm unsupported",
+    "undersized cuff"
+   ],
+   "initial": "standardized"
+  },
+  {
+   "id": "home_sbp",
+   "label": "Home mean SBP",
    "group": "Pressure",
    "kind": "number",
-   "unit": "bpm",
-   "min": 35,
-   "max": 160,
+   "unit": "mm Hg",
+   "min": 0,
+   "max": 220,
    "step": 2,
-   "initial": 74,
+   "initial": 0,
+   "merge": "max"
+  },
+  {
+   "id": "abpm_sbp",
+   "label": "24-hour mean SBP",
+   "group": "Pressure",
+   "kind": "number",
+   "unit": "mm Hg",
+   "min": 0,
+   "max": 220,
+   "step": 2,
+   "initial": 0,
    "merge": "max"
   },
   {
@@ -1150,6 +1280,20 @@
    "step": 2,
    "initial": 0,
    "merge": "max"
+  },
+  {
+   "id": "dipping",
+   "label": "Nocturnal dipping",
+   "group": "Pressure",
+   "kind": "choice",
+   "options": [
+    "not measured",
+    "extreme dipper, 20% or more",
+    "dipper, 10 to under 20%",
+    "non-dipper, under 10%",
+    "riser, night above day"
+   ],
+   "initial": "not measured"
   },
   {
    "id": "nadir_sbp",
@@ -1176,60 +1320,114 @@
    "merge": "max"
   },
   {
-   "id": "dipping",
-   "label": "Nocturnal dipping",
+   "id": "hr",
+   "label": "Resting heart rate",
    "group": "Pressure",
-   "kind": "choice",
-   "options": [
-    "not measured",
-    "extreme dipper, 20% or more",
-    "dipper, 10 to under 20%",
-    "non-dipper, under 10%",
-    "riser, night above day"
-   ],
-   "initial": "not measured"
-  },
-  {
-   "id": "age",
-   "label": "Age",
-   "group": "Patient",
    "kind": "number",
-   "unit": "years",
-   "min": 18,
-   "max": 98,
-   "step": 1,
-   "initial": 52
-  },
-  {
-   "id": "bmi",
-   "label": "BMI",
-   "group": "Patient",
-   "kind": "number",
-   "unit": "kg/m2",
-   "min": 15,
-   "max": 60,
-   "step": 1,
-   "initial": 27,
+   "unit": "bpm",
+   "min": 35,
+   "max": 160,
+   "step": 2,
+   "initial": 74,
    "merge": "max"
   },
   {
    "id": "diabetes",
    "label": "Diabetes",
-   "group": "Patient",
+   "group": "Past medical history",
    "kind": "toggle",
    "initial": false
   },
   {
-   "id": "pregnant",
-   "label": "Pregnant or postpartum",
-   "group": "Patient",
+   "id": "cad",
+   "label": "Coronary disease",
+   "group": "Past medical history",
+   "kind": "choice",
+   "options": [
+    "none",
+    "prior MI",
+    "obstructive coronary disease"
+   ],
+   "initial": "none"
+  },
+  {
+   "id": "hf",
+   "label": "Heart failure",
+   "group": "Past medical history",
+   "kind": "choice",
+   "options": [
+    "none",
+    "HFrEF",
+    "HFmrEF",
+    "HFpEF"
+   ],
+   "initial": "none"
+  },
+  {
+   "id": "af",
+   "label": "AF",
+   "group": "Past medical history",
+   "kind": "choice",
+   "options": [
+    "none",
+    "AF, other cause identified",
+    "AF, no other cause identified"
+   ],
+   "initial": "none"
+  },
+  {
+   "id": "stroke",
+   "label": "Prior stroke or TIA",
+   "group": "Past medical history",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "osa",
+   "label": "OSA, confirmed or suspected",
+   "group": "Past medical history",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "gout",
+   "label": "Gout",
+   "group": "Past medical history",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "transplant",
+   "label": "Solid organ transplant",
+   "group": "Past medical history",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "autoimmune",
+   "label": "Autoimmune disease",
+   "group": "Past medical history",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "scleroderma",
+   "label": "Systemic sclerosis",
+   "group": "Past medical history",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "supine_oh",
+   "label": "Supine hypertension with neurogenic orthostatic hypotension",
+   "group": "Past medical history",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "drugs",
    "label": "Antihypertensive agents",
-   "group": "Treatment",
+   "group": "Drugs and substances",
    "kind": "number",
    "unit": "",
    "min": 0,
@@ -1240,22 +1438,180 @@
   },
   {
    "id": "diuretic",
-   "label": "Regimen includes a diuretic",
-   "group": "Treatment",
+   "label": "On a diuretic",
+   "group": "Drugs and substances",
    "kind": "toggle",
    "initial": false
+  },
+  {
+   "id": "ras_blocker",
+   "label": "On an ACEi or ARB",
+   "group": "Drugs and substances",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "mra",
+   "label": "On an MRA",
+   "group": "Drugs and substances",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "bb",
+   "label": "On a beta blocker",
+   "group": "Drugs and substances",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "dhp",
+   "label": "On a DHP calcium channel blocker",
+   "group": "Drugs and substances",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "central",
+   "label": "On a central alpha-2 agonist",
+   "group": "Drugs and substances",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "alpha",
+   "label": "On an alpha blocker",
+   "group": "Drugs and substances",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "adherence",
+   "label": "Adherence",
+   "group": "Drugs and substances",
+   "kind": "choice",
+   "options": [
+    "not assessed",
+    "taking as prescribed",
+    "gaps reported",
+    "not taking"
+   ],
+   "initial": "not assessed"
   },
   {
    "id": "substances",
    "label": "Pressor substances: NSAID, decongestant, stimulant, licorice",
-   "group": "Treatment",
+   "group": "Drugs and substances",
    "kind": "toggle",
    "initial": false
   },
   {
+   "id": "alcohol",
+   "label": "Alcohol",
+   "group": "Drugs and substances",
+   "kind": "choice",
+   "options": [
+    "not assessed",
+    "none",
+    "within the guideline limit",
+    "above the guideline limit"
+   ],
+   "initial": "not assessed"
+  },
+  {
+   "id": "smoking",
+   "label": "Smoking",
+   "group": "Drugs and substances",
+   "kind": "choice",
+   "options": [
+    "not recorded",
+    "never",
+    "former",
+    "current"
+   ],
+   "initial": "not recorded"
+  },
+  {
+   "id": "sodium",
+   "label": "Dietary sodium",
+   "group": "Drugs and substances",
+   "kind": "choice",
+   "options": [
+    "not assessed",
+    "below 1500 mg",
+    "1500 to 2300 mg",
+    "above 2300 mg"
+   ],
+   "initial": "not assessed"
+  },
+  {
+   "id": "bmi",
+   "label": "BMI",
+   "group": "Examination",
+   "kind": "number",
+   "unit": "kg/m2",
+   "min": 15,
+   "max": 60,
+   "step": 1,
+   "initial": 27,
+   "merge": "max"
+  },
+  {
+   "id": "arm_leg",
+   "label": "Arm and leg pressures",
+   "group": "Examination",
+   "kind": "choice",
+   "options": [
+    "not measured",
+    "no gradient",
+    "arm systolic above leg"
+   ],
+   "initial": "not measured"
+  },
+  {
+   "id": "bruit",
+   "label": "Abdominal bruit",
+   "group": "Examination",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "edema",
+   "label": "Dependent edema with preserved LV function",
+   "group": "Examination",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "standing_drop",
+   "label": "Standing pressure fall",
+   "group": "Examination",
+   "kind": "choice",
+   "options": [
+    "not measured",
+    "under 20/10",
+    "20/10 or more"
+   ],
+   "initial": "not measured"
+  },
+  {
+   "id": "retinopathy",
+   "label": "Fundus",
+   "group": "Examination",
+   "kind": "choice",
+   "options": [
+    "not examined",
+    "normal",
+    "arteriolar narrowing or AV nicking",
+    "hemorrhages or exudates",
+    "papilloedema"
+   ],
+   "initial": "not examined"
+  },
+  {
    "id": "k",
    "label": "Serum potassium",
-   "group": "Labs",
+   "group": "Routine labs",
    "kind": "number",
    "unit": "mmol/L",
    "min": 2.4,
@@ -1267,7 +1623,7 @@
   {
    "id": "hco3",
    "label": "Serum bicarbonate",
-   "group": "Labs",
+   "group": "Routine labs",
    "kind": "number",
    "unit": "mmol/L",
    "min": 12,
@@ -1277,9 +1633,99 @@
    "merge": "max"
   },
   {
+   "id": "egfr",
+   "label": "eGFR",
+   "group": "Routine labs",
+   "kind": "number",
+   "unit": "mL/min/1.73m2",
+   "min": 5,
+   "max": 130,
+   "step": 1,
+   "initial": 85,
+   "merge": "min"
+  },
+  {
+   "id": "uacr",
+   "label": "Urine albumin-to-creatinine ratio",
+   "group": "Routine labs",
+   "kind": "number",
+   "unit": "mg/g",
+   "min": 0,
+   "max": 3000,
+   "step": 5,
+   "initial": 10,
+   "merge": "max"
+  },
+  {
+   "id": "tsh",
+   "label": "Thyroid status",
+   "group": "Routine labs",
+   "kind": "choice",
+   "options": [
+    "not measured",
+    "normal",
+    "overt hyperthyroidism",
+    "overt hypothyroidism"
+   ],
+   "initial": "not measured"
+  },
+  {
+   "id": "lvh",
+   "label": "LV geometry",
+   "group": "End-organ assessment",
+   "kind": "choice",
+   "options": [
+    "not imaged",
+    "normal geometry",
+    "concentric remodelling",
+    "eccentric hypertrophy",
+    "concentric hypertrophy"
+   ],
+   "initial": "not imaged"
+  },
+  {
+   "id": "gls",
+   "label": "Global longitudinal strain",
+   "group": "End-organ assessment",
+   "kind": "choice",
+   "options": [
+    "not measured",
+    "normal",
+    "borderline",
+    "reduced"
+   ],
+   "initial": "not measured"
+  },
+  {
+   "id": "diastolic",
+   "label": "Diastolic function",
+   "group": "End-organ assessment",
+   "kind": "choice",
+   "options": [
+    "not assessed",
+    "normal",
+    "indeterminate",
+    "grade 1",
+    "grade 2 or higher"
+   ],
+   "initial": "not assessed"
+  },
+  {
+   "id": "wmh",
+   "label": "White matter hyperintensities or lacunes",
+   "group": "End-organ assessment",
+   "kind": "choice",
+   "options": [
+    "not imaged",
+    "none",
+    "present"
+   ],
+   "initial": "not imaged"
+  },
+  {
    "id": "renin",
    "label": "Renin (suppressed: PRA 1 or less, or DRC 8.2 or less)",
-   "group": "Labs",
+   "group": "Targeted tests",
    "kind": "choice",
    "options": [
     "not measured",
@@ -1292,7 +1738,7 @@
   {
    "id": "aldo",
    "label": "Aldosterone, ng/dL by immunoassay (7.5 by LC-MS/MS)",
-   "group": "Labs",
+   "group": "Targeted tests",
    "kind": "choice",
    "options": [
     "not measured",
@@ -1300,220 +1746,6 @@
     "below 10"
    ],
    "initial": "not measured"
-  },
-  {
-   "id": "egfr",
-   "label": "eGFR",
-   "group": "Labs",
-   "kind": "number",
-   "unit": "mL/min/1.73m2",
-   "min": 5,
-   "max": 130,
-   "step": 1,
-   "initial": 85,
-   "merge": "min"
-  },
-  {
-   "id": "uacr",
-   "label": "Urine albumin-to-creatinine ratio",
-   "group": "Labs",
-   "kind": "number",
-   "unit": "mg/g",
-   "min": 0,
-   "max": 3000,
-   "step": 5,
-   "initial": 10,
-   "merge": "max"
-  },
-  {
-   "id": "tsh",
-   "label": "Thyroid",
-   "group": "Labs",
-   "kind": "choice",
-   "options": [
-    "not measured",
-    "normal",
-    "overt hyperthyroidism",
-    "overt hypothyroidism"
-   ],
-   "initial": "not measured"
-  },
-  {
-   "id": "osa",
-   "label": "OSA, confirmed or suspected",
-   "group": "History",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "edema",
-   "label": "Dependent edema with preserved LV function",
-   "group": "History",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "supine_oh",
-   "label": "Supine hypertension with neurogenic orthostatic hypotension",
-   "group": "History",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "scleroderma",
-   "label": "Systemic sclerosis",
-   "group": "History",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "neuro_sx",
-   "label": "Encephalopathic features: confusion, seizure, acute visual loss",
-   "group": "Acute",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "pulm_edema",
-   "label": "Acute pulmonary edema",
-   "group": "Acute",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "aortic_pain",
-   "label": "Tearing chest or interscapular pain with pulse deficit",
-   "group": "Acute",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "paroxysms",
-   "label": "Paroxysmal headache, diaphoresis, palpitations",
-   "group": "Acute",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "aki_hemolysis",
-   "label": "AKI or microangiopathic hemolysis",
-   "group": "Acute",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "baroreflex",
-   "label": "Labile BP after neck irradiation, carotid surgery or cord injury",
-   "group": "Acute",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "headache",
-   "label": "Headache, flushing or visual blurring",
-   "group": "Complaint",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "weakness_cramps",
-   "label": "Weakness, cramps or polyuria",
-   "group": "Complaint",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "ras_blocker",
-   "label": "On an ACEi or ARB",
-   "group": "Treatment",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "mra",
-   "label": "On an MRA",
-   "group": "Treatment",
-   "kind": "toggle",
-   "initial": false
-  },
-  {
-   "id": "lvh",
-   "label": "LV geometry",
-   "group": "Target organs",
-   "kind": "choice",
-   "initial": "not imaged",
-   "options": [
-    "not imaged",
-    "normal geometry",
-    "concentric remodelling",
-    "eccentric hypertrophy",
-    "concentric hypertrophy"
-   ]
-  },
-  {
-   "id": "sex",
-   "label": "Sex",
-   "group": "Patient",
-   "kind": "choice",
-   "initial": "not recorded",
-   "options": [
-    "not recorded",
-    "female",
-    "male"
-   ]
-  },
-  {
-   "id": "gls",
-   "label": "Global longitudinal strain",
-   "group": "Target organs",
-   "kind": "choice",
-   "initial": "not measured",
-   "options": [
-    "not measured",
-    "normal",
-    "borderline",
-    "reduced"
-   ]
-  },
-  {
-   "id": "diastolic",
-   "label": "Diastolic function",
-   "group": "Target organs",
-   "kind": "choice",
-   "initial": "not assessed",
-   "options": [
-    "not assessed",
-    "normal",
-    "indeterminate",
-    "grade 1",
-    "grade 2 or higher"
-   ]
-  },
-  {
-   "id": "retinopathy",
-   "label": "Fundus",
-   "group": "Target organs",
-   "kind": "choice",
-   "initial": "not examined",
-   "options": [
-    "not examined",
-    "normal",
-    "arteriolar narrowing or AV nicking",
-    "hemorrhages or exudates",
-    "papilloedema"
-   ]
-  },
-  {
-   "id": "wmh",
-   "label": "White matter hyperintensities or lacunes",
-   "group": "Target organs",
-   "kind": "choice",
-   "initial": "not imaged",
-   "options": [
-    "not imaged",
-    "none",
-    "present"
-   ]
   }
  ],
  "derived": [
@@ -3177,6 +3409,10 @@
       "is": false
      },
      {
+      "f": "dyspnea",
+      "is": false
+     },
+     {
       "f": "paroxysms",
       "is": false
      },
@@ -3195,6 +3431,13 @@
      {
       "f": "aortic_pain",
       "is": false
+     },
+     {
+      "f": "orthostasis",
+      "in": [
+       "not asked",
+       "none"
+      ]
      }
     ]
    },
@@ -3696,6 +3939,783 @@
    "cards": [
     "hypertension/06-physiology/08-target-organs"
    ]
+  },
+  {
+   "id": "technique.cuff",
+   "when": {
+    "f": "technique",
+    "eq": "undersized cuff"
+   },
+   "shift": [],
+   "alert": "Undersized cuff: a regular cuff on an arm needing an extra large one added 19.5 mmHg to systolic in CuffSZ. Re-measure with the right cuff before anything else changes.",
+   "station": 3,
+   "grade": "E",
+   "because": "Cuff size is the largest single technique error measured in a randomized crossover, and an obese arm on a regular cuff is how apparent resistance is manufactured.",
+   "cards": [
+    "hypertension/01-measurement/2023-CuffSZ",
+    "hypertension/01-measurement/office-technique-errors"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "technique.unstandardized",
+   "when": {
+    "f": "technique",
+    "eq": "unrested, talking or arm unsupported"
+   },
+   "shift": [],
+   "alert": "Reported ranges from the Kallioinen review: talking 4 to 19 mmHg systolic, insufficient rest 4.2 to 11.6, unsupported arm 4.9, arm below heart level 3.7 to 23, a full bladder up to 33. Standardize, then read the number.",
+   "station": 3,
+   "grade": "E",
+   "because": "Every threshold in these guidelines was set on the standardized reading, so an unstandardized one is a different quantity and not a rougher version of the same one.",
+   "cards": [
+    "hypertension/01-measurement/office-technique-errors"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "smoking.measurement",
+   "when": {
+    "f": "smoking",
+    "eq": "current"
+   },
+   "shift": [],
+   "alert": "Acute nicotine moved systolic by 2.8 to 25 mmHg across 30 studies, and the standardized preparation excludes smoking for 30 minutes beforehand. Ask when the last cigarette was before acting on the reading.",
+   "station": 3,
+   "grade": "E",
+   "because": "Nicotine inside the preparation window is a measurement question before it is a risk factor question, and the preparation is what the thresholds were built on.",
+   "cards": [
+    "hypertension/01-measurement/office-technique-errors",
+    "hypertension/00-guidelines/KDIGO-2021-BP-CKD"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "home.htn",
+   "when": {
+    "f": "home_sbp",
+    "op": ">=",
+    "v": 135
+   },
+   "shift": [],
+   "alert": "Home mean systolic at or above 135 meets the ESC 2024 home threshold. The US table of corresponding out-of-office values could not be opened from the primary document, so 130/80 and 135/85 are carried side by side rather than merged.",
+   "station": 3,
+   "grade": "E",
+   "because": "Home readings predict outcome better than office readings, and when the two are entered together the office reading loses its predictive value.",
+   "cards": [
+    "hypertension/01-measurement/home-bp",
+    "hypertension/00-guidelines/2024-ESC"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "masked",
+   "when": {
+    "all": [
+     {
+      "f": "sbp",
+      "op": "<",
+      "v": 130
+     },
+     {
+      "f": "home_sbp",
+      "op": ">=",
+      "v": 135
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Masked pattern: office below threshold, home above it. Masked hypertension ran about twice the risk in the untreated meta-analyses and about 1.24 in the corrected Spanish registry, and among clinic-controlled SPRINT participants 56 to 62 percent were uncontrolled out of office.",
+   "station": 3,
+   "grade": "E",
+   "because": "The office arm of this comparison uses the US stage 1 threshold and the home arm the verified ESC home threshold, which is the honest pairing until the US correspondence table is opened. Masked hypertension is the phenotype that gets missed and the one that carries risk.",
+   "cards": [
+    "hypertension/01-measurement/white-coat-masked",
+    "hypertension/01-measurement/home-bp"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "whitecoat",
+   "when": {
+    "all": [
+     {
+      "f": "sbp",
+      "op": ">=",
+      "v": 130
+     },
+     {
+      "f": "home_sbp",
+      "op": ">",
+      "v": 0
+     },
+     {
+      "f": "home_sbp",
+      "op": "<",
+      "v": 135
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "White-coat pattern: office above threshold, home below it. In the corrected Spanish registry white-coat hypertension carried no excess mortality, and treated white-coat effect carried none in Cohen's meta-analysis. In apparent resistance this accounts for about 38 percent.",
+   "station": 3,
+   "grade": "E",
+   "because": "A home mean of zero means not measured, so the pattern is only named once there are home readings to name it with. The retracted 2018 registry paper is still the source most people quote for white-coat risk.",
+   "cards": [
+    "hypertension/01-measurement/white-coat-masked"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "abpm.htn",
+   "when": {
+    "f": "abpm_sbp",
+    "op": ">=",
+    "v": 130
+   },
+   "shift": [],
+   "alert": "A 24-hour mean at or above 130 systolic meets the ESC 2024 threshold. Nighttime systolic carried 591 percent of clinic systolic's information for all-cause death in the Spanish registry, so read the night before the daytime average.",
+   "station": 3,
+   "grade": "E",
+   "because": "The 24-hour mean is the index the European threshold is written against, and the night it contains is the most informative single number in the whole measurement set.",
+   "cards": [
+    "hypertension/01-measurement/abpm",
+    "hypertension/00-guidelines/2024-ESC",
+    "hypertension/01-measurement/2023-SPANISH-ABPM-REGISTRY"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "complaint.dyspnea",
+   "when": {
+    "f": "dyspnea",
+    "is": true
+   },
+   "shift": [
+    {
+     "overlay": "hhd",
+     "delta": 0.4
+    }
+   ],
+   "alert": "Exertional dyspnea in a hypertensive is the hypertensive heart until something else explains it. The HFA-PEFF pre-test step names hypertension, obesity, diabetes, older age and atrial fibrillation as the demographics that make preserved ejection fraction heart failure likely.",
+   "station": 1,
+   "grade": "P",
+   "because": "Breathlessness on exertion is how the diastolic half of hypertensive heart disease presents, and the algorithm that scores it starts from exactly this demographic.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2019-HFA-PEFF",
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "orthostasis.symptomatic",
+   "when": {
+    "f": "orthostasis",
+    "in": [
+     "light-headedness on standing",
+     "syncope or near-syncope on standing"
+    ]
+   },
+   "shift": [],
+   "alert": "Symptomatic orthostatic drop: measure standing pressure at 1 and 3 minutes, and look for volume depletion, alpha blockade, nitrates and autonomic failure with supine hypertension before lowering the daytime target.",
+   "station": 6,
+   "grade": "P",
+   "because": "The culprit list and the management are clinical inference; what the trials settle is that the symptomatic drop, not the asymptomatic one, is the one that changes the plan.",
+   "cards": [
+    "hypertension/01-measurement/orthostatic-hypotension-treated"
+   ]
+  },
+  {
+   "id": "orthostasis.asymptomatic",
+   "when": {
+    "all": [
+     {
+      "f": "standing_drop",
+      "eq": "20/10 or more"
+     },
+     {
+      "f": "orthostasis",
+      "in": [
+       "not asked",
+       "none"
+      ]
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "An asymptomatic standing drop is not a reason to back off. Across five goal trials intensive treatment slightly lowered the odds of orthostatic hypotension (OR 0.93), and benefit held in those who had it at baseline (HR 0.83). SPRINT excluded standing systolic below 110, so severe cases were not studied.",
+   "station": 6,
+   "grade": "E",
+   "because": "The reflex is to down-titrate for a standing drop, and the trial data say that costs the patient the benefit without preventing anything.",
+   "cards": [
+    "hypertension/01-measurement/orthostatic-hypotension-treated"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "drug.alpha.orthostasis",
+   "when": {
+    "all": [
+     {
+      "f": "alpha",
+      "is": true
+     },
+     {
+      "f": "orthostasis",
+      "in": [
+       "light-headedness on standing",
+       "syncope or near-syncope on standing"
+      ]
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Alpha-1 blockade causes orthostatic hypotension and first-dose syncope, and doxazosin was about 4 mmHg weaker than spironolactone as the fourth drug in PATHWAY-2 with a flat dose response. Take it away before touching the agents with outcome evidence.",
+   "station": 6,
+   "grade": "E",
+   "because": "Of the drugs on a resistant regimen this is the one that causes orthostatic symptoms, and it is also the weakest, so it is the first to come off.",
+   "cards": [
+    "hypertension/03-drugs-resistant/drug-classes",
+    "hypertension/03-drugs-resistant/2015-PATHWAY-2"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "bb.no.indication",
+   "when": {
+    "all": [
+     {
+      "f": "bb",
+      "is": true
+     },
+     {
+      "not": {
+       "any": [
+        {
+         "f": "cad",
+         "in": [
+          "prior MI",
+          "obstructive coronary disease"
+         ]
+        },
+        {
+         "f": "hf",
+         "in": [
+          "HFrEF",
+          "HFmrEF"
+         ]
+        },
+        {
+         "f": "af",
+         "in": [
+          "AF, other cause identified",
+          "AF, no other cause identified"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "A beta blocker with no cardiac indication: inferior for major cardiovascular events, stroke and renal failure in Ettehad's 123-trial meta-analysis, and atenolol lost to losartan in LIFE at the same pressure (stroke RR 0.75). Ask what it is doing here.",
+   "station": 6,
+   "grade": "E",
+   "because": "Beta blockade is the one class whose ranking in uncomplicated hypertension is genuinely worse than the rest, so it needs a cardiac reason to be in the regimen.",
+   "cards": [
+    "hypertension/02-targets-outcomes/2016-Ettehad-meta-analysis",
+    "hypertension/03-drugs-resistant/drug-classes"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "cad.indication",
+   "when": {
+    "f": "cad",
+    "in": [
+     "prior MI",
+     "obstructive coronary disease"
+    ]
+   },
+   "shift": [],
+   "alert": "Here the beta blocker earns its place: post-MI and angina are its compelling indications, alongside reduced ejection fraction and rate control.",
+   "station": 6,
+   "grade": "E",
+   "because": "Where the class ranking in uncomplicated hypertension does not apply, saying so out loud stops a fellow deprescribing a drug that is earning its place.",
+   "cards": [
+    "hypertension/03-drugs-resistant/drug-classes"
+   ]
+  },
+  {
+   "id": "cad.diastolic",
+   "when": {
+    "all": [
+     {
+      "f": "cad",
+      "in": [
+       "prior MI",
+       "obstructive coronary disease"
+      ]
+     },
+     {
+      "f": "dbp",
+      "op": "<",
+      "v": 70
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Diastolic under 70 with obstructive coronary disease is where the J-curve argument lives. CLARIFY put diastolic 60 to 69 at HR 1.41 and under 60 at 2.01; ONTARGET put under 70 at 1.31 with MI 1.55. All on treatment, none randomized. Do not withhold systolic lowering for a low baseline diastolic, and do not chase systolic when the diastolic is near 60 with ischemia.",
+   "station": 6,
+   "grade": "C",
+   "because": "Coronary perfusion is diastolic, so a floor must exist somewhere, but every dataset that shows one is observational and open to reverse causation, while randomized assignment to lower targets has not reproduced it.",
+   "cards": [
+    "hypertension/02-targets-outcomes/synthesis",
+    "hypertension/02-targets-outcomes/1998-HOT"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "hf.reduced",
+   "when": {
+    "f": "hf",
+    "in": [
+     "HFrEF",
+     "HFmrEF"
+    ]
+   },
+   "shift": [
+    {
+     "damage": "dm-heart",
+     "delta": 1
+    }
+   ],
+   "alert": "With a reduced ejection fraction the heart failure indication sets the regimen and the pressure follows. Spironolactone cut mortality from 46 to 35 percent in RALES, so the agents with mortality evidence come first, not the ones that lower the number furthest.",
+   "station": 6,
+   "grade": "E",
+   "because": "A reduced ejection fraction is a damaged heart whatever drove it, so it is recorded in the heart bed and not as a cause on the map, and it sets the drug order ahead of the pressure pattern.",
+   "cards": [
+    "hypertension/03-drugs-resistant/drug-classes",
+    "hypertension/06-physiology/08-target-organs"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "hf.preserved",
+   "when": {
+    "f": "hf",
+    "eq": "HFpEF"
+   },
+   "shift": [
+    {
+     "damage": "dm-heart",
+     "delta": 1
+    },
+    {
+     "overlay": "hhd",
+     "delta": 0.9
+    }
+   ],
+   "alert": "Preserved ejection fraction heart failure in a hypertensive is the diastolic end of hypertensive heart disease. HFA-PEFF is consensus and not outcome evidence, and its cut-offs stay off the slide until the correction notice on it is read.",
+   "station": 4,
+   "grade": "P",
+   "because": "Attributing a preserved ejection fraction syndrome to the pressure is an inference, and the algorithm that scores it names hypertension in its own pre-test demographics.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2019-HFA-PEFF",
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "af.substrate",
+   "when": {
+    "f": "af",
+    "in": [
+     "AF, other cause identified",
+     "AF, no other cause identified"
+    ]
+   },
+   "shift": [
+    {
+     "overlay": "hhd",
+     "delta": 0.3
+    }
+   ],
+   "alert": "Atrial fibrillation here is long-standing atrial myopathy: reassess the pressure, sleep apnea, alcohol and thyroid. A left atrial volume index above 34 mL/m2 is the echo marker of the same substrate and justifies rhythm surveillance.",
+   "station": 4,
+   "grade": "P",
+   "because": "Atrial fibrillation in a hypertensive is atrial myopathy, and the atrium records years of filling pressure the same way the ventricle records years of load.",
+   "cards": [
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "af.unexplained",
+   "when": {
+    "f": "af",
+    "eq": "AF, no other cause identified"
+   },
+   "shift": [
+    {
+     "node": "sdh.endocrine",
+     "delta": 1
+    },
+    {
+     "node": "resistant.endocrine",
+     "delta": 1
+    },
+    {
+     "overlay": "pa",
+     "delta": 1.5
+    }
+   ],
+   "alert": "Unexplained atrial fibrillation in a hypertensive: primary aldosteronism was found in 42 percent at three Italian referral centres (PAPPHY), and about half of those were surgically curable. Add aldosterone and renin to the arrhythmia work-up.",
+   "station": 5,
+   "grade": "E",
+   "because": "Referral-centre selection inflates the prevalence, but the direction is strong enough that the 2025 guideline lists arrhythmia among its clinical clues for aldosteronism.",
+   "cards": [
+    "hypertension/04-primary-aldosteronism/2020-PAPPHY-AF",
+    "hypertension/00-guidelines/2025-AHA-ACC"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "stroke.secondary",
+   "when": {
+    "f": "stroke",
+    "is": true
+   },
+   "shift": [
+    {
+     "damage": "dm-brain",
+     "delta": 1
+    }
+   ],
+   "alert": "After a lacunar stroke, SPS3 compared systolic below 130 with 130 to 149: all stroke HR 0.81 (0.64 to 1.03), intracerebral haemorrhage 0.37 (0.15 to 0.95), achieved separation 11 mmHg. Keeping the pressure high to protect perfusion belongs to the acute phase, not to secondary prevention.",
+   "station": 6,
+   "grade": "E",
+   "because": "A prior stroke is recorded damage in the brain, so it moves the target rather than the profile, and the target it moves rests on a haemorrhage signal rather than a positive primary endpoint.",
+   "cards": [
+    "hypertension/02-targets-outcomes/2013-SPS3",
+    "hypertension/06-physiology/08-target-organs"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "gout.diuretic",
+   "when": {
+    "all": [
+     {
+      "f": "gout",
+      "is": true
+     },
+     {
+      "f": "diuretic",
+      "is": true
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Thiazides raise urate and precipitate gout, and chlorthalidone did so in CLICK alongside hypokalemia and reversible creatinine rises. Check urate at baseline and after titration; if attacks recur, amiloride was noninferior to spironolactone on home systolic in SPARE.",
+   "station": 7,
+   "grade": "E",
+   "because": "Urate rise is a class effect of thiazide-type diuretics, and gout is the adverse effect that most reliably stops the patient taking the drug.",
+   "cards": [
+    "hypertension/03-drugs-resistant/drug-classes",
+    "hypertension/03-drugs-resistant/2021-CLICK",
+    "hypertension/03-drugs-resistant/2025-SPARE"
+   ]
+  },
+  {
+   "id": "transplant.cni",
+   "when": {
+    "f": "transplant",
+    "is": true
+   },
+   "shift": [
+    {
+     "overlay": "drugs",
+     "delta": 2
+    },
+    {
+     "node": "sdh.volume",
+     "delta": 1
+    },
+    {
+     "node": "resistant.volume",
+     "delta": 1
+    }
+   ],
+   "alert": "Calcineurin inhibitor hypertension is acquired Gordon syndrome: tacrolimus phosphorylates NCC, no pressure rise occurs in NCC knockout mice, and hydrochlorothiazide reversed it. Expect hyperkalemia with a hyperchloremic acidosis, and reach for a thiazide rather than another vasodilator.",
+   "station": 4,
+   "grade": "E",
+   "because": "The tubular lesion is the dominant mechanism, so the drug that fits is the one that blocks the cotransporter the calcineurin inhibitor switches on.",
+   "cards": [
+    "hypertension/05-secondary-other/2011-CNI-HTN",
+    "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+   ]
+  },
+  {
+   "id": "autoimmune.glomerular",
+   "when": {
+    "all": [
+     {
+      "f": "autoimmune",
+      "is": true
+     },
+     {
+      "f": "uacr",
+      "op": ">=",
+      "v": 30
+     }
+    ]
+   },
+   "shift": [
+    {
+     "overlay": "ckd",
+     "delta": 0.5
+    }
+   ],
+   "alert": "Autoimmune disease with albuminuria: look for glomerular disease, where the sodium retention is primary rather than renin driven. Hematuria with proteinuria is the pairing that sends you to the nephrologist rather than to the next antihypertensive.",
+   "station": 5,
+   "grade": "P",
+   "because": "The glomerular sodium retention mechanism is carried as a secondary source in the renal parenchymal topic, so the inference is about the direction and not about any number.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+    "hypertension/09-end-organ-damage/2015-CKD-PC-egfr-albuminuria"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "adherence.pseudoresistance",
+   "when": {
+    "all": [
+     {
+      "f": "adherence",
+      "in": [
+       "gaps reported",
+       "not taking"
+      ]
+     },
+     {
+      "any": [
+       {
+        "all": [
+         {
+          "f": "drugs",
+          "op": ">=",
+          "v": 3
+         },
+         {
+          "f": "diuretic",
+          "is": true
+         },
+         {
+          "any": [
+           {
+            "f": "sbp",
+            "op": ">=",
+            "v": 130
+           },
+           {
+            "f": "dbp",
+            "op": ">=",
+            "v": 80
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "f": "drugs",
+        "op": ">=",
+        "v": 4
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Nonadherence pooled 31 percent across 24 studies of apparent resistance, mostly partial rather than complete, and diuretics, doxazosin and spironolactone are the first to go. Measure drug levels and feed the result back: systolic fell about 19.5 and 32.6 mmHg at later visits in Gupta's two cohorts.",
+   "station": 8,
+   "grade": "E",
+   "because": "Pseudoresistance accounts for more apparently resistant patients than true resistance does, and partial nonadherence is invisible to a pill count.",
+   "cards": [
+    "hypertension/01-measurement/pseudoresistance"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "drug.central.rebound",
+   "when": {
+    "all": [
+     {
+      "f": "central",
+      "is": true
+     },
+     {
+      "f": "adherence",
+      "in": [
+       "gaps reported",
+       "not taking"
+      ]
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Clonidine rebounds on abrupt withdrawal, and nonadherence in apparent resistance is usually partial, so the dose most likely to be missed is the one that cannot be missed safely. Transdermal clonidine or another class.",
+   "station": 8,
+   "grade": "P",
+   "because": "Joining the rebound risk to the measured rate of partial nonadherence is an inference, and it is the inference that decides whether this class is safe for this patient.",
+   "cards": [
+    "hypertension/03-drugs-resistant/drug-classes",
+    "hypertension/01-measurement/pseudoresistance"
+   ]
+  },
+  {
+   "id": "drug.renin.suppressors",
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "f": "bb",
+        "is": true
+       },
+       {
+        "f": "central",
+        "is": true
+       }
+      ]
+     },
+     {
+      "f": "renin",
+      "eq": "suppressed"
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Beta blockers and central alpha-2 agonists suppress renin and aldosterone, so a suppressed renin on either is not evidence of mineralocorticoid excess. Substitute a noninterfering agent for at least 2 to 4 weeks and retest, with potassium in range and salt unrestricted.",
+   "station": 5,
+   "grade": "E",
+   "because": "The ratio is a ratio, so the drugs that lower the denominator manufacture positive screens, and this is the commonest reason a screen has to be done again.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/00-guidelines/2025-EndoSoc-PA"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "drug.dhp.edema",
+   "when": {
+    "all": [
+     {
+      "f": "dhp",
+      "is": true
+     },
+     {
+      "f": "edema",
+      "is": true
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Dihydropyridine ankle oedema is precapillary and dose dependent, so it answers to a lower dose or to adding a RAS blocker. A diuretic does not fix it.",
+   "station": 6,
+   "grade": "P",
+   "because": "The oedema comes from arteriolar dilatation and not from sodium retention, so treating it as volume adds a drug the patient did not need.",
+   "cards": [
+    "hypertension/03-drugs-resistant/drug-classes",
+    "hypertension/06-physiology/09-clinical-reasoning-map"
+   ]
+  },
+  {
+   "id": "alcohol.excess",
+   "when": {
+    "f": "alcohol",
+    "eq": "above the guideline limit"
+   },
+   "shift": [
+    {
+     "overlay": "drugs",
+     "delta": 1.5
+    }
+   ],
+   "alert": "Above two drinks a day in men or one in women, alcohol is a Class 1, Level A target, with abstinence stated as the goal, and alcohol induced hypertension sits in the guideline's own table of secondary causes.",
+   "station": 6,
+   "grade": "E",
+   "because": "Alcohol is both a modifiable exposure and a listed secondary cause, so it belongs in the work-up and not only in the lifestyle advice.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "sodium.high",
+   "when": {
+    "f": "sodium",
+    "eq": "above 2300 mg"
+   },
+   "shift": [
+    {
+     "node": "sdh.volume",
+     "delta": 1
+    },
+    {
+     "node": "ish.volume",
+     "delta": 0.5
+    },
+    {
+     "node": "resistant.volume",
+     "delta": 1
+    }
+   ],
+   "alert": "Sodium below 2300 mg a day is Class 1, Level A, with an ideal below 1500, and a potassium-based salt substitute is Class 2a unless the kidney or a potassium-retaining drug forbids it. Above 2300 mg the regimen is being tested against the diet.",
+   "station": 6,
+   "grade": "P",
+   "because": "Where the pressure-natriuresis curve sits is set by sodium intake, so a high intake loads the volume column before any drug is chosen. The recommendation is Class 1; placing the patient in that column from intake alone is inference.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/06-physiology/01-pressure-natriuresis"
+   ],
+   "cutoffs": "V"
+  },
+  {
+   "id": "exam.arm.leg",
+   "when": {
+    "f": "arm_leg",
+    "eq": "arm systolic above leg"
+   },
+   "shift": [],
+   "alert": "Arm systolic above leg systolic with radiofemoral delay is coarctation until imaging says otherwise. The 20 mmHg gradient used for intervention is conventional and secondary-sourced here. After repair, hypertension persists in 25 to 44 percent across the long-term series, so the diagnosis does not retire with the operation.",
+   "station": 3,
+   "grade": "E",
+   "because": "Leg systolic normally runs above arm systolic, so the reversal is the finding, and a repaired coarctation stays a hypertension problem for life.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-coarctation",
+    "hypertension/05-secondary-other/1989-COARCTATION-OUTCOMES"
+   ],
+   "cutoffs": "S"
+  },
+  {
+   "id": "exam.bruit",
+   "when": {
+    "f": "bruit",
+    "is": true
+   },
+   "shift": [
+    {
+     "overlay": "renovascular",
+     "delta": 1.5
+    }
+   ],
+   "alert": "An abdominal bruit, systolic-diastolic in the atherosclerotic form, raises renovascular disease. Fibromuscular dysplasia is the one worth finding: 91 percent women, mean age 52 in the US registry, and balloon angioplasty without a stent cured 36 percent strictly defined. Stenting the image helped nobody in ASTRAL, STAR or CORAL.",
+   "station": 3,
+   "grade": "E",
+   "because": "A bruit is a clue to renovascular disease in both of its forms, and the two forms want opposite things done to them.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+    "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
+   ],
+   "cutoffs": "V"
   }
  ],
  "presets": [
@@ -3764,7 +4784,8 @@
     "age": 52,
     "sbp": 148,
     "dbp": 92,
-    "bmi": 31
+    "bmi": 31,
+    "sodium": "above 2300 mg"
    },
    "boards": {
     "blueprint": "Essential (primary) hypertension",
@@ -5517,7 +6538,7 @@
     {
      "id": "fdr",
      "beat": "What that belief cost one patient",
-     "minutes": 4,
+     "minutes": 3,
      "view": "timeline",
      "say": "Here is what the belief looked like at the bedside. In 1937 a 54-year-old man had a pressure of 162 over 98 and was not treated, because that was correct practice. By 1940 he was at 180 over 88. By 1941, 188 over 105, and he was given phenobarbital and massages. In 1944 a cardiologist finally examined him properly and found congestive heart failure: pulmonary edema, a big heart on the film, left ventricular hypertrophy on the ECG, protein in the urine. At his re-election that November he was 200 over 100. Before Yalta, 260 over 150. On the twelfth of April 1945 he complained of a severe headache and lost consciousness, and fifteen minutes later his pressure was above 300 over 190. Franklin Roosevelt was 63. His personal physician was an ear, nose and throat surgeon.",
      "point": "fdr-death",
@@ -5535,7 +6556,7 @@
     {
      "id": "journey-open",
      "beat": "How recently any of this worked",
-     "minutes": 3,
+     "minutes": 2,
      "view": "timeline",
      "say": "Now watch the bottom line, which is how many drug classes a doctor could actually reach. For the first half of this chart it is almost nothing, and what existed was punishing. Thiocyanates, bromides, bismuth. Kempner's rice diet, two thousand calories of rice and fruit juice, which Pickering said required the asceticism of a religious zealot. Injections of typhoid bacilli as a pyrogen. Sympathectomy, which halted progression in about half of patients and left them unable to stand up. The first proof that lowering pressure prevents anything is the VA trial in 1967, and it used a diuretic, reserpine and hydralazine in men with diastolics above 105.",
      "point": "va1",
@@ -5544,7 +6565,7 @@
     {
      "id": "journey-160",
      "beat": "When the 160s were nobody's problem",
-     "minutes": 4,
+     "minutes": 3,
      "view": "timeline",
      "say": "Now the top line again, and this is the one I want you to carry out. By 1977 we had a national committee, and its first report set no systolic threshold at all. None. The chair of that committee, Marvin Moser, wrote the account himself: recheck at 160 over 95, and no specific action unless the diastolic hit 105. Nothing on staging by systolic. So a patient sitting in front of you at 170 over 95 was, by the guideline, not someone to act on. Systolic appears in 1984, and it appears as a category rather than a target. The proof that treating it helps is SHEP, 1991. And notice the step back up in 2014, because this does not only travel one way.",
      "point": "1984-JNC-3",
@@ -5594,6 +6615,22 @@
       "stiff"
      ],
      "section": "patient"
+    },
+    {
+     "id": "travel",
+     "beat": "Watch the same patient age",
+     "section": "patient",
+     "minutes": 3,
+     "view": "grid",
+     "station": 4,
+     "values": {
+      "sbp": 186,
+      "dbp": 76,
+      "age": 84,
+      "bmi": 33,
+      "diabetes": true
+     },
+     "say": "Now watch the same patient age. I am not swapping in a new case, and nothing here is reloaded. I raise the systolic, I let the diastolic fall, I add eight years, I add two points of body mass index, and I add diabetes, and the profile travels while you watch it. The row changes, because a widening pulse pressure is a different pressure pattern, and the stiff aorta and the metabolic column now share the weight between them. No slide can do that. Same person, different mechanism, and the drug you reach for follows the mechanism rather than the label."
     },
     {
      "id": "combine",
@@ -5810,17 +6847,20 @@
     },
     {
      "id": "combine2",
-     "beat": "A patient with three of them",
+     "beat": "One patient, four at once",
      "minutes": 5,
      "view": "grid",
-     "say": "And now the thing I've been building toward all talk. One patient. Resistant, aldosteronism, and sleep apnea at the same time. Which comes first? Not the one you find most interesting. Confirm the resistance first, because if it's a sodium problem or an adherence problem then everything after it is a workup of an artefact. Then the screening, then the apnea. The order is the teaching. The list of causes was never the hard part.",
+     "say": "And now the thing I've been building toward all talk. One patient. Resistant, aldosteronism, and sleep apnea at the same time. Which comes first? Not the one you find most interesting. Confirm the resistance first, because if it's a sodium problem or an adherence problem then everything after it is a workup of an artefact. Then the screening, then the apnea. The order is the teaching. The list of causes was never the hard part. And then one more line of history, laid on the same patient rather than a new one. This person is also in atrial fibrillation, and nobody has found another reason for it. Watch the aldosteronism weight move again, because in the referral series four in ten of those patients had it, and about half of those were surgically curable.",
      "topics": [
       "resistant",
       "pa",
       "osa"
      ],
      "station": 5,
-     "section": "watch"
+     "section": "watch",
+     "values": {
+      "af": "AF, no other cause identified"
+     }
     },
     {
      "id": "close2",

@@ -195,7 +195,10 @@ button { font-family: inherit; }
 
 .cell {
   position: relative; overflow: hidden; text-align: left; border: 1px solid var(--line);
-  border-radius: 0.8rem; padding: 0.6rem 0.65rem 2.05rem; min-height: 6.4rem; cursor: pointer;
+  /* The bottom padding used to reserve room for an absolutely positioned meta
+     row. The row is in flow now, so the cell does not need the reservation and
+     a long name cannot run under it. */
+  border-radius: 0.8rem; padding: 0.6rem 0.65rem 0.6rem; min-height: 6.4rem; cursor: pointer;
   display: flex; flex-direction: column; gap: 0.25rem; background: var(--raised);
 }
 .cell:hover { border-color: var(--grey); }
@@ -231,9 +234,20 @@ button { font-family: inherit; }
    the figure landing on the name and then on the badge, and each previous fix
    chose an offset. Wrapping is the layout refusing to let them share a line at
    all, at any width. */
-.cell-meta { position: absolute; left: 0.65rem; right: 0.65rem; bottom: 0.35rem; color: var(--ink); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.2rem 0.35rem; z-index: 1; min-height: 1.7rem; }
+/*
+ * In flow at the end of the cell, pushed down by margin-top: auto.
+ *
+ * Positioned absolutely it sat outside the flow, so a long cell name grew
+ * downward until it ran over the badge: "OSA and sympathetic drive" on top of
+ * SECONDARY at phone, tablet and laptop widths, in eight states. The earlier
+ * probe only compared the ghosted figure against its neighbours, so a name on
+ * a badge was invisible to it; widening that probe is what surfaced this.
+ * Fourth instalment of one defect, and the first three were each fixed by
+ * choosing an offset. A flow item cannot overlap its siblings.
+ */
+.cell-meta { margin-top: auto; padding-top: 0.35rem; color: var(--ink); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.2rem 0.35rem; z-index: 1; }
 .cell-ghost { max-width: 100%; }
-.badge { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 0.1rem 0.35rem; border: 1.3px solid currentColor; border-radius: 0.25rem; opacity: 0.8; }
+.badge { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 0.1rem 0.35rem; border: 1.3px solid currentColor; border-radius: 0.25rem; opacity: 0.8; }
 .share { font-size: 0.8rem; font-weight: 700; margin-left: auto; color: var(--ink); }
 .pearlmark { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--pearl); flex: none; }
 .mix-note { font-size: 0.8rem; color: var(--grey); margin-top: 0.9rem; line-height: 1.45; }
@@ -309,7 +323,7 @@ button { font-family: inherit; }
 .factor { cursor: pointer; outline: none; }
 .factor:focus-visible circle { stroke: var(--ink); stroke-width: 4; }
 .factor-label { font-family: var(--font-body); font-weight: 700; font-size: 24px; fill: var(--ink); }
-.mosaic-cite { font-family: var(--font-body); font-weight: 600; font-size: 13px; fill: var(--grey); }
+.mosaic-cite { font-family: var(--font-body); font-weight: 600; font-size: 16px; fill: var(--grey); }
 .hub { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 0.35rem; font-family: var(--font-body); }
 .hub-title { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.1; color: var(--ink); }
 .hub-sub { font-weight: 600; font-size: 17px; color: var(--grey); }
@@ -376,15 +390,18 @@ button { font-family: inherit; }
 .inventory span { font-size: 0.74rem; font-weight: 600; color: var(--grey); line-height: 1.3; }
 .era-body { font-family: var(--font-body); font-weight: 700; font-size: 14px; fill: var(--ink); }
 .era-count { font-family: var(--font-body); font-weight: 600; font-size: 12px; fill: var(--grey); }
-.axis-note { font-family: var(--font-body); font-weight: 600; font-size: 12px; fill: var(--grey); }
+.axis-note { font-family: var(--font-body); font-weight: 600; font-size: 15px; fill: var(--grey); }
 .tick { font-family: var(--font-body); font-weight: 700; font-size: 13px; fill: var(--grey); }
 .tp { cursor: pointer; outline: none; }
 .tp:focus-visible circle { stroke: var(--ink); stroke-width: 3; }
-.tp-label { font-family: var(--font-body); font-weight: 700; font-size: 12px; fill: var(--grey); }
+.tp-label { font-family: var(--font-body); font-weight: 700; font-size: 16px; fill: var(--grey); }
 .tp-label.on { fill: var(--ink); font-weight: 700; }
 .legend { display: flex; flex-wrap: wrap; gap: 0.9rem; font-size: 0.74rem; font-weight: 700; color: var(--grey); }
 .legend i { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-right: 0.35rem; vertical-align: 0.02rem; }
-.band-k { font-family: var(--font-body); font-weight: 700; font-size: 10px; letter-spacing: 0.09em; fill: var(--grey); }
+/* These four are SVG text, which the stage scales on top of its own scale, so a
+   declared px is not a painted px. Raised against measured painted sizes on the
+   1280x720 OBS target, where they arrived between 5.9 and 7.8 against a 9px floor. */
+.band-k { font-family: var(--font-body); font-weight: 700; font-size: 16px; letter-spacing: 0.09em; fill: var(--grey); }
 .band-v { font-family: var(--font-body); font-weight: 700; font-size: 13px; fill: var(--ink); }
 .band-none { font-family: var(--font-body); font-weight: 600; font-size: 11px; fill: var(--grey-light); }
 .gap-note { font-family: var(--font-body); font-weight: 700; font-size: 12.5px; fill: var(--ink-soft); }
@@ -393,7 +410,7 @@ button { font-family: inherit; }
 .oddity strong { color: var(--pearl); }
 .stair-n { font-family: var(--font-display); font-weight: 700; font-size: 26px; fill: var(--ink); }
 .stair-none { font-family: var(--font-body); font-weight: 700; font-size: 14px; fill: var(--alert); }
-.stair-y { font-family: var(--font-body); font-weight: 700; font-size: 11.5px; fill: var(--grey); }
+.stair-y { font-family: var(--font-body); font-weight: 700; font-size: 16px; fill: var(--grey); }
 .unverified { font-size: 0.82rem; line-height: 1.5; color: var(--alert); border-left: 2px solid var(--alert); padding-left: 0.7rem; margin-top: 0.7rem; }
 .legend i.hollow { border: 2px dashed var(--grey); background: transparent !important; }
 /* Decoration must not swallow a click meant for a point: the leader lines, and the
@@ -810,3 +827,15 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
   font-weight: 450; font-style: normal; color: var(--grey);
   font-size: 0.74rem; line-height: 1.3;
 }
+
+/*
+ * The badge, sized for the camera rather than for the desk.
+ *
+ * The stage is fixed 1600x900 design geometry scaled to the canvas, so at the
+ * declared 1280x720 OBS target everything is painted at 0.8. A badge at
+ * 0.6rem arrived at 7.6 painted pixels, and the rules already say a faint or
+ * tiny mark is the first thing an encoder discards. 0.8rem gives 10.24 painted
+ * at that scale and clears the floor, while the teacher's window keeps a badge
+ * proportionate to the cell beside it.
+ */
+html.staged .badge { font-size: 0.8rem; letter-spacing: 0.05em; }
