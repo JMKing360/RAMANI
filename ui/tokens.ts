@@ -47,7 +47,10 @@ const PALETTES = {
   // is a warm deep grey and the ink stops short of white.
   quiet: {
     ground: "#1C1F21", panel: "#232729", raised: "#2B2F32",
-    ink: "#DDE1E3", inkSoft: "#bec2c4", grey: "#a5a9ab", greyLight: "#96999b",
+    // Solved, not picked: at #DDE1E3 body text bottomed out at 6.22 against the
+    // heaviest node fill, under the 7:1 floor, and no gate saw it because the
+    // gate only ever measured the instrument palette.
+    ink: "#EBEFEF", inkSoft: "#bec2c4", grey: "#a5a9ab", greyLight: "#96999b",
     line: "#363C40", lineSoft: "#2B3134",
   },
   // Paper. Warm off-white rather than white, navy ink rather than black.
@@ -81,7 +84,13 @@ export const THEME_SCHEME: Record<ThemeId, "light" | "dark"> = {
 export const THEME_WEIGHT: Record<ThemeId, { body: number; soft: number }> = {
   instrument: { body: 400, soft: 400 },
   quiet: { body: 400, soft: 400 },
-  paper: { body: 450, soft: 500 },
+  // Measured, not borrowed. Rendering the same string at the same size on each
+  // ground and comparing the block's mean CIE L* against its own ground, paper
+  // comes out 14 percent lighter at weight 400 and 9 percent lighter at 700.
+  // Interpolating across the variable axis, paper needs about 490 to match the
+  // dark ground's perceived density at body size. The Enkoro floor of 450 is
+  // the right direction and under-corrects by about half at these sizes.
+  paper: { body: 490, soft: 520 },
 };
 
 export const tokens = {
@@ -94,7 +103,7 @@ export const tokens = {
   },
   font: {
     display: "'Source Serif 4', Georgia, serif",
-    body: "'Inter', system-ui, sans-serif",
+    body: "'Inter Variable', 'Inter', system-ui, sans-serif",
   },
   // Restrained: things move because they changed, not to be noticed moving.
   motion: { duration: 0.42, ease: [0.22, 0.61, 0.36, 1] as const },
@@ -103,7 +112,7 @@ export const tokens = {
 };
 
 /** The palette a theme paints with, for the gate to measure without mutating anything. */
-export const paletteFor = (id: ThemeId) => ({ ...PALETTES[id], white: "#FFFFFF" });
+export const paletteFor = (id: ThemeId): Record<string, string> => ({ ...PALETTES[id], white: "#FFFFFF" });
 
 /**
  * Swap the ground. mix() and ghost() read tokens.color at render, so the node
@@ -124,10 +133,67 @@ export function setTheme(id: ThemeId) {
  * away. The hue is lifted toward ink until it clears the secondary floor against
  * every fill the node can hold, which is 4.91:1 at the worst cell.
  */
-export function ghost(hue: string): string {
-  const a = [1, 3, 5].map((i) => parseInt(tokens.color.ink.slice(i, i + 2), 16));
-  const b = [1, 3, 5].map((i) => parseInt(hue.slice(i, i + 2), 16));
-  return `#${b.map((v, i) => Math.round(v + (a[i] - v) * 0.35).toString(16).padStart(2, "0")).join("")}`;
+const chan = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const hex = (v: number[]) => `#${v.map((x) => Math.max(0, Math.min(255, Math.round(x))).toString(16).padStart(2, "0")).join("")}`;
+const lumOf = (h: string) =>
+  chan(h).map((v) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4))
+    .reduce((a, b, i) => a + b * [0.2126, 0.7152, 0.0722][i], 0);
+/** WCAG contrast, the same arithmetic the gate measures with. */
+export const contrast = (a: string, b: string) => {
+  const [x, y] = [lumOf(a), lumOf(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
+
+export const SECONDARY_FLOOR = 4.5; // text that carries meaning
+export const MARK_FLOOR = 3;        // a graphical mark, which is not text
+
+/**
+ * The ghosted figure behind a node, lifted toward ink until it is readable on
+ * the fill it sits on.
+ *
+ * It used to be a flat 0.35 toward ink, a number solved once against the
+ * original dark ground. On a light ground the ink is dark and the fill is pale,
+ * so the same lift collapsed the figure to 3.03 against its own cell: a weight
+ * carrier nobody can see, which is the thing the rules say it must never be.
+ * Solved against the fill instead of chosen, so it holds on any ground this
+ * product ever has.
+ */
+export function ghost(hue: string, fill?: string, ink0: string = tokens.color.ink): string {
+  const ink = chan(ink0);
+  const h = chan(hue);
+  const at = (t: number) => hex(h.map((v, i) => v + (ink[i] - v) * t));
+  if (!fill) return at(0.35);
+  let best = at(0.35);
+  for (let t = 0.35; t <= 1.001; t += 0.05) {
+    best = at(t);
+    if (contrast(best, fill) >= SECONDARY_FLOOR) return best;
+  }
+  return best;
+}
+
+/**
+ * An axis hue as a thin mark on the ground: the lane bars, the mosaic spokes,
+ * the timeline dots, a lit cell's border.
+ *
+ * The hues themselves do not change between grounds, because colour is the
+ * encoding and that is the owner's ruling. What changes is how dark the mark is
+ * drawn, which scales every channel by the same factor and so leaves the hue
+ * angle and the saturation untouched: the same colour, carried to a ground that
+ * can hold it. On paper the undarkened hues sat between 1.89 and 3.41 against
+ * the ground, so half of them were invisible as marks.
+ *
+ * A mark is not text, so it is held to 3:1 and not to 4.5:1.
+ */
+export function axisMark(hue: string, ground: string = tokens.color.ground): string {
+  if (contrast(hue, ground) >= MARK_FLOOR) return hue;
+  const up = lumOf(ground) < 0.5; // a dark ground wants a lighter mark
+  const c0 = chan(hue);
+  let best = hue;
+  for (let k = 1; k >= 0.2 && k <= 3; k += up ? 0.06 : -0.03) {
+    best = hex(c0.map((v) => (up ? v + (255 - v) * (k - 1) : v * k)));
+    if (contrast(best, ground) >= MARK_FLOOR) return best;
+  }
+  return best;
 }
 
 export function blend(axes: AxisId[]): string {

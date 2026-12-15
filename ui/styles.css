@@ -182,7 +182,15 @@ button { font-family: inherit; }
   position: absolute; left: 0; right: 0; bottom: 0; height: 3px; transform-origin: left center;
   border-radius: 0 999px 999px 0; z-index: 2;
 }
-.cell-meta { position: absolute; left: 0.65rem; right: 0.65rem; bottom: 0.35rem; color: var(--ink); display: flex; align-items: flex-end; gap: 0.35rem; z-index: 1; min-height: 1.7rem; }
+/* The meta row wraps. The ghosted figure is 67px of numeral and the badge is
+   another 60, which fits a 134px cell only at 1920 wide: at 1440 the figure ran
+   29px past the cell edge and, because .cell is overflow:hidden, a share of 24%
+   printed to a room as "24". That is the third instalment of one defect, after
+   the figure landing on the name and then on the badge, and each previous fix
+   chose an offset. Wrapping is the layout refusing to let them share a line at
+   all, at any width. */
+.cell-meta { position: absolute; left: 0.65rem; right: 0.65rem; bottom: 0.35rem; color: var(--ink); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.2rem 0.35rem; z-index: 1; min-height: 1.7rem; }
+.cell-ghost { max-width: 100%; }
 .badge { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 0.1rem 0.35rem; border: 1.3px solid currentColor; border-radius: 0.25rem; opacity: 0.8; }
 .share { font-size: 0.8rem; font-weight: 700; margin-left: auto; color: var(--ink); }
 .pearlmark { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--pearl); flex: none; }
@@ -643,3 +651,14 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
 /* The talk's full title, said once. The switcher carries short names, because a
    chip that holds a sentence wraps under the wordmark and clutters the header. */
 .pocket-title { font-size: 0.74rem; color: var(--grey); letter-spacing: 0.01em; min-width: 0; }
+
+/* The ground toggle. Its own pair, so the header does not carry two identical
+   ones, and it never truncates: a clipped DARK read as "DA" at 1440. */
+.ground { display: flex; gap: 0.2rem; flex: none; }
+.ground button {
+  font: inherit; font-size: var(--t-0, 0.72rem); font-weight: 700; letter-spacing: 0.08em;
+  white-space: nowrap; padding: 0.2rem 0.5rem; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 0.35rem;
+  background: var(--raised); color: var(--grey);
+}
+.ground button.on { background: var(--raised); border-color: var(--accent); color: var(--accent); }

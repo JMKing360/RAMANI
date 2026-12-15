@@ -1,10 +1,10 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { AXES, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
-import { THEMES, applyTokens, axisColor, axisLabel, blend, ghost, setTheme, tokens, type ThemeId } from "./tokens";
+import { THEMES, applyTokens, axisColor, axisLabel, axisMark, blend, ghost, setTheme, tokens, type ThemeId } from "./tokens";
 import { Mosaic } from "./Mosaic";
 import { PointDetail, Timeline } from "./Timeline";
 import { JourneyRail } from "./JourneyRail";
@@ -69,7 +69,8 @@ function AxisBar({ weights }: { weights: Record<AxisId, number> }) {
             <div className="bar">
               <motion.span
                 initial={false}
-                animate={{ width: `${Math.max(2, w * 100)}%`, backgroundColor: axisColor[a], opacity: w > 0.05 ? 1 : 0.25 }}
+                // Through axisMark, so the lane carries its hue to whichever ground is on.
+                animate={{ width: `${Math.max(2, w * 100)}%`, backgroundColor: axisMark(axisColor[a]), opacity: w > 0.05 ? 1 : 0.25 }}
                 transition={{ duration: tokens.motion.duration, ease }}
               />
             </div>
@@ -143,9 +144,25 @@ export function App() {
   // for the ground they were written against.
   const [theme, setThemeId] = useState<ThemeId>(() => {
     const t = new URLSearchParams(window.location.hash.slice(1)).get("theme");
-    return (THEMES as string[]).includes(t ?? "") ? (t as ThemeId) : "instrument";
+    /*
+     * The default is the quiet ground, not the original instrument one: that is
+     * the ground the owner said reads as machine-made, and shipping it as the
+     * default would be shipping the complaint. instrument stays reachable by
+     * hash for comparison, and is deliberately not on the toggle.
+     */
+    return (THEMES as string[]).includes(t ?? "") ? (t as ThemeId) : "quiet";
   });
-  useEffect(() => { setTheme(theme); applyTokens(document.documentElement); }, [theme]);
+  /*
+   * The palette has to change during the render that uses it. mix() and ghost()
+   * read tokens.color while the tree is being built, and an effect runs after
+   * paint, so setting the theme there left every node fill painted for the
+   * previous ground until some unrelated re-render happened to repaint it:
+   * dark cells carrying light numerals on a white page, corrected by nudging a
+   * slider. useMemo runs during render, before the children read the palette.
+   * The DOM half stays in a layout effect, because it touches the document.
+   */
+  useMemo(() => setTheme(theme), [theme]);
+  useLayoutEffect(() => { applyTokens(document.documentElement); }, [theme]);
   const [pocketId, setPocketId] = useState<string>(DEFAULT_POCKET);
   const base = useMemo(() => pocketById(pocketId), [pocketId]);
   const pocket = useMemo(() => (present ? presentable(base) : base), [present, base]);
@@ -269,7 +286,7 @@ export function App() {
   useEffect(() => {
     const q = new URLSearchParams();
     if (pocketId !== DEFAULT_POCKET) q.set("pocket", pocketId);
-    if (theme !== "instrument") q.set("theme", theme);
+    if (theme !== "quiet") q.set("theme", theme);
     if (run) { q.set("run", run.id); q.set("stop", String(stopAt + 1)); }
     else {
       if (view !== "grid") q.set("view", view);
@@ -289,9 +306,10 @@ export function App() {
     }
   }, [pocketId, theme, run, stopAt, view, topics, era, selected, present, stage]);
 
-  useStageLink(stage, runId, stopAt, raised, revealed, useCallback(
-    (r: string | null, i: number, raisedId: string | null, shown: number) => {
+  useStageLink(stage, runId, stopAt, raised, revealed, theme, useCallback(
+    (r: string | null, i: number, raisedId: string | null, shown: number, th: string) => {
       setRunId(r); setStopAt(i); setRaised(raisedId); setRevealed(shown);
+      if ((THEMES as string[]).includes(th)) setThemeId(th as ThemeId);
     }, []));
 
   // One stop drives the whole room, so the teacher presses Next and nothing else.
@@ -381,7 +399,7 @@ export function App() {
                       {cell.kind === "emergency" && !cell.vacant && <span className="badge">Emergency</span>}
                       {pearls.length > 0 && <span className="pearlmark" title={`${pearls.length} pearl${pearls.length > 1 ? "s" : ""}`} />}
                       {res.weight > 0.005 && (
-                        <span className="cell-ghost" style={{ color: ghost(hue) }}>{pct(res.weight)}</span>
+                        <span className="cell-ghost" style={{ color: ghost(hue, mix(tokens.color.raised, hue, 0.26 * t)) }}>{pct(res.weight)}</span>
                       )}
                     </span>
                   </motion.button>
@@ -483,10 +501,18 @@ export function App() {
           )}
           {/* The ground, in the teacher's window only. The stage carries no
               chrome, so the room never sees this. */}
-          <div className="standards" role="group" aria-label="Which ground">
+          {/*
+            * Exact comparison on both, because `theme !== "paper"` marked DARK
+            * as pressed while the app was actually on the instrument ground,
+            * which the button could not reach. A control that lies about where
+            * it is, is worse than no control. Its own class, not the standards
+            * one, so the header does not carry two identical pill pairs meaning
+            * different things.
+            */}
+          <div className="ground" role="group" aria-label="Which ground">
             <button className={theme === "paper" ? "on" : ""} onClick={() => setThemeId("paper")}
               title="Paper ground, for a lit room or a printed handout">PAPER</button>
-            <button className={theme !== "paper" ? "on" : ""} onClick={() => setThemeId("quiet")}
+            <button className={theme === "quiet" ? "on" : ""} onClick={() => setThemeId("quiet")}
               title="Dark ground, for a dark room">DARK</button>
           </div>
           <span className="chip">Review pending</span>

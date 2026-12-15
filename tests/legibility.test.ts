@@ -3,16 +3,13 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isGrid, loadPocket } from "../core";
 import { POCKETS } from "../ui/pockets";
-import raw from "../pockets/hypertension/pocket.json";
-import { axisColor, blend, ghost, tokens } from "../ui/tokens";
+import { MARK_FLOOR, axisColor, axisMark, blend, contrast, ghost, paletteFor, THEMES } from "../ui/tokens";
 
 // CLAUDE.md: "Legibility is the hard constraint, and it is tested, not eyeballed."
 // Until this file existed it was eyeballed, which is why the same class of defect
 // kept coming back. Every colour pair the engine can actually put on screen is
 // checked here, at every weight a cell can hold, not only at the endpoints.
 
-const pocket = loadPocket(raw);
-const c = tokens.color;
 
 const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const lum = (h: string) => {
@@ -35,59 +32,78 @@ const mix = (base: string, hue: string, t: number) => {
 const BODY = 7;        // body text on any node fill, at any weight
 const SECONDARY = 4.5; // secondary text, labels, and anything meaning-carrying
 
-const grid = pocket.map;
-const lanes = isGrid(grid) ? [...grid.rows, ...grid.cols] : [];
-const laneAxes = new Map(lanes.map((l) => [l.id, l.axes]));
+/*
+ * Every theme, every pocket. The gate used to read tokens.color, which is the
+ * palette that happens to be loaded, and one pocket imported by name. So the
+ * moment a second ground shipped, its failures were invisible: the quiet ground
+ * failed body text at fifty fill states and the ghosted figure failed on both
+ * pockets in both new grounds, and the suite stayed green. A gate that measures
+ * one theme is a gate with a hole in it, for the same reason a gate that names
+ * one pocket is.
+ */
+for (const theme of THEMES) {
+  const c = paletteFor(theme);
 
-// Every fill a cell can actually hold: its own hue, across the whole weight range.
-const fills: { cell: string; t: number; fill: string; hue: string }[] = [];
-for (const cell of grid.cells) {
-  const hue = blend([...(laneAxes.get(cell.row!) ?? []), ...(laneAxes.get(cell.col!) ?? [])]);
-  for (const w of [0, 0.25, 0.5, 0.75, 1]) {
-    fills.push({ cell: cell.id, t: 0.26 * w, fill: mix(c.raised, hue, 0.26 * w), hue });
-  }
-}
-
-describe("legibility, measured", () => {
-  it("body text clears 7:1 on every node fill at every weight", () => {
-    const fails = fills
-      .map((f) => ({ ...f, r: ratio(c.ink, f.fill) }))
-      .filter((f) => f.r < BODY)
-      .map((f) => `${f.cell} at t=${f.t.toFixed(3)}: ${f.r.toFixed(2)}`);
-    expect(fails).toEqual([]);
-  });
-
-  it("the ghosted figure, which the rules name as a weight carrier, is actually readable", () => {
-    // A weight carrier nobody can see is not carrying weight, and it is the first
-    // thing a video encoder discards. It is held to the secondary floor.
-    const worst = fills
-      .map((f) => ({ ...f, r: ratio(ghost(f.hue), f.fill) }))
-      .sort((a, b) => a.r - b.r)[0];
-    expect(worst.r, `worst ghost contrast is ${worst.cell} at ${worst.r.toFixed(2)}`)
-      .toBeGreaterThanOrEqual(SECONDARY);
-  });
-
-  it("secondary text clears 4.5:1 on every surface it is used on", () => {
-    const surfaces = { ground: c.ground, panel: c.panel, raised: c.raised };
-    const inks = { inkSoft: c.inkSoft, grey: c.grey, greyLight: c.greyLight };
-    const fails: string[] = [];
-    for (const [sn, s] of Object.entries(surfaces)) {
-      for (const [inkName, ink] of Object.entries(inks)) {
-        const r = ratio(ink, s);
-        if (r < SECONDARY) fails.push(`${inkName} on ${sn}: ${r.toFixed(2)}`);
+  describe(`legibility, measured: ${theme}`, () => {
+    for (const pocket of POCKETS) {
+      const grid = pocket.map;
+      if (!isGrid(grid)) continue;
+      const lanes = [...grid.rows, ...grid.cols];
+      const laneAxes = new Map(lanes.map((l) => [l.id, l.axes]));
+      const fills: { cell: string; t: number; fill: string; hue: string }[] = [];
+      for (const cell of grid.cells) {
+        const hue = blend([...(laneAxes.get(cell.row!) ?? []), ...(laneAxes.get(cell.col!) ?? [])]);
+        for (const w of [0, 0.25, 0.5, 0.75, 1]) {
+          fills.push({ cell: cell.id, t: 0.26 * w, fill: mix(c.raised, hue, 0.26 * w), hue });
+        }
       }
-    }
-    expect(fails).toEqual([]);
-  });
 
-  it("every axis hue reads against the ground", () => {
-    const fails = Object.entries(axisColor)
-      .map(([k, h]) => [k, ratio(h, c.ground)] as const)
-      .filter(([, r]) => r < SECONDARY)
-      .map(([k, r]) => `${k}: ${r.toFixed(2)}`);
-    expect(fails).toEqual([]);
+      it(`${pocket.id}: body text clears 7:1 on every node fill at every weight`, () => {
+        const fails = fills
+          .map((f) => ({ ...f, r: ratio(c.ink, f.fill) }))
+          .filter((f) => f.r < BODY)
+          .map((f) => `${f.cell} at t=${f.t.toFixed(3)}: ${f.r.toFixed(2)}`);
+        expect(fails).toEqual([]);
+      });
+
+      it(`${pocket.id}: the ghosted figure is readable on the fill it sits on`, () => {
+        const worst = fills
+          .map((f) => ({ ...f, r: ratio(ghost(f.hue, f.fill, c.ink), f.fill) }))
+          .sort((a, b) => a.r - b.r)[0];
+        expect(worst.r, `worst ghost contrast is ${worst.cell} at ${worst.r.toFixed(2)}`)
+          .toBeGreaterThanOrEqual(SECONDARY);
+      });
+    }
+
+    it("secondary text clears 4.5:1 on every surface it is used on", () => {
+      const surfaces = { ground: c.ground, panel: c.panel, raised: c.raised };
+      const inks = { inkSoft: c.inkSoft, grey: c.grey, greyLight: c.greyLight };
+      const fails: string[] = [];
+      for (const [sn, s] of Object.entries(surfaces)) {
+        for (const [inkName, ink] of Object.entries(inks)) {
+          const r = ratio(ink, s);
+          if (r < SECONDARY) fails.push(`${inkName} on ${sn}: ${r.toFixed(2)}`);
+        }
+      }
+      expect(fails).toEqual([]);
+    });
+
+    /*
+     * A lane bar, a mosaic spoke, a timeline dot and a lit cell border are
+     * graphical marks and not text, so they are held to 3:1 rather than 4.5:1.
+     * They are drawn through axisMark, which darkens or lightens the hue for
+     * the ground without moving its hue angle, so the encoding survives the
+     * change of ground. Undarkened, half the hues sat under 2:1 on paper.
+     */
+    it("every axis hue reads as a mark against the ground", () => {
+      const fails = Object.entries(axisColor)
+        .map(([k, h]) => [k, contrast(axisMark(h, c.ground), c.ground)] as const)
+        .filter(([, r]) => r < MARK_FLOOR)
+        .map(([k, r]) => `${k}: ${r.toFixed(2)}`);
+      expect(fails).toEqual([]);
+    });
   });
-});
+}
 
 /*
  * Text that sits on top of other text is illegible however good its contrast,

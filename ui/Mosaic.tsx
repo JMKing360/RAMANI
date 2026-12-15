@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { pullMosaic, type Pocket, type Profile } from "../core";
 import { noWidow } from "../core/breaks";
-import { axisColor, tokens } from "./tokens";
+import { axisColor, tokens, axisMark } from "./tokens";
 
 // Page's mosaic as a live view. Each factor's node grows with how much of the current patient
 // sits in the cells that factor drives. Pull a factor and the hub names the profiles it produces.
@@ -59,7 +59,7 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
   // Each factor takes the colour of the axis it belongs to, so the mosaic and the map agree.
   const hue = (i: number) => {
     const ax = m.factors[i].axes;
-    return ax && ax.length ? axisColor[ax[0]] : tokens.color.accent;
+    return axisMark(ax && ax.length ? axisColor[ax[0]] : tokens.color.accent);
   };
   const hubR = any ? R * 0.58 : R * 0.42;
   const shared = pull.profiles.filter((p) => p.by.length > 1);

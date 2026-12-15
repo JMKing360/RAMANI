@@ -82,7 +82,8 @@ export function useStageLink(
   stopAt: number,
   raised: string | null,
   revealed: number,
-  apply: (runId: string | null, stopAt: number, raised: string | null, revealed: number) => void,
+  theme: string,
+  apply: (runId: string | null, stopAt: number, raised: string | null, revealed: number, theme: string) => void,
 ) {
   // Primitives in the dependency list, never a fresh object: an object literal
   // makes this effect run on every render, and in the stage window that becomes
@@ -95,21 +96,23 @@ export function useStageLink(
       ch.onmessage = (e) => {
         const d = e.data;
         if (d && typeof d === "object" && "stopAt" in d)
-          apply(d.runId ?? null, Number(d.stopAt) || 0, d.raised ?? null, Number(d.revealed) || 1);
+          apply(d.runId ?? null, Number(d.stopAt) || 0, d.raised ?? null, Number(d.revealed) || 1, String(d.theme ?? "quiet"));
       };
       ch.postMessage({ hello: true });   // the stage may have opened late
     } else {
-      ch.onmessage = (e) => { if (e.data?.hello) ch.postMessage({ runId, stopAt, raised, revealed }); };
+      ch.onmessage = (e) => { if (e.data?.hello) ch.postMessage({ runId, stopAt, raised, revealed, theme }); };
     }
     return () => ch.close();
-  }, [isStage, runId, stopAt, raised, revealed, apply]);
+  }, [isStage, runId, stopAt, raised, revealed, theme, apply]);
 
   // The teacher's window announces every move; the stage never announces.
   useEffect(() => {
     if (isStage || typeof BroadcastChannel === "undefined") return;
     let ch: BroadcastChannel;
     try { ch = new BroadcastChannel(CHANNEL); } catch { return; }
-    ch.postMessage({ runId, stopAt, raised, revealed });
+    // The ground travels too, or the OBS source stays on whatever it opened
+    // with and the toggle cannot do the one thing it is for: match the room.
+    ch.postMessage({ runId, stopAt, raised, revealed, theme });
     ch.close();
-  }, [isStage, runId, stopAt, raised, revealed]);
+  }, [isStage, runId, stopAt, raised, revealed, theme]);
 }

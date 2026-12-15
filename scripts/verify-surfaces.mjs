@@ -35,12 +35,25 @@ const STATES = [
   "#pocket=cardiorenal&topics=t-congested,t-resistant",
   "#pocket=cardiorenal&view=timeline",
   "#pocket=cardiorenal&run=cardiorenal-2027&stop=12&stage=1",
+  /*
+   * Both grounds, in the states that put the most ink in a box. Neither gate
+   * had ever rendered a light ground: the themes shipped, the suite stayed
+   * green, and the quiet ground was failing body text at fifty fill states
+   * while the paper ground's axis hues sat under 2:1 against their own ground.
+   * A gate that measures one theme has the same hole as one that names one
+   * pocket.
+   */
+  "#theme=paper&topics=resistant,osa",
+  "#theme=paper&view=mosaic",
+  "#theme=paper&pocket=cardiorenal&topics=t-congested,t-resistant",
+  "#theme=paper&run=htn-2027&stop=9&stage=1",
+  "#theme=instrument&topics=resistant,osa",
 ];
 
 const probe = (SHY) => {
   const hit = (a, b) =>
     !(a.right <= b.left + 0.5 || b.right <= a.left + 0.5 || a.bottom <= b.top + 0.5 || b.bottom <= a.top + 0.5);
-  const out = { unsanctioned: [], collisions: [], tallestBar: 0, stageFill: null, cells: 0 };
+  const out = { unsanctioned: [], collisions: [], clipped: [], tallestBar: 0, stageFill: null, cells: 0 };
 
   out.cells = document.querySelectorAll(".cell-name").length;
   out.overflow = document.documentElement.scrollWidth - document.documentElement.clientWidth;
@@ -62,6 +75,26 @@ const probe = (SHY) => {
         if (tops.size > 1 && !w.includes(SHY) && !plain.includes("-")) out.unsanctioned.push(plain);
       }
       i += w.length;
+    }
+  }
+
+  /*
+   * Every text in a node has to fit inside it. The overlap check above compares
+   * intersections, and a clipped element intersects nothing, so a share of 24%
+   * running 29px past the cell edge and printing as "24" under overflow:hidden
+   * passed every sweep. It fitted at 1920, which is the one width the gate ran
+   * that state at. Containment is a different question from overlap and needs
+   * asking separately.
+   */
+  for (const cell of document.querySelectorAll("button.cell, .cell")) {
+    const cb = cell.getBoundingClientRect();
+    for (const t of cell.querySelectorAll(".cell-name, .cell-note, .badge, .cell-ghost, .share")) {
+      if (!(t.textContent || "").trim()) continue;
+      const tb = t.getBoundingClientRect();
+      const over = Math.max(0, tb.right - cb.right) + Math.max(0, cb.left - tb.left)
+                 + Math.max(0, tb.bottom - cb.bottom) + Math.max(0, cb.top - tb.top);
+      if (over > 0.5)
+        out.clipped.push(`${t.className} "${(t.textContent || "").trim().slice(0, 18)}" by ${over.toFixed(0)}px`);
     }
   }
 
@@ -169,6 +202,7 @@ for (const state of STATES) {
     if (r.overflow > 0) bad.push(`horizontal overflow ${r.overflow}px`);
     if (r.unsanctioned.length) bad.push(`unsanctioned break: ${[...new Set(r.unsanctioned)].join(", ")}`);
     if (r.collisions.length) bad.push(`text overlap: ${[...new Set(r.collisions)].join("; ")}`);
+    if (r.clipped.length) bad.push(`text clipped by its cell: ${[...new Set(r.clipped)].join("; ")}`);
     if (r.tallestBar > 20) bad.push(`weight bar ${r.tallestBar}px, which is a blob and not a bar`);
     if (r.stageFill !== null && r.stageFill < 92) bad.push(`stage only ${r.stageFill}% filled`);
     if (r.wideDrag?.length) bad.push(`a wide graphic dragged a sibling: ${[...new Set(r.wideDrag)].join("; ")}`);
