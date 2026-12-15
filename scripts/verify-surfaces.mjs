@@ -216,8 +216,20 @@ const probe = (SHY) => {
       if (word.trim()) {
         rng.setStart(node, i);
         rng.setEnd(node, i + word.length);
-        const top = Math.round(rng.getBoundingClientRect().top);
-        lines.set(top, [...(lines.get(top) ?? []), word]);
+        /*
+         * The line the word ends on, not the line its bounding box starts on.
+         * A word that itself breaks across the line, which a real hyphen lets
+         * it do, has a bounding box that starts on the line above: "Hyperthyroid
+         * high-output ISH" wraps as "high-" then "output ISH" and was reported
+         * as a line carrying nothing but "ISH". Taking the last client rect asks
+         * the question the check is actually about, which is what is on the last
+         * line and not where each word began.
+         */
+        const rects = [...rng.getClientRects()].filter((r) => r.width > 0 || r.height > 0);
+        if (rects.length) {
+          const top = Math.round(rects[rects.length - 1].top);
+          lines.set(top, [...(lines.get(top) ?? []), word]);
+        }
       }
       i += word.length;
     }
@@ -310,6 +322,45 @@ let failures = 0;
 const fail = (line) => { failures++; console.log(`  FAIL ${line}`); };
 const ok = (line) => console.log(`  ok   ${line}`);
 
+/*
+ * Wait for the surface to stop moving before measuring it.
+ *
+ * A fixed wait is a guess, and the guess was wrong: the mosaic animates node
+ * and label geometry over about half a second, so a reading taken 320ms after a
+ * stop changed reported a line break that never happens and a graphic two
+ * thirds down the canvas on its way to filling it. Motion is not the thing
+ * being measured, and a measurement taken during it is not a defect, it is
+ * noise that would have had somebody chasing a widow that was not there.
+ *
+ * So: take the geometry of everything on screen that carries text, frame by
+ * frame, and sample only once two consecutive frames agree. Reduced motion
+ * would be cheaper and would measure a layout the room never sees.
+ */
+const settle = (page, capMs = 2500) =>
+  page.evaluate(async (capMs) => {
+    const shot = () => {
+      const parts = [];
+      for (const el of document.querySelectorAll(".stage-body *, .app *, .slide-over *")) {
+        if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+        const r = el.getBoundingClientRect();
+        parts.push(`${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.width)},${Math.round(r.height)}`);
+      }
+      return parts.join("|");
+    };
+    const frame = () => new Promise((f) => requestAnimationFrame(f));
+    const t0 = performance.now();
+    let last = shot();
+    let same = 0;
+    while (performance.now() - t0 < capMs) {
+      await frame();
+      const now = shot();
+      same = now === last ? same + 1 : 0;
+      last = now;
+      if (same >= 2) return Math.round(performance.now() - t0);
+    }
+    return -Math.round(performance.now() - t0);   // negative: never settled
+  }, capMs);
+
 /** A page with its console watched, because a thrown effect is a defect too. */
 async function open(url, width, height, opts = {}) {
   const page = await browser.newPage({ viewport: { width, height }, ...opts });
@@ -317,7 +368,8 @@ async function open(url, width, height, opts = {}) {
   page.on("console", (m) => m.type() === "error" && errs.push(m.text()));
   page.on("pageerror", (e) => errs.push(String(e)));
   await page.goto(url);
-  await page.waitForTimeout(650);
+  await page.waitForTimeout(350);
+  await settle(page);
   return [page, errs];
 }
 
@@ -408,7 +460,9 @@ for (const id of REGISTRY) {
     const bad = [];
     for (let i = 1; i <= run.stops.length; i++) {
       await page.evaluate((h) => { window.location.hash = h; }, `#pocket=${id}&run=${run.id}&stop=${i}&stage=1`);
-      await page.waitForTimeout(320);
+      await page.waitForTimeout(120);
+      const still = await settle(page);
+      if (still < 0) bad.push(`stop ${i} never stopped moving (${-still}ms of travel)`);
       const r = await page.evaluate(() => {
         const beat = document.querySelector(".stage-beat");
         const head = beat?.parentElement;
@@ -424,7 +478,9 @@ for (const id of REGISTRY) {
         return {
           text: (beat?.textContent || "").trim(),
           lines,
-          over: b && h ? Math.max(0, b.right - h.right) + Math.max(0, b.bottom - h.bottom) : 0,
+          // A painted pixel of rounding at a scaled stage is not a headline out
+          // of its box, so the question is asked with a pixel of room.
+          over: b && h ? Math.max(0, b.right - h.right - 1) + Math.max(0, b.bottom - h.bottom - 1) : 0,
           boundary: !!document.querySelector(".boundary-pre"),
         };
       });
@@ -435,7 +491,7 @@ for (const id of REGISTRY) {
       if (r.over > 0.5) bad.push(`stop ${i} beat runs ${Math.round(r.over)}px past its header`);
       if (p.widows?.length) bad.push(`stop ${i} strands a word: ${p.widows[0]}`);
       const trouble = paintedTrouble(p.painted);
-      if (trouble.length) bad.push(`stop ${i}: ${trouble.slice(0, 2).join("; ")}`);
+      if (trouble.length) bad.push(`stop ${i}: ${trouble.slice(0, 3).join("; ")}${trouble.length > 3 ? ` and ${trouble.length - 3} more` : ""}`);
       if (p.stageFill !== null && p.stageFill < 92) bad.push(`stop ${i} fills only ${p.stageFill}% of the canvas`);
     }
     if (errs.length) bad.push(`console: ${errs[0].slice(0, 90)}`);
@@ -745,7 +801,8 @@ for (const id of REGISTRY) {
     btn.click();
     return true;
   });
-  await page.waitForTimeout(450);
+  await page.waitForTimeout(150);
+  await settle(page);
   const bad = [];
   if (!clicked) bad.push("no control to give the centre the whole frame: this gate expects button.widen inside .map");
   else {
@@ -895,7 +952,8 @@ for (const id of REGISTRY) {
       sel.value = id;
       sel.dispatchEvent(new Event("change", { bubbles: true }));
     }, second);
-    await page.waitForTimeout(500);
+    await page.waitForTimeout(150);
+    await settle(page);
     const after = await page.evaluate(() => ({
       value: document.querySelector(".pocketpick select, select[data-pocket], .pockets select")?.value,
       topics: document.querySelectorAll(".topic.on").length,
@@ -940,7 +998,8 @@ for (const id of REGISTRY) {
     cell.click();
     return true;
   });
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(200);
+  await settle(page);
   if (!raised) bad.push("found no cell to click");
   else {
     const r = await page.evaluate(() => {

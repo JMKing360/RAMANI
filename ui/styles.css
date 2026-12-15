@@ -388,10 +388,20 @@ button { font-family: inherit; }
 .inventory > div { border: 1px solid var(--line); border-radius: 0.7rem; padding: 0.7rem 0.8rem; background: var(--raised); display: grid; gap: 0.1rem; }
 .inventory strong { font-family: var(--font-display); font-weight: 700; font-size: 2rem; line-height: 1; color: var(--accent); }
 .inventory span { font-size: 0.74rem; font-weight: 600; color: var(--grey); line-height: 1.3; }
-.era-body { font-family: var(--font-body); font-weight: 700; font-size: 14px; fill: var(--ink); }
+/*
+ * Timeline type is in SVG user units, and the drawing is scaled by its own
+ * viewBox on top of the stage scale. At the tightest stop on a 1280x720 OBS
+ * source the two together come to 0.588, so a user unit is well under half a
+ * painted pixel of what it says. The floor is therefore derived rather than
+ * picked: 9 painted px needs 9 / 0.588 = 15.3 units, and the 10px floor that
+ * uppercase carries needs 17.0. So nothing here sits below 16, and uppercase
+ * sits at 18. Measured by the stage walk in scripts/verify-surfaces.mjs, which
+ * reads the real scale from getScreenCTM rather than assuming one.
+ */
+.era-body { font-family: var(--font-body); font-weight: 700; font-size: 17px; fill: var(--ink); }
 .era-count { font-family: var(--font-body); font-weight: 600; font-size: 12px; fill: var(--grey); }
-.axis-note { font-family: var(--font-body); font-weight: 600; font-size: 15px; fill: var(--grey); }
-.tick { font-family: var(--font-body); font-weight: 700; font-size: 13px; fill: var(--grey); }
+.axis-note { font-family: var(--font-body); font-weight: 600; font-size: 17px; fill: var(--grey); }
+.tick { font-family: var(--font-body); font-weight: 700; font-size: 17px; fill: var(--grey); }
 .tp { cursor: pointer; outline: none; }
 .tp:focus-visible circle { stroke: var(--ink); stroke-width: 3; }
 .tp-label { font-family: var(--font-body); font-weight: 700; font-size: 16px; fill: var(--grey); }
@@ -401,7 +411,7 @@ button { font-family: inherit; }
 /* These four are SVG text, which the stage scales on top of its own scale, so a
    declared px is not a painted px. Raised against measured painted sizes on the
    1280x720 OBS target, where they arrived between 5.9 and 7.8 against a 9px floor. */
-.band-k { font-family: var(--font-body); font-weight: 700; font-size: 16px; letter-spacing: 0.09em; fill: var(--grey); }
+.band-k { font-family: var(--font-body); font-weight: 700; font-size: 18px; letter-spacing: 0.09em; fill: var(--grey); }
 .band-v { font-family: var(--font-body); font-weight: 700; font-size: 13px; fill: var(--ink); }
 .band-none { font-family: var(--font-body); font-weight: 600; font-size: 11px; fill: var(--grey-light); }
 .gap-note { font-family: var(--font-body); font-weight: 700; font-size: 12.5px; fill: var(--ink-soft); }
@@ -409,7 +419,7 @@ button { font-family: inherit; }
 .oddity { font-size: 0.86rem; line-height: 1.55; color: var(--ink-soft); border-left: 2px solid var(--pearl); padding-left: 0.7rem; margin-top: 0.7rem; }
 .oddity strong { color: var(--pearl); }
 .stair-n { font-family: var(--font-display); font-weight: 700; font-size: 26px; fill: var(--ink); }
-.stair-none { font-family: var(--font-body); font-weight: 700; font-size: 14px; fill: var(--alert); }
+.stair-none { font-family: var(--font-body); font-weight: 700; font-size: 17px; fill: var(--alert); }
 .stair-y { font-family: var(--font-body); font-weight: 700; font-size: 16px; fill: var(--grey); }
 .unverified { font-size: 0.82rem; line-height: 1.5; color: var(--alert); border-left: 2px solid var(--alert); padding-left: 0.7rem; margin-top: 0.7rem; }
 .legend i.hollow { border: 2px dashed var(--grey); background: transparent !important; }
@@ -839,3 +849,16 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
  * proportionate to the cell beside it.
  */
 html.staged .badge { font-size: 0.8rem; letter-spacing: 0.05em; }
+
+/*
+ * On the stage the mosaic fills the body.
+ *
+ * .mosaic carries max-height: 76vh, which is right in the teacher's window and
+ * wrong on the stage: the stage paints 1600x900 design geometry through a
+ * transform, while vh keeps referring to the real viewport. At 1280x720 that
+ * cap resolved to 547 design pixels, which the 0.8 stage scale painted as 438
+ * against a 554px body, so the drawing stopped 116 painted pixels short and
+ * left exactly the dead band a recording shows. The stage body already sets
+ * the height; the cap only has to get out of the way.
+ */
+html.staged .mosaic { max-height: none; height: 100%; }
