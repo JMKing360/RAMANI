@@ -113,3 +113,30 @@ describe("the ghosted figure cannot land on anything", () => {
     expect(meta.slice(0, close)).toMatch(/className="cell-ghost"/);
   });
 });
+
+/*
+ * The weight bars are the other carrier, so they get the same treatment. A span is
+ * inline by default and an inline box ignores height, so the bar's declared height
+ * did nothing and the fill inside resolved its 100 percent against whichever
+ * ancestor had a height. That was invisible while the column head was content
+ * sized and became blobs the moment the stage stretched the grid to fill a camera
+ * frame. The height has to belong to the bar.
+ */
+describe("a weight bar keeps its own height", () => {
+  const css = readFileSync(join(__dirname, "..", "ui", "styles.css"), "utf8");
+  const ruleFor = (sel: string) => {
+    const at = css.indexOf(`\n${sel} {`);
+    return at < 0 ? "" : css.slice(at, css.indexOf("}", at));
+  };
+
+  it("declares a display, so the height is not ignored", () => {
+    const bar = ruleFor(".bar");
+    expect(bar, "no .bar rule found").not.toBe("");
+    expect(bar).toMatch(/height\s*:/);
+    expect(bar, "an inline box ignores height").toMatch(/display\s*:\s*(block|inline-block|flex)/);
+  });
+
+  it("gives the fill a height to resolve against rather than an ancestor", () => {
+    expect(ruleFor(".bar-fill")).toMatch(/height\s*:\s*100%/);
+  });
+});

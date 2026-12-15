@@ -1,9 +1,9 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type Pearl, type Rule, type Values } from "../core";
+import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
-import raw from "../pockets/hypertension/pocket.json";
+import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
 import { axisColor, axisLabel, blend, ghost, tokens } from "./tokens";
 import { Mosaic } from "./Mosaic";
 import { PointDetail, Timeline } from "./Timeline";
@@ -12,16 +12,7 @@ import { RunBar, RunPicker } from "./RunBar";
 import { Stage, useStageLink } from "./Stage";
 import { HoverSlide } from "./HoverSlide";
 
-const base = loadPocket(raw);
-// Lanes are never filtered, so their labels are safe to read from the unfiltered pocket.
-const baseGrid = isGrid(base.map) ? base.map : null;
 const ease = tokens.motion.ease;
-
-function initialValues(): Values {
-  const v: Values = {};
-  for (const f of base.findings) v[f.id] = f.initial;
-  return v;
-}
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 
@@ -122,7 +113,7 @@ function PearlCard({ pearl }: { pearl: Pearl }) {
 }
 
 export function App() {
-  const [values, setValues] = useState<Values>(initialValues);
+  const [values, setValues] = useState<Values>(() => initialValues(pocketById(DEFAULT_POCKET)));
   const [selected, setSelected] = useState<string | null>(null);
   const [showNicknames, setShowNicknames] = useState(false);
   const [topics, setTopics] = useState<string[]>([]);
@@ -130,7 +121,31 @@ export function App() {
   const [picked, setPicked] = useState<string | null>(null);
   // Present mode strips everything we cannot card, so a room never sees a placeholder.
   const [present, setPresent] = useState(false);
-  const pocket = useMemo(() => (present ? presentable(base) : base), [present]);
+  // Which pocket is in hand. The core still knows no disease: this picks one of
+  // the pocket files, which the same schema has already checked.
+  const [pocketId, setPocketId] = useState<string>(DEFAULT_POCKET);
+  const base = useMemo(() => pocketById(pocketId), [pocketId]);
+  const pocket = useMemo(() => (present ? presentable(base) : base), [present, base]);
+  // Lanes are never filtered, so their labels are safe to read from the unfiltered pocket.
+  const baseGrid = useMemo(() => (isGrid(base.map) ? base.map : null), [base]);
+
+  // Switching pocket resets everything, because a node, topic, run or history id
+  // belongs to one pocket and means nothing in another. Carrying any of it across
+  // would leave the engine pointing at something that is not there.
+  const switchPocket = useCallback((id: string) => {
+    const next = pocketById(id);
+    setPocketId(id);
+    setValues(initialValues(next));
+    setTopics([]);
+    setSelected(null);
+    setRaised(null);
+    setPicked(null);
+    setEra(null);
+    setRunId(null);
+    setStopAt(0);
+    setView("grid");
+    setStandard(next.standards?.[0]?.id ?? "");
+  }, []);
   // A cell name is marked for breaking only if the word will not fit the cell,
   // measured in the font the cell is painted in. See core/breaks.ts.
   const fit = useWordFit(".cell-name");
@@ -165,14 +180,14 @@ export function App() {
     setSelected(null);
     setTopics([]);
     setPicked(null);
-    setValues({ ...initialValues(), ...pv });
+    setValues({ ...initialValues(base), ...pv });
   };
   const toggleTopic = (id: string) => {
     const next = topics.includes(id) ? topics.filter((t) => t !== id) : [...topics, id];
     setTopics(next);
     setSelected(null);
     setPicked(null);
-    setValues({ ...initialValues(), ...combineTopics(pocket, next) });
+    setValues({ ...initialValues(base), ...combineTopics(pocket, next) });
   };
   // The engine state lives in the URL, so a slide, a message or a bookmark can open it
   // at an exact place: #run=htn-2027&stop=6, or #view=timeline&point=evans-1948.
@@ -181,10 +196,17 @@ export function App() {
       const q = new URLSearchParams(window.location.hash.slice(1));
       // A link describes the whole state, so anything it leaves out is cleared.
       // Otherwise following a second link lands you in a mix of the two.
+      // The pocket is resolved from the link itself rather than from whatever is
+      // currently loaded, so every id below is checked against the right pocket
+      // in one pass. Reading them against the old pocket and waiting for a second
+      // pass would drop a node or a topic that the link did name.
+      const p = pocketById(q.get("pocket"));
+      setPocketId(p.id);
+      setStandard(p.standards?.[0]?.id ?? "");
       setPresent(q.get("present") === "1");
       setStage(q.get("stage") === "1");
       const r = q.get("run");
-      if (r && (pocket.runs ?? []).some((x) => x.id === r)) {
+      if (r && (p.runs ?? []).some((x) => x.id === r)) {
         setRunId(r);
         setStopAt(Math.max(0, Number(q.get("stop") ?? 1) - 1));
         return;      // the stop itself sets view, patient, station and the rest
@@ -192,20 +214,21 @@ export function App() {
       setRunId(null);
       const v = q.get("view");
       setView(v === "mosaic" || v === "timeline" ? v : "grid");
-      const ids = (q.get("topics") ?? "").split(",").filter((id) => (pocket.topics ?? []).some((x) => x.id === id));
+      const ids = (q.get("topics") ?? "").split(",").filter((id) => (p.topics ?? []).some((x) => x.id === id));
       setTopics(ids);
-      setValues({ ...initialValues(), ...combineTopics(pocket, ids) });
+      setValues({ ...initialValues(p), ...combineTopics(p, ids) });
       setEra(q.get("point"));
       setSelected(q.get("node"));
     };
     read();
     window.addEventListener("hashchange", read);
     return () => window.removeEventListener("hashchange", read);
-  }, [pocket]);
+  }, []);
 
   // Writing it back, so whatever is on screen can be handed to someone else.
   useEffect(() => {
     const q = new URLSearchParams();
+    if (pocketId !== DEFAULT_POCKET) q.set("pocket", pocketId);
     if (run) { q.set("run", run.id); q.set("stop", String(stopAt + 1)); }
     else {
       if (view !== "grid") q.set("view", view);
@@ -223,7 +246,7 @@ export function App() {
       // Some viewers serve the page from a null origin, where this is not allowed.
       // The address is a convenience; losing it must never take the engine down.
     }
-  }, [run, stopAt, view, topics, era, selected, present, stage]);
+  }, [pocketId, run, stopAt, view, topics, era, selected, present, stage]);
 
   useStageLink(stage, runId, stopAt, useCallback((r: string | null, i: number) => {
     setRunId(r); setStopAt(i);
@@ -241,7 +264,7 @@ export function App() {
     setPulled(s.factors ?? []);
     if (s.topics) {
       setTopics(s.topics);
-      setValues({ ...initialValues(), ...combineTopics(pocket, s.topics) });
+      setValues({ ...initialValues(base), ...combineTopics(pocket, s.topics) });
     }
   }, [run, stopAt, pocket]);
 
@@ -369,7 +392,18 @@ export function App() {
       <header className="top">
         <div className="brand">
           <span className="wordmark">RAMANI</span>
-          <span className="pocket">{pocket.title}</span>
+          {POCKETS.length > 1 ? (
+            <div className="pockets" role="group" aria-label="Which pocket">
+              {POCKETS.map((p) => (
+                <button key={p.id} className={p.id === pocketId ? "pocket on" : "pocket"}
+                  onClick={() => switchPocket(p.id)} title={p.title}>
+                  {p.title}
+                </button>
+              ))}
+            </div>
+          ) : (
+            <span className="pocket">{pocket.title}</span>
+          )}
         </div>
         <div className="status">
           {pocket.standards && (
@@ -487,7 +521,7 @@ export function App() {
             </motion.div>
           ) : focus ? (
             <motion.div key={focus.id} {...fade}>
-              <CellDetail cell={focus} result={resultById.get(focus.id)!} onClose={() => setSelected(null)} />
+              <CellDetail cell={focus} result={resultById.get(focus.id)!} onClose={() => setSelected(null)} grid={baseGrid!} />
             </motion.div>
           ) : (
             <motion.div key={tab} {...fade}>
@@ -731,9 +765,9 @@ function Why({ contributions }: { contributions: { rule: Rule; delta: number; vi
   );
 }
 
-function CellDetail({ cell, result, onClose }: { cell: Cell; result: { weight: number; contributions: { rule: Rule; delta: number }[] }; onClose: () => void }) {
-  const rows = baseGrid!.rows.find((r) => r.id === cell.row)!.label;
-  const cols = baseGrid!.cols.find((c) => c.id === cell.col)!.label;
+function CellDetail({ cell, result, onClose, grid }: { cell: Cell; result: { weight: number; contributions: { rule: Rule; delta: number }[] }; onClose: () => void; grid: GridMap }) {
+  const rows = grid.rows.find((r) => r.id === cell.row)!.label;
+  const cols = grid.cols.find((c) => c.id === cell.col)!.label;
   return (
     <div className="detail">
       <button className="ghost back" onClick={onClose}>Back to leading profiles</button>

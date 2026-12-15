@@ -1,9 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { loadPocket } from "../core";
 import { BREAKS, MIN_AFTER, MIN_BEFORE, SHY, offsets, spelled, withBreaks, withoutBreaks } from "../core/breaks";
-import raw from "../pockets/hypertension/pocket.json";
+import { POCKETS } from "../ui/pockets";
 
 // Where a word breaks is a legibility question, so it is tested rather than
 // eyeballed, same as contrast. The defect this guards: `hyphens: auto` split
@@ -12,7 +11,10 @@ import raw from "../pockets/hypertension/pocket.json";
 // hand the decision to the browser again, and every long name word has to carry
 // break points of its own, so a new pocket cannot quietly reintroduce guessing.
 
-const pocket = loadPocket(raw);
+// Every pocket, not the one that happened to exist when this was written. The
+// first run after the cardiorenal pocket arrived found "Hemoconcentration"
+// breaking with no sanctioned break point, because this file named one pocket.
+const pocket = POCKETS[0];
 const css = readFileSync(join(__dirname, "..", "ui", "styles.css"), "utf8");
 
 /** Narrow boxes. Prose sits in the wide rail and only ever breaks at a space. */
@@ -32,7 +34,7 @@ const narrowWords = (): Map<string, string> => {
       if (word.length >= LONG) found.set(word.toLowerCase(), node);
     }
   };
-  walk(pocket);
+  for (const p of POCKETS) walk(p);
   return found;
 };
 
@@ -66,8 +68,10 @@ describe("the break table itself", () => {
 describe("applying the breaks", () => {
   it("changes nothing a reader can see", () => {
     for (const word of Object.keys(BREAKS)) expect(withoutBreaks(withBreaks(word))).toBe(word);
-    for (const cell of pocket.map.cells) {
-      if (cell.name) expect(withoutBreaks(withBreaks(cell.name))).toBe(cell.name);
+    for (const p of POCKETS) {
+      for (const cell of p.map.cells) {
+        if (cell.name) expect(withoutBreaks(withBreaks(cell.name))).toBe(cell.name);
+      }
     }
   });
 
@@ -87,8 +91,10 @@ describe("applying the breaks", () => {
 
   it("marks nothing when every word fits", () => {
     const fits = () => false;
-    for (const cell of pocket.map.cells) {
-      if (cell.name) expect(withBreaks(cell.name, fits)).toBe(cell.name);
+    for (const p of POCKETS) {
+      for (const cell of p.map.cells) {
+        if (cell.name) expect(withBreaks(cell.name, fits)).toBe(cell.name);
+      }
     }
   });
 
@@ -127,7 +133,7 @@ describe("the stylesheet keeps the decision", () => {
 });
 
 describe("every long name word has break points", () => {
-  it("covers what this pocket puts in a narrow box", () => {
+  it("covers what every pocket puts in a narrow box", () => {
     const missing: string[] = [];
     for (const [word, whole] of narrowWords()) {
       // A compound already breaks at its own hyphen, so it needs no table entry.

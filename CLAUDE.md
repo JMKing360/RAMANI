@@ -26,6 +26,9 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 - Where a long word may break is decided in `core/breaks.ts` and nowhere else. `hyphens` is `manual`, never `auto`: `auto` does not mean "break only when a word cannot fit", it lets the line breaker hyphenate whenever that evens the rag, from a general English dictionary that does not know medical words, which is where "dias-tolic" came from. A soft hyphen is an invitation as much as a permission, so a word is marked only when it has been measured and will not fit its box, in the font the component paints with and in layout pixels, because the stage scales its geometry and a bounding rect there reports painted pixels. Break points are morpheme first, they strand no orphan at either end, and because they are medical words the table is review-pending until the owner attests it. `tests/breaks.test.ts` is the gate: a long name word with no break points fails the build.
 - Neutral ramp values are measured, not chosen: the lowest step still carries meaning on the darkest fill, and each step is far enough from the next to be a step.
 - Tokens live in one file so Enkoro can inherit with its own tokens.
+- The stage fills its canvas. A graphic that stops two thirds down leaves a dead band a recording will show, and `height: 100%` only resolves if every box above it in the chain has a height of its own.
+- A weight carrier keeps its own height. An inline box ignores height, so a bar whose span is inline hands its fill's percentage to whichever ancestor does have one, which looks right until a layout stretches and then inflates into a blob.
+- `scripts/verify-surfaces.mjs` is the browser gate, run with `npm run verify`. Everything in it is a defect that shipped and was found by looking: unsanctioned word breaks, text landing on text, bars inflating, the stage half filled, a link opening the wrong pocket. None of it can be checked in jsdom, because each one asks what the browser actually laid out.
 - A phone is a real target, not a courtesy breakpoint: the owner rehearses on one. Three columns stack to one below 760px, the reading rail drops under the map below 1180px, and every view must show zero horizontal page overflow at 390, 820 and 1440 wide.
 - A wide graphic keeps its geometry and scrolls inside its own container. It never shrinks its text to fit, and it never drags the column around it sideways.
 - The stage (`?stage=1`) is the surface the room, the projector and the camera see: fixed 1600x900 design geometry scaled to any canvas, never scrolling, never clipped. The spoken line is never on it. Verified at 1920x1080 and 1280x720 for an OBS browser source.
@@ -36,7 +39,9 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 
 ## Engineering
 - Absorb changes into existing files; avoid new docs when one already covers the ground.
-- Pockets are data, validated by schema; the core knows no disease.
+- Pockets are data, validated by schema; the core knows no disease. `ui/pockets.ts` is the only file in the engine that names one, and adding the next pocket is one import and one line there.
+- A gate that names one pocket is a gate with a hole in it. Anything checked across content checks every pocket in the registry, because the next pocket is where the defect will be.
+- Switching pocket resets everything. A node, topic, run or history id belongs to one pocket and means nothing in another, so nothing carries across.
 - Present mode must run fully offline as a single HTML file.
 - Never bypass hooks or quality gates; report the failure point instead.
 - Checkpoint with the owner before deleting, deploying, merging to main or publishing.
