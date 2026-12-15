@@ -113,7 +113,7 @@
     "col": "forward",
     "name": "Congested with a low index",
     "kind": "primary",
-    "teach": "Both can be true at once. The teaching error is to treat a rising creatinine in this patient as proof of low output when venous pressure stratified risk across every level of cardiac index.",
+    "teach": "Congestion and a low cardiac index can both be true at once. A rising creatinine here is not proof that the output is the problem: venous pressure stratified risk across every level of cardiac index.",
     "cards": [
      "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
     ],
@@ -277,7 +277,7 @@
     "col": "forward",
     "name": "Over-diuresed into low preload",
     "kind": "primary",
-    "teach": "This is the patient the creatinine rise is usually blamed on, and it is the less common of the two readings. It needs evidence of actual hypovolemia, not just a number that moved.",
+    "teach": "Over-diuresis is what a creatinine rise is usually blamed on, and it explains fewer of these rises than hemoconcentration does. Calling it hypovolemia needs evidence of hypovolemia, not just a number that moved.",
     "cards": [
      "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
      "cardiorenal/01-decongestion-trials/2011-DOSE"
@@ -332,7 +332,7 @@
     "col": "intrinsic",
     "name": "Unmasked intrinsic disease",
     "kind": "secondary",
-    "teach": "Some of what looks like a cardiorenal problem is chronic kidney disease that was always there and only becomes visible once the hemodynamics are corrected. The trajectory after discharge tells you which.",
+    "teach": "Some of what looks like a cardiorenal problem is chronic kidney disease that was always there and only becomes visible once the hemodynamics are corrected. The trajectory after discharge is what separates chronic disease from a kidney that recovers.",
     "cards": [
      "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
     ],
@@ -399,7 +399,7 @@
     "col": "neurohormonal",
     "name": "Catecholamine-dependent circulation",
     "kind": "secondary",
-    "teach": "Low dose dopamine is not this. ROSE-AHF tested 2 micrograms/kg/min against placebo and produced 229 mL of extra urine over 72 hours with a confidence interval crossing zero.",
+    "teach": "A catecholamine-dependent circulation is not what low dose dopamine produces. ROSE-AHF tested 2 micrograms/kg/min against placebo and produced 229 mL of extra urine over 72 hours with a confidence interval crossing zero.",
     "cards": [
      "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
     ],
@@ -617,7 +617,7 @@
       ]
      }
     ],
-    "note": "The system that makes the kidney hold on, and the one the long term drugs are aimed at."
+    "note": "The system that makes the kidney hold on, and the system the long term drugs are aimed at."
    }
   ]
  },
@@ -940,7 +940,7 @@
     }
    ],
    "grade": "P",
-   "because": "A visibly raised venous pressure is the bedside form of the same measurement, and it is available in every patient rather than only those with a line.",
+   "because": "A visibly raised JVP is the bedside form of the central venous pressure, available in every patient rather than only in those with a line.",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
    ],
@@ -1144,7 +1144,7 @@
     }
    ],
    "grade": "E",
-   "because": "The same creatinine rise means something different once the congestion has gone, and congestion rather than the creatinine is what separates the two readings.",
+   "because": "The same creatinine rise means something different once the congestion has gone, and whether the congestion has gone, not the creatinine, is what tells hemoconcentration from over-diuresis.",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
@@ -1214,7 +1214,7 @@
     }
    ],
    "grade": "P",
-   "because": "Genuine volume depletion needs evidence of its own, not simply a number that moved, and it is the less common of the two readings in this row.",
+   "because": "Genuine volume depletion needs evidence of its own and not simply a creatinine that moved, and it explains fewer of these rises than hemoconcentration does.",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
     "cardiorenal/01-decongestion-trials/2011-DOSE"
@@ -1733,7 +1733,7 @@
    "date": "2013-12",
    "title": "Renal dose dopamine",
    "was": "Low dose dopamine was added to protect the kidney in the congested patient with a poor eGFR.",
-   "now": "It produces no meaningful extra urine and no renal protection, and has no role here.",
+   "now": "Low dose dopamine produces no meaningful extra urine and no renal protection, and has no role here.",
    "grade": "E",
    "cards": [
     "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
@@ -1749,7 +1749,7 @@
    "date": "2012-12",
    "title": "Ultrafiltration first",
    "was": "Mechanical fluid removal was offered as the gentler answer when the creatinine rose.",
-   "now": "It removed the same weight, cost creatinine and raised serious adverse events. It is a rescue option.",
+   "now": "Ultrafiltration removed the same weight, cost creatinine and raised serious adverse events. It is a rescue option.",
    "grade": "E",
    "cards": [
     "cardiorenal/01-decongestion-trials/2012-CARRESS-HF"
@@ -1765,7 +1765,7 @@
    "date": "2010-07",
    "title": "Stopping diuresis when the creatinine rises",
    "was": "A creatinine rise during diuresis was read as kidney injury and diuresis was held.",
-   "now": "In a patient who is still congesting down, that rise carries better survival. Congestion, not creatinine, decides.",
+   "now": "In a patient who is still decongesting, a creatinine rise carries better survival. Congestion, not creatinine, decides.",
    "grade": "E",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
@@ -1835,7 +1835,7 @@
   {
    "id": "pl-hemo",
    "text": "A creatinine that rises while a patient is genuinely decongesting carries better survival, not worse. The discriminator is whether congestion has gone, never the creatinine itself.",
-   "why": "It is the single most useful correction at the bedside and it is counterintuitive, which is why it has to be met more than once.",
+   "why": "Reading the congestion instead of the creatinine is the most useful correction at the bedside, and it runs against the reflex, so it has to be taught more than once.",
    "grade": "E",
    "src": "V",
    "cards": [
@@ -1874,7 +1874,7 @@
   {
    "id": "pl-chloride",
    "text": "Chloride tracked renin; sodium did not. Hypochloremia carried a sevenfold odds of poor diuretic response and it is already on the panel.",
-   "why": "The number is being printed every day and read by nobody.",
+   "why": "Serum chloride is printed every day and read by nobody.",
    "grade": "E",
    "src": "V",
    "cards": [
@@ -1895,7 +1895,7 @@
   {
    "id": "pl-braking",
    "text": "Resistance to a loop diuretic is usually a nephron that has adapted, not a kidney that has failed. The answer is another site, not a bigger dose at the same site.",
-   "why": "It is the reasoning behind both ADVOR and CLOROTIC and it generalizes beyond either drug.",
+   "why": "Nephron adaptation is the reasoning behind both ADVOR and CLOROTIC, and it generalizes beyond either drug.",
    "grade": "E",
    "src": "V",
    "cards": [
@@ -1935,7 +1935,7 @@
   {
    "id": "pl-dopamine",
    "text": "Low dose dopamine produced 229 mL of extra urine over 72 hours with a confidence interval crossing zero. Renal dose dopamine is not a renal manoeuvre.",
-   "why": "It is still prescribed, and the trial that killed it is rarely quoted with its numbers.",
+   "why": "Low dose dopamine is still prescribed, and the trial that killed it is rarely quoted with its numbers.",
    "grade": "E",
    "src": "V",
    "cards": [
@@ -1974,7 +1974,7 @@
   {
    "id": "pl-uf",
    "text": "Ultrafiltration removed the same weight as drugs, cost creatinine and raised serious adverse events from 57 to 72 percent. It is a rescue, not a first line.",
-   "why": "It is intuitively appealing and the trial says otherwise.",
+   "why": "Pulling the fluid off mechanically feels like the gentler answer, and CARRESS-HF found the opposite.",
    "grade": "E",
    "src": "V",
    "cards": [
@@ -2420,7 +2420,7 @@
      "view": "grid",
      "node": "dr-tub",
      "station": 7,
-     "say": "Daily renal function and daily electrolytes, for as long as you are diuresing. Not because the creatinine tells you to stop, but because you cannot tell the two stories apart without watching the congestion alongside it. The question each morning is the same one. Is this patient still congested. The creatinine does not answer that."
+     "say": "Daily renal function and daily electrolytes, for as long as you are diuresing. Not because the creatinine tells you to stop, but because you cannot tell a patient who's decongesting from a patient who's drying out without watching the congestion alongside it. The question each morning is the same one. Is this patient still congested. The creatinine does not answer that."
     },
     {
      "id": "s18",

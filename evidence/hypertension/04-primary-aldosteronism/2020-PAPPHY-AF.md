@@ -19,10 +19,11 @@ Diagnostic workup for PA (screening, confirmatory testing, subtyping) in the une
 Prevalence of PA in unexplained AF; proportion surgically curable.
 
 ## Results
-- PA identified in 73 patients, 42% (95% CI 31.8 to 53.9) of the unexplained-AF hypertensive group [V].
+- PA identified in 42% (95% CI 31.8 to 53.9) of the unexplained-AF hypertensive group [V for the proportion].
+- The count of patients is NOT verified [U]. The abstract says "73 of these patients, i.e. 42%", which cannot both be true: 18% of 411 is about 74, and 73 of 74 is 98.6%. Working the other way, 42% of 74 is 31, and the binomial interval for 31 of 74 is about 30.5 to 54.0, which matches the published 31.8 to 53.9 closely. So the proportion is sound and the number 73 is an error in the published abstract. Teach the percentage. Do not put a count on a slide until the full text is read.
 - Surgically curable forms 48% (95% CI 31.9 to 65.2) of PA cases [V].
 - Robust in sensitivity analyses [V].
-- Note: 73 / 42% implies a denominator of about 174, which does not equal 18% of 411 (about 74). The abstract numbers are internally inconsistent as reported; the full text must be checked to reconcile [U; flagged].
+- The inconsistency above was flagged when this card was written, and the [V] tag was left on the count anyway. A tag that contradicts the note beside it is worse than an untagged number, because the tag is what Present mode reads.
 
 ## Considerations and limitations
 - Small, referral-based, hypertension-centre population; not generalizable to all AF clinics [inference].
@@ -39,7 +40,7 @@ Supports the 2025 AHA/ACC table listing arrhythmias, especially AF, as a clinica
 - Matrix cell(s): Classic Combined x Endocrine ("The Conn Artist") and Resistant x Endocrine ("The Hidden Hormone"): AF as the presenting clue.
 
 ## Illustration spec
-Funnel diagram: "411 hypertensive AF" -> "18% no known cause" -> "PA 42% (CI 31.8 to 53.9)" -> "Surgically curable 48% of PA". Navy for the funnel, a red-free accent (Steel Navy heavier line) on the PA box. Add footnote "denominator to be reconciled from full text".
+Funnel diagram: "411 hypertensive AF" -> "18% no known cause" -> "PA 42% (CI 31.8 to 53.9)" -> "Surgically curable 48% of PA". Navy for the funnel, a red-free accent (Steel Navy heavier line) on the PA box. Draw the proportion, never the count, and footnote that the published abstract's count is internally inconsistent.
 
 ## Sources
 PubMed PMID 31834121 (abstract). Related review: Seccia TM et al. Curr Hypertens Rep 2019;21:94, PMID 31741119 (not used for numbers).

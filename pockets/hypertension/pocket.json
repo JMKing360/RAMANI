@@ -168,7 +168,7 @@
     "name": "Hyperthyroid high-output ISH",
     "entity": "B",
     "kind": "secondary",
-    "teach": "High output with low vascular resistance: the opposite of stiffness ISH. Restore euthyroidism; beta-blockade for rate and symptoms.",
+    "teach": "High output with low vascular resistance rather than a stiff aorta. Restore euthyroidism; beta-blockade for rate and symptoms.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/topic-thyroid-parathyroid"
@@ -330,7 +330,7 @@
     "name": "Hypothyroid diastolic hypertension",
     "entity": "B",
     "kind": "secondary",
-    "teach": "Hypothyroidism raises vascular resistance and diastolic pressure, and thyroxine restores it in a subset. It replaces Cushing IDH: the documented Cushing signature is loss of nocturnal dipping.",
+    "teach": "Hypothyroidism raises vascular resistance and diastolic pressure, and thyroxine lowers the diastolic in a subset. This cell replaces Cushing IDH, because the documented Cushing signature is loss of nocturnal dipping.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/topic-thyroid-parathyroid"
@@ -343,7 +343,7 @@
     "col": "renal",
     "name": "Vacant: a step, not a cell",
     "kind": "primary",
-    "teach": "Every young hypertensive gets urinalysis, albumin-to-creatinine ratio and eGFR. The verified association runs the other way: diastolic hypertension in young adults predicted later CKD.",
+    "teach": "Every young hypertensive gets urinalysis, albumin-to-creatinine ratio and eGFR. Kidney disease is not what drives isolated diastolic hypertension here. The verified association runs forward: diastolic hypertension in young adults predicted later CKD.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
@@ -663,7 +663,7 @@
     "pump",
     "delivery"
    ],
-   "teach": "Not a mechanism of its own, so it sits across the map rather than in one cell. What it adds is time: hypertrophy means years of load, which argues against a recent secondary cause and for a long-standing one.",
+   "teach": "Hypertensive heart disease is not a mechanism of its own, so it sits across the map rather than in one cell. It dates the exposure: hypertrophy means years of load, which argues for long-standing hypertension rather than a recent secondary cause.",
    "cards": [
     "hypertension/06-physiology/08-target-organs"
    ]
@@ -3967,7 +3967,7 @@
    "alert": "Reported ranges from the Kallioinen review: talking 4 to 19 mmHg systolic, insufficient rest 4.2 to 11.6, unsupported arm 4.9, arm below heart level 3.7 to 23, a full bladder up to 33. Standardize, then read the number.",
    "station": 3,
    "grade": "E",
-   "because": "Every threshold in these guidelines was set on the standardized reading, so an unstandardized one is a different quantity and not a rougher version of the same one.",
+   "because": "Every threshold in these guidelines was set on the standardized reading, so an unstandardized reading is a different quantity and not a rougher version of the same quantity.",
    "cards": [
     "hypertension/01-measurement/office-technique-errors"
    ],
@@ -4119,7 +4119,7 @@
    "alert": "Symptomatic orthostatic drop: measure standing pressure at 1 and 3 minutes, and look for volume depletion, alpha blockade, nitrates and autonomic failure with supine hypertension before lowering the daytime target.",
    "station": 6,
    "grade": "P",
-   "because": "The culprit list and the management are clinical inference; what the trials settle is that the symptomatic drop, not the asymptomatic one, is the one that changes the plan.",
+   "because": "The culprit list and the management are clinical inference. What the trials settle is narrower: a standing drop with symptoms changes the plan and a drop without them does not.",
    "cards": [
     "hypertension/01-measurement/orthostatic-hypotension-treated"
    ]
@@ -4145,7 +4145,7 @@
    "alert": "An asymptomatic standing drop is not a reason to back off. Across five goal trials intensive treatment slightly lowered the odds of orthostatic hypotension (OR 0.93), and benefit held in those who had it at baseline (HR 0.83). SPRINT excluded standing systolic below 110, so severe cases were not studied.",
    "station": 6,
    "grade": "E",
-   "because": "The reflex is to down-titrate for a standing drop, and the trial data say that costs the patient the benefit without preventing anything.",
+   "because": "The reflex is to down-titrate for a standing drop, and the trial data say down-titrating costs the patient the benefit without preventing anything.",
    "cards": [
     "hypertension/01-measurement/orthostatic-hypotension-treated"
    ],
@@ -4172,7 +4172,7 @@
    "alert": "Alpha-1 blockade causes orthostatic hypotension and first-dose syncope, and doxazosin was about 4 mmHg weaker than spironolactone as the fourth drug in PATHWAY-2 with a flat dose response. Take it away before touching the agents with outcome evidence.",
    "station": 6,
    "grade": "E",
-   "because": "Of the drugs on a resistant regimen this is the one that causes orthostatic symptoms, and it is also the weakest, so it is the first to come off.",
+   "because": "Of the drugs on a resistant regimen, alpha-1 blockade is the one that causes orthostatic symptoms and the weakest of them, so it comes off first.",
    "cards": [
     "hypertension/03-drugs-resistant/drug-classes",
     "hypertension/03-drugs-resistant/2015-PATHWAY-2"
@@ -4240,7 +4240,7 @@
    "alert": "Here the beta blocker earns its place: post-MI and angina are its compelling indications, alongside reduced ejection fraction and rate control.",
    "station": 6,
    "grade": "E",
-   "because": "Where the class ranking in uncomplicated hypertension does not apply, saying so out loud stops a fellow deprescribing a drug that is earning its place.",
+   "because": "The class ranking in uncomplicated hypertension does not apply here, and naming that stops a fellow deprescribing a beta blocker that is earning its place.",
    "cards": [
     "hypertension/03-drugs-resistant/drug-classes"
    ]
@@ -4267,7 +4267,7 @@
    "alert": "Diastolic under 70 with obstructive coronary disease is where the J-curve argument lives. CLARIFY put diastolic 60 to 69 at HR 1.41 and under 60 at 2.01; ONTARGET put under 70 at 1.31 with MI 1.55. All on treatment, none randomized. Do not withhold systolic lowering for a low baseline diastolic, and do not chase systolic when the diastolic is near 60 with ischemia.",
    "station": 6,
    "grade": "C",
-   "because": "Coronary perfusion is diastolic, so a floor must exist somewhere, but every dataset that shows one is observational and open to reverse causation, while randomized assignment to lower targets has not reproduced it.",
+   "because": "Coronary perfusion happens in diastole, so a perfusion floor must exist somewhere. Every dataset that locates that floor is observational and open to reverse causation, and randomized assignment to lower targets has not reproduced it.",
    "cards": [
     "hypertension/02-targets-outcomes/synthesis",
     "hypertension/02-targets-outcomes/1998-HOT"
@@ -4447,7 +4447,7 @@
    "alert": "Calcineurin inhibitor hypertension is acquired Gordon syndrome: tacrolimus phosphorylates NCC, no pressure rise occurs in NCC knockout mice, and hydrochlorothiazide reversed it. Expect hyperkalemia with a hyperchloremic acidosis, and reach for a thiazide rather than another vasodilator.",
    "station": 4,
    "grade": "E",
-   "because": "The tubular lesion is the dominant mechanism, so the drug that fits is the one that blocks the cotransporter the calcineurin inhibitor switches on.",
+   "because": "The tubular lesion is the dominant mechanism: the calcineurin inhibitor switches NCC on, so a thiazide blocks the step that is raising the pressure.",
    "cards": [
     "hypertension/05-secondary-other/2011-CNI-HTN",
     "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
@@ -4564,7 +4564,7 @@
    "alert": "Clonidine rebounds on abrupt withdrawal, and nonadherence in apparent resistance is usually partial, so the dose most likely to be missed is the one that cannot be missed safely. Transdermal clonidine or another class.",
    "station": 8,
    "grade": "P",
-   "because": "Joining the rebound risk to the measured rate of partial nonadherence is an inference, and it is the inference that decides whether this class is safe for this patient.",
+   "because": "Rebound on abrupt withdrawal is documented and partial nonadherence is measured, so the inference here is that a patient who misses doses is the wrong patient for clonidine.",
    "cards": [
     "hypertension/03-drugs-resistant/drug-classes",
     "hypertension/01-measurement/pseudoresistance"
@@ -4596,7 +4596,7 @@
    "alert": "Beta blockers and central alpha-2 agonists suppress renin and aldosterone, so a suppressed renin on either is not evidence of mineralocorticoid excess. Substitute a noninterfering agent for at least 2 to 4 weeks and retest, with potassium in range and salt unrestricted.",
    "station": 5,
    "grade": "E",
-   "because": "The ratio is a ratio, so the drugs that lower the denominator manufacture positive screens, and this is the commonest reason a screen has to be done again.",
+   "because": "Renin is the denominator of the aldosterone to renin ratio, so a drug that suppresses renin manufactures a positive screen, and that is the commonest reason a screen has to be repeated.",
    "cards": [
     "hypertension/00-guidelines/2025-AHA-ACC",
     "hypertension/00-guidelines/2025-EndoSoc-PA"
@@ -4710,7 +4710,7 @@
    "alert": "An abdominal bruit, systolic-diastolic in the atherosclerotic form, raises renovascular disease. Fibromuscular dysplasia is the one worth finding: 91 percent women, mean age 52 in the US registry, and balloon angioplasty without a stent cured 36 percent strictly defined. Stenting the image helped nobody in ASTRAL, STAR or CORAL.",
    "station": 3,
    "grade": "E",
-   "because": "A bruit is a clue to renovascular disease in both of its forms, and the two forms want opposite things done to them.",
+   "because": "A bruit raises renovascular disease in either form, and what to do about it differs: medical therapy for the atherosclerotic form, angioplasty for fibromuscular dysplasia.",
    "cards": [
     "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
     "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
@@ -5106,7 +5106,7 @@
     "us": "130/80 or higher",
     "eu": "140/90 or higher"
    },
-   "note": "Same patients get drugs either way. What changes is who carries the label, and the ESC calls 120 to 139 over 70 to 89 elevated while the ESH calls 120 to 129 normal.",
+   "note": "Drug treatment starts in the same patients either way, and what differs is who carries the label. The ESC calls 120 to 139 over 70 to 89 elevated; the ESH calls 120 to 129 normal.",
    "src": "V",
    "cards": [
     "hypertension/00-guidelines/comparison-table",
@@ -5236,7 +5236,7 @@
     "us": "Renin activity below 1, aldosterone 10 ng/dL or more, ratio 30",
     "eu": "Endocrine Society: suppressed renin, aldosterone 10 ng/dL or more, ratio above 20; the ESC gives no single number and says it depends on assay and units"
    },
-   "note": "Two 2025 guidelines, two ratios. A patient can screen positive by one and negative by the other, so state the assay, the units and the guideline on every slide.",
+   "note": "Two 2025 guidelines, two ratios. A patient can screen positive on the Endocrine Society ratio and negative on the AHA and ACC ratio, so state the assay, the units and the guideline on every slide.",
    "src": "V",
    "cards": [
     "hypertension/00-guidelines/2025-AHA-ACC",
@@ -5324,7 +5324,7 @@
    "links": [
     "resistant"
    ],
-   "note": "ESH gives it II B above an eGFR of 40; the ESC reaches the same floor from the other side with a III C below 40."
+   "note": "ESH gives it II B above an eGFR of 40, and the ESC sets the same floor by advising against it at III C below 40."
   },
   {
    "id": "ckd.target",
@@ -5414,7 +5414,7 @@
   {
    "id": "two-ratios",
    "text": "Two 2025 guidelines give two screening ratios: the Endocrine Society above 20, the AHA and ACC 30 with renin activity below 1.",
-   "why": "A patient can screen positive by one and negative by the other, so name the one you used.",
+   "why": "A patient can screen positive on the Endocrine Society ratio and negative on the AHA and ACC ratio, so name the guideline you screened by.",
    "grade": "E",
    "src": "V",
    "cards": [
@@ -6481,7 +6481,7 @@
   {
    "id": 1,
    "label": "Complaint",
-   "does": "What brought them in. The pressure itself is almost never the reason, so a symptom is a lead, not a reading."
+   "does": "What brought them in. The pressure itself is almost never the reason, so a symptom here is a lead to follow rather than the diagnosis."
   },
   {
    "id": 2,
@@ -6731,7 +6731,7 @@
      "beat": "The question that is wrong",
      "minutes": 3,
      "view": "grid",
-     "say": "Last week I said the word essential does work on us. Today I want to go after its twin. Secondary hypertension. We teach it as a short list you rule out, usually in the young, usually once, usually never again. So here is a number from the European guideline, not from a position paper. Depending on the definition and the cohort, secondary hypertension runs between ten and thirty-five percent of all hypertensive patients, and up to half of resistant hypertension. Hold that against how we teach it. We teach it as the rare exception to a common rule, and on the guideline's own figures it is neither rare nor an exception. The framing is wrong about who, wrong about when, and wrong about whether a patient gets to have only one.",
+     "say": "Last week I said the word essential does work on us. Today I want to go after its twin. Secondary hypertension. We teach it as a short list you rule out, usually in the young, usually once, usually never again. So here is a number from the European guideline, not from a position paper. Depending on the definition and the cohort, secondary hypertension runs between ten and thirty-five percent of all hypertensive patients, and up to half of resistant hypertension. Hold that against how we teach it. We teach it as the rare exception to a common rule, and on the guideline's own figures it is neither rare nor an exception. The framing is wrong about who, wrong about when, and wrong about whether a patient gets to have only one cause.",
      "topics": [],
      "section": "frame"
     },
@@ -6740,7 +6740,7 @@
      "beat": "The same picture, pulled apart",
      "minutes": 4,
      "view": "mosaic",
-     "say": "Back to Page for a second, because this is where his picture earns its keep. Pull out one factor and the profile at the centre changes, and underneath that profile is a list of causes. Notice what that does to the question. You're no longer asking is this secondary. You're asking which of these forces is doing the work in this person, and is any of it something I can name and fix. Those are different questions and they lead to different clinics.",
+     "say": "Back to Page for a second, because this is where his picture earns its keep. Pull out one factor and the profile at the centre changes, and underneath that profile is a list of causes. Notice what that does to the question. You stop asking whether this is secondary, and you start asking which of these forces is doing the work in this person, and whether any of it is something you can name and fix. Sorting a patient into a bin and finding the loaded force are different jobs, and they send you to different clinics.",
      "factors": [
       "volume",
       "chemical"
@@ -6801,7 +6801,7 @@
      "beat": "Kidney, in both directions",
      "minutes": 4,
      "view": "grid",
-     "say": "The kidney is on this map twice and people conflate them. Renovascular disease, where the kidney is causing the pressure. And chronic kidney disease, where it is mostly carrying it. The second is far commoner and it changes two things: the target goes to systolic below 130, and the drug becomes a RAS blocker if there's albuminuria. Which is why the albumin to creatinine ratio is now routine in every new diagnosis rather than an extra you send if you remember.",
+     "say": "The kidney is on this map twice and people conflate them. Renovascular disease, where the kidney is causing the pressure. And chronic kidney disease, where it is mostly carrying it. Chronic kidney disease is far commoner, and it changes two things: the target goes to systolic below 130, and the drug becomes a RAS blocker if there's albuminuria. Which is why the albumin to creatinine ratio is now routine in every new diagnosis rather than an extra you send if you remember.",
      "topics": [
       "ckd"
      ],
