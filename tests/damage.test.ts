@@ -80,7 +80,7 @@ describe("hypertensive heart disease without hypertrophy", () => {
   });
 
   it("counts the beds, because how many beds dates the disease", () => {
-    const v = { ...base, gls: "reduced", uacr: 300, retinopathy: "mild (narrowing, nicking)", sbp: 170 } as never;
+    const v = { ...base, gls: "reduced", uacr: 300, retinopathy: "arteriolar narrowing or AV nicking", sbp: 170 } as never;
     const p = computeProfile(pocket, v);
     expect(p.bedsHit).toBe(3);
     expect(p.bedsTotal).toBe(4);

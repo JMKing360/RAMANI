@@ -1141,7 +1141,7 @@
   },
   {
    "id": "night_sbp",
-   "label": "Night mean systolic (ambulatory)",
+   "label": "Nocturnal mean SBP",
    "group": "Pressure",
    "kind": "number",
    "unit": "mm Hg",
@@ -1153,7 +1153,7 @@
   },
   {
    "id": "nadir_sbp",
-   "label": "Lowest systolic recorded",
+   "label": "Nadir SBP",
    "group": "Pressure",
    "kind": "number",
    "unit": "mm Hg",
@@ -1165,7 +1165,7 @@
   },
   {
    "id": "peak_sbp",
-   "label": "Highest systolic recorded",
+   "label": "Peak SBP",
    "group": "Pressure",
    "kind": "number",
    "unit": "mm Hg",
@@ -1177,7 +1177,7 @@
   },
   {
    "id": "dipping",
-   "label": "Dipping pattern (night fall as a share of day)",
+   "label": "Nocturnal dipping",
    "group": "Pressure",
    "kind": "choice",
    "options": [
@@ -1228,7 +1228,7 @@
   },
   {
    "id": "drugs",
-   "label": "Antihypertensive drugs",
+   "label": "Antihypertensive agents",
    "group": "Treatment",
    "kind": "number",
    "unit": "",
@@ -1240,21 +1240,21 @@
   },
   {
    "id": "diuretic",
-   "label": "One of them is a diuretic",
+   "label": "Regimen includes a diuretic",
    "group": "Treatment",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "substances",
-   "label": "NSAID, decongestant, stimulant, licorice or similar",
+   "label": "Pressor substances: NSAID, decongestant, stimulant, licorice",
    "group": "Treatment",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "k",
-   "label": "Potassium",
+   "label": "Serum potassium",
    "group": "Labs",
    "kind": "number",
    "unit": "mmol/L",
@@ -1266,7 +1266,7 @@
   },
   {
    "id": "hco3",
-   "label": "Bicarbonate",
+   "label": "Serum bicarbonate",
    "group": "Labs",
    "kind": "number",
    "unit": "mmol/L",
@@ -1340,21 +1340,21 @@
   },
   {
    "id": "osa",
-   "label": "Sleep apnea or high suspicion",
+   "label": "OSA, confirmed or suspected",
    "group": "History",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "edema",
-   "label": "Dependent edema, normal LV function",
+   "label": "Dependent edema with preserved LV function",
    "group": "History",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "supine_oh",
-   "label": "Supine hypertension with neurogenic orthostatic hypotension (enter the supine reading above)",
+   "label": "Supine hypertension with neurogenic orthostatic hypotension",
    "group": "History",
    "kind": "toggle",
    "initial": false
@@ -1368,7 +1368,7 @@
   },
   {
    "id": "neuro_sx",
-   "label": "Confusion, seizure or acute visual loss",
+   "label": "Encephalopathic features: confusion, seizure, acute visual loss",
    "group": "Acute",
    "kind": "toggle",
    "initial": false
@@ -1382,28 +1382,28 @@
   },
   {
    "id": "aortic_pain",
-   "label": "Tearing chest or back pain, pulse deficit",
+   "label": "Tearing chest or interscapular pain with pulse deficit",
    "group": "Acute",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "paroxysms",
-   "label": "Paroxysms of headache, sweating, palpitations",
+   "label": "Paroxysmal headache, diaphoresis, palpitations",
    "group": "Acute",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "aki_hemolysis",
-   "label": "Acute kidney injury or microangiopathic hemolysis",
+   "label": "AKI or microangiopathic hemolysis",
    "group": "Acute",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "baroreflex",
-   "label": "Volatile BP after neck radiation or surgery, or spinal cord injury",
+   "label": "Labile BP after neck irradiation, carotid surgery or cord injury",
    "group": "Acute",
    "kind": "toggle",
    "initial": false
@@ -1417,28 +1417,28 @@
   },
   {
    "id": "weakness_cramps",
-   "label": "Muscle weakness, cramps or polyuria",
+   "label": "Weakness, cramps or polyuria",
    "group": "Complaint",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "ras_blocker",
-   "label": "On an ACE inhibitor or ARB",
+   "label": "On an ACEi or ARB",
    "group": "Treatment",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "mra",
-   "label": "On a mineralocorticoid receptor antagonist",
+   "label": "On an MRA",
    "group": "Treatment",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "lvh",
-   "label": "Left ventricular geometry on echo",
+   "label": "LV geometry",
    "group": "Target organs",
    "kind": "choice",
    "initial": "not imaged",
@@ -1477,7 +1477,7 @@
   },
   {
    "id": "diastolic",
-   "label": "Diastolic function on echo",
+   "label": "Diastolic function",
    "group": "Target organs",
    "kind": "choice",
    "initial": "not assessed",
@@ -1498,14 +1498,14 @@
    "options": [
     "not examined",
     "normal",
-    "mild (narrowing, nicking)",
-    "haemorrhages or exudates",
+    "arteriolar narrowing or AV nicking",
+    "hemorrhages or exudates",
     "papilloedema"
    ]
   },
   {
    "id": "wmh",
-   "label": "White matter disease or lacunes on brain imaging",
+   "label": "White matter hyperintensities or lacunes",
    "group": "Target organs",
    "kind": "choice",
    "initial": "not imaged",
@@ -3630,7 +3630,7 @@
    "id": "dm.retina.mild",
    "when": {
     "f": "retinopathy",
-    "eq": "mild (narrowing, nicking)"
+    "eq": "arteriolar narrowing or AV nicking"
    },
    "shift": [
     {
@@ -3652,7 +3652,7 @@
    "when": {
     "f": "retinopathy",
     "in": [
-     "haemorrhages or exudates",
+     "hemorrhages or exudates",
      "papilloedema"
     ]
    },
@@ -5901,7 +5901,7 @@
   {
    "id": "dm-heart",
    "label": "Heart",
-   "teach": "Mass is one feature of hypertensive heart disease and not its definition. Fibrosis, impaired longitudinal function and a stiff filling pattern are the same disease without the wall thickness.",
+   "teach": "LV mass is one feature of hypertensive heart disease, not its definition. Interstitial fibrosis, impaired longitudinal function and a restrictive filling pattern are the same disease without the hypertrophy.",
    "cards": [
     "hypertension/09-end-organ-damage/2019-hypertensive-heart-disease-imaging",
     "hypertension/06-physiology/08-target-organs"
@@ -5910,7 +5910,7 @@
   {
    "id": "dm-kidney",
    "label": "Kidney",
-   "teach": "Albuminuria is cardiovascular evidence, not only a kidney test. It adds more to cardiovascular and heart failure prediction than eGFR does.",
+   "teach": "Albuminuria is cardiovascular evidence, not a kidney test. It outperforms eGFR for cardiovascular mortality and heart failure prediction.",
    "cards": [
     "hypertension/09-end-organ-damage/2015-CKD-PC-egfr-albuminuria",
     "hypertension/06-physiology/08-target-organs"
@@ -5919,7 +5919,7 @@
   {
    "id": "dm-retina",
    "label": "Retina",
-   "teach": "The one vascular bed you can see without a machine. Haemorrhages, exudates or papilloedema reclassify the visit whatever the reading says.",
+   "teach": "The only vascular bed open to direct inspection. Hemorrhages, exudates or papilledema reclassify the encounter irrespective of the reading.",
    "cards": [
     "hypertension/09-end-organ-damage/2007-eye-in-hypertension",
     "hypertension/06-physiology/08-target-organs"
@@ -5928,7 +5928,7 @@
   {
    "id": "dm-brain",
    "label": "Brain",
-   "teach": "White matter disease and lacunes are hypertensive damage that the patient and the chart are both usually silent about.",
+   "teach": "White matter hyperintensities and lacunes are hypertensive small vessel disease, and neither the patient nor the chart usually reports them.",
    "cards": [
     "hypertension/06-physiology/08-target-organs"
    ]

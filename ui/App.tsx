@@ -730,7 +730,7 @@ export function App() {
                 <section className="damage">
                   <h2>What the pressure has already done</h2>
                   <p className="beds">
-                    <strong>{profile.bedsHit}</strong> of {profile.bedsTotal} organ beds affected
+                    <strong>{profile.bedsHit}</strong> of {profile.bedsTotal} target organs involved
                   </p>
                   {profile.damage.map((dmg) => {
                     const bed = (pocket.damage ?? []).find((x) => x.id === dmg.id)!;

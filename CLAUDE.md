@@ -17,6 +17,7 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 
 ## Writing
 - No em dashes or en dashes anywhere: code comments, content, scripts.
+- Clinical text is written for cardiologists, at their reading level, not the public's (owner ruling, 15 Dec 2026). A finding label names the thing and stops: "Nocturnal dipping", not "Dipping pattern (night fall as a share of day)". Use the terms a cardiologist uses, abbreviations included, and keep a parenthesis only where it carries precision the reader needs (assay, units, which pressure), never where it explains a term they already own. The House of Mastery grade 5 ceiling applies to House copy and must never leak in here. Enkoro-style teaching for fellows sits between the registers: a bedside teacher talking to a colleague, accurate and decision-useful, never simplified.
 - Clinical text is neutral and precise. Spoken scripts are written for the ear: full flowing sentences, contractions, plain words, no melodrama.
 - Paraphrase sources. At most one quote per source, under 15 words.
 - Figures: redraw rather than copy, and caption every redraw "Adapted from" with the full citation, never "original". Page's 1949 mosaic is shown in its published form alongside the adaptation, with its citation, because the history is the teaching point (owner ruling, 14 Dec 2026).
