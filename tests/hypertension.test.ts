@@ -470,6 +470,12 @@ describe("architecture rework, 14 Dec 2026", () => {
     });
   });
 
+  it("every guideline divergence rests on a primary document, both sides", () => {
+    for (const d of pocket.divergences ?? []) {
+      expect(d.src, `${d.id} is not verified`).toBe("V");
+    }
+  });
+
   describe("the talks", () => {
     const runs = pocket.runs ?? [];
 

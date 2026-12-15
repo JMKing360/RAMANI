@@ -3835,7 +3835,8 @@
       "cards": [
         "hypertension/00-guidelines/comparison-table",
         "hypertension/00-guidelines/2025-AHA-ACC",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "pattern.sdh",
@@ -3853,7 +3854,8 @@
       "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "pattern.sdh"
@@ -3870,7 +3872,8 @@
       "cards": [
         "hypertension/00-guidelines/comparison-table",
         "hypertension/00-guidelines/2025-AHA-ACC",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "severe"
@@ -3881,13 +3884,14 @@
       "topic": "On-treatment target",
       "values": {
         "us": "Below 130/80 for most, and systolic below 120 encouraged",
-        "eu": "ESC sets systolic 120 to 129, I A, if tolerated; the ESH claim is not yet verified"
+        "eu": "ESC: systolic 120 to 129 for most adults, I A. ESH: below 130/80 under 65, but below 140/80 from 65 to 79, with below 130/80 only considered, II B"
       },
-      "note": "Four societies, four systolic floors. Name the one you are using.",
-      "src": "S",
+      "note": "A 70-year-old is where the three documents separate. The AHA/ACC encourages systolic below 120, the ESC asks for 120 to 129, and the ESH raises the primary goal to below 140/80 at 65. Same patient, three answers, and the fellow has to know which document the number in their head came from.",
+      "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "pattern.sdh"
@@ -3898,12 +3902,13 @@
       "topic": "First-line drug classes",
       "values": {
         "us": "Thiazide-type, dihydropyridine calcium blocker, ACE inhibitor, ARB; a beta-blocker only with a compelling indication",
-        "eu": "ESC does not consider beta-blockers first-line; first-line is ACE inhibitor, ARB, dihydropyridine CCB or thiazide-type diuretic, I A. The ESH keeping them is not yet verified"
+        "eu": "ESH keeps beta-blockers among five major classes, I A. ESC states why it does not consider them first-line"
       },
-      "src": "S",
+      "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "resistant"
@@ -3914,12 +3919,13 @@
       "topic": "How strongly the fourth drug is recommended",
       "values": {
         "us": "An MRA is preferred",
-        "eu": "ESC gives spironolactone IIa, downgraded from the Class I it held in 2018, because the MRA trials were not done in general samples of primary hypertension"
+        "eu": "ESC gives spironolactone IIa, downgraded from Class I in 2018 because the MRA trials were not done in primary hypertension. ESH puts it first in a II B list beside beta-blockers, alpha-1 blockers, clonidine and amiloride"
       },
-      "src": "S",
+      "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "resistant.sodium",
@@ -3939,7 +3945,8 @@
         "hypertension/00-guidelines/comparison-table",
         "hypertension/00-guidelines/2025-AHA-ACC",
         "hypertension/00-guidelines/2025-EndoSoc-PA",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "pa",
@@ -3959,7 +3966,8 @@
         "hypertension/00-guidelines/2025-AHA-ACC",
         "hypertension/00-guidelines/2025-EndoSoc-PA",
         "hypertension/00-guidelines/comparison-table",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "pa.screen"
@@ -3975,7 +3983,8 @@
       "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "pa.screen",
@@ -3993,7 +4002,8 @@
       "cards": [
         "hypertension/00-guidelines/comparison-table",
         "hypertension/00-guidelines/2025-AHA-ACC",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "severe",
@@ -4009,12 +4019,13 @@
         "us": "Lower below 160/110 within 30 to 60 minutes",
         "eu": "ESH sets the immediate target below 160/105"
       },
-      "src": "S",
+      "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
         "hypertension/00-guidelines/2023-ESH",
         "hypertension/00-guidelines/2025-AHA-ACC",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "pregnancy.severe",
@@ -4031,11 +4042,13 @@
       "src": "V",
       "cards": [
         "hypertension/00-guidelines/comparison-table",
-        "hypertension/00-guidelines/2024-ESC-verification"
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2023-ESH-verification"
       ],
       "links": [
         "resistant"
-      ]
+      ],
+      "note": "ESH gives it II B above an eGFR of 40; the ESC reaches the same floor from the other side with a III C below 40."
     },
     {
       "id": "ckd.target",
@@ -4405,6 +4418,23 @@
         "resistant",
         "pa",
         "resistant.volume"
+      ]
+    },
+    {
+      "id": "target-at-70",
+      "text": "For a 70-year-old the three guidelines give three answers: AHA/ACC encourages systolic below 120, ESC asks for 120 to 129, and ESH sets the primary goal below 140/80 with below 130/80 only considered.",
+      "why": "Fellows quote a target without knowing whose it is. At 65 the documents stop agreeing, and that is exactly the age where most of the patients are.",
+      "grade": "E",
+      "src": "V",
+      "cards": [
+        "hypertension/00-guidelines/2023-ESH-verification",
+        "hypertension/00-guidelines/2024-ESC-verification",
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "links": [
+        "pattern.ish",
+        "ish.vascular",
+        "stiffness"
       ]
     }
   ],
