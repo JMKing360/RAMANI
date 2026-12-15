@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isGrid, loadPocket } from "../core";
+import { POCKETS } from "../ui/pockets";
 import raw from "../pockets/hypertension/pocket.json";
 import { axisColor, blend, ghost, tokens } from "../ui/tokens";
 
@@ -138,5 +139,41 @@ describe("a weight bar keeps its own height", () => {
 
   it("gives the fill a height to resolve against rather than an ancestor", () => {
     expect(ruleFor(".bar-fill")).toMatch(/height\s*:\s*100%/);
+  });
+});
+
+/*
+ * Colour is the encoding, so the question is whether a hue ever stands for two
+ * different sets of forces. Two cells sharing a hue because they share axes is
+ * the encoding working; it has been reported as a collision more than once and
+ * it is not one. This holds the property that actually matters.
+ *
+ * What it deliberately does not gate: how much chroma survives mixing, and how
+ * far apart the hues sit in luma. Both are measured by scripts/measure-colour.mjs
+ * and both are open questions for the owner, because answering them means moving
+ * his palette. A gate pinned at today's value would dress an open decision up as
+ * a passing check.
+ */
+describe("a hue means one set of forces", () => {
+  const blend = (hs: string[]) => {
+    const cs = hs.map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
+    return "#" + [0, 1, 2].map((i) => Math.round(cs.reduce((t, c) => t + c[i], 0) / cs.length).toString(16).padStart(2, "0")).join("");
+  };
+
+  it("never paints two different sets of axes the same colour", () => {
+    for (const p of POCKETS) {
+      if (!isGrid(p.map)) continue;
+      const ra = new Map(p.map.rows.map((r) => [r.id, r.axes]));
+      const ca = new Map(p.map.cols.map((c) => [c.id, c.axes]));
+      const byHue = new Map<string, Set<string>>();
+      for (const cell of p.map.cells) {
+        const list = [...ra.get(cell.row!)!, ...ca.get(cell.col!)!];
+        const hue = blend(list.map((a) => axisColor[a]));
+        const forces = [...new Set(list)].sort().join("+");
+        byHue.set(hue, (byHue.get(hue) ?? new Set()).add(forces));
+      }
+      const conflated = [...byHue].filter(([, v]) => v.size > 1).map(([h, v]) => `${h}: ${[...v].join(" | ")}`);
+      expect(conflated, `${p.id} paints different forces the same colour`).toEqual([]);
+    }
   });
 });

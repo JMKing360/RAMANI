@@ -7,7 +7,8 @@
     "build": "vite build",
     "test": "vitest run",
     "typecheck": "tsc",
-    "verify": "vite build && node scripts/verify-surfaces.mjs"
+    "verify": "vite build && node scripts/verify-surfaces.mjs",
+    "colour": "node scripts/measure-colour.mjs"
   },
   "repository": {
     "type": "git",
