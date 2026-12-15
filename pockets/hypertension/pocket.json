@@ -5256,7 +5256,8 @@
           "minutes": 3,
           "view": "timeline",
           "say": "I want to start with two sentences written by people who were not fools. In 1931 J.H. Hay wrote in the BMJ that the greatest danger to a man with a high blood pressure was its discovery, because then some fool would try to bring it down. Six years later Paul Dudley White, the most eminent cardiologist in America, wrote that hypertension might be an important compensatory mechanism that should not be tampered with, even if we could control it. That was the mainstream position. The body was raising the pressure on purpose, to push blood through stiffened kidneys, and lowering it would starve the organs. That is where the word essential comes from. Essential, as in necessary.",
-          "point": "hay-white"
+          "point": "hay-white",
+          "section": "frame"
         },
         {
           "id": "fdr",
@@ -5264,7 +5265,8 @@
           "minutes": 4,
           "view": "timeline",
           "say": "Here is what the belief looked like at the bedside. In 1937 a 54-year-old man had a pressure of 162 over 98 and was not treated, because that was correct practice. By 1940 he was at 180 over 88. By 1941, 188 over 105, and he was given phenobarbital and massages. In 1944 a cardiologist finally examined him properly and found congestive heart failure: pulmonary edema, a big heart on the film, left ventricular hypertrophy on the ECG, protein in the urine. At his re-election that November he was 200 over 100. Before Yalta, 260 over 150. On the twelfth of April 1945 he complained of a severe headache and lost consciousness, and fifteen minutes later his pressure was above 300 over 190. Franklin Roosevelt was 63. His personal physician was an ear, nose and throat surgeon.",
-          "point": "fdr-death"
+          "point": "fdr-death",
+          "section": "ground"
         },
         {
           "id": "thresholds-then",
@@ -5272,7 +5274,35 @@
           "minutes": 3,
           "view": "timeline",
           "say": "And before you decide his doctors were negligent, look at what the textbooks said. Evans, in 1948, defined raised pressure as a systolic of 180 or more, or a diastolic of 110 or more, on three separate occasions, and only if the heart already showed hypertrophy on examination, x-ray and ECG. Damage was part of the definition. Friedberg, writing at the same time, said that below 200 over 100 there was no indication for drugs at all, and advised reassurance, mild sedatives and weight reduction. Look at the top line here. That is the systolic number you had to reach before anyone would act, and it starts at 180.",
-          "point": "evans-1948"
+          "point": "evans-1948",
+          "section": "ground"
+        },
+        {
+          "id": "journey-open",
+          "beat": "How recently any of this worked",
+          "minutes": 3,
+          "view": "timeline",
+          "say": "Now watch the bottom line, which is how many drug classes a doctor could actually reach. For the first half of this chart it is almost nothing, and what existed was punishing. Thiocyanates, bromides, bismuth. Kempner's rice diet, two thousand calories of rice and fruit juice, which Pickering said required the asceticism of a religious zealot. Injections of typhoid bacilli as a pyrogen. Sympathectomy, which halted progression in about half of patients and left them unable to stand up. The first proof that lowering pressure prevents anything is the VA trial in 1967, and it used a diuretic, reserpine and hydralazine in men with diastolics above 105.",
+          "point": "va1",
+          "section": "ground"
+        },
+        {
+          "id": "journey-160",
+          "beat": "When the 160s were nobody's problem",
+          "minutes": 4,
+          "view": "timeline",
+          "say": "Now the top line again, and this is the one I want you to carry out. By 1977 we had a national committee, and its first report set no systolic threshold at all. None. The chair of that committee, Marvin Moser, wrote the account himself: recheck at 160 over 95, and no specific action unless the diastolic hit 105. Nothing on staging by systolic. So a patient sitting in front of you at 170 over 95 was, by the guideline, not someone to act on. Systolic appears in 1984, and it appears as a category rather than a target. The proof that treating it helps is SHEP, 1991. And notice the step back up in 2014, because this does not only travel one way.",
+          "point": "1984-JNC-3",
+          "section": "ground"
+        },
+        {
+          "id": "journey-who",
+          "beat": "Who the evidence was proved in",
+          "minutes": 2,
+          "view": "timeline",
+          "say": "One more thing on this chart, and then we'll go to work. The VA trials that proved treatment works enrolled male veterans. Men only. The first big outcome trial built to include women is HDFP, and that's 1979, twelve years later. The broader fix took until 1993, when the FDA lifted a 1977 guidance that had kept women of childbearing potential out of early phase drug trials. I'm not raising that to score a point about the past. I'm raising it because every threshold you will quote today carries the shape of the population it was proved in, and your patient inherits that shape whether or not anybody mentions it.",
+          "point": "hdfp",
+          "section": "ground"
         },
         {
           "id": "mosaic",
@@ -5283,31 +5313,8 @@
           "factors": [
             "reactivity",
             "volume"
-          ]
-        },
-        {
-          "id": "journey-open",
-          "beat": "How recently any of this worked",
-          "minutes": 3,
-          "view": "timeline",
-          "say": "Now watch the bottom line, which is how many drug classes a doctor could actually reach. For the first half of this chart it is almost nothing, and what existed was punishing. Thiocyanates, bromides, bismuth. Kempner's rice diet, two thousand calories of rice and fruit juice, which Pickering said required the asceticism of a religious zealot. Injections of typhoid bacilli as a pyrogen. Sympathectomy, which halted progression in about half of patients and left them unable to stand up. The first proof that lowering pressure prevents anything is the VA trial in 1967, and it used a diuretic, reserpine and hydralazine in men with diastolics above 105.",
-          "point": "va1"
-        },
-        {
-          "id": "journey-160",
-          "beat": "When the 160s were nobody's problem",
-          "minutes": 4,
-          "view": "timeline",
-          "say": "Now the top line again, and this is the one I want you to carry out. By 1977 we had a national committee, and its first report set no systolic threshold at all. None. The chair of that committee, Marvin Moser, wrote the account himself: recheck at 160 over 95, and no specific action unless the diastolic hit 105. Nothing on staging by systolic. So a patient sitting in front of you at 170 over 95 was, by the guideline, not someone to act on. Systolic appears in 1984, and it appears as a category rather than a target. The proof that treating it helps is SHEP, 1991. And notice the step back up in 2014, because this does not only travel one way.",
-          "point": "1984-JNC-3"
-        },
-        {
-          "id": "journey-who",
-          "beat": "Who the evidence was proved in",
-          "minutes": 2,
-          "view": "timeline",
-          "say": "One more thing on this chart, and then we'll go to work. The VA trials that proved treatment works enrolled male veterans. Men only. The first big outcome trial built to include women is HDFP, and that's 1979, twelve years later. The broader fix took until 1993, when the FDA lifted a 1977 guidance that had kept women of childbearing potential out of early phase drug trials. I'm not raising that to score a point about the past. I'm raising it because every threshold you will quote today carries the shape of the population it was proved in, and your patient inherits that shape whether or not anybody mentions it.",
-          "point": "hdfp"
+          ],
+          "section": "mechanism"
         },
         {
           "id": "measure",
@@ -5318,7 +5325,8 @@
           "station": 3,
           "topics": [
             "primary"
-          ]
+          ],
+          "section": "patient"
         },
         {
           "id": "profile",
@@ -5329,7 +5337,8 @@
           "topics": [
             "primary",
             "stiff"
-          ]
+          ],
+          "section": "patient"
         },
         {
           "id": "combine",
@@ -5341,28 +5350,8 @@
             "primary",
             "osa",
             "ckd"
-          ]
-        },
-        {
-          "id": "resistant",
-          "beat": "Resistant, and what it usually is",
-          "minutes": 3,
-          "view": "grid",
-          "say": "Now the patient everyone brings to clinic. Three drugs, still not at goal. Before you call this resistant, two questions. Is one of the three a diuretic, at a real dose. And have they been taking them. Most apparent resistance is a sodium problem or an adherence problem, and the fourth drug that works best is spironolactone, which PATHWAY-2 settled. Which brings up the thing I want you to flag before you prescribe it.",
-          "topics": [
-            "resistant"
-          ]
-        },
-        {
-          "id": "potassium",
-          "beat": "The drug that works is the drug that gets stopped",
-          "minutes": 3,
-          "view": "grid",
-          "say": "Check potassium and eGFR before you start, and after. In AMBER, sixty-four percent of patients on spironolactone plus placebo reached a potassium of 5.5. The drug that works best as the fourth agent is also the one that most often has to be stopped, and if you don't have a before number you cannot tell a drug effect from where they already were. This is the single commonest preventable mess I see in resistant hypertension.",
-          "topics": [
-            "resistant"
           ],
-          "station": 6
+          "section": "patient"
         },
         {
           "id": "target",
@@ -5373,7 +5362,31 @@
           "station": 6,
           "topics": [
             "primary"
-          ]
+          ],
+          "section": "decide"
+        },
+        {
+          "id": "resistant",
+          "beat": "Resistant, and what it usually is",
+          "minutes": 3,
+          "view": "grid",
+          "say": "Now the patient everyone brings to clinic. Three drugs, still not at goal. Before you call this resistant, two questions. Is one of the three a diuretic, at a real dose. And have they been taking them. Most apparent resistance is a sodium problem or an adherence problem, and the fourth drug that works best is spironolactone, which PATHWAY-2 settled. Which brings up the thing I want you to flag before you prescribe it.",
+          "topics": [
+            "resistant"
+          ],
+          "section": "decide"
+        },
+        {
+          "id": "potassium",
+          "beat": "The drug that works is the drug that gets stopped",
+          "minutes": 3,
+          "view": "grid",
+          "say": "Check potassium and eGFR before you start, and after. In AMBER, sixty-four percent of patients on spironolactone plus placebo reached a potassium of 5.5. The drug that works best as the fourth agent is also the one that most often has to be stopped, and if you don't have a before number you cannot tell a drug effect from where they already were. This is the single commonest preventable mess I see in resistant hypertension.",
+          "topics": [
+            "resistant"
+          ],
+          "station": 6,
+          "section": "decide"
         },
         {
           "id": "monitor",
@@ -5384,7 +5397,8 @@
           "station": 7,
           "topics": [
             "primary"
-          ]
+          ],
+          "section": "watch"
         },
         {
           "id": "rethink",
@@ -5395,7 +5409,8 @@
           "station": 8,
           "topics": [
             "resistant"
-          ]
+          ],
+          "section": "watch"
         },
         {
           "id": "close",
@@ -5408,7 +5423,8 @@
             "volume",
             "chemical",
             "elasticity"
-          ]
+          ],
+          "section": "close"
         }
       ]
     },
@@ -5424,7 +5440,8 @@
           "minutes": 3,
           "view": "grid",
           "say": "Last week I said the word essential does work on us. Today I want to go after its twin. Secondary hypertension. We teach it as a short list you rule out, usually in the young, usually once, usually never again. So here is a number from the European guideline, not from a position paper. Depending on the definition and the cohort, secondary hypertension runs between ten and thirty-five percent of all hypertensive patients, and up to half of resistant hypertension. Hold that against how we teach it. We teach it as the rare exception to a common rule, and on the guideline's own figures it is neither rare nor an exception. The framing is wrong about who, wrong about when, and wrong about whether a patient gets to have only one.",
-          "topics": []
+          "topics": [],
+          "section": "frame"
         },
         {
           "id": "mosaic2",
@@ -5435,7 +5452,8 @@
           "factors": [
             "volume",
             "chemical"
-          ]
+          ],
+          "section": "mechanism"
         },
         {
           "id": "pa-prev",
@@ -5446,7 +5464,8 @@
           "topics": [
             "pa"
           ],
-          "station": 5
+          "station": 5,
+          "section": "patient"
         },
         {
           "id": "pa-k",
@@ -5457,7 +5476,8 @@
           "topics": [
             "pa"
           ],
-          "station": 1
+          "station": 1,
+          "section": "patient"
         },
         {
           "id": "pa-screen",
@@ -5469,18 +5489,8 @@
             "pa",
             "resistant"
           ],
-          "station": 5
-        },
-        {
-          "id": "pa-ratio",
-          "beat": "Where the two societies disagree",
-          "minutes": 4,
-          "view": "grid",
-          "say": "Now a place where you need to know that the ground moves. The aldosterone to renin ratio. The 2025 AHA/ACC guideline keeps renin activity under 1, aldosterone of 10 or more, and a ratio of 30. The Endocrine Society in the same year uses a ratio above 20. Same patient, two answers, depending on whose document is open. I'm not going to tell you which is right. I'm telling you that if you quote a cut-off without knowing which document it came from, you will eventually be confidently wrong in front of somebody.",
-          "topics": [
-            "pa"
-          ],
-          "station": 5
+          "station": 5,
+          "section": "patient"
         },
         {
           "id": "osa-sec",
@@ -5491,7 +5501,8 @@
           "topics": [
             "osa"
           ],
-          "station": 4
+          "station": 4,
+          "section": "patient"
         },
         {
           "id": "renal",
@@ -5502,7 +5513,8 @@
           "topics": [
             "ckd"
           ],
-          "station": 3
+          "station": 3,
+          "section": "patient"
         },
         {
           "id": "endocrine",
@@ -5514,7 +5526,20 @@
             "thyroid",
             "paroxysms"
           ],
-          "station": 5
+          "station": 5,
+          "section": "patient"
+        },
+        {
+          "id": "pa-ratio",
+          "beat": "Where the two societies disagree",
+          "minutes": 4,
+          "view": "grid",
+          "say": "Now a place where you need to know that the ground moves. The aldosterone to renin ratio. The 2025 AHA/ACC guideline keeps renin activity under 1, aldosterone of 10 or more, and a ratio of 30. The Endocrine Society in the same year uses a ratio above 20. Same patient, two answers, depending on whose document is open. I'm not going to tell you which is right. I'm telling you that if you quote a cut-off without knowing which document it came from, you will eventually be confidently wrong in front of somebody.",
+          "topics": [
+            "pa"
+          ],
+          "station": 5,
+          "section": "decide"
         },
         {
           "id": "cantmiss",
@@ -5525,7 +5550,8 @@
           "topics": [
             "aortic"
           ],
-          "station": 2
+          "station": 2,
+          "section": "decide"
         },
         {
           "id": "combine2",
@@ -5538,7 +5564,8 @@
             "pa",
             "osa"
           ],
-          "station": 5
+          "station": 5,
+          "section": "watch"
         },
         {
           "id": "close2",
@@ -5551,9 +5578,54 @@
             "volume",
             "chemical",
             "neural"
-          ]
+          ],
+          "section": "close"
         }
       ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "frame",
+      "label": "The frame",
+      "intent": "The idea in the room that is wrong, named out loud before anything else.",
+      "typical": 4
+    },
+    {
+      "id": "ground",
+      "label": "Where it came from",
+      "intent": "The history that explains why the wrong idea is reasonable, so correcting it is not a scolding.",
+      "typical": 12
+    },
+    {
+      "id": "mechanism",
+      "label": "What replaces it",
+      "intent": "The physiology or the model that does the work the wrong idea was doing.",
+      "typical": 5
+    },
+    {
+      "id": "patient",
+      "label": "The patient in front of you",
+      "intent": "The engine. Measurement, where this patient sits, and what happens when conditions combine.",
+      "typical": 11
+    },
+    {
+      "id": "decide",
+      "label": "What you do",
+      "intent": "Thresholds, targets, drug choice, and the trap that costs most people something.",
+      "typical": 10
+    },
+    {
+      "id": "watch",
+      "label": "What you watch",
+      "intent": "Monitoring intervals, expected changes against alarming ones, and what sends you back to the start.",
+      "typical": 5
+    },
+    {
+      "id": "close",
+      "label": "What to carry out",
+      "intent": "Three things, said plainly, and the link to the next talk in the series.",
+      "typical": 3
     }
   ]
 }

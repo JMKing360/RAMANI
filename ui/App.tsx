@@ -163,6 +163,49 @@ export function App() {
     setPicked(null);
     setValues({ ...initialValues(), ...combineTopics(pocket, next) });
   };
+  // The engine state lives in the URL, so a slide, a message or a bookmark can open it
+  // at an exact place: #run=htn-2027&stop=6, or #view=timeline&point=evans-1948.
+  useEffect(() => {
+    const read = () => {
+      const q = new URLSearchParams(window.location.hash.slice(1));
+      // A link describes the whole state, so anything it leaves out is cleared.
+      // Otherwise following a second link lands you in a mix of the two.
+      setPresent(q.get("present") === "1");
+      const r = q.get("run");
+      if (r && (pocket.runs ?? []).some((x) => x.id === r)) {
+        setRunId(r);
+        setStopAt(Math.max(0, Number(q.get("stop") ?? 1) - 1));
+        return;      // the stop itself sets view, patient, station and the rest
+      }
+      setRunId(null);
+      const v = q.get("view");
+      setView(v === "mosaic" || v === "timeline" ? v : "grid");
+      const ids = (q.get("topics") ?? "").split(",").filter((id) => (pocket.topics ?? []).some((x) => x.id === id));
+      setTopics(ids);
+      setValues({ ...initialValues(), ...combineTopics(pocket, ids) });
+      setEra(q.get("point"));
+      setSelected(q.get("node"));
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, [pocket]);
+
+  // Writing it back, so whatever is on screen can be handed to someone else.
+  useEffect(() => {
+    const q = new URLSearchParams();
+    if (run) { q.set("run", run.id); q.set("stop", String(stopAt + 1)); }
+    else {
+      if (view !== "grid") q.set("view", view);
+      if (topics.length) q.set("topics", topics.join(","));
+      if (era) q.set("point", era);
+      if (selected) q.set("node", selected);
+    }
+    if (present) q.set("present", "1");
+    const next = "#" + q.toString();
+    if (next !== window.location.hash) history.replaceState(null, "", next || "#");
+  }, [run, stopAt, view, topics, era, selected, present]);
+
   // One stop drives the whole room, so the teacher presses Next and nothing else.
   useEffect(() => {
     const s = run?.stops[stopAt];

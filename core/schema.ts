@@ -220,9 +220,19 @@ export const Divergence = z.object({
 // A run is a route through the engine for one talk: the order, the minutes, and the
 // line the teacher is carrying at each stop. There are no separate slides; the stop
 // says what the room is looking at while that line is said.
+// The house order of presentation. Every talk in the series inherits it, so a fellow
+// who attends four of them always knows where they are.
+export const Section = z.object({
+  id: z.string(),
+  label: z.string(),
+  intent: z.string().min(10),
+  typical: z.number().min(1).max(30), // minutes a talk usually spends here
+});
+
 export const Stop = z.object({
   id: z.string(),
   beat: z.string(),
+  section: z.string(),
   minutes: z.number().min(0.5).max(15),
   view: z.enum(["grid", "mosaic", "timeline"]),
   topics: z.array(z.string()).optional(),
@@ -355,6 +365,7 @@ export const Pocket = z.object({
   pearls: z.array(Pearl).optional(),
   standards: z.array(Standard).min(2).optional(),
   divergences: z.array(Divergence).optional(),
+  sections: z.array(Section).optional(),
   runs: z.array(Run).optional(),
   journey: z.array(Station).optional(),
   history: z.array(HistoryPoint).optional(),
@@ -379,6 +390,7 @@ export type Change = z.infer<typeof Change>;
 export type Pearl = z.infer<typeof Pearl>;
 export type Standard = z.infer<typeof Standard>;
 export type Divergence = z.infer<typeof Divergence>;
+export type Section = z.infer<typeof Section>;
 export type Stop = z.infer<typeof Stop>;
 export type Run = z.infer<typeof Run>;
 export type Station = z.infer<typeof Station>;
@@ -413,6 +425,27 @@ export function loadPocket(raw: unknown): Pocket {
   const ruleIds = new Set(p.rules.map((r) => r.id));
   const factorIds = new Set((p.mosaic?.factors ?? []).map((f) => f.id));
   const inputIds = new Set([...p.findings.map((f) => f.id), ...p.derived.map((d) => d.id)]);
+  // A talk must move through the house order without doubling back.
+  for (const r of p.runs ?? []) {
+    const secs = new Set((p.sections ?? []).map((s) => s.id));
+    const seen = new Set<string>();
+    let last = "";
+    for (const st of r.stops) {
+      if (secs.size && !secs.has(st.section)) problems.push(`run ${r.id}: stop ${st.id} has unknown section ${st.section}`);
+      if (st.section !== last) {
+        if (seen.has(st.section)) problems.push(`run ${r.id}: section ${st.section} is split, so the talk doubles back`);
+        seen.add(st.section);
+        last = st.section;
+      }
+    }
+    const order = (p.sections ?? []).map((s) => s.id);
+    const used = [...seen];
+    const ranks = used.map((s) => order.indexOf(s));
+    for (let i = 1; i < ranks.length; i++) {
+      if (ranks[i] < ranks[i - 1]) problems.push(`run ${r.id}: ${used[i]} comes before ${used[i - 1]}, against the house order`);
+    }
+  }
+
   // A pearl or change may anchor to a moment on the journey as well as to a place on the map.
   const historyIds = new Set((p.history ?? []).map((h) => h.id));
   const anyId = (id: string) => nodeIds.has(id) || overlayIds.has(id) || ruleIds.has(id) || rowIds.has(id) || colIds.has(id) || factorIds.has(id) || historyIds.has(id);
