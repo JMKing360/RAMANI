@@ -254,7 +254,19 @@
      "hypertension/04-primary-aldosteronism/2018-HUNDEMER-MRA-RENIN",
      "hypertension/00-guidelines/2025-EndoSoc-PA"
     ],
-    "note": "The Conn Artist"
+    "note": "The Conn Artist",
+    "impossibleWhen": {
+     "any": [
+      {
+       "f": "renin",
+       "eq": "not suppressed"
+      },
+      {
+       "f": "renin",
+       "eq": "high"
+      }
+     ]
+    }
    },
    {
     "id": "sdh.renal",
@@ -549,7 +561,19 @@
     "hypertension/00-guidelines/2025-EndoSoc-PA",
     "hypertension/04-primary-aldosteronism/diagnosis-pathway",
     "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM"
-   ]
+   ],
+   "impossibleWhen": {
+    "any": [
+     {
+      "f": "renin",
+      "eq": "not suppressed"
+     },
+     {
+      "f": "renin",
+      "eq": "high"
+     }
+    ]
+   }
   },
   {
    "id": "nonaldo",
@@ -4044,15 +4068,16 @@
    "when": {
     "f": "home_sbp",
     "op": ">=",
-    "v": 135
+    "v": 130
    },
    "shift": [],
-   "alert": "Home mean systolic at or above 135 meets the ESC 2024 home threshold. The US table of corresponding out-of-office values could not be opened from the primary document, so 130/80 and 135/85 are carried side by side rather than merged.",
+   "alert": "Home mean systolic at or above 130 is high out-of-office pressure by the 2025 AHA/ACC corresponding values. ESC 2024 sets its home threshold at 135, so a mean of 130 to 134 is hypertensive on one side of the Atlantic and not the other.",
    "station": 3,
    "grade": "E",
-   "because": "Home readings predict outcome better than office readings, and when the two are entered together the office reading loses its predictive value.",
+   "because": "Home readings predict outcome better than office readings, and when the two are entered together the office reading loses its predictive value. The threshold is the 2025 AHA/ACC Table 7 value, which the guideline carried unchanged from 2017 and which this base has now read in the primary text.",
    "cards": [
     "hypertension/01-measurement/home-bp",
+    "hypertension/00-guidelines/2025-AHA-ACC",
     "hypertension/00-guidelines/2024-ESC"
    ],
    "cutoffs": "V"
@@ -4069,7 +4094,7 @@
      {
       "f": "home_sbp",
       "op": ">=",
-      "v": 135
+      "v": 130
      }
     ]
    },
@@ -4077,10 +4102,11 @@
    "alert": "Masked pattern: office below threshold, home above it. Masked hypertension ran about twice the risk in the untreated meta-analyses and about 1.24 in the corrected Spanish registry, and among clinic-controlled SPRINT participants 56 to 62 percent were uncontrolled out of office.",
    "station": 3,
    "grade": "E",
-   "because": "The office arm of this comparison uses the US stage 1 threshold and the home arm the verified ESC home threshold, which is the honest pairing until the US correspondence table is opened. Masked hypertension is the phenotype that gets missed and the one that carries risk.",
+   "because": "Both arms now use the 2025 AHA/ACC pair, office 130/80 and home 130/80, so the comparison is made inside one guideline instead of straddling two. Under the old pairing a home mean of 132 with an office of 128 was the masked patient the rule exists to catch and nothing fired.",
    "cards": [
     "hypertension/01-measurement/white-coat-masked",
-    "hypertension/01-measurement/home-bp"
+    "hypertension/01-measurement/home-bp",
+    "hypertension/00-guidelines/2025-AHA-ACC"
    ],
    "cutoffs": "V"
   },
@@ -4101,7 +4127,7 @@
      {
       "f": "home_sbp",
       "op": "<",
-      "v": 135
+      "v": 130
      }
     ]
    },
@@ -4109,9 +4135,10 @@
    "alert": "White-coat pattern: office above threshold, home below it. In the corrected Spanish registry white-coat hypertension carried no excess mortality, and treated white-coat effect carried none in Cohen's meta-analysis. In apparent resistance this accounts for about 38 percent.",
    "station": 3,
    "grade": "E",
-   "because": "A home mean of zero means not measured, so the pattern is only named once there are home readings to name it with. The retracted 2018 registry paper is still the source most people quote for white-coat risk.",
+   "because": "A home mean of zero means not measured, so the pattern is only named once there are home readings to name it with. Both arms use the 2025 AHA/ACC pair: with the old 135 home arm, an office of 132 with a home mean of 134 was called white coat and reassured, when it is sustained hypertension by the newer table.",
    "cards": [
-    "hypertension/01-measurement/white-coat-masked"
+    "hypertension/01-measurement/white-coat-masked",
+    "hypertension/00-guidelines/2025-AHA-ACC"
    ],
    "cutoffs": "V"
   },
@@ -4120,16 +4147,16 @@
    "when": {
     "f": "abpm_sbp",
     "op": ">=",
-    "v": 130
+    "v": 125
    },
    "shift": [],
-   "alert": "A 24-hour mean at or above 130 systolic meets the ESC 2024 threshold. Nighttime systolic carried 591 percent of clinic systolic's information for all-cause death in the Spanish registry, so read the night before the daytime average.",
+   "alert": "A 24-hour mean at or above 125 systolic is high out-of-office pressure by the 2025 AHA/ACC definition; ESC 2024 sets it at 130. Read the night before the daytime average, because night pressure outpredicted the clinic reading for all-cause death in the Spanish registry.",
    "station": 3,
    "grade": "E",
-   "because": "The 24-hour mean is the index the European threshold is written against, and the night it contains is the most informative single number in the whole measurement set.",
+   "because": "The 2025 guideline defines high out-of-office pressure as awake 130/80 or higher or 24-hour 125/75 or higher, and it is the newest statement addressing the question, so it leads. The figure previously quoted here, that night systolic carried 591 percent of clinic systolic's information, appears in no card in this base and is not a quantity that can exist.",
    "cards": [
     "hypertension/01-measurement/abpm",
-    "hypertension/00-guidelines/2024-ESC",
+    "hypertension/00-guidelines/2025-AHA-ACC",
     "hypertension/01-measurement/2023-SPANISH-ABPM-REGISTRY"
    ],
    "cutoffs": "V"
@@ -5479,6 +5506,20 @@
     "ckd",
     "ckd.advanced",
     "resistant.renal"
+   ]
+  },
+  {
+   "id": "out.of.office",
+   "topic": "Home and 24-hour thresholds",
+   "values": {
+    "us": "Home 130/80 and 24-hour 125/75 (2025 Table 7)",
+    "eu": "Home 135/85 and 24-hour 130/80 (ESC 2024)"
+   },
+   "src": "V",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/00-guidelines/2024-ESC",
+    "hypertension/01-measurement/abpm"
    ]
   }
  ],

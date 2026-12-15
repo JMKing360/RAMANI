@@ -70,3 +70,53 @@ describe("apparent resistance is not resistance", () => {
     expect(run({ ...four, adherence: "taking as prescribed" }).activeRows).toContain("resistant");
   });
 });
+
+/*
+ * Owner ruling, 15 Dec 2026: the most recently published guidance that actually
+ * addresses the question wins. AHA/ACC 2025 is newer than ESC 2024 and ESH 2023,
+ * and its Table 7 was read in the primary text on 14 Dec, so the out-of-office
+ * thresholds are its. ESC stays as a recorded divergence, not as the rule.
+ */
+describe("the newest guidance that addresses the question leads", () => {
+  it("catches the masked patient the old pairing missed", () => {
+    // Office 128, home 132: above the 2025 home threshold, below the old 135.
+    expect(alerts({ sbp: 128, dbp: 80, home_sbp: 132 })).toContain("masked");
+  });
+
+  it("stops reassuring a patient whose home mean is above the 2025 threshold", () => {
+    const p = run({ sbp: 132, dbp: 84, home_sbp: 134 });
+    expect(p.alerts.map((a) => a.id)).not.toContain("whitecoat");
+    expect(p.alerts.map((a) => a.id)).toContain("home.htn");
+  });
+
+  it("still names white coat when the home mean really is below it", () => {
+    expect(alerts({ sbp: 142, dbp: 88, home_sbp: 122 })).toContain("whitecoat");
+  });
+
+  it("reads the 24-hour mean at the 2025 definition", () => {
+    expect(alerts({ sbp: 134, dbp: 84, abpm_sbp: 127 })).toContain("abpm.htn");
+    expect(alerts({ sbp: 134, dbp: 84, abpm_sbp: 122 })).not.toContain("abpm.htn");
+  });
+
+  it("quotes no figure that exists in no card", () => {
+    const said = run({ sbp: 134, dbp: 84, abpm_sbp: 127 }).alerts.map((a) => a.alert ?? "").join(" ");
+    expect(said).not.toMatch(/591/);
+  });
+});
+
+describe("a recorded non-suppressed renin excludes primary aldosteronism", () => {
+  const hypok = { sbp: 160, dbp: 100, k: 3.1, hco3: 32, aldo: "10 or more" };
+
+  for (const renin of ["not suppressed", "high"])
+    it(`withdraws it when renin is recorded ${renin}`, () => {
+      const p = run({ ...hypok, renin });
+      expect(p.top.find((c) => c.id === "sdh.endocrine")?.weight ?? 0).toBe(0);
+      expect(p.overlays.map((o) => o.id)).not.toContain("pa");
+      expect(p.ruledOut.some((r) => /aldosteron/i.test(r.label))).toBe(true);
+    });
+
+  it("keeps it when renin is suppressed, and when it has not been measured", () => {
+    for (const renin of ["suppressed", "not measured"])
+      expect(run({ ...hypok, renin }).ruledOut.some((r) => /aldosteron/i.test(r.label))).toBe(false);
+  });
+});

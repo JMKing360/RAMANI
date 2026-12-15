@@ -15,8 +15,8 @@ The 2023 ESH guideline uses the same nighttime threshold (nocturnal SBP 120 or h
 
 ### 2025 AHA/ACC (US)
 - The 2025 guideline kept the 2017 BP categories (stage 1 at 130/80) [S: AMA summary].
-- The table of out-of-office values that correspond to office 130/80 could not be opened in the primary document (ahajournals and jacc.org fetches failed). Two secondary summaries disagree with each other: one gives HBPM 130/80, daytime 135/85, night 120/70; another gives 24-h 130/80, day 135/85, night 120/70 [S, conflicting, low trust].
-- The 2017 ACC/AHA corresponding-values table (office 130/80 = HBPM 130/80 = daytime 130/80 = nighttime 110/65 = 24-h 125/75) is widely taught; whether 2025 retained it unchanged is [U]. Do not put US ABPM thresholds on a slide until the 00-guidelines agent confirms them from the primary text.
+- Resolved 15 Dec 2026. The corresponding values were read in the primary text and are carded in `00-guidelines/2025-AHA-ACC.md` at e130 Table 7: office 130/80 = home 130/80 = daytime 130/80 = nighttime 110/65 = 24-h 125/75 [V]. The conflicting secondary summaries previously noted here are superseded and should not be quoted.
+- 2025 retained the 2017 table unchanged, confirmed in the primary text [V e130 Table 7]. High out-of-office pressure is defined as awake 130/80 or higher or 24-hour 125/75 or higher [V e132 Table 9 footnote]. These values are cleared for a slide.
 
 ## 2. Dipping categories
 Night-to-day SBP fall, as defined in the Ohasama study (Ohkubo 1997, Am J Hypertens 10:1201-7, PMID 9397237) [V]:

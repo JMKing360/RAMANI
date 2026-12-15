@@ -27,6 +27,19 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
   shortens itself teaches nothing. Impossibility rests on a recorded fact and never on a proxy:
   male sex excludes and a recorded postmenopausal state excludes, age does not, because women
   conceive at every age the slider reaches. `tests/impossible.test.ts` is the gate.
+- The most recently published guidance that actually addresses the question wins, every time
+  (owner ruling, 15 Dec 2026). Newest that addresses it, not newest overall: AHA/ACC 2025 sets the
+  out-of-office thresholds because its Table 7 answers them, while ESC 2024 still defines nocturnal
+  hypertension because the 2025 document does not. The guidance that loses is recorded as a
+  divergence and never left in a rule. This has already been live: the home and 24-hour rules sat on
+  ESC values behind a note saying the US table could not be opened, months after it was opened and
+  carded, so the engine called an office of 132 with a home mean of 134 white coat and reassured a
+  patient with sustained hypertension.
+- An alert may quote no figure that is not in a card. One reaching the lecture surface claimed night
+  systolic carried 591 percent of clinic systolic's information, which is in no card here and is not
+  a quantity that can exist.
+- The owner rules only on what is truly indeterminate (15 Dec 2026). Where the cards, the guidelines
+  and these rules settle a question, decide it and say what was decided; escalate a genuine tie.
 - The 30-cell hypertension matrix is the owner's teaching framework, not a guideline classification. Apply the fixes in `evidence/hypertension/07-matrix-audit/` before any cell is shown.
 
 ## Writing
