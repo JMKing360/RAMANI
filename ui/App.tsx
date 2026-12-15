@@ -210,7 +210,13 @@ export function App() {
     if (present) q.set("present", "1");
     if (stage) q.set("stage", "1");
     const next = "#" + q.toString();
-    if (next !== window.location.hash) history.replaceState(null, "", next || "#");
+    if (next === window.location.hash) return;
+    try {
+      history.replaceState(null, "", next || "#");
+    } catch {
+      // Some viewers serve the page from a null origin, where this is not allowed.
+      // The address is a convenience; losing it must never take the engine down.
+    }
   }, [run, stopAt, view, topics, era, selected, present, stage]);
 
   useStageLink(stage, runId, stopAt, useCallback((r: string | null, i: number) => {
