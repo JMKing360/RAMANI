@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { AXES, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
@@ -225,6 +225,7 @@ export function App() {
      */
     setPulled([]);
     setStation(null);
+    setSlideCell(null);
     setStandard(next.standards?.[0]?.id ?? "");
   }, []);
   // A cell name is marked for breaking only if the word will not fit the cell,
@@ -487,14 +488,26 @@ export function App() {
                       animate={{ scaleX: cell.vacant ? 0 : Math.max(0.02, res.weight / maxWeight), backgroundColor: hue }}
                       transition={{ duration: tokens.motion.duration, ease }}
                     />
-                    <span className="cell-name">{cell.vacant ? "" : withBreaks(cell.name, fit.needs)}</span>
+                    {/*
+                      * A vacant cell says why it is vacant. These four are a
+                      * clinical statement, authored in the pocket, and the
+                      * component was printing an empty dashed box instead,
+                      * which reads as a rendering fault rather than as "this
+                      * combination does not occur". A hole becomes teaching
+                      * the moment it is labelled.
+                      */}
+                    <span className={cell.vacant ? "cell-name vacant-why" : "cell-name"}>
+                      {cell.vacant
+                        ? withBreaks(cell.name.replace(/^Vacant:\s*/i, "") || "Not a described pattern", fit.needs)
+                        : withBreaks(cell.name, fit.needs)}
+                    </span>
                     {showNicknames && cell.note && <span className="cell-note">{withBreaks(cell.note, fit.needs)}</span>}
                     <span className="cell-meta">
                       {cell.kind === "secondary" && !cell.vacant && <span className="badge">Secondary</span>}
                       {cell.kind === "emergency" && !cell.vacant && <span className="badge">Emergency</span>}
                       {pearls.length > 0 && <span className="pearlmark" title={`${pearls.length} pearl${pearls.length > 1 ? "s" : ""}`} />}
                       {res.weight > 0.005 && (
-                        <span className="cell-ghost" style={{ color: ghost(hue, mix(tokens.color.raised, hue, 0.26 * t)) }}>{pct(res.weight)}</span>
+                        <span className="cell-ghost" style={{ color: ghost(hue, mix(tokens.color.raised, hue, 0.26 * t)) }}><Tween value={res.weight} /></span>
                       )}
                     </span>
                   </motion.button>
@@ -1031,6 +1044,27 @@ function Why({ contributions }: { contributions: { rule: Rule; delta: number; vi
  * build time so they cannot drift from the cards. Dismissal is Escape or a
  * click anywhere: no close button in a corner.
  */
+/*
+ * A number that travels with the thing it describes.
+ *
+ * The rules name two carriers of weight, the rail and the ghosted figure. The
+ * rail tweens over the shared duration and the figure was plain text, so it
+ * jumped from 16 to 24 in a single frame while the bar beside it was still
+ * moving: on camera the two carriers disagreed for 420ms, and the argument the
+ * lecture is making is precisely that the weight moves. So the figure moves
+ * too, on the same duration and the same ease.
+ */
+function Tween({ value }: { value: number }) {
+  const mv = useMotionValue(value);
+  const [shown, setShown] = useState(value);
+  useEffect(() => {
+    const controls = animate(mv, value, { duration: tokens.motion.duration, ease });
+    const stop = mv.on("change", (v) => setShown(v));
+    return () => { controls.stop(); stop(); };
+  }, [value, mv]);
+  return <>{pct(shown)}</>;
+}
+
 function CellSlide({ cell, result, grid, onClose }: {
   cell: Cell; result?: { weight: number; contributions: { rule: Rule; delta: number }[] };
   grid: GridMap; onClose: () => void;

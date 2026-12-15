@@ -16,12 +16,6 @@ describe("hypertension pocket integrity", () => {
     expect(pocket.map.cells).toHaveLength(30);
   });
 
-  it("points every rule and cell at evidence cards that exist", () => {
-    const ids = [...pocket.rules.flatMap((r) => r.cards), ...pocket.map.cells.flatMap((c) => c.cards)];
-    const missing = [...new Set(ids)].filter((id) => !existsSync(cardPath(id)));
-    expect(missing).toEqual([]);
-  });
-
   it("applies the matrix-audit fixes", () => {
     const names = pocket.map.cells.map((c) => c.name).join(" | ");
     expect(names).not.toMatch(/Athletic|Cushing IDH|Syndrome X|Sympathetic Storm|Rigid Vessel/);
@@ -30,9 +24,6 @@ describe("hypertension pocket integrity", () => {
     expect(pocket.map.cells.find((c) => c.id === "crisis.metabolic")!.vacant).toBe(true);
   });
 
-  it("starts every preset from findings the pocket knows", () => {
-    for (const p of pocket.presets) expect(() => computeProfile(pocket, p.values as never)).not.toThrow();
-  });
 });
 
 describe("hypertension reasoning", () => {
@@ -62,21 +53,6 @@ describe("hypertension reasoning", () => {
   it("raises the resistance check alert before calling it resistant", () => {
     const r = computeProfile(pocket, { sbp: 150, dbp: 90, drugs: 3, diuretic: true } as never);
     expect(r.alerts.map((a) => a.id)).toContain("resistant");
-  });
-});
-
-describe("house rules", () => {
-  const files = (dir: string): string[] =>
-    readdirSync(dir).flatMap((f) => {
-      const p = join(dir, f);
-      return statSync(p).isDirectory() ? files(p) : [p];
-    });
-  it("has no em or en dashes in pockets, core or ui", () => {
-    const offenders = ["pockets", "core", "ui"]
-      .filter((d) => existsSync(join(root, d)))
-      .flatMap((d) => files(join(root, d)))
-      .filter((p) => /[–—]/.test(readFileSync(p, "utf8")));
-    expect(offenders).toEqual([]);
   });
 });
 
@@ -438,12 +414,6 @@ describe("architecture rework, 14 Dec 2026", () => {
       expect(empty.map((s) => `${s.id} ${s.label}`)).toEqual([]);
     });
 
-    it("every rule sits at a station the journey declares", () => {
-      const ids = new Set((pocket.journey ?? []).map((s) => s.id));
-      const stray = pocket.rules.filter((r) => r.station !== undefined && !ids.has(r.station));
-      expect(stray.map((r) => r.id)).toEqual([]);
-    });
-
     it("the first step offered is a rule that moves the profile, not an observation", () => {
       const p = computeProfile(pocket, combineTopics(pocket, ["resistant"]));
       expect(decisionItem(pocket, p)!.answer.shift.length).toBeGreaterThan(0);
@@ -476,17 +446,6 @@ describe("architecture rework, 14 Dec 2026", () => {
     }
   });
 
-  it("no stop's beat is too long to read on camera", () => {
-    for (const r of pocket.runs ?? []) for (const s of r.stops) {
-      // Whether a short word is stranded depends on where the line wraps, which only
-      // the browser knows. That is measured in the screenshot pass. Here we hold the
-      // budget that makes a good wrap possible at all.
-      const words = s.beat.split(/\s+/);
-      expect(s.beat.length, `${s.id}: beat too long for the stage`).toBeLessThanOrEqual(42);
-      expect(words.length, `${s.id}: too many words`).toBeLessThanOrEqual(7);
-    }
-  });
-
   describe("the talks", () => {
     const runs = pocket.runs ?? [];
 
@@ -499,47 +458,6 @@ describe("architecture rework, 14 Dec 2026", () => {
       }
     });
 
-    it("every stop points at something that exists", () => {
-      const topics = new Set((pocket.topics ?? []).map((t) => t.id));
-      const nodes = new Set(pocket.map.cells.map((c) => c.id));
-      const points = new Set((pocket.history ?? []).map((h) => h.id));
-      const factors = new Set((pocket.mosaic?.factors ?? []).map((f) => f.id));
-      const stations = new Set((pocket.journey ?? []).map((s) => s.id));
-      for (const r of runs) for (const s of r.stops) {
-        for (const id of s.topics ?? []) expect(topics.has(id), `${s.id} topic ${id}`).toBe(true);
-        for (const id of s.factors ?? []) expect(factors.has(id), `${s.id} factor ${id}`).toBe(true);
-        if (s.node) expect(nodes.has(s.node), `${s.id} node`).toBe(true);
-        if (s.point) expect(points.has(s.point), `${s.id} point`).toBe(true);
-        if (s.station) expect(stations.has(s.station), `${s.id} station`).toBe(true);
-      }
-    });
-
-    it("no stop points at something Present mode would strip out from under it", () => {
-      const shown = presentable(pocket);
-      const points = new Set((shown.history ?? []).map((h) => h.id));
-      for (const r of runs) for (const s of r.stops) {
-        if (s.point) expect(points.has(s.point), `${s.id} loses its point in Present mode`).toBe(true);
-      }
-    });
-
-    it("the spoken line is written for the ear and carries no em dashes", () => {
-      for (const r of runs) for (const s of r.stops) {
-        expect(s.say).not.toMatch(/[\u2014\u2013]/);
-        expect(s.say.split(/\s+/).length).toBeGreaterThan(40);
-      }
-    });
-
-    it("a stop that needs the mosaic or the journey asks for that view", () => {
-      for (const r of runs) for (const s of r.stops) {
-        if (s.factors?.length) expect(s.view).toBe("mosaic");
-        if (s.point) expect(s.view).toBe("timeline");
-      }
-    });
-  });
-
-  it("every can't-miss item is detectable by a rule that alerts", () => {
-    for (const cm of pocket.cantMiss)
-      for (const id of cm.detectedBy) expect(pocket.rules.find((r) => r.id === id)?.alert).toBeTruthy();
   });
 
   it("CKD reaches the map outside the resistant lane", () => {

@@ -1,4 +1,14 @@
 {
+ "boards/abim-cvd-blueprint-2026": {
+  "title": "ABIM Cardiovascular Disease certification blueprint and 2026 knowledge gaps",
+  "pmids": [],
+  "dois": []
+ },
+ "cardiorenal/01-decongestion-trials/00-INDEX": {
+  "title": "Decongestion trials: index",
+  "pmids": [],
+  "dois": []
+ },
  "cardiorenal/01-decongestion-trials/2011-DOSE": {
   "title": "DOSE: Diuretic strategies in patients with acute decompensated heart failure",
   "pmids": [
@@ -71,6 +81,11 @@
    "10.1001/jama.2022.23924"
   ]
  },
+ "cardiorenal/02-physiology-electrolytes/00-INDEX": {
+  "title": "Physiology and electrolytes: index",
+  "pmids": [],
+  "dois": []
+ },
  "cardiorenal/02-physiology-electrolytes/1989-proportional-pulse-pressure": {
   "title": "Proportional pulse pressure: the one validated pulse pressure threshold",
   "pmids": [
@@ -105,6 +120,11 @@
    "10.1161/CIRCHEARTFAILURE.116.003180"
   ]
  },
+ "cardiorenal/BRIEF": {
+  "title": "Cardiorenal Evidence Base: Shared Brief for All Research Agents",
+  "pmids": [],
+  "dois": []
+ },
  "hypertension/00-guidelines/00-INDEX": {
   "title": "00-guidelines: Index",
   "pmids": [
@@ -129,6 +149,11 @@
   "dois": [
    "10.1097/HJH.0000000000003480"
   ]
+ },
+ "hypertension/00-guidelines/2024-ESC-verification": {
+  "title": "ESC 2024, verified against the published PDF",
+  "pmids": [],
+  "dois": []
  },
  "hypertension/00-guidelines/2024-ESC": {
   "title": "2024 ESC Guidelines for the Management of Elevated Blood Pressure and Hypertension",
@@ -697,6 +722,11 @@
    "10.1001/jamanetworkopen.2025.13812"
   ]
  },
+ "hypertension/02-targets-outcomes/illustration-specs": {
+  "title": "Illustration specs: targets and outcomes",
+  "pmids": [],
+  "dois": []
+ },
  "hypertension/02-targets-outcomes/synthesis": {
   "title": "Synthesis: how low, for whom, and at what cost",
   "pmids": [
@@ -715,6 +745,11 @@
    "10.1001/jama.2016.7050",
    "10.1681/ASN.2017020148"
   ]
+ },
+ "hypertension/03-drugs-resistant/00-INDEX": {
+  "title": "03-drugs-resistant: index",
+  "pmids": [],
+  "dois": []
  },
  "hypertension/03-drugs-resistant/2015-PATHWAY-2": {
   "title": "PATHWAY-2: Spironolactone versus placebo, bisoprolol, and doxazosin to determine the optimal treatment for drug-resistant hypertension",
@@ -1286,6 +1321,11 @@
   ],
   "dois": []
  },
+ "hypertension/05-secondary-other/00-INDEX": {
+  "title": "05-secondary-other: Index",
+  "pmids": [],
+  "dois": []
+ },
  "hypertension/05-secondary-other/1989-COARCTATION-OUTCOMES": {
   "title": "COARCTATION-OUTCOMES: Coarctation of the Aorta: Long-Term Follow-Up and Prediction of Outcome after Surgical Correction (with three later adult cohorts)",
   "pmids": [
@@ -1515,6 +1555,11 @@
   "pmids": [
    "2900930"
   ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/screening-grid": {
+  "title": "Screening Grid: Secondary Hypertension Other Than Primary Aldosteronism",
+  "pmids": [],
   "dois": []
  },
  "hypertension/05-secondary-other/topic-acromegaly-rare-endocrine": {
@@ -2288,6 +2333,11 @@
    "10.1155/ijhy/7193567"
   ]
  },
+ "hypertension/08-history/00-INDEX": {
+  "title": "08-history: index",
+  "pmids": [],
+  "dois": []
+ },
  "hypertension/08-history/1967-VA-COOP-I": {
   "title": "VA Cooperative Study I: Effects of treatment on morbidity in hypertension. Results in patients with diastolic blood pressures averaging 115 through 129 mm Hg",
   "pmids": [
@@ -2326,6 +2376,11 @@
   ],
   "dois": []
  },
+ "hypertension/08-history/drug-origins": {
+  "title": "Where the drugs came from",
+  "pmids": [],
+  "dois": []
+ },
  "hypertension/08-history/essential-hypertension-term": {
   "title": "\"Essential hypertension\": origin, meaning, drift, and the case for retiring it",
   "pmids": [
@@ -2358,6 +2413,16 @@
    "10.7326/0003-4819-72-4-579",
    "10.18502/jmehm.v16i9.14304"
   ]
+ },
+ "hypertension/08-history/guideline-thresholds": {
+  "title": "What the guidelines asked for, report by report",
+  "pmids": [],
+  "dois": []
+ },
+ "hypertension/08-history/illustration-specs": {
+  "title": "Illustration specs: history of hypertension (original figures, to be drawn)",
+  "pmids": [],
+  "dois": []
  },
  "hypertension/08-history/timeline": {
   "title": "Hypertension: dated timeline from first measurement to December 2026",
@@ -2412,6 +2477,16 @@
    "10.1161/HYP.0000000000000249"
   ]
  },
+ "hypertension/08-history/women-in-trials": {
+  "title": "When women entered the evidence",
+  "pmids": [],
+  "dois": []
+ },
+ "hypertension/09-end-organ-damage/00-INDEX": {
+  "title": "09 End-organ damage in hypertension",
+  "pmids": [],
+  "dois": []
+ },
  "hypertension/09-end-organ-damage/2007-eye-in-hypertension": {
   "title": "Retinal signs carry prognosis independently of the usual risk factors",
   "pmids": [
@@ -2459,6 +2534,11 @@
   "dois": [
    "10.1007/s11906-019-0910-6"
   ]
+ },
+ "hypertension/BRIEF": {
+  "title": "HTN Mastery Evidence Base: Shared Brief for All Research Agents",
+  "pmids": [],
+  "dois": []
  },
  "hypertension/DECK-CORRECTIONS": {
   "title": "Deck corrections: findings that contradict existing deck lines or common teaching",

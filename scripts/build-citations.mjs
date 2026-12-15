@@ -46,7 +46,15 @@ for (const file of walk(base)) {
   const dois = [...new Set([...text.matchAll(/\bDOI[:\s]*(10\.\d{4,9}\/\S+)/gi)].map((m) => balance(m[1])))];
   // The first heading is the card's own name, which is what a reader needs on a slide.
   const title = (text.match(/^#\s+(.+)$/m) ?? [, id])[1].trim();
-  if (pmids.length || dois.length) index[id] = { title, pmids, dois };
+  /*
+   * Every card goes in, including the ones carrying no PMID or DOI: a
+   * synthesis, an audit note, a verification record. Indexing only the cards
+   * with a citation made four real cards look deleted to the gate that checks
+   * a pocket's citations resolve, which is the opposite of what that gate is
+   * for. The index means "every card", and an id missing from it means the
+   * file is gone or was renamed.
+   */
+  index[id] = { title, pmids, dois };
 }
 
 const out = join(root, "core", "citations.json");

@@ -1,0 +1,301 @@
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { combineTopics, computeProfile, isGrid, presentable, type Pocket } from "../core";
+import { POCKETS } from "../ui/pockets";
+import CITATIONS from "../core/citations.json";
+
+// The two characters the house rule forbids, written as code points so this file
+// obeys the rule it enforces. A literal one here would fail its own scan.
+const DASHES = new RegExp("[" + String.fromCharCode(0x2013, 0x2014) + "]");
+
+/*
+ * Everything in this file is true of every pocket, so it is asserted once, here,
+ * against the registry rather than once per pocket file. A gate that names one
+ * pocket is a gate with a hole in it: the next pocket is where the defect will
+ * be, and a per-pocket file is written by whoever wrote that pocket, which is
+ * the same person who would repeat the same omission.
+ *
+ * tests/hypertension.test.ts and tests/cardiorenal.test.ts keep only what is
+ * true of that pocket's own content and of no other pocket.
+ */
+const root = join(__dirname, "..");
+const cardPath = (id: string) => join(root, "evidence", `${id}.md`);
+const files = (dir: string): string[] =>
+  readdirSync(dir).flatMap((f) => {
+    const p = join(dir, f);
+    return statSync(p).isDirectory() ? files(p) : [p];
+  });
+
+/** Every card id the pocket points at, from every place it can point from. */
+const citedCards = (p: Pocket): string[] => [
+  ...p.rules.flatMap((r) => r.cards),
+  ...p.map.cells.flatMap((c) => c.cards),
+  ...(p.pearls ?? []).flatMap((x) => x.cards),
+  ...(p.changes ?? []).flatMap((x) => x.cards),
+  ...(p.history ?? []).flatMap((x) => x.cards),
+  ...(p.overlays ?? []).flatMap((x) => x.cards),
+  ...(p.damage ?? []).flatMap((x) => x.cards ?? []),
+  ...p.cantMiss.flatMap((x) => x.cards),
+  ...(p.mosaic?.cards ?? []),
+  ...(p.mosaic?.factors ?? []).flatMap((f) => f.causes.flatMap((c) => c.cards ?? [])),
+];
+
+describe("the registry", () => {
+  it("holds pockets with distinct ids, and at least two of them", () => {
+    const ids = POCKETS.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    // Two is what makes every gate above ask its question twice. With one pocket
+    // the switcher, the reset and every per-pocket loop are untested.
+    expect(POCKETS.length).toBeGreaterThanOrEqual(2);
+  });
+});
+
+for (const pocket of POCKETS) {
+  describe(`${pocket.id}: what is true of every pocket`, () => {
+    it("stays review-pending until the owner attests it", () => {
+      expect(pocket.status).toBe("review-pending");
+    });
+
+    it("points every citation at an evidence card that exists", () => {
+      const missing = [...new Set(citedCards(pocket))].filter((id) => !existsSync(cardPath(id)));
+      expect(missing).toEqual([]);
+    });
+
+    it("resolves in the compiled index every card that carries a reference", () => {
+      /*
+       * core/citations.json is built from the cards by scripts/build-citations.mjs,
+       * which indexes a card only when it holds a PMID or a DOI: a narrative
+       * history card legitimately holds neither and legitimately has no entry.
+       * So the question is not whether every cited card is in the index, it is
+       * whether every cited card that has a reference to show on a slide got one.
+       */
+      const index = CITATIONS as Record<string, { title: string }>;
+      const missing = [...new Set(citedCards(pocket))]
+        .filter((id) => existsSync(cardPath(id)))
+        .filter((id) => /\bPMID[:\s]|\bDOI[:\s]/i.test(readFileSync(cardPath(id), "utf8")))
+        .filter((id) => !index[id]?.title);
+      expect(missing).toEqual([]);
+    });
+
+    it("starts every composite patient from findings the pocket knows", () => {
+      for (const p of pocket.presets) expect(() => computeProfile(pocket, p.values as never)).not.toThrow();
+    });
+
+    it("declares both halves of every couple as findings it holds", () => {
+      const ids = new Set(pocket.findings.map((f) => f.id));
+      for (const c of pocket.couples ?? []) {
+        expect(ids.has(c.lower), `couple lower ${c.lower}`).toBe(true);
+        expect(ids.has(c.upper), `couple upper ${c.upper}`).toBe(true);
+      }
+    });
+
+    it("gives every number finding a range and a step the control can draw", () => {
+      for (const f of pocket.findings.filter((x) => x.kind === "number")) {
+        expect(typeof f.min, `${f.id} min`).toBe("number");
+        expect(typeof f.max, `${f.id} max`).toBe("number");
+        expect(f.max!, `${f.id} range`).toBeGreaterThan(f.min!);
+        expect(f.step!, `${f.id} step`).toBeGreaterThan(0);
+      }
+    });
+
+    it("detects every can't-miss item with a rule that raises an alert", () => {
+      for (const cm of pocket.cantMiss) {
+        expect(cm.detectedBy.length, `${cm.id} is detected by nothing`).toBeGreaterThan(0);
+        for (const id of cm.detectedBy) {
+          const rule = pocket.rules.find((r) => r.id === id);
+          expect(rule, `${cm.id} names rule ${id}, which the pocket does not hold`).toBeTruthy();
+          expect(rule!.alert, `${cm.id} via ${id} raises no alert`).toBeTruthy();
+        }
+      }
+    });
+
+    it("sits every rule at a station the journey declares", () => {
+      const ids = new Set((pocket.journey ?? []).map((s) => s.id));
+      if (!ids.size) return;
+      const stray = pocket.rules.filter((r) => r.station !== undefined && !ids.has(r.station));
+      expect(stray.map((r) => r.id)).toEqual([]);
+    });
+
+    it("combines its topics into one patient rather than picking one", () => {
+      const ids = (pocket.topics ?? []).map((t) => t.id);
+      if (ids.length < 2) return;
+      const pair = combineTopics(pocket, ids.slice(0, 2));
+      expect(Object.keys(pair).length).toBeGreaterThan(0);
+      expect(() => computeProfile(pocket, pair)).not.toThrow();
+    });
+
+    it("carries no em or en dash in its own file", () => {
+      expect(readFileSync(join(root, "pockets", pocket.id, "pocket.json"), "utf8")).not.toMatch(DASHES);
+    });
+  });
+
+  describe(`${pocket.id}: the talks`, () => {
+    const runs = pocket.runs ?? [];
+
+    it("fills 50 minutes of material in every run", () => {
+      for (const r of runs) expect(r.stops.reduce((n, s) => n + s.minutes, 0), r.id).toBe(50);
+    });
+
+    it("declares a section budget that adds up to the slot", () => {
+      /*
+       * The typicals are the house shape of a 50 minute talk, and they have to
+       * add up to one. Whether a given run spends them to the minute is that
+       * talk's own question: hypertension's first talk spends 16 on ground
+       * against a typical of 12 and its secondary talk skips ground entirely,
+       * so an equality here would be asserting one pocket's habit on all of
+       * them. Each run's own total is held above, and cardiorenal holds itself
+       * to the minute in its own file.
+       */
+      const sections = pocket.sections ?? [];
+      if (!sections.length) return;
+      expect(sections.reduce((n, s) => n + s.typical, 0)).toBe(50);
+    });
+
+    it("points every stop at something the pocket holds", () => {
+      const nodes = new Set(pocket.map.cells.map((c) => c.id));
+      const points = new Set((pocket.history ?? []).map((h) => h.id));
+      const factors = new Set((pocket.mosaic?.factors ?? []).map((f) => f.id));
+      const topics = new Set((pocket.topics ?? []).map((t) => t.id));
+      const stations = new Set((pocket.journey ?? []).map((s) => s.id));
+      const sections = new Set((pocket.sections ?? []).map((s) => s.id));
+      for (const r of runs) for (const s of r.stops) {
+        if (s.node) expect(nodes.has(s.node), `${s.id} node ${s.node}`).toBe(true);
+        if (s.point) expect(points.has(s.point), `${s.id} point ${s.point}`).toBe(true);
+        if (s.station) expect(stations.has(s.station), `${s.id} station ${s.station}`).toBe(true);
+        expect(sections.has(s.section), `${s.id} section ${s.section}`).toBe(true);
+        for (const f of s.factors ?? []) expect(factors.has(f), `${s.id} factor ${f}`).toBe(true);
+        for (const t of s.topics ?? []) expect(topics.has(t), `${s.id} topic ${t}`).toBe(true);
+      }
+    });
+
+    it("asks for the view a stop's own material needs", () => {
+      for (const r of runs) for (const s of r.stops) {
+        if (s.factors?.length) expect(s.view, `${s.id}`).toBe("mosaic");
+        if (s.point) expect(s.view, `${s.id}`).toBe("timeline");
+      }
+    });
+
+    it("keeps no stop pointing at something Present mode strips out from under it", () => {
+      const shown = presentable(pocket);
+      const points = new Set((shown.history ?? []).map((h) => h.id));
+      for (const r of runs) for (const s of r.stops) {
+        if (s.point) expect(points.has(s.point), `${s.id} loses its point in Present mode`).toBe(true);
+      }
+    });
+
+    it("keeps every beat inside the stage headline budget", () => {
+      /*
+       * Characters, not words. A beat of eight short words inside the budget
+       * reads fine on camera and one of six long ones does not, so the word
+       * count was a proxy for the one pocket it was written against. Where the
+       * beat actually lands, how many lines it takes and whether it strands a
+       * short word, is measured on the stage itself by the surface gate, which
+       * now walks every stop of every run.
+       */
+      for (const r of runs) for (const s of r.stops) {
+        expect(s.beat.length, `${s.id}: beat too long for the stage`).toBeLessThanOrEqual(42);
+      }
+    });
+
+    it("writes the spoken line for the ear, with no dashes to read around", () => {
+      for (const r of runs) for (const s of r.stops) {
+        expect(s.say, `${s.id}`).not.toMatch(DASHES);
+        expect(s.say.split(/\s+/).length, `${s.id}: the line is too short to fill its minutes`).toBeGreaterThan(40);
+      }
+    });
+  });
+
+  describe(`${pocket.id}: the map it draws`, () => {
+    it("fills every row and column, with nothing left undecided", () => {
+      if (!isGrid(pocket.map)) return;
+      const g = pocket.map;
+      expect(g.cells).toHaveLength(g.rows.length * g.cols.length);
+      for (const r of g.rows) for (const c of g.cols) {
+        const cell = g.cells.find((x) => x.row === r.id && x.col === c.id);
+        expect(cell, `no cell at ${r.id} by ${c.id}`).toBeTruthy();
+        // A slot is either taught or declared vacant. Undecided is the state the
+        // matrix audit exists to remove.
+        expect(cell!.vacant === true || cell!.name.length > 0, `${r.id} by ${c.id}`).toBe(true);
+      }
+    });
+  });
+}
+
+describe("the compiled citation index", () => {
+  it("holds no entry whose evidence card has gone", () => {
+    // Renaming or deleting a card leaves its entry in core/citations.json until
+    // the next build, and a slide would print a citation for a card nobody can
+    // open. This is the half of the question the per-pocket check cannot ask,
+    // because the pocket that cited it may have been edited in the same pass.
+    const stale = Object.keys(CITATIONS as Record<string, unknown>).filter((id) => !existsSync(cardPath(id)));
+    expect(stale).toEqual([]);
+  });
+
+  it("carries a title and at least one reference on every entry", () => {
+    const thin = Object.entries(CITATIONS as Record<string, { title: string; pmids: string[]; dois: string[] }>)
+      .filter(([, c]) => !c.title || (c.pmids.length === 0 && c.dois.length === 0))
+      .map(([id]) => id);
+    expect(thin).toEqual([]);
+  });
+});
+
+describe("house rules", () => {
+  it("has no em or en dashes in pockets, core, ui, tests or scripts", () => {
+    const offenders = ["pockets", "core", "ui", "tests", "scripts"]
+      .filter((d) => existsSync(join(root, d)))
+      .flatMap((d) => files(join(root, d)))
+      .filter((p) => DASHES.test(readFileSync(p, "utf8")))
+      .map((p) => p.slice(root.length + 1));
+    expect(offenders).toEqual([]);
+  });
+});
+
+/*
+ * Switching pocket resets everything. The list of setters in switchPocket grows
+ * every time state is added to App, and the two it forgot last time, the pulled
+ * mosaic factors and the raised station, took the engine to the error boundary
+ * on a stale id. So this reads the source: every piece of state in App is either
+ * reset by switchPocket, or named below as state that belongs to the room rather
+ * than to the pocket, with the reason it belongs there. Adding state to App
+ * fails this until somebody decides which of the two it is.
+ */
+const ROOM_STATE: Record<string, string> = {
+  setPocketId: "the switch itself",
+  setPresent: "Present mode is the surface the room sees, not a property of the pocket",
+  setThemeId: "the ground belongs to the room the talk is given in",
+  setStage: "which window this is, the teacher's or the stage",
+  setShowNicknames: "a display preference the teacher holds across pockets",
+  setTab: "the right rail's tab is a view of whatever pocket is loaded",
+  setWide: "which area has the frame is a view preference",
+};
+
+describe("switching pocket resets everything", () => {
+  const src = readFileSync(join(root, "ui", "App.tsx"), "utf8");
+  const start = src.indexOf("export function App()");
+  const rest = src.slice(start + 1);
+  const end = rest.search(/\n(?:export )?function /);
+  const appBody = end === -1 ? rest : rest.slice(0, end);
+  const setters = [...appBody.matchAll(/const \[\s*\w+\s*,\s*(set\w+)\s*\]\s*=\s*useState/g)].map((m) => m[1]);
+  const sw = appBody.indexOf("const switchPocket");
+  const swBody = sw === -1 ? "" : appBody.slice(sw, appBody.indexOf("}, [", sw));
+
+  it("can still read App and its switcher", () => {
+    expect(start, "ui/App.tsx no longer declares `export function App()`, so this gate cannot read it and has to be retaught").toBeGreaterThan(-1);
+    expect(sw, "ui/App.tsx no longer declares `const switchPocket`, so this gate cannot read it and has to be retaught").toBeGreaterThan(-1);
+    expect(setters.length, "no useState found in App").toBeGreaterThan(5);
+  });
+
+  it("resets every piece of state that belongs to the pocket", () => {
+    const stale = setters.filter((s) => !(s in ROOM_STATE) && !swBody.includes(s + "("));
+    expect(
+      stale,
+      `switchPocket does not reset ${stale.join(", ")}. Either reset it there, or name it in ROOM_STATE in this file with the reason it survives a pocket switch.`,
+    ).toEqual([]);
+  });
+
+  it("keeps the exceptions honest: every name in ROOM_STATE is still state in App", () => {
+    const gone = Object.keys(ROOM_STATE).filter((s) => !setters.includes(s));
+    expect(gone, `ROOM_STATE names state App no longer has: ${gone.join(", ")}`).toEqual([]);
+  });
+});

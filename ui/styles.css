@@ -661,9 +661,9 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
 }
 
 /* Someone who has asked for less motion gets the slide without the rise. */
-@media (prefers-reduced-motion: reduce) {
-  .slide-over, .slide-card { transition: none !important; }
-}
+/* Reduced motion is handled by MotionConfig in main.tsx, which is the switch
+   framer-motion reads. The CSS block that used to sit here set transition:none
+   on elements whose movement is inline style, so it could never bite. */
 
 /* If the engine throws, this is what is on the screen instead of nothing. */
 .boundary { padding: 1.5rem 1.2rem; display: grid; gap: 0.9rem; max-width: 60rem; }
@@ -803,3 +803,10 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
 
 /* The citation needs air between what it is and its number. */
 .cellslide-cites .cite em { margin-left: 0.4rem; }
+
+/* A vacant cell is a clinical statement, not a gap. Quieter than a live name,
+   because it is a note about the framework rather than a patient sitting in it. */
+.cell-name.vacant-why {
+  font-weight: 450; font-style: normal; color: var(--grey);
+  font-size: 0.74rem; line-height: 1.3;
+}
