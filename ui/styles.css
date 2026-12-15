@@ -444,7 +444,9 @@ button { font-family: inherit; }
    main area took the heading and the station rail sideways with the matrix. */
 .scroller { overflow-x: auto; overscroll-behavior-x: contain; }
 .grid { min-width: 62rem; }   /* long words fit; what still breaks is properly hyphenated */   /* wide enough that "hypertension" fits a cell without breaking */
-.timeline { overflow-x: auto; overscroll-behavior-x: contain; }
+/* The scroll belongs to the drawing, not to the panel that holds it and the
+   cards above it. See Timeline.tsx. */
+.timeline > .scroller { overflow-x: auto; overscroll-behavior-x: contain; }
 .timeline-svg { min-width: 54rem; }
 .mosaic svg, .mosaic-svg { min-width: 30rem; }
 

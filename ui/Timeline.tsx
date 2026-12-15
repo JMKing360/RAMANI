@@ -104,6 +104,12 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
         <div><strong>{bands.filter((b) => b.body).length}</strong><span>guideline reports</span></div>
         <div><strong>{last - 1967}</strong><span>years since the first proof</span></div>
       </div>
+      {/* The drawing scrolls; the cards above it do not. The svg carries a
+          min-width so its years stay legible, and while the two shared one
+          scrolling box that width was pulling the cards out with it: four cards
+          stretched to 864px inside a 700px column, so the fourth was cut through
+          the middle of a word at rest, which a recording would show. */}
+      <div className="scroller">
       <svg viewBox={`0 0 ${W} ${H}`} className="timeline-svg" role="img" aria-label="The history of treating hypertension">
         {bands.map((b, i) => {
           const x0 = x(b.from), x1 = b.to ? x(b.to) : W - R;
@@ -184,6 +190,7 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
           );
         })}
       </svg>
+      </div>
       <div className="legend">
         {(Object.keys(kindLabel) as HistoryPoint["kind"][]).map((k) => (
           <span key={k}><i style={{ background: kindColor[k] }} />{kindLabel[k]}</span>

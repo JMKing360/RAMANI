@@ -82,6 +82,23 @@ const probe = (SHY) => {
   const bars = [...document.querySelectorAll(".bar")].map((e) => e.getBoundingClientRect().height);
   out.tallestBar = bars.length ? Math.round(Math.max(...bars)) : 0;
 
+  // A wide graphic scrolls inside its own container and drags nothing with it.
+  // The timeline svg carries a min-width so its years stay legible; while that
+  // svg and the summary cards above it shared one scrolling box, the min-width
+  // stretched the cards too, and the fourth was cut through the middle of a word
+  // at rest inside a column 164px narrower than the row.
+  out.wideDrag = [];
+  for (const box of document.querySelectorAll(".scroller, [data-scroller]")) {
+    const parent = box.parentElement;
+    if (!parent) continue;
+    const room = parent.getBoundingClientRect().width;
+    for (const sib of parent.children) {
+      if (sib === box) continue;                      // the scroller may be wide; that is its job
+      const w = sib.getBoundingClientRect().width;
+      if (w > room + 1) out.wideDrag.push(`${sib.className || sib.tagName} is ${Math.round(w)}px in a ${Math.round(room)}px column`);
+    }
+  }
+
   // The camera surface is filled, not two thirds filled.
   const body = document.querySelector(".stage-body");
   const graphic = document.querySelector(".grid, .timeline, .mosaic");
@@ -113,6 +130,7 @@ for (const state of STATES) {
     if (r.collisions.length) bad.push(`text overlap: ${[...new Set(r.collisions)].join("; ")}`);
     if (r.tallestBar > 20) bad.push(`weight bar ${r.tallestBar}px, which is a blob and not a bar`);
     if (r.stageFill !== null && r.stageFill < 92) bad.push(`stage only ${r.stageFill}% filled`);
+    if (r.wideDrag?.length) bad.push(`a wide graphic dragged a sibling: ${[...new Set(r.wideDrag)].join("; ")}`);
 
     const tag = `${label.padEnd(6)} ${(state || "default").padEnd(52)}`;
     if (bad.length) {
