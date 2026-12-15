@@ -329,6 +329,9 @@ button { font-family: inherit; }
 .hub-sub { font-weight: 600; font-size: 17px; color: var(--grey); }
 .hub-kicker { font-weight: 700; font-size: 14px; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
 .hub-profile { font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.25; color: var(--ink); }
+/* A carded conclusion that a factor drives no cell. Not muted: muting it would
+   say the engine has nothing, when the engine has an argument. */
+.hub-why { font-family: var(--font-body); font-weight: var(--weight-soft, 600); font-size: 15px; line-height: 1.35; color: var(--ink-soft); }
 .factor-detail { display: grid; gap: 0.8rem; }
 .factor-detail h2 { font-family: var(--font-display); font-size: 1.4rem; text-transform: none; letter-spacing: 0; color: var(--ink); margin: 0; }
 .factor-detail h3 { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--grey); margin: 0 0 0.3rem; }

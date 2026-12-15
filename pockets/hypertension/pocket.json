@@ -965,7 +965,8 @@
     "note": "Page put viscosity on the mosaic and the physics holds: viscosity sits in the resistance term. What the evidence supports is narrower than the physics. The testosterone trials are randomised and the pressure rise tracks the hematocrit rise, so check a hematocrit before and after starting it. Polycythemia vera and the erythrocytosis of sleep apnea rest on inference, not on outcome data. Erythropoietin agents raise pressure by constricting vessels, independently of red cell mass, so they argue against viscosity as the pathway rather than for it.",
     "axes": [
      "delivery"
-    ]
+    ],
+    "profilesWhy": "No cell of its own. Hematocrit marks who is at risk of the rise; it does not make the disease."
    },
    {
     "id": "output",

@@ -251,7 +251,18 @@ export const MosaicFactor = z.object({
     cards: z.array(z.string()).min(1),
     overlay: z.string().optional(),
   })),
+  /*
+   * Why this factor drives no cell in this matrix. A factor of Page's that the
+   * modern matrix has no cell for is a result, not a gap, and the hub printed
+   * it as "No profile of its own today", which reads as content nobody has got
+   * round to writing. Viscosity has ten citations behind its emptiness and the
+   * engine was reporting it as a blank. Same discipline as a vacant cell, which
+   * has had to say why since the map was built.
+   */
+  profilesWhy: z.string().min(20).optional(),
   note: z.string().optional(),
+}).refine((f) => f.profiles.length > 0 || !!f.profilesWhy, {
+  message: "a factor that drives no node must say why",
 });
 
 // Which body's guidance leads. Both are always shown, separated by a slash, because where they

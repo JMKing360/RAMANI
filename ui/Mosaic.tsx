@@ -69,6 +69,10 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
     return axisMark(ax && ax.length ? axisColor[ax[0]] : tokens.color.accent);
   };
   const hubR = any ? R * 0.58 : R * 0.42;
+  // A factor that drives no cell says so in its own words. Without this the hub
+  // printed "No profile of its own today" for a conclusion that is carded, which
+  // reads as missing content rather than as the finding it is.
+  const barren = m.factors.filter((f) => on.has(f.id) && !f.profiles.length && f.profilesWhy);
   const shared = pull.profiles.filter((p) => p.by.length > 1);
   const shown = (shared.length ? shared : pull.profiles).slice(0, 4);
   const labels = m.factors.filter((f) => on.has(f.id)).map((f) => f.label);
@@ -104,7 +108,9 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
               <>
                 <span className="hub-kicker">{noWidow(labels.join(" + ") + (shared.length ? " meet at" : " pull toward"))}</span>
                 {shown.length ? shown.map((p) => <span key={p.id} className="hub-profile">{noWidow(cellName.get(p.id) ?? "")}</span>)
-                  : <span className="hub-profile muted">No profile of its own today</span>}
+                  : barren.length === on.size && barren[0].profilesWhy
+                    ? <span className="hub-why">{noWidow(barren[0].profilesWhy)}</span>
+                    : <span className="hub-profile muted">No profile of its own today</span>}
               </>
             ) : (
               <>
