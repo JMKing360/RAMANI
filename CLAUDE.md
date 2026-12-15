@@ -13,6 +13,12 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 - Present mode drops a can't-miss item whose detecting rule it has stripped, and any tagged U. It did not, and two of cardiorenal's three printed to the lecture surface undetectable: cardiogenic shock and hyperkalemia. An alert that cannot fire is worse than no alert, because a teacher reads it as cover.
 - A contested threshold is taught as a state, never as a number. Global longitudinal strain is vendor-dependent and no primary cohort in this base shows it falling before mass does, so it is three states and no cut-off reaches a slide.
 - RAMANI teaches reasoning. It never presents itself as a validated calculator or issues patient-specific orders.
+- A number corrected in a card is corrected everywhere it was quoted. The pooled renal denervation
+  estimate had its inverted confidence interval fixed in the card and kept it in the algorithm file
+  that quotes the card, which is the file a lecture is built from. An interval written with positive
+  bounds under a negative point estimate states a rise where the trial showed a fall, and
+  `tests/evidence-numbers.test.ts` reads every card for it: on its first run it found a second,
+  in SPARK-PA, which had been in the base since the card was written.
 - The 30-cell hypertension matrix is the owner's teaching framework, not a guideline classification. Apply the fixes in `evidence/hypertension/07-matrix-audit/` before any cell is shown.
 
 ## Writing

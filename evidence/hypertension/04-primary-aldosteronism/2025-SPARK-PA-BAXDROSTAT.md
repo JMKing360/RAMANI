@@ -18,7 +18,7 @@ Baxdrostat 2 mg daily for 4 weeks, then monthly escalation to 4 or 8 mg daily by
 Primary: change in SBP baseline to week 12, and safety [S].
 
 ## Results [all S, HCPLive; NEJM letter not accessible in full]
-- SBP change at week 12: -24.9 mmHg (95% CI 19.0 to 30.8); DBP -10.6 +/- 9.0.
+- SBP change at week 12: -24.9 mmHg (95% CI -30.8 to -19.0); DBP -10.6 +/- 9.0. Source reports the interval as a magnitude of fall; written here with the sign of the change, so the bounds read in the same direction as the estimate.
 - BP < 140/90 in 11/15 (73%).
 - ARR median reduction 97.3%; ARR < 15 reached in 14/15 (93%).
 - Plasma aldosterone down 90.9%; 24 h urinary aldosterone down 91.6% at week 12.
