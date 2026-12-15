@@ -41,7 +41,7 @@ export const tokens = {
     body: "'Inter', system-ui, sans-serif",
   },
   // Restrained: things move because they changed, not to be noticed moving.
-  motion: { duration: 0.42, ease: [0.22, 0.61, 0.36, 1] as const, spring: { type: "spring", stiffness: 160, damping: 22 } as const },
+  motion: { duration: 0.42, ease: [0.22, 0.61, 0.36, 1] as const },
 };
 
 // Mix a node's hue from the axes its lanes name, so a node inherits meaning rather than being painted.

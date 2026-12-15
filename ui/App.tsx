@@ -222,6 +222,7 @@ export function App() {
     const s = run?.stops[stopAt];
     if (!s) return;
     setView(s.view);
+    setRaised(null);   // a raised slide must never survive into the next stop
     setStation(s.station ?? null);
     setSelected(s.node ?? null);
     setEra(s.point ?? null);
@@ -277,7 +278,7 @@ export function App() {
                 const pearls = pearlsFor(cell.id);
                 return (
                   <motion.button
-                    data-raise={cell.id}
+                    data-raise={cell.vacant ? undefined : cell.id}
                     key={cell.id}
                     className={`cell kind-${cell.kind}${cell.vacant ? " vacant" : ""}${lit ? " lit" : ""}${selected === cell.id ? " selected" : ""}`}
                     onClick={() => !cell.vacant && setSelected(selected === cell.id ? null : cell.id)}
@@ -335,7 +336,7 @@ export function App() {
           onClose={() => setRaised(null)}
         >
           <p>{openCell?.teach}</p>
-          {pearlsFor(selected ?? "").map((p) => <p key={p.id}><strong>Pearl.</strong> {p.text}</p>)}
+          {pearlsFor(raised ?? "").map((p) => <p key={p.id}><strong>Pearl.</strong> {p.text}</p>)}
         </HoverSlide>
         <HoverSlide
           open={Boolean(openPoint)}

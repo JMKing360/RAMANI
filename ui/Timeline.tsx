@@ -43,13 +43,30 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
     .map((s, i) => `${i === 0 ? "M" : "L"} ${x(s.year).toFixed(1)} ${yOf(s.n).toFixed(1)}`).join(" ")
     + ` L ${x(last).toFixed(1)} ${yOf(maxN).toFixed(1)}`;
 
-  // Two points in the same year would sit on the same pixel, so a cluster is nudged apart.
-  const drawX: number[] = [];
-  points.forEach((p, i) => {
-    const want = x(year(p));
-    const prev = i > 0 ? drawX[i - 1] : -99;
-    drawX.push(want - prev < 18 ? prev + 18 : want);
-  });
+  // Two points in the same year would sit on the same pixel, so a cluster is spread.
+  // Spreading forwards only pushes error down the line and never recovers it: the
+  // last points ended up drawn off the canvas and 1949 landed nearly a decade late.
+  // A cluster is spread symmetrically about its own centre, then the whole set is
+  // held inside the plot area.
+  const GAP = 18;
+  const want = points.map((p) => x(year(p)));
+  const drawX = want.slice();
+  let i = 0;
+  while (i < drawX.length) {
+    let j = i;
+    while (j + 1 < drawX.length && want[j + 1] - want[j] < GAP) j++;
+    if (j > i) {
+      const n = j - i + 1;
+      const centre = (want[i] + want[j]) / 2;
+      for (let k = 0; k < n; k++) drawX[i + k] = centre + (k - (n - 1) / 2) * GAP;
+    }
+    i = j + 1;
+  }
+  // Clamp into the plot area without letting a clamped point land on its neighbour.
+  const lo = L, hi = W - R;
+  for (let k = 0; k < drawX.length; k++) if (drawX[k] > hi) drawX[k] = hi;
+  for (let k = drawX.length - 2; k >= 0; k--) if (drawX[k + 1] - drawX[k] < GAP) drawX[k] = drawX[k + 1] - GAP;
+  for (let k = 0; k < drawX.length; k++) if (drawX[k] < lo) drawX[k] = lo;
 
   // Labels above the rail, spread over tiers so a crowded decade stays readable.
   const taken: number[] = new Array(6).fill(-999);
