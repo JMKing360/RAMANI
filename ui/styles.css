@@ -109,9 +109,13 @@ button { font-family: inherit; }
 .cell-name { font-size: 0.8rem; font-weight: 700; line-height: 1.25; position: relative; z-index: 1; color: var(--ink); }
 .cell-note { font-size: 0.7rem; font-style: italic; opacity: 0.8; position: relative; z-index: 1; }
 /* The ghosted share sitting behind the label, as a donor wall sets a year behind its text */
+/* The ghosted figure is a watermark, not a label. It sat at the top right, which
+   is exactly where a long cell name wraps to, so the numeral ran through the
+   words. It belongs in the dead space at the foot of the node, behind the meta
+   row, where nothing else is competing for the pixels. */
 .cell-ghost {
-  position: absolute; right: 0.3rem; top: 0.1rem; font-family: var(--font-display);
-  font-weight: 700; font-size: 2.6rem; line-height: 0.9; opacity: 0.22; pointer-events: none; z-index: 0;
+  position: absolute; right: 0.5rem; bottom: 0.1rem; font-family: var(--font-display);
+  font-weight: 700; font-size: 2.6rem; line-height: 0.82; opacity: 0.22; pointer-events: none; z-index: 0;
   letter-spacing: -0.04em;
 }
 /* Weight is carried by a rail at the foot of the node, so the text above it never changes colour. */
@@ -391,7 +395,14 @@ button { font-family: inherit; }
 
 /* When the matrix scrolls sideways, the row label has to stay put, or you lose
    which pressure pattern you are looking at the moment you scroll. */
-.row-head { position: sticky; left: 0; z-index: 2; background: var(--ground); padding-right: 0.6rem; }
+/* The frozen row label. It must read as a pinned column, not as a panel that has
+   half-eaten the first column, so it is fully opaque across its own width and
+   carries an edge the scrolling content passes behind. */
+.row-head {
+  position: sticky; left: 0; z-index: 3;
+  background: var(--ground); padding-right: 0.9rem;
+  box-shadow: 0.6rem 0 0 var(--ground), 0.65rem 0 0 var(--line);
+}
 
 /* Only the wide graphic scrolls, never the column around it. Scrolling the whole
    main area took the heading and the station rail sideways with the matrix. */
