@@ -217,6 +217,13 @@ export const Divergence = z.object({
 
 // One dated point in the history of a subject. The engine counts and groups these; it never stores
 // a total, so a count on a slide can never drift from the evidence behind it.
+// The patient journey. Rules carry a station number; this says what each station is for.
+export const Station = z.object({
+  id: z.number().int().min(1).max(8),
+  label: z.string(),
+  does: z.string().min(10),
+});
+
 export const HistoryPoint = z.object({
   id: z.string(),
   date: z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/),
@@ -318,6 +325,7 @@ export const Pocket = z.object({
   pearls: z.array(Pearl).optional(),
   standards: z.array(Standard).min(2).optional(),
   divergences: z.array(Divergence).optional(),
+  journey: z.array(Station).optional(),
   history: z.array(HistoryPoint).optional(),
   cantMiss: z.array(CantMiss),
 });
@@ -340,6 +348,7 @@ export type Change = z.infer<typeof Change>;
 export type Pearl = z.infer<typeof Pearl>;
 export type Standard = z.infer<typeof Standard>;
 export type Divergence = z.infer<typeof Divergence>;
+export type Station = z.infer<typeof Station>;
 export type HistoryPoint = z.infer<typeof HistoryPoint>;
 export type MosaicFactor = z.infer<typeof MosaicFactor>;
 export type BoardTag = z.infer<typeof BoardTag>;

@@ -654,6 +654,18 @@
         "hypertension/05-secondary-other/topic-pregnancy-secondary",
         "hypertension/07-matrix-audit/cell-audit"
       ]
+    },
+    {
+      "id": "hhd",
+      "label": "Hypertensive heart disease",
+      "axes": [
+        "pump",
+        "delivery"
+      ],
+      "teach": "Not a mechanism of its own, so it sits across the map rather than in one cell. What it adds is time: hypertrophy means years of load, which argues against a recent secondary cause and for a long-standing one.",
+      "cards": [
+        "hypertension/06-physiology/08-target-organs"
+      ]
     }
   ],
   "mosaic": {
@@ -1394,6 +1406,48 @@
       "group": "Acute",
       "kind": "toggle",
       "initial": false
+    },
+    {
+      "id": "headache",
+      "label": "Headache, flushing or visual blurring",
+      "group": "Complaint",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "weakness_cramps",
+      "label": "Muscle weakness, cramps or polyuria",
+      "group": "Complaint",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "ras_blocker",
+      "label": "On an ACE inhibitor or ARB",
+      "group": "Treatment",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "mra",
+      "label": "On a mineralocorticoid receptor antagonist",
+      "group": "Treatment",
+      "kind": "toggle",
+      "initial": false
+    },
+    {
+      "id": "lvh",
+      "label": "Left ventricular geometry on echo",
+      "group": "Target organs",
+      "kind": "choice",
+      "initial": "not imaged",
+      "options": [
+        "not imaged",
+        "normal geometry",
+        "concentric remodelling",
+        "eccentric hypertrophy",
+        "concentric hypertrophy"
+      ]
     }
   ],
   "derived": [
@@ -3044,6 +3098,349 @@
         "hypertension/01-measurement/abpm"
       ],
       "alert": "Nocturnal hypertension: treat the cause rather than moving the dose to bedtime, which did not improve outcomes in TIME or BedMed."
+    },
+    {
+      "id": "complaint.silent",
+      "station": 1,
+      "priority": 20,
+      "grade": "E",
+      "when": {
+        "all": [
+          {
+            "f": "headache",
+            "is": false
+          },
+          {
+            "f": "paroxysms",
+            "is": false
+          },
+          {
+            "f": "weakness_cramps",
+            "is": false
+          },
+          {
+            "f": "neuro_sx",
+            "is": false
+          },
+          {
+            "f": "pulm_edema",
+            "is": false
+          },
+          {
+            "f": "aortic_pain",
+            "is": false
+          }
+        ]
+      },
+      "shift": [],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "because": "Hypertension is overwhelmingly silent, so an absent complaint carries no reassurance and the diagnosis rests on measurement rather than on how the patient feels.",
+      "alert": "No symptoms. That is the usual case and it changes nothing: the reading, not the story, makes this diagnosis."
+    },
+    {
+      "id": "complaint.weakness",
+      "station": 1,
+      "priority": 30,
+      "grade": "E",
+      "when": {
+        "all": [
+          {
+            "f": "weakness_cramps",
+            "is": true
+          },
+          {
+            "f": "k",
+            "op": "<",
+            "v": 3.5
+          }
+        ]
+      },
+      "cutoffs": "V",
+      "shift": [
+        {
+          "overlay": "pa",
+          "delta": 0.8
+        },
+        {
+          "node": "resistant.endocrine",
+          "delta": 0.4
+        }
+      ],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "because": "Weakness, cramps and polyuria with a low potassium are the symptoms of the kaliuresis, not of the pressure, and they point at mineralocorticoid excess.",
+      "alert": "These symptoms are the potassium, not the pressure. Screen for primary aldosteronism before replacing and moving on."
+    },
+    {
+      "id": "complaint.headache",
+      "station": 1,
+      "priority": 40,
+      "grade": "C",
+      "when": {
+        "f": "headache",
+        "is": true
+      },
+      "shift": [],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "because": "Headache is weakly and inconsistently associated with blood pressure outside hypertensive emergency, so attributing it to the reading tends to anchor both patient and clinician.",
+      "alert": "Headache attributed to blood pressure is contested outside an emergency. Ask what else the headache could be before treating the number for it."
+    },
+    {
+      "id": "complaint.snoring",
+      "station": 1,
+      "priority": 45,
+      "grade": "E",
+      "when": {
+        "f": "osa",
+        "is": true
+      },
+      "shift": [],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "because": "The complaint in sleep apnea usually belongs to the bed partner, so it is only found when asked for directly.",
+      "alert": "Sleep apnea is reported by whoever shares the room. Ask the partner, not only the patient."
+    },
+    {
+      "id": "bedside.technique",
+      "station": 3,
+      "priority": 10,
+      "grade": "E",
+      "when": {
+        "f": "sbp",
+        "op": ">",
+        "v": 0
+      },
+      "cutoffs": "V",
+      "shift": [],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "because": "Diagnosis rests on the average of properly measured readings: validated device, correct cuff on a bare arm, back supported, arm at heart level, no talking, more than five minutes of rest, two or more readings a minute apart.",
+      "alert": "Technique first. A reading taken any other way is not the number the guideline thresholds were built on."
+    },
+    {
+      "id": "bedside.panel",
+      "station": 3,
+      "priority": 20,
+      "grade": "E",
+      "when": {
+        "f": "sbp",
+        "op": ">=",
+        "v": 130
+      },
+      "cutoffs": "V",
+      "shift": [],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "because": "Every new diagnosis earns the same panel: CBC, sodium, potassium, calcium, creatinine with eGFR, lipids, fasting glucose or HbA1c, TSH, urinalysis, urine albumin-to-creatinine ratio and an ECG.",
+      "alert": "The albumin-to-creatinine ratio is routine in 2025, not optional. It was the one genuinely new test in the panel."
+    },
+    {
+      "id": "bedside.albuminuria",
+      "station": 3,
+      "priority": 30,
+      "grade": "E",
+      "when": {
+        "f": "uacr",
+        "op": ">=",
+        "v": 30
+      },
+      "cutoffs": "V",
+      "shift": [
+        {
+          "overlay": "ckd",
+          "delta": 0.6
+        },
+        {
+          "overlay": "hhd",
+          "delta": 0.3
+        }
+      ],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/06-physiology/08-target-organs"
+      ],
+      "because": "Albuminuria at 30 mg/g or more moves both the target and the drug choice, and it carries continuous risk with no threshold below which it stops mattering.",
+      "alert": "Albuminuria changes the plan: systolic below 130, and an ACE inhibitor or ARB rather than whatever was next."
+    },
+    {
+      "id": "bedside.cuffless",
+      "station": 3,
+      "priority": 60,
+      "grade": "E",
+      "when": {
+        "f": "sbp",
+        "op": ">",
+        "v": 0
+      },
+      "cutoffs": "V",
+      "shift": [],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "because": "Cuffless devices such as smartwatches are not recommended to diagnose or manage high blood pressure, a Class 3 No Benefit recommendation.",
+      "alert": "Watch readings do not count. Cuffless devices carry a Class 3 No Benefit for diagnosis and management."
+    },
+    {
+      "id": "monitor.chem",
+      "station": 7,
+      "priority": 10,
+      "grade": "E",
+      "when": {
+        "any": [
+          {
+            "f": "ras_blocker",
+            "is": true
+          },
+          {
+            "f": "mra",
+            "is": true
+          },
+          {
+            "f": "diuretic",
+            "is": true
+          }
+        ]
+      },
+      "cutoffs": "V",
+      "shift": [],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "because": "Electrolytes and creatinine are rechecked two to four weeks after starting or titrating an ACE inhibitor, ARB, mineralocorticoid antagonist or diuretic.",
+      "alert": "Recheck chemistry in two to four weeks. An eGFR dip of up to 30 percent is expected and is not a reason to stop unless it persists above that."
+    },
+    {
+      "id": "monitor.titrate",
+      "station": 7,
+      "priority": 20,
+      "grade": "E",
+      "when": {
+        "f": "drugs",
+        "op": ">=",
+        "v": 1
+      },
+      "cutoffs": "V",
+      "shift": [],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "because": "The titration interval after new or intensified therapy is monthly until control, a Class 1 recommendation.",
+      "alert": "Monthly until controlled. Long intervals are the commonest reason a regimen looks resistant when it is only untitrated."
+    },
+    {
+      "id": "monitor.home",
+      "station": 7,
+      "priority": 30,
+      "grade": "E",
+      "when": {
+        "f": "sbp",
+        "op": ">=",
+        "v": 130
+      },
+      "cutoffs": "V",
+      "shift": [],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC",
+        "hypertension/01-measurement/abpm"
+      ],
+      "because": "Home blood pressure monitoring to guide titration, with cointerventions, is Class 1 Level A, and out-of-office measurement is how the diagnosis is confirmed in the first place.",
+      "alert": "Home readings guide titration at Class 1, Level A. Office-only follow-up is the weaker path."
+    },
+    {
+      "id": "monitor.postpartum",
+      "station": 7,
+      "priority": 40,
+      "grade": "E",
+      "when": {
+        "f": "pregnant",
+        "is": true
+      },
+      "shift": [],
+      "cards": [
+        "hypertension/00-guidelines/2025-AHA-ACC"
+      ],
+      "because": "After a hypertensive disorder of pregnancy, blood pressure is checked at least annually once it has normalised, because the cardiovascular risk does not normalise with the reading.",
+      "alert": "Postpartum is not discharge. At least annual checks once the pressure settles."
+    },
+    {
+      "id": "hhd.present",
+      "station": 4,
+      "priority": 55,
+      "grade": "E",
+      "when": {
+        "f": "lvh",
+        "in": [
+          "concentric remodelling",
+          "eccentric hypertrophy",
+          "concentric hypertrophy"
+        ]
+      },
+      "shift": [
+        {
+          "overlay": "hhd",
+          "delta": 0.9
+        }
+      ],
+      "cards": [
+        "hypertension/06-physiology/08-target-organs"
+      ],
+      "because": "Abnormal left ventricular geometry dates the exposure: hypertrophy takes years of load, which argues for long-standing hypertension rather than a recent secondary cause.",
+      "alert": "Hypertrophy dates the disease. Years of load argues against a cause that started recently."
+    },
+    {
+      "id": "hhd.geometry",
+      "station": 8,
+      "priority": 40,
+      "grade": "E",
+      "when": {
+        "f": "lvh",
+        "eq": "eccentric hypertrophy"
+      },
+      "shift": [
+        {
+          "overlay": "hhd",
+          "delta": 0.3
+        }
+      ],
+      "cards": [
+        "hypertension/06-physiology/08-target-organs"
+      ],
+      "because": "In untreated essential hypertension eccentric hypertrophy was more than three times as common as concentric hypertrophy, and more than half of patients had neither, so the concentric shorthand is wrong as an epidemiological claim.",
+      "alert": "Eccentric, not concentric, is the commoner hypertensive heart. The textbook shorthand fails on the numbers."
+    },
+    {
+      "id": "hhd.absent",
+      "station": 8,
+      "priority": 50,
+      "grade": "P",
+      "when": {
+        "all": [
+          {
+            "f": "lvh",
+            "eq": "normal geometry"
+          },
+          {
+            "f": "sbp",
+            "op": ">=",
+            "v": 160
+          }
+        ]
+      },
+      "cutoffs": "S",
+      "shift": [],
+      "cards": [
+        "hypertension/06-physiology/08-target-organs"
+      ],
+      "because": "A high office pressure with normal geometry, no albuminuria and a normal fundus suggests the exposure has not been long, which argues for white coat hypertension or recent onset.",
+      "alert": "High pressure with an undamaged heart is a clue, not a reassurance: either it is recent, or the office reading is not the real one."
     }
   ],
   "presets": [
@@ -3247,6 +3644,23 @@
         "task": "Testing",
         "card": "boards/abim-cvd-blueprint-2026",
         "gap": true
+      }
+    },
+    {
+      "id": "hhd",
+      "label": "Hypertensive heart disease",
+      "values": {
+        "sbp": 168,
+        "dbp": 96,
+        "age": 62,
+        "lvh": "eccentric hypertrophy",
+        "uacr": 45,
+        "drugs": 2
+      },
+      "boards": {
+        "blueprint": "Hypertensive heart disease",
+        "task": "Diagnosis",
+        "card": "boards/abim-cvd-blueprint-2026"
       }
     }
   ],
@@ -3931,6 +4345,20 @@
         "1993-women-included",
         "hdfp"
       ]
+    },
+    {
+      "id": "hhd-geometry",
+      "text": "In untreated essential hypertension, eccentric hypertrophy outnumbered concentric hypertrophy more than three to one, and over half the patients had normal geometry.",
+      "why": "The hypertensive heart is taught as a concentric heart. As an epidemiological claim that is wrong, and the error shapes how people read an echo report.",
+      "grade": "E",
+      "src": "V",
+      "cards": [
+        "hypertension/06-physiology/08-target-organs"
+      ],
+      "links": [
+        "hhd",
+        "hhd.geometry"
+      ]
     }
   ],
   "history": [
@@ -4588,6 +5016,48 @@
         "hypertension/00-guidelines/2025-AHA-ACC",
         "hypertension/07-matrix-audit/cell-audit"
       ]
+    }
+  ],
+  "journey": [
+    {
+      "id": 1,
+      "label": "Complaint",
+      "does": "What brought them in. The pressure itself is almost never the reason, so a symptom is a lead, not a reading."
+    },
+    {
+      "id": 2,
+      "label": "Can't miss",
+      "does": "What would hurt them today if you walked past it."
+    },
+    {
+      "id": 3,
+      "label": "Bedside data",
+      "does": "The measurement itself, the examination, and the routine panel every new diagnosis earns."
+    },
+    {
+      "id": 4,
+      "label": "Profile",
+      "does": "Where the forces sit. Most patients occupy several cells at once."
+    },
+    {
+      "id": 5,
+      "label": "Confirm",
+      "does": "The test that moves a suspicion to a diagnosis, and what it costs to get it wrong."
+    },
+    {
+      "id": 6,
+      "label": "Treat",
+      "does": "What to start, what to add, and what the target is for this person."
+    },
+    {
+      "id": 7,
+      "label": "Monitor",
+      "does": "What to re-check, when, and what change is expected rather than alarming."
+    },
+    {
+      "id": 8,
+      "label": "Rethink",
+      "does": "What should make you go back to the profile and start again."
     }
   ]
 }

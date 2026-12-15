@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { computeProfile, inventory, loadPocket, presentable, type GridMap } from "../core";
+import { combineTopics, computeProfile, decisionItem, inventory, loadPocket, presentable, type GridMap } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 
 const pocket = loadPocket(raw);
@@ -190,7 +190,7 @@ describe("clinical review fixes", () => {
   });
 });
 
-import { combineTopics, decisionItem, relevantChanges, monthsSince } from "../core";
+import { relevantChanges, monthsSince } from "../core";
 
 describe("topics, practice changes and decision items", () => {
   const profileOf = (ids: string[]) => computeProfile(pocket, combineTopics(pocket, ids));
@@ -422,6 +422,51 @@ describe("architecture rework, 14 Dec 2026", () => {
       for (const p of shown.pearls ?? []) {
         expect(p.links.some((l) => ids.has(l))).toBe(true);
       }
+    });
+  });
+
+  describe("the encounter", () => {
+    it("names eight stations, each with something it is for", () => {
+      const j = pocket.journey ?? [];
+      expect(j.map((s) => s.id)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+      for (const s of j) expect(s.does.length).toBeGreaterThan(20);
+    });
+
+    it("has no empty station: every one can teach something", () => {
+      const j = pocket.journey ?? [];
+      const empty = j.filter((s) => !pocket.rules.some((r) => r.station === s.id));
+      expect(empty.map((s) => `${s.id} ${s.label}`)).toEqual([]);
+    });
+
+    it("every rule sits at a station the journey declares", () => {
+      const ids = new Set((pocket.journey ?? []).map((s) => s.id));
+      const stray = pocket.rules.filter((r) => r.station !== undefined && !ids.has(r.station));
+      expect(stray.map((r) => r.id)).toEqual([]);
+    });
+
+    it("the first step offered is a rule that moves the profile, not an observation", () => {
+      const p = computeProfile(pocket, combineTopics(pocket, ["resistant"]));
+      expect(decisionItem(pocket, p)!.answer.shift.length).toBeGreaterThan(0);
+    });
+  });
+
+  describe("hypertensive heart disease", () => {
+    it("rides across the map as an overlay rather than taking a cell", () => {
+      const o = (pocket.overlays ?? []).find((x) => x.id === "hhd")!;
+      expect(o).toBeTruthy();
+      expect(pocket.map.cells.some((c) => c.id.includes("hhd"))).toBe(false);
+      expect(pocket.map.cells.length).toBe(30);
+    });
+
+    it("eccentric geometry raises it, and dates the exposure", () => {
+      const p = computeProfile(pocket, { sbp: 168, dbp: 96, age: 62, lvh: "eccentric hypertrophy" } as never);
+      expect(p.overlays.map((x) => x.id)).toContain("hhd");
+      expect(p.fired.map((r) => r.id)).toContain("hhd.present");
+    });
+
+    it("a high pressure with a normal heart is read as a clue, not reassurance", () => {
+      const p = computeProfile(pocket, { sbp: 172, dbp: 98, age: 62, lvh: "normal geometry" } as never);
+      expect(p.fired.map((r) => r.id)).toContain("hhd.absent");
     });
   });
 

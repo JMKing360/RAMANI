@@ -286,3 +286,19 @@ button { font-family: inherit; }
 .tp line { pointer-events: none; }
 .present-toggle { background: transparent; border: 1px solid var(--line); color: var(--grey); border-radius: 999px; padding: 0.22rem 0.7rem; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.1em; cursor: pointer; }
 .present-toggle.on { border-color: var(--accent); color: var(--accent); }
+/* The encounter rail */
+.rail { border: 1px solid var(--line); border-radius: 0.8rem; background: var(--panel); padding: 0.8rem 0.9rem; margin-bottom: 1rem; }
+.rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+.rail-live { font-size: 0.74rem; font-weight: 600; color: var(--grey); }
+.rail-stations { list-style: none; display: flex; gap: 0.35rem; margin: 0; padding: 0; flex-wrap: wrap; }
+.rail-stations li { flex: 1 1 auto; }
+.station { width: 100%; display: flex; align-items: center; gap: 0.4rem; background: var(--raised); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.45rem 0.55rem; cursor: pointer; color: var(--grey); font-size: 0.78rem; font-weight: 700; text-align: left; }
+.station-n { font-family: var(--font-display); font-weight: 700; color: var(--grey-light); }
+.station.live { color: var(--ink); border-color: rgba(23,185,174,0.45); }
+.station.live .station-n { color: var(--accent); }
+.station.on { border-color: var(--accent); background: rgba(23,185,174,0.1); }
+.station-count { margin-left: auto; background: var(--accent); color: var(--ground); border-radius: 999px; min-width: 1.15rem; text-align: center; font-size: 0.68rem; font-weight: 800; padding: 0.05rem 0.3rem; }
+.station-open { margin-top: 0.7rem; border-top: 1px solid var(--line); padding-top: 0.7rem; }
+.station-does { font-size: 0.82rem; color: var(--ink-soft); margin: 0 0 0.5rem; line-height: 1.5; }
+.station-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.station-list li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.84rem; line-height: 1.5; color: var(--ink); }

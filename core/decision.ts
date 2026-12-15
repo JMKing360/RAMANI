@@ -59,7 +59,11 @@ export function decisionItem(pocket: Pocket, profile: Profile, size = 4): Decisi
     .slice()
     .sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1] || pocket.rules.indexOf(a) - pocket.rules.indexOf(b));
   if (fired.length === 0) return null;
-  const answer = fired[0];
+  // A step the learner can take is one that moves the profile. Rules that only
+  // orient the reader still teach, and still appear as options, but they are not
+  // the answer to "what comes first": otherwise an observation at the bedside
+  // outranks confirming resistance.
+  const answer = fired.find((r) => r.shift.length > 0) ?? fired[0];
   const firedIds = new Set(profile.fired.map((r) => r.id));
   const later = fired.slice(1, size - 1);
   const unneeded = pocket.rules.filter((r) => r.alert && !firedIds.has(r.id) && r.station !== answer.station);

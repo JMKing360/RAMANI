@@ -5,6 +5,7 @@ import raw from "../pockets/hypertension/pocket.json";
 import { axisColor, axisLabel, blend, tokens } from "./tokens";
 import { Mosaic } from "./Mosaic";
 import { PointDetail, Timeline } from "./Timeline";
+import { JourneyRail } from "./JourneyRail";
 
 const base = loadPocket(raw);
 // Lanes are never filtered, so their labels are safe to read from the unfiltered pocket.
@@ -131,6 +132,7 @@ export function App() {
     for (const p of pocket.pearls ?? []) for (const l of p.links) byLink.set(l, [...(byLink.get(l) ?? []), p]);
     return (...ids: string[]) => [...new Set(ids.flatMap((id) => byLink.get(id) ?? []))];
   }, [pocket]);
+  const [station, setStation] = useState<number | null>(null);
   const [view, setView] = useState<"grid" | "mosaic" | "timeline">("grid");
   const [era, setEra] = useState<string | null>(null);
   const [pulled, setPulled] = useState<string[]>([]);
@@ -262,6 +264,9 @@ export function App() {
           </label>
         </div>
         <AxisBar weights={profile.axisWeight} />
+        {view === "grid" && (
+          <JourneyRail pocket={pocket} fired={profile.fired} open={station} onOpen={setStation} />
+        )}
         {view === "timeline" && pocket.history ? (
           <Timeline pocket={pocket} picked={era} onPick={setEra} />
         ) : view === "mosaic" && pocket.mosaic ? (
