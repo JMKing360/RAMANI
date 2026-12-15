@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type Pearl, type Rule, type Values } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
-import { axisColor, axisLabel, blend, tokens } from "./tokens";
+import { axisColor, axisLabel, blend, ghost, tokens } from "./tokens";
 import { Mosaic } from "./Mosaic";
 import { PointDetail, Timeline } from "./Timeline";
 import { JourneyRail } from "./JourneyRail";
@@ -297,7 +297,7 @@ export function App() {
                     transition={{ duration: tokens.motion.duration, ease }}
                   >
                     {res.weight > 0.005 && (
-                      <span className="cell-ghost" aria-hidden="true" style={{ color: hue }}>{Math.round(res.weight * 100)}</span>
+                      <span className="cell-ghost" style={{ color: ghost(hue) }}>{pct(res.weight)}</span>
                     )}
                     <motion.span
                       className="cell-rail"
@@ -312,7 +312,6 @@ export function App() {
                       {cell.kind === "secondary" && !cell.vacant && <span className="badge">Secondary</span>}
                       {cell.kind === "emergency" && !cell.vacant && <span className="badge">Emergency</span>}
                       {pearls.length > 0 && <span className="pearlmark" title={`${pearls.length} pearl${pearls.length > 1 ? "s" : ""}`} />}
-                      {res.weight > 0.005 && <span className="share">{pct(res.weight)}</span>}
                     </span>
                   </motion.button>
                 );

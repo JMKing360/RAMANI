@@ -27,8 +27,11 @@ export const tokens = {
     raised: "#18232B",
     ink: "#E9EFF3",
     inkSoft: "#B6C4CE",
-    grey: "#8496A2",
-    greyLight: "#657884",
+    // The neutral ramp is spaced so the lowest step still carries meaning on the
+    // darkest fill (4.84:1 on raised) and each step is far enough from the next to
+    // be a step at all. Measured in tests/legibility.test.ts, not chosen by eye.
+    grey: "#95A5B0",
+    greyLight: "#7F909A",
     line: "#223038",
     lineSoft: "#1A262E",
     white: "#FFFFFF",
@@ -45,6 +48,19 @@ export const tokens = {
 };
 
 // Mix a node's hue from the axes its lanes name, so a node inherits meaning rather than being painted.
+/**
+ * The ghosted figure behind a node. The rules name it as one of the two carriers
+ * of weight, so it has to be readable: a weight carrier nobody can see is not
+ * carrying weight, and a faint numeral is the first thing a video encoder throws
+ * away. The hue is lifted toward ink until it clears the secondary floor against
+ * every fill the node can hold, which is 4.91:1 at the worst cell.
+ */
+export function ghost(hue: string): string {
+  const a = [1, 3, 5].map((i) => parseInt(tokens.color.ink.slice(i, i + 2), 16));
+  const b = [1, 3, 5].map((i) => parseInt(hue.slice(i, i + 2), 16));
+  return `#${b.map((v, i) => Math.round(v + (a[i] - v) * 0.35).toString(16).padStart(2, "0")).join("")}`;
+}
+
 export function blend(axes: AxisId[]): string {
   const rgb = axes.map((a) => axisColor[a]).map((h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)));
   const avg = [0, 1, 2].map((i) => Math.round(rgb.reduce((t, c) => t + c[i], 0) / rgb.length));

@@ -115,7 +115,7 @@ button { font-family: inherit; }
    row, where nothing else is competing for the pixels. */
 .cell-ghost {
   position: absolute; right: 0.5rem; bottom: 0.1rem; font-family: var(--font-display);
-  font-weight: 700; font-size: 2.6rem; line-height: 0.82; opacity: 0.22; pointer-events: none; z-index: 0;
+  font-weight: 700; font-size: 2.1rem; line-height: 0.82; pointer-events: none; z-index: 0;
   letter-spacing: -0.04em;
 }
 /* Weight is carried by a rail at the foot of the node, so the text above it never changes colour. */

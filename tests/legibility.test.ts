@@ -1,0 +1,87 @@
+import { describe, expect, it } from "vitest";
+import { isGrid, loadPocket } from "../core";
+import raw from "../pockets/hypertension/pocket.json";
+import { axisColor, blend, ghost, tokens } from "../ui/tokens";
+
+// CLAUDE.md: "Legibility is the hard constraint, and it is tested, not eyeballed."
+// Until this file existed it was eyeballed, which is why the same class of defect
+// kept coming back. Every colour pair the engine can actually put on screen is
+// checked here, at every weight a cell can hold, not only at the endpoints.
+
+const pocket = loadPocket(raw);
+const c = tokens.color;
+
+const rgb = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const lum = (h: string) => {
+  const [r, g, b] = rgb(h).map((v) => {
+    const s = v / 255;
+    return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a: string, b: string) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x + 0.05) / (y + 0.05);
+};
+// The same arithmetic the cell uses to paint its fill, so the test checks what ships.
+const mix = (base: string, hue: string, t: number) => {
+  const [a, b] = [rgb(base), rgb(hue)];
+  return `#${a.map((v, i) => Math.round(v + (b[i] - v) * Math.min(1, t)).toString(16).padStart(2, "0")).join("")}`;
+};
+
+const BODY = 7;        // body text on any node fill, at any weight
+const SECONDARY = 4.5; // secondary text, labels, and anything meaning-carrying
+
+const grid = pocket.map;
+const lanes = isGrid(grid) ? [...grid.rows, ...grid.cols] : [];
+const laneAxes = new Map(lanes.map((l) => [l.id, l.axes]));
+
+// Every fill a cell can actually hold: its own hue, across the whole weight range.
+const fills: { cell: string; t: number; fill: string; hue: string }[] = [];
+for (const cell of grid.cells) {
+  const hue = blend([...(laneAxes.get(cell.row!) ?? []), ...(laneAxes.get(cell.col!) ?? [])]);
+  for (const w of [0, 0.25, 0.5, 0.75, 1]) {
+    fills.push({ cell: cell.id, t: 0.26 * w, fill: mix(c.raised, hue, 0.26 * w), hue });
+  }
+}
+
+describe("legibility, measured", () => {
+  it("body text clears 7:1 on every node fill at every weight", () => {
+    const fails = fills
+      .map((f) => ({ ...f, r: ratio(c.ink, f.fill) }))
+      .filter((f) => f.r < BODY)
+      .map((f) => `${f.cell} at t=${f.t.toFixed(3)}: ${f.r.toFixed(2)}`);
+    expect(fails).toEqual([]);
+  });
+
+  it("the ghosted figure, which the rules name as a weight carrier, is actually readable", () => {
+    // A weight carrier nobody can see is not carrying weight, and it is the first
+    // thing a video encoder discards. It is held to the secondary floor.
+    const worst = fills
+      .map((f) => ({ ...f, r: ratio(ghost(f.hue), f.fill) }))
+      .sort((a, b) => a.r - b.r)[0];
+    expect(worst.r, `worst ghost contrast is ${worst.cell} at ${worst.r.toFixed(2)}`)
+      .toBeGreaterThanOrEqual(SECONDARY);
+  });
+
+  it("secondary text clears 4.5:1 on every surface it is used on", () => {
+    const surfaces = { ground: c.ground, panel: c.panel, raised: c.raised };
+    const inks = { inkSoft: c.inkSoft, grey: c.grey, greyLight: c.greyLight };
+    const fails: string[] = [];
+    for (const [sn, s] of Object.entries(surfaces)) {
+      for (const [inkName, ink] of Object.entries(inks)) {
+        const r = ratio(ink, s);
+        if (r < SECONDARY) fails.push(`${inkName} on ${sn}: ${r.toFixed(2)}`);
+      }
+    }
+    expect(fails).toEqual([]);
+  });
+
+  it("every axis hue reads against the ground", () => {
+    const fails = Object.entries(axisColor)
+      .map(([k, h]) => [k, ratio(h, c.ground)] as const)
+      .filter(([, r]) => r < SECONDARY)
+      .map(([k, r]) => `${k}: ${r.toFixed(2)}`);
+    expect(fails).toEqual([]);
+  });
+});
