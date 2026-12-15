@@ -72,11 +72,28 @@ describe("hypertensive heart disease without hypertrophy", () => {
     expect(p.overlays.map((o) => o.id)).toContain("hhd");
   });
 
-  it("the fundus alone can make it an emergency, with no symptom set", () => {
-    const v = { ...base, retinopathy: "papilloedema", sbp: 170 } as never;
+  /*
+   * Both halves, because the first version of this rule asserted only one of
+   * them and so protected a defect. It fired on the fundus alone with no
+   * pressure condition at all, which told a normotensive patient with diabetic
+   * retinal hemorrhages that they were in a hypertensive emergency. Damage is
+   * damage at any pressure; the emergency needs the pressure. Found by an
+   * external review of the evidence base, 15 December 2026.
+   */
+  it("severe retinopathy records damage at any pressure", () => {
+    const v = { ...base, retinopathy: "hemorrhages or exudates", sbp: 128, dbp: 78 } as never;
     const p = computeProfile(pocket, v);
     expect(p.damage.map((d) => d.id)).toContain("dm-retina");
-    expect(p.alerts.some((a) => /fundus/i.test(a.alert ?? ""))).toBe(true);
+    // Test the rule, not the word: the damage alert uses "emergency" in the
+    // course of saying do not call it one yet.
+    expect(p.fired.some((r) => r.id === "crisis.retina")).toBe(false);
+  });
+
+  it("but it only reaches the crisis row when the pressure is there, and needs no symptom", () => {
+    const v = { ...base, retinopathy: "papilloedema", sbp: 196, dbp: 112 } as never;
+    const p = computeProfile(pocket, v);
+    expect(p.damage.map((d) => d.id)).toContain("dm-retina");
+    expect(p.fired.some((r) => r.id === "crisis.retina")).toBe(true);
   });
 
   it("counts the beds, because how many beds dates the disease", () => {

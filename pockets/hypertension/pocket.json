@@ -343,7 +343,7 @@
     "col": "renal",
     "name": "Vacant: a step, not a cell",
     "kind": "primary",
-    "teach": "Every young hypertensive gets urinalysis, albumin-to-creatinine ratio and eGFR. Kidney disease is not what drives isolated diastolic hypertension here. The verified association runs forward: diastolic hypertension in young adults predicted later CKD.",
+    "teach": "Every young hypertensive gets urinalysis, albumin-to-creatinine ratio and eGFR. No verified evidence here has kidney disease driving isolated diastolic hypertension. The association that is verified runs forward: diastolic hypertension in young adults predicted later CKD.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
@@ -3903,22 +3903,17 @@
     {
      "damage": "dm-retina",
      "delta": 2
-    },
-    {
-     "row": "crisis",
-     "delta": 1
     }
    ],
    "grade": "E",
    "cutoffs": "S",
-   "station": 2,
-   "priority": 1,
-   "because": "Haemorrhages, exudates or papilloedema are acute target-organ injury, which is what separates an emergency from severe hypertension. This is the one finding that does it with no symptom at all.",
+   "station": 3,
+   "because": "Retinal hemorrhages, exudates or papilledema are hypertensive target-organ damage. Whether they make this an emergency depends on the pressure and on evidence of acute injury elsewhere, not on the fundus alone: these signs also arise in diabetes, retinal vein occlusion and anemia.",
    "cards": [
     "hypertension/09-end-organ-damage/2007-eye-in-hypertension",
     "hypertension/06-physiology/08-target-organs"
    ],
-   "alert": "Can't miss: look at the fundus. Haemorrhages, exudates or papilloedema make this an emergency whatever the number says."
+   "alert": "Grade 3 is hemorrhages or exudates; grade 4 adds papilledema. Record the grade and look for acute injury elsewhere before calling it an emergency."
   },
   {
    "id": "dm.brain",
@@ -4716,6 +4711,50 @@
     "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
    ],
    "cutoffs": "V"
+  },
+  {
+   "id": "crisis.retina",
+   "when": {
+    "all": [
+     {
+      "f": "retinopathy",
+      "in": [
+       "hemorrhages or exudates",
+       "papilloedema"
+      ]
+     },
+     {
+      "any": [
+       {
+        "f": "sbp",
+        "op": ">",
+        "v": 180
+       },
+       {
+        "f": "dbp",
+        "op": ">",
+        "v": 120
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [
+    {
+     "row": "crisis",
+     "delta": 2
+    }
+   ],
+   "grade": "E",
+   "cutoffs": "S",
+   "station": 2,
+   "priority": 1,
+   "because": "Retinopathy of this grade with a pressure above 180 or 120 is acute target-organ injury, which is what separates an emergency from severe hypertension. It is the one route to that call that needs no symptom from the patient.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2007-eye-in-hypertension",
+    "hypertension/06-physiology/08-target-organs"
+   ],
+   "alert": "Can't miss: look at the fundus. Hemorrhages, exudates or papilledema at this pressure is a hypertensive emergency, and the patient may have no symptoms at all."
   }
  ],
  "presets": [
@@ -6650,7 +6689,7 @@
      "beat": "What we're aiming at now",
      "minutes": 4,
      "view": "grid",
-     "say": "Targets. Below 130 over 80 for most people, and systolic below 120 is encouraged where it can be reached safely. The two things that changed recently are worth saying out loud. ESPRIT in 2024 and BPROAD in 2025 both cut events at a systolic target below 120, and BPROAD did it in type 2 diabetes, which is the population SPRINT excluded. So the old line about diabetes being different no longer holds. The honest caveat is that in ESPRIT syncope was more common, by a hazard ratio of three, and the other serious adverse events didn't differ.",
+     "say": "Targets. Below 130 over 80 for most people, and systolic below 120 is encouraged where it can be reached safely. Now, the diabetes question. ESPRIT in 2024 and BPROAD in 2025 both cut events at a systolic target below 120, and BPROAD did it in type 2 diabetes, which is the population SPRINT excluded. So for a year it looked settled. Then in November, OPTIMAL-DIABETES randomised nine and a half thousand people with type 2 diabetes in Brazil to the same contrast, achieved a separation of nearly 14 millimetres, and came out with a hazard ratio of 0.90 and a confidence interval that crossed one. Two adequately powered trials, two different answers, in two very different populations. So don't tell them it's settled. Tell them it's open, and tell them which trial your patient looks like. The other caveat worth saying is that in ESPRIT syncope was commoner, by a hazard ratio of three, and the other serious adverse events didn't differ.",
      "station": 6,
      "topics": [
       "primary"
