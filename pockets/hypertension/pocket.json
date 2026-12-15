@@ -16,7 +16,7 @@
   {
    "id": "eu",
    "label": "ESC 2024 and ESH 2023",
-   "short": "Europe",
+   "short": "EU",
    "cards": [
     "hypertension/00-guidelines/2024-ESC",
     "hypertension/00-guidelines/2023-ESH"

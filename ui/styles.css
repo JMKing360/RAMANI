@@ -721,16 +721,22 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
    chip that holds a sentence wraps under the wordmark and clutters the header. */
 .pocket-title { font-size: 0.74rem; color: var(--grey); letter-spacing: 0.01em; min-width: 0; }
 
-/* The ground toggle. Its own pair, so the header does not carry two identical
-   ones, and it never truncates: a clipped DARK read as "DA" at 1440. */
-.ground { display: flex; gap: 0.2rem; flex: none; }
-.ground button {
-  font: inherit; font-size: var(--t-0, 0.72rem); font-weight: 700; letter-spacing: 0.08em;
-  white-space: nowrap; padding: 0.2rem 0.5rem; cursor: pointer;
-  border: 1px solid var(--line); border-radius: 0.35rem;
-  background: var(--raised); color: var(--grey);
+/* The ground toggle, in the right corner. One box carrying one letter each,
+   and the box is filled with the active ground, so it reports the ground by
+   being it and recedes into the header instead of reading as a second pair of
+   bright pills beside the standards. Words here were a distraction and they
+   truncated: a clipped DARK read as "DA" at 1440, which a letter cannot do. */
+.ground {
+  display: flex; gap: 0; flex: none; margin-left: auto; padding: 0.1rem;
+  border: 1px solid var(--line); border-radius: 0.35rem; background: var(--panel);
 }
-.ground button.on { background: var(--raised); border-color: var(--accent); color: var(--accent); }
+.ground button {
+  font: inherit; font-size: var(--t-0, 0.72rem); font-weight: 700; letter-spacing: 0.04em;
+  white-space: nowrap; padding: 0.15rem 0.45rem; cursor: pointer; line-height: 1.2;
+  border: 0; border-radius: 0.25rem; background: none; color: var(--grey);
+}
+.ground button:hover { color: var(--ink-soft); }
+.ground button.on { background: var(--raised); color: var(--ink); }
 
 /* End-organ damage, kept visually apart from the causes above it. */
 .damage h2 { color: var(--ink); }

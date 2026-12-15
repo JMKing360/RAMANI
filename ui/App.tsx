@@ -627,17 +627,25 @@ export function App() {
             * one, so the header does not carry two identical pill pairs meaning
             * different things.
             */}
-          <div className="ground" role="group" aria-label="Which ground">
-            <button className={theme === "paper" ? "on" : ""} onClick={() => setThemeId("paper")}
-              title="Paper ground, for a lit room or a printed handout">PAPER</button>
-            <button className={theme === "quiet" ? "on" : ""} onClick={() => setThemeId("quiet")}
-              title="Dark ground, for a dark room">DARK</button>
-          </div>
           <span className="chip">Review pending</span>
           <button className={`present-toggle${present ? " on" : ""}`} onClick={() => setPresent(!present)}
             title="Present mode hides every item we have not been able to card">
             {present ? "PRESENT" : "WORKING"}
           </button>
+          {/* The ground, in the teacher's window only; the stage carries no chrome.
+              One letter each and one box, painted in the ground it is reporting,
+              so the control reads as part of the header rather than as a second
+              pair of bright pills competing with the standards. Exact comparison
+              on both, because `theme !== "paper"` marked dark as pressed while
+              the app was on the instrument ground, which the button could not
+              reach, and a control that lies about where it is, is worse than no
+              control. */}
+          <div className="ground" role="group" aria-label="Which ground">
+            <button className={theme === "paper" ? "on" : ""} onClick={() => setThemeId("paper")}
+              aria-label="Paper ground" title="Paper ground, for a lit room or a printed handout">P</button>
+            <button className={theme === "quiet" ? "on" : ""} onClick={() => setThemeId("quiet")}
+              aria-label="Dark ground" title="Dark ground, for a dark room">D</button>
+          </div>
           <span className="disclaimer">{pocket.disclaimer}</span>
         </div>
       </header>
