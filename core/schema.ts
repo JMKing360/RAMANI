@@ -217,6 +217,30 @@ export const Divergence = z.object({
 
 // One dated point in the history of a subject. The engine counts and groups these; it never stores
 // a total, so a count on a slide can never drift from the evidence behind it.
+// A run is a route through the engine for one talk: the order, the minutes, and the
+// line the teacher is carrying at each stop. There are no separate slides; the stop
+// says what the room is looking at while that line is said.
+export const Stop = z.object({
+  id: z.string(),
+  beat: z.string(),
+  minutes: z.number().min(0.5).max(15),
+  view: z.enum(["grid", "mosaic", "timeline"]),
+  topics: z.array(z.string()).optional(),
+  node: z.string().optional(),
+  station: z.number().int().min(1).max(8).optional(),
+  point: z.string().optional(),      // a history point id, for timeline stops
+  factors: z.array(z.string()).optional(), // mosaic factor ids to pull
+  say: z.string().min(40),
+});
+
+export const Run = z.object({
+  id: z.string(),
+  title: z.string(),
+  date: z.string(),
+  audience: z.string(),
+  stops: z.array(Stop).min(3),
+});
+
 // The patient journey. Rules carry a station number; this says what each station is for.
 export const Station = z.object({
   id: z.number().int().min(1).max(8),
@@ -325,6 +349,7 @@ export const Pocket = z.object({
   pearls: z.array(Pearl).optional(),
   standards: z.array(Standard).min(2).optional(),
   divergences: z.array(Divergence).optional(),
+  runs: z.array(Run).optional(),
   journey: z.array(Station).optional(),
   history: z.array(HistoryPoint).optional(),
   cantMiss: z.array(CantMiss),
@@ -348,6 +373,8 @@ export type Change = z.infer<typeof Change>;
 export type Pearl = z.infer<typeof Pearl>;
 export type Standard = z.infer<typeof Standard>;
 export type Divergence = z.infer<typeof Divergence>;
+export type Stop = z.infer<typeof Stop>;
+export type Run = z.infer<typeof Run>;
 export type Station = z.infer<typeof Station>;
 export type HistoryPoint = z.infer<typeof HistoryPoint>;
 export type MosaicFactor = z.infer<typeof MosaicFactor>;

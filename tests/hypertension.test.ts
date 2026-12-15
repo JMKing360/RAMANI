@@ -470,6 +470,56 @@ describe("architecture rework, 14 Dec 2026", () => {
     });
   });
 
+  describe("the talks", () => {
+    const runs = pocket.runs ?? [];
+
+    it("both talks are written, and each fills 50 minutes of material", () => {
+      expect(runs.length).toBe(2);
+      for (const r of runs) {
+        const mins = r.stops.reduce((n, s) => n + s.minutes, 0);
+        expect(mins).toBe(50);
+        expect(r.stops.length).toBeGreaterThanOrEqual(10);
+      }
+    });
+
+    it("every stop points at something that exists", () => {
+      const topics = new Set((pocket.topics ?? []).map((t) => t.id));
+      const nodes = new Set(pocket.map.cells.map((c) => c.id));
+      const points = new Set((pocket.history ?? []).map((h) => h.id));
+      const factors = new Set((pocket.mosaic?.factors ?? []).map((f) => f.id));
+      const stations = new Set((pocket.journey ?? []).map((s) => s.id));
+      for (const r of runs) for (const s of r.stops) {
+        for (const id of s.topics ?? []) expect(topics.has(id), `${s.id} topic ${id}`).toBe(true);
+        for (const id of s.factors ?? []) expect(factors.has(id), `${s.id} factor ${id}`).toBe(true);
+        if (s.node) expect(nodes.has(s.node), `${s.id} node`).toBe(true);
+        if (s.point) expect(points.has(s.point), `${s.id} point`).toBe(true);
+        if (s.station) expect(stations.has(s.station), `${s.id} station`).toBe(true);
+      }
+    });
+
+    it("no stop points at something Present mode would strip out from under it", () => {
+      const shown = presentable(pocket);
+      const points = new Set((shown.history ?? []).map((h) => h.id));
+      for (const r of runs) for (const s of r.stops) {
+        if (s.point) expect(points.has(s.point), `${s.id} loses its point in Present mode`).toBe(true);
+      }
+    });
+
+    it("the spoken line is written for the ear and carries no em dashes", () => {
+      for (const r of runs) for (const s of r.stops) {
+        expect(s.say).not.toMatch(/[\u2014\u2013]/);
+        expect(s.say.split(/\s+/).length).toBeGreaterThan(40);
+      }
+    });
+
+    it("a stop that needs the mosaic or the journey asks for that view", () => {
+      for (const r of runs) for (const s of r.stops) {
+        if (s.factors?.length) expect(s.view).toBe("mosaic");
+        if (s.point) expect(s.view).toBe("timeline");
+      }
+    });
+  });
+
   it("every can't-miss item is detectable by a rule that alerts", () => {
     for (const cm of pocket.cantMiss)
       for (const id of cm.detectedBy) expect(pocket.rules.find((r) => r.id === id)?.alert).toBeTruthy();

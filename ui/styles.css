@@ -302,3 +302,20 @@ button { font-family: inherit; }
 .station-does { font-size: 0.82rem; color: var(--ink-soft); margin: 0 0 0.5rem; line-height: 1.5; }
 .station-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
 .station-list li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.84rem; line-height: 1.5; color: var(--ink); }
+/* Driving a talk */
+.runbar { position: sticky; top: 0; z-index: 20; background: var(--panel); border: 1px solid rgba(23,185,174,0.4); border-radius: 0.8rem; padding: 0.7rem 0.85rem; margin-bottom: 1rem; }
+.run-top { display: flex; align-items: center; gap: 0.7rem; }
+.run-clock { font-size: 0.72rem; font-weight: 700; color: var(--grey); white-space: nowrap; }
+.run-ticks { display: flex; gap: 2px; flex: 1; min-width: 6rem; }
+.tick-stop { height: 0.5rem; border: 0; border-radius: 2px; background: var(--raised); cursor: pointer; padding: 0; }
+.tick-stop.done { background: rgba(23,185,174,0.35); }
+.tick-stop.on { background: var(--accent); }
+.run-nav { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.6rem; }
+.run-beat { flex: 1; font-size: 0.95rem; font-weight: 700; color: var(--ink); }
+.run-beat strong { color: var(--accent); margin-right: 0.3rem; }
+.run-mins { font-size: 0.72rem; font-weight: 600; color: var(--grey); margin-left: 0.6rem; }
+.run-say { margin: 0.7rem 0 0; padding-top: 0.7rem; border-top: 1px solid var(--line); font-size: 1.02rem; line-height: 1.68; color: var(--ink-soft); max-width: 62ch; }
+.run-picker { display: grid; gap: 0.35rem; margin-bottom: 0.9rem; }
+.run-start { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; background: var(--raised); border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.5rem 0.6rem; cursor: pointer; color: var(--ink); font-size: 0.86rem; font-weight: 700; text-align: left; }
+.run-start:hover { border-color: var(--accent); }
+.run-when { font-size: 0.7rem; font-weight: 600; color: var(--grey); white-space: nowrap; }

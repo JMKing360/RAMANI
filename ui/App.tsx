@@ -1,11 +1,12 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type Pearl, type Rule, type Values } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 import { axisColor, axisLabel, blend, tokens } from "./tokens";
 import { Mosaic } from "./Mosaic";
 import { PointDetail, Timeline } from "./Timeline";
 import { JourneyRail } from "./JourneyRail";
+import { RunBar, RunPicker } from "./RunBar";
 
 const base = loadPocket(raw);
 // Lanes are never filtered, so their labels are safe to read from the unfiltered pocket.
@@ -132,6 +133,9 @@ export function App() {
     for (const p of pocket.pearls ?? []) for (const l of p.links) byLink.set(l, [...(byLink.get(l) ?? []), p]);
     return (...ids: string[]) => [...new Set(ids.flatMap((id) => byLink.get(id) ?? []))];
   }, [pocket]);
+  const [runId, setRunId] = useState<string | null>(null);
+  const [stopAt, setStopAt] = useState(0);
+  const run = useMemo(() => (pocket.runs ?? []).find((r) => r.id === runId) ?? null, [pocket, runId]);
   const [station, setStation] = useState<number | null>(null);
   const [view, setView] = useState<"grid" | "mosaic" | "timeline">("grid");
   const [era, setEra] = useState<string | null>(null);
@@ -159,6 +163,21 @@ export function App() {
     setPicked(null);
     setValues({ ...initialValues(), ...combineTopics(pocket, next) });
   };
+  // One stop drives the whole room, so the teacher presses Next and nothing else.
+  useEffect(() => {
+    const s = run?.stops[stopAt];
+    if (!s) return;
+    setView(s.view);
+    setStation(s.station ?? null);
+    setSelected(s.node ?? null);
+    setEra(s.point ?? null);
+    setPulled(s.factors ?? []);
+    if (s.topics) {
+      setTopics(s.topics);
+      setValues({ ...initialValues(), ...combineTopics(pocket, s.topics) });
+    }
+  }, [run, stopAt, pocket]);
+
   const changes = useMemo(() => relevantChanges(pocket, profile), [pocket, profile]);
   // A pearl is live when the patient in front of you has reached whatever it is attached to.
   const divergences = useMemo(() => liveDivergences(pocket, profile), [pocket, profile]);
@@ -204,6 +223,7 @@ export function App() {
       </header>
 
       <aside className="findings">
+        {!run && <RunPicker pocket={pocket} onStart={(id) => { setRunId(id); setStopAt(0); }} />}
         <section>
           <h2>Topics</h2>
           <p className="hint">Pick one, or combine several into one patient.</p>
@@ -264,6 +284,10 @@ export function App() {
           </label>
         </div>
         <AxisBar weights={profile.axisWeight} />
+        {run && (
+          <RunBar pocket={pocket} run={run} index={stopAt} onPick={setStopAt}
+            onExit={() => { setRunId(null); setStopAt(0); }} />
+        )}
         {view === "grid" && (
           <JourneyRail pocket={pocket} fired={profile.fired} open={station} onOpen={setStation} />
         )}
