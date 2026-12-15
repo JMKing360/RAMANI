@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type Pearl, type Rule, type Values } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 import { axisColor, axisLabel, blend, tokens } from "./tokens";
@@ -7,6 +7,8 @@ import { Mosaic } from "./Mosaic";
 import { PointDetail, Timeline } from "./Timeline";
 import { JourneyRail } from "./JourneyRail";
 import { RunBar, RunPicker } from "./RunBar";
+import { Stage, useStageLink } from "./Stage";
+import { HoverSlide } from "./HoverSlide";
 
 const base = loadPocket(raw);
 // Lanes are never filtered, so their labels are safe to read from the unfiltered pocket.
@@ -133,6 +135,7 @@ export function App() {
     for (const p of pocket.pearls ?? []) for (const l of p.links) byLink.set(l, [...(byLink.get(l) ?? []), p]);
     return (...ids: string[]) => [...new Set(ids.flatMap((id) => byLink.get(id) ?? []))];
   }, [pocket]);
+  const [stage, setStage] = useState(false);
   const [runId, setRunId] = useState<string | null>(null);
   const [stopAt, setStopAt] = useState(0);
   const run = useMemo(() => (pocket.runs ?? []).find((r) => r.id === runId) ?? null, [pocket, runId]);
@@ -171,6 +174,7 @@ export function App() {
       // A link describes the whole state, so anything it leaves out is cleared.
       // Otherwise following a second link lands you in a mix of the two.
       setPresent(q.get("present") === "1");
+      setStage(q.get("stage") === "1");
       const r = q.get("run");
       if (r && (pocket.runs ?? []).some((x) => x.id === r)) {
         setRunId(r);
@@ -202,9 +206,14 @@ export function App() {
       if (selected) q.set("node", selected);
     }
     if (present) q.set("present", "1");
+    if (stage) q.set("stage", "1");
     const next = "#" + q.toString();
     if (next !== window.location.hash) history.replaceState(null, "", next || "#");
-  }, [run, stopAt, view, topics, era, selected, present]);
+  }, [run, stopAt, view, topics, era, selected, present, stage]);
+
+  useStageLink(stage, runId, stopAt, useCallback((r: string | null, i: number) => {
+    setRunId(r); setStopAt(i);
+  }, []));
 
   // One stop drives the whole room, so the teacher presses Next and nothing else.
   useEffect(() => {
@@ -238,6 +247,104 @@ export function App() {
   }, []);
 
   const focus = selected ? cellById.get(selected)! : null;
+
+  // The visual is the same in the teacher's window and on the stage.
+  const visual =view === "timeline" && pocket.history ? (
+          <Timeline pocket={pocket} picked={era} onPick={setEra} />
+        ) : view === "mosaic" && pocket.mosaic ? (
+          <Mosaic pocket={pocket} profile={profile} pulled={pulled} onToggle={togglePull} />
+        ) : (
+        <div className="scroller">
+        <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${grid!.cols.length}, 1fr)` }}>
+          <div />
+          {grid!.cols.map((c) => (
+            <div key={c.id} className="col-head">
+              {c.label}
+              <Bar value={profile.colWeight[c.id] ?? 0} />
+            </div>
+          ))}
+          {grid!.rows.map((r) => (
+            <RowCells key={r.id} rowId={r.id} label={r.label} weight={profile.rowWeight[r.id] ?? 0}>
+              {grid!.cols.map((c) => {
+                const cell = pocket.map.cells.find((x) => x.row === r.id && x.col === c.id)!;
+                const res = resultById.get(cell.id)!;
+                const t = Math.pow(res.weight / maxWeight, 1.6); // display contrast only; shares stay linear
+                const hue = blend([...(grid!.rows.find((x) => x.id === cell.row)!.axes), ...c.axes]);
+                const lit = t > 0.08;
+                const dark = t > 0.5;
+                const pearls = pearlsFor(cell.id);
+                return (
+                  <motion.button
+                    key={cell.id}
+                    className={`cell kind-${cell.kind}${cell.vacant ? " vacant" : ""}${lit ? " lit" : ""}${selected === cell.id ? " selected" : ""}`}
+                    onClick={() => !cell.vacant && setSelected(selected === cell.id ? null : cell.id)}
+                    animate={{
+                      // The fill is capped well short of the hue so body text never loses contrast.
+                      // Weight is read from the rail and the ghosted figure, not from how dark the text gets.
+                      backgroundColor: cell.vacant ? "rgba(0,0,0,0)" : mix(tokens.color.raised, hue, 0.26 * t),
+                      borderColor: lit ? hue : tokens.color.line,
+                    }}
+                    transition={{ duration: tokens.motion.duration, ease }}
+                  >
+                    {res.weight > 0.005 && (
+                      <span className="cell-ghost" aria-hidden="true" style={{ color: hue }}>{Math.round(res.weight * 100)}</span>
+                    )}
+                    <motion.span
+                      className="cell-rail"
+                      aria-hidden="true"
+                      initial={false}
+                      animate={{ scaleX: cell.vacant ? 0 : Math.max(0.02, res.weight / maxWeight), backgroundColor: hue }}
+                      transition={{ duration: tokens.motion.duration, ease }}
+                    />
+                    <span className="cell-name">{cell.vacant ? "" : cell.name}</span>
+                    {showNicknames && cell.note && <span className="cell-note">{cell.note}</span>}
+                    <span className="cell-meta">
+                      {cell.kind === "secondary" && !cell.vacant && <span className="badge">Secondary</span>}
+                      {cell.kind === "emergency" && !cell.vacant && <span className="badge">Emergency</span>}
+                      {pearls.length > 0 && <span className="pearlmark" title={`${pearls.length} pearl${pearls.length > 1 ? "s" : ""}`} />}
+                      {res.weight > 0.005 && <span className="share">{pct(res.weight)}</span>}
+                    </span>
+                  </motion.button>
+                );
+              })}
+            </RowCells>
+          ))}
+        </div>
+        </div>
+        );
+
+  if (stage) {
+    const openCell = selected ? cellById.get(selected) : undefined;
+    const openPoint = era ? (pocket.history ?? []).find((h) => h.id === era) : undefined;
+    return (
+      <>
+        <Stage pocket={pocket} run={run} index={stopAt}>
+          {visual}
+        </Stage>
+        <HoverSlide
+          open={Boolean(openCell)}
+          eyebrow={openCell ? `${baseGrid!.rows.find((r) => r.id === openCell.row)?.label} by ${baseGrid!.cols.find((c) => c.id === openCell.col)?.label}` : ""}
+          title={openCell?.name ?? ""}
+          onClose={() => setSelected(null)}
+        >
+          <p>{openCell?.teach}</p>
+          {pearlsFor(selected ?? "").map((p) => <p key={p.id}><strong>Pearl.</strong> {p.text}</p>)}
+        </HoverSlide>
+        <HoverSlide
+          open={Boolean(openPoint)}
+          eyebrow={openPoint ? openPoint.date.slice(0, 4) : ""}
+          title={openPoint?.label ?? ""}
+          source={openPoint ? `Source ${openPoint.src}` : undefined}
+          onClose={() => setEra(null)}
+        >
+          {openPoint?.threshold && <p><strong>Treat at:</strong> {openPoint.threshold}</p>}
+          {openPoint?.target && <p><strong>Target:</strong> {openPoint.target}</p>}
+          {openPoint?.detail && <p>{openPoint.detail}</p>}
+          {openPoint?.oddity && <p>{openPoint.oddity}</p>}
+        </HoverSlide>
+      </>
+    );
+  }
 
   return (
     <div className="app">
@@ -334,69 +441,7 @@ export function App() {
         {view === "grid" && (
           <JourneyRail pocket={pocket} fired={profile.fired} open={station} onOpen={setStation} />
         )}
-        {view === "timeline" && pocket.history ? (
-          <Timeline pocket={pocket} picked={era} onPick={setEra} />
-        ) : view === "mosaic" && pocket.mosaic ? (
-          <Mosaic pocket={pocket} profile={profile} pulled={pulled} onToggle={togglePull} />
-        ) : (
-        <div className="scroller">
-        <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${grid!.cols.length}, 1fr)` }}>
-          <div />
-          {grid!.cols.map((c) => (
-            <div key={c.id} className="col-head">
-              {c.label}
-              <Bar value={profile.colWeight[c.id] ?? 0} />
-            </div>
-          ))}
-          {grid!.rows.map((r) => (
-            <RowCells key={r.id} rowId={r.id} label={r.label} weight={profile.rowWeight[r.id] ?? 0}>
-              {grid!.cols.map((c) => {
-                const cell = pocket.map.cells.find((x) => x.row === r.id && x.col === c.id)!;
-                const res = resultById.get(cell.id)!;
-                const t = Math.pow(res.weight / maxWeight, 1.6); // display contrast only; shares stay linear
-                const hue = blend([...(grid!.rows.find((x) => x.id === cell.row)!.axes), ...c.axes]);
-                const lit = t > 0.08;
-                const dark = t > 0.5;
-                const pearls = pearlsFor(cell.id);
-                return (
-                  <motion.button
-                    key={cell.id}
-                    className={`cell kind-${cell.kind}${cell.vacant ? " vacant" : ""}${lit ? " lit" : ""}${selected === cell.id ? " selected" : ""}`}
-                    onClick={() => !cell.vacant && setSelected(selected === cell.id ? null : cell.id)}
-                    animate={{
-                      // The fill is capped well short of the hue so body text never loses contrast.
-                      // Weight is read from the rail and the ghosted figure, not from how dark the text gets.
-                      backgroundColor: cell.vacant ? "rgba(0,0,0,0)" : mix(tokens.color.raised, hue, 0.26 * t),
-                      borderColor: lit ? hue : tokens.color.line,
-                    }}
-                    transition={{ duration: tokens.motion.duration, ease }}
-                  >
-                    {res.weight > 0.005 && (
-                      <span className="cell-ghost" aria-hidden="true" style={{ color: hue }}>{Math.round(res.weight * 100)}</span>
-                    )}
-                    <motion.span
-                      className="cell-rail"
-                      aria-hidden="true"
-                      initial={false}
-                      animate={{ scaleX: cell.vacant ? 0 : Math.max(0.02, res.weight / maxWeight), backgroundColor: hue }}
-                      transition={{ duration: tokens.motion.duration, ease }}
-                    />
-                    <span className="cell-name">{cell.vacant ? "" : cell.name}</span>
-                    {showNicknames && cell.note && <span className="cell-note">{cell.note}</span>}
-                    <span className="cell-meta">
-                      {cell.kind === "secondary" && !cell.vacant && <span className="badge">Secondary</span>}
-                      {cell.kind === "emergency" && !cell.vacant && <span className="badge">Emergency</span>}
-                      {pearls.length > 0 && <span className="pearlmark" title={`${pearls.length} pearl${pearls.length > 1 ? "s" : ""}`} />}
-                      {res.weight > 0.005 && <span className="share">{pct(res.weight)}</span>}
-                    </span>
-                  </motion.button>
-                );
-              })}
-            </RowCells>
-          ))}
-        </div>
-        </div>
-        )}
+        {visual}
         {view !== "timeline" && <p className="mix-note">
           The profile is a distribution, not a label. Most patients sit across several cells at once.
         </p>}

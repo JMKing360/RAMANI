@@ -384,3 +384,26 @@ Append the fragment to the page URL.
 Two rules worth knowing. A link describes the whole state, so anything it leaves out is reset:
 following a second link never leaves you in a mixture of the two. And whatever is on screen is
 always written back into the address bar, so the way to hand someone a state is to copy the URL.
+
+---
+
+# Driving it on a stage, a projector or OBS
+
+Add `&stage=1` to any link. The stage is the surface the room sees: a fixed 1600 by 900 design
+scaled to whatever canvas it is given, so it never scrolls and never clips. It carries the section,
+the beat, the live engine and a progress rail. It deliberately does not carry the spoken line.
+
+**Two windows.** Open the engine normally in one window and `&stage=1` in another. The teacher's
+window drives; the stage follows. You keep the spoken line, the room does not see it.
+
+**OBS.** Add a Browser source pointing at the file with `&stage=1` on the end, width 1920, height
+1080. Then drive from your own window as usual. Add `&present=1` as well so nothing unverified can
+reach a recording.
+
+| Surface | Fragment |
+|---|---|
+| Your window, driving | `#run=htn-2027&stop=1` |
+| The room, the projector, OBS | `#run=htn-2027&stop=1&stage=1&present=1` |
+
+**The hovering slide.** On the stage, clicking a cell or a point on the journey raises a slide over
+the surface. The ground dims, the slide rises, and Escape or a click anywhere puts it away.

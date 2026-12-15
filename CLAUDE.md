@@ -24,6 +24,9 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 - Tokens live in one file so Enkoro can inherit with its own tokens.
 - A phone is a real target, not a courtesy breakpoint: the owner rehearses on one. Three columns stack to one below 760px, the reading rail drops under the map below 1180px, and every view must show zero horizontal page overflow at 390, 820 and 1440 wide.
 - A wide graphic keeps its geometry and scrolls inside its own container. It never shrinks its text to fit, and it never drags the column around it sideways.
+- The stage (`?stage=1`) is the surface the room, the projector and the camera see: fixed 1600x900 design geometry scaled to any canvas, never scrolling, never clipped. The spoken line is never on it. Verified at 1920x1080 and 1280x720 for an OBS browser source.
+- The teacher's window and the stage talk over BroadcastChannel, so a second screen or an OBS source follows the talk without a server. Effect dependencies there are primitives, never a fresh object, or the stage re-renders continuously.
+- A clicked element raises a hovering slide, not a modal: the ground dims, the slide rises from just below, there is no chrome and no close button in a corner. Escape or a click anywhere dismisses it.
 - Live slides reveal one line per click; one kind of line per slide; heavy, legible text; no short word stranded on its own line.
 - Motion is smooth and restrained.
 

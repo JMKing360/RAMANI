@@ -417,3 +417,101 @@ button { font-family: inherit; }
   .scroll-hint { display: block; font-size: 0.72rem; color: var(--grey); margin: 0.1rem 0 0.5rem; }
 }
 .scroll-hint { display: none; }
+
+/* ---------------------------------------------------------------------------
+   Stage. The surface the room sees: an OBS browser source, a projector, a second
+   screen. Fixed design geometry scaled to the canvas it is given, so nothing
+   scrolls and nothing is cut off at 1920x1080, 1280x720 or anything else. The
+   spoken line is never here: that belongs to the teacher's own window.
+   --------------------------------------------------------------------------- */
+html.staged, html.staged body { overflow: hidden; height: 100%; }
+
+.stage-fit {
+  width: 100vw; height: 100vh; height: 100dvh;
+  display: grid; place-items: center;
+  background: var(--ground); overflow: hidden;
+}
+.stage {
+  transform-origin: center center;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 2.4rem 3rem 1.6rem; gap: 1.4rem;
+  background: var(--ground);
+}
+.stage-head { display: grid; gap: 0.5rem; }
+.stage-section {
+  font-size: 0.95rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent);
+}
+.stage-beat {
+  font-family: var(--font-display); font-weight: 700; font-size: 3.1rem; line-height: 1.12;
+  color: var(--ink); margin: 0; max-width: 22ch;
+}
+.stage { overflow: hidden; }
+.stage-body { min-height: 0; overflow: hidden; display: grid; align-content: stretch; }
+/* On stage the matrix has a fixed height to fill, so cells share it evenly. */
+.stage-body .grid { height: 100%; align-content: stretch; }
+.stage-body .cell { padding: 0.5rem 0.6rem; }
+.stage-body .cell-name { font-size: 0.92rem; }
+.stage-body .timeline, .stage-body .scroller { overflow: hidden; }
+.stage-body .timeline { height: 100%; grid-template-rows: auto minmax(0, 1fr) auto; }
+.stage-body .timeline-svg { height: 100%; width: 100%; }
+.stage-body .inventory strong { font-size: 1.7rem; }
+.stage-body .grid { min-width: 0; }
+.stage-body .timeline-svg { min-width: 0; }
+.stage-foot { display: flex; align-items: center; gap: 1rem; }
+.stage-ticks { display: flex; gap: 3px; flex: 1; }
+.stage-tick { height: 0.4rem; border-radius: 2px; background: var(--raised); }
+.stage-tick.done { background: rgba(23,185,174,0.4); }
+.stage-tick.on { background: var(--accent); }
+.stage-clock { font-size: 0.85rem; font-weight: 700; color: var(--grey); white-space: nowrap; }
+
+/* ---------------------------------------------------------------------------
+   The hovering slide. Clicking an element raises it over the surface. It must
+   never read as a web modal: the ground dims and the surface settles back, the
+   slide rises from just below, and there is no chrome around it.
+   --------------------------------------------------------------------------- */
+.slide-over {
+  position: fixed; inset: 0; z-index: 60;
+  display: grid; place-items: center;
+  padding: 4vh 4vw;
+  background: rgba(6, 10, 13, 0.72);
+  backdrop-filter: blur(14px) saturate(0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(0.9);
+  cursor: pointer;
+}
+.slide-card {
+  cursor: default;
+  width: min(62rem, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  padding: 3rem 3.2rem;
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+.slide-eyebrow {
+  font-size: 0.8rem; font-weight: 800; letter-spacing: 0.17em; text-transform: uppercase;
+  color: var(--accent);
+}
+.slide-title {
+  font-family: var(--font-display); font-weight: 700; font-size: 2.5rem; line-height: 1.14;
+  color: var(--ink); margin: 0; max-width: 24ch;
+}
+.slide-body { font-size: 1.12rem; line-height: 1.62; color: var(--ink-soft); display: grid; gap: 0.9rem; max-width: 58ch; }
+.slide-body strong { color: var(--ink); font-weight: 700; }
+.slide-body ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.5rem; }
+.slide-source { font-size: 0.78rem; color: var(--grey); margin: 0.3rem 0 0; }
+
+@media (max-width: 760px) {
+  .slide-card { padding: 1.6rem 1.3rem; border-radius: 0.9rem; }
+  .slide-title { font-size: 1.6rem; }
+  .slide-body { font-size: 1rem; }
+}
+
+/* Someone who has asked for less motion gets the slide without the rise. */
+@media (prefers-reduced-motion: reduce) {
+  .slide-over, .slide-card { transition: none !important; }
+}
