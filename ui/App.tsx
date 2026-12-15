@@ -139,6 +139,8 @@ export function App() {
   const [runId, setRunId] = useState<string | null>(null);
   const [stopAt, setStopAt] = useState(0);
   const run = useMemo(() => (pocket.runs ?? []).find((r) => r.id === runId) ?? null, [pocket, runId]);
+  // What a stop highlights, and what the teacher has clicked to raise, are different things.
+  const [raised, setRaised] = useState<string | null>(null);
   const [station, setStation] = useState<number | null>(null);
   const [view, setView] = useState<"grid" | "mosaic" | "timeline">("grid");
   const [era, setEra] = useState<string | null>(null);
@@ -275,6 +277,7 @@ export function App() {
                 const pearls = pearlsFor(cell.id);
                 return (
                   <motion.button
+                    data-raise={cell.id}
                     key={cell.id}
                     className={`cell kind-${cell.kind}${cell.vacant ? " vacant" : ""}${lit ? " lit" : ""}${selected === cell.id ? " selected" : ""}`}
                     onClick={() => !cell.vacant && setSelected(selected === cell.id ? null : cell.id)}
@@ -314,18 +317,22 @@ export function App() {
         );
 
   if (stage) {
-    const openCell = selected ? cellById.get(selected) : undefined;
-    const openPoint = era ? (pocket.history ?? []).find((h) => h.id === era) : undefined;
+    const openCell = raised ? cellById.get(raised) : undefined;
+    const openPoint = raised ? (pocket.history ?? []).find((h) => h.id === raised) : undefined;
     return (
       <>
         <Stage pocket={pocket} run={run} index={stopAt}>
-          {visual}
+          <div onClickCapture={(e) => {
+            const el = (e.target as HTMLElement).closest("[data-raise]");
+            const id = el?.getAttribute("data-raise");
+            if (id) setRaised(id);
+          }}>{visual}</div>
         </Stage>
         <HoverSlide
           open={Boolean(openCell)}
           eyebrow={openCell ? `${baseGrid!.rows.find((r) => r.id === openCell.row)?.label} by ${baseGrid!.cols.find((c) => c.id === openCell.col)?.label}` : ""}
           title={openCell?.name ?? ""}
-          onClose={() => setSelected(null)}
+          onClose={() => setRaised(null)}
         >
           <p>{openCell?.teach}</p>
           {pearlsFor(selected ?? "").map((p) => <p key={p.id}><strong>Pearl.</strong> {p.text}</p>)}
@@ -335,12 +342,11 @@ export function App() {
           eyebrow={openPoint ? openPoint.date.slice(0, 4) : ""}
           title={openPoint?.label ?? ""}
           source={openPoint ? `Source ${openPoint.src}` : undefined}
-          onClose={() => setEra(null)}
+          onClose={() => setRaised(null)}
         >
           {openPoint?.threshold && <p><strong>Treat at:</strong> {openPoint.threshold}</p>}
           {openPoint?.target && <p><strong>Target:</strong> {openPoint.target}</p>}
           {openPoint?.detail && <p>{openPoint.detail}</p>}
-          {openPoint?.oddity && <p>{openPoint.oddity}</p>}
         </HoverSlide>
       </>
     );

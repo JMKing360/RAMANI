@@ -5378,7 +5378,7 @@
         },
         {
           "id": "potassium",
-          "beat": "The drug that works is the drug that gets stopped",
+          "beat": "The drug that works gets stopped",
           "minutes": 3,
           "view": "grid",
           "say": "Check potassium and eGFR before you start, and after. In AMBER, sixty-four percent of patients on spironolactone plus placebo reached a potassium of 5.5. The drug that works best as the fourth agent is also the one that most often has to be stopped, and if you don't have a before number you cannot tell a drug effect from where they already were. This is the single commonest preventable mess I see in resistant hypertension.",
@@ -5481,7 +5481,7 @@
         },
         {
           "id": "pa-screen",
-          "beat": "Who to screen, which is wider than you think",
+          "beat": "Who to screen, which is wider",
           "minutes": 4,
           "view": "grid",
           "say": "So who gets screened. Resistant hypertension. Hypertension with hypokalemia, spontaneous or diuretic-induced. An adrenal incidentaloma. Sleep apnea. A family history of early stroke or early hypertension. Atrial fibrillation out of proportion. And stage 2 hypertension. That list is wide enough that in most clinics the honest answer is that you should be screening a lot of your panel, and you are not.",
@@ -5494,7 +5494,7 @@
         },
         {
           "id": "osa-sec",
-          "beat": "The one that is in the room already",
+          "beat": "The one already in the room",
           "minutes": 4,
           "view": "grid",
           "say": "Sleep apnea. Enormously common, and the complaint belongs to whoever shares the bed, which means you only find it if you ask the partner. Watch the map when I add it: it doesn't replace anything, it stacks. Nocturnal hypertension, a blunted dip, a sympathetic drive that doesn't switch off at night. And the honest part: treating the apnea helps the sleep a lot and the pressure a little. Say that out loud to patients or they will stop the machine when their pressure doesn't move.",

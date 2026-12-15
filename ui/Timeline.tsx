@@ -94,7 +94,7 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
           const g = b.guideline;
           return (
             <g key={b.from + "-" + i}>
-              <rect x={x0} y={TOP - 72} width={w} height={RAIL - TOP + 72} rx={10}
+              <rect className="era-band" x={x0} y={TOP - 72} width={w} height={RAIL - TOP + 72} rx={10}
                 fill={i % 2 ? "rgba(255,255,255,0.028)" : "rgba(255,255,255,0.012)"} />
               <line x1={x0} y1={TOP - 72} x2={x0} y2={FOOT} stroke={tokens.color.line} strokeWidth={1} />
               {w > 110 ? (
@@ -149,9 +149,12 @@ export function Timeline({ pocket, picked, onPick }: { pocket: Pocket; picked: s
           const ly = TOP + 14 + tiers[i] * 36;
           const r = p.kind === "guideline" ? 10 : p.kind === "drug" ? 8 : 6;
           return (
-            <g key={p.id} className="tp" role="button" tabIndex={0} aria-pressed={on}
+            <g key={p.id} className="tp" data-raise={p.id} role="button" tabIndex={0} aria-pressed={on}
               onClick={() => onPick(on ? null : p.id)}
               onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && onPick(on ? null : p.id)}>
+              {/* A dot on a rail is a poor target, on a phone or at arm's length from a
+                  lectern. The whole column from the label down to the rail is the target. */}
+              <rect className="tp-hit" x={px - 15} y={ly - 15} width={30} height={RAIL - ly + 30} />
               <line x1={px} y1={RAIL} x2={px} y2={ly + 6} stroke={kindColor[p.kind]} strokeWidth={on ? 2 : 1} opacity={on ? 1 : 0.4} />
               <motion.circle cx={px} cy={RAIL} initial={false} animate={{ r: on ? r + 4 : r }}
                 transition={{ duration: 0.3, ease }}

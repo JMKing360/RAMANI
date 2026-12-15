@@ -476,6 +476,17 @@ describe("architecture rework, 14 Dec 2026", () => {
     }
   });
 
+  it("no stop's beat is too long to read on camera", () => {
+    for (const r of pocket.runs ?? []) for (const s of r.stops) {
+      // Whether a short word is stranded depends on where the line wraps, which only
+      // the browser knows. That is measured in the screenshot pass. Here we hold the
+      // budget that makes a good wrap possible at all.
+      const words = s.beat.split(/\s+/);
+      expect(s.beat.length, `${s.id}: beat too long for the stage`).toBeLessThanOrEqual(42);
+      expect(words.length, `${s.id}: too many words`).toBeLessThanOrEqual(7);
+    }
+  });
+
   describe("the talks", () => {
     const runs = pocket.runs ?? [];
 
