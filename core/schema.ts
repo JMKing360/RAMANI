@@ -137,6 +137,17 @@ export const Cell = z.object({
   // A slot deliberately left with no entity. The reason goes in teach and is shown to the learner.
   vacant: z.boolean().optional(),
   teach: z.string(),
+  /*
+   * When this entity is not merely unlikely but impossible for the patient on
+   * screen. Weight says how likely; this says whether the patient can have it
+   * at all, and the two are different questions. A differential that ranks
+   * preeclampsia last for a man is still offering it, and the can't-miss list
+   * was doing exactly that because it is written per topic and was read per
+   * topic. Impossibility rests on a recorded fact and never on a proxy: male
+   * sex excludes, a recorded postmenopausal state excludes, age does not,
+   * because women conceive at every age the slider reaches.
+   */
+  impossibleWhen: Condition.optional(),
   src: Src.optional(),
   cards: z.array(z.string()),
 }).refine((c) => !c.vacant || c.teach.length > 20, { message: "a vacant slot must say why" })
@@ -193,6 +204,8 @@ export const Overlay = z.object({
   // A cause that cuts across the map still belongs somewhere in the shared state space.
   axes: z.array(AxisId).min(1).optional(),
   teach: z.string(),
+  /** See Cell.impossibleWhen. */
+  impossibleWhen: Condition.optional(),
   cards: z.array(z.string()).min(1),
 });
 
@@ -379,6 +392,8 @@ export const CantMiss = z.object({
   window: z.string(),
   cue: z.string(),
   detectedBy: z.array(z.string()).min(1), // rule ids whose alert is this item firing
+  /** See Cell.impossibleWhen. */
+  impossibleWhen: Condition.optional(),
   src: Src,
   cards: z.array(z.string()).min(1),
 });

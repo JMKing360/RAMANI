@@ -654,7 +654,19 @@
     "hypertension/02-targets-outcomes/2022-CHAP",
     "hypertension/05-secondary-other/topic-pregnancy-secondary",
     "hypertension/07-matrix-audit/cell-audit"
-   ]
+   ],
+   "impossibleWhen": {
+    "any": [
+     {
+      "f": "sex",
+      "eq": "male"
+     },
+     {
+      "f": "sex",
+      "eq": "female, postmenopausal"
+     }
+    ]
+   }
   },
   {
    "id": "hhd",
@@ -1123,6 +1135,7 @@
    "options": [
     "not recorded",
     "female",
+    "female, postmenopausal",
     "male"
    ],
    "initial": "not recorded"
@@ -6473,7 +6486,19 @@
     "hypertension/00-guidelines/2025-AHA-ACC",
     "hypertension/05-secondary-other/topic-pregnancy-secondary",
     "hypertension/00-guidelines/2023-ESH"
-   ]
+   ],
+   "impossibleWhen": {
+    "any": [
+     {
+      "f": "sex",
+      "eq": "male"
+     },
+     {
+      "f": "sex",
+      "eq": "female, postmenopausal"
+     }
+    ]
+   }
   },
   {
    "id": "pheo",

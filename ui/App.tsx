@@ -880,13 +880,21 @@ export function App() {
               )}
               <section className="cantmiss">
                 <h2>Can't miss</h2>
-                {pocket.cantMiss.map((c) => (
+                {profile.cantMiss.map((c) => (
                   <div key={c.id} className="cm">
                     <strong>{c.label}</strong>
                     <span>{c.cue}</span>
                     <em>{c.window}</em>
                   </div>
                 ))}
+                {/* What the patient cannot have is removed and then named. A list
+                    that quietly shortens itself teaches nothing; a list that says
+                    what it dropped and why is the reasoning on display. */}
+                {profile.ruledOut.length > 0 && (
+                  <p className="ruledout">
+                    Ruled out for this patient: {profile.ruledOut.map((r) => r.label).join(", ")}.
+                  </p>
+                )}
               </section>
               </>
               )}

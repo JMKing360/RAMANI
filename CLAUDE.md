@@ -19,6 +19,14 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
   bounds under a negative point estimate states a rise where the trial showed a fall, and
   `tests/evidence-numbers.test.ts` reads every card for it: on its first run it found a second,
   in SPARK-PA, which had been in the base since the card was written.
+- Weight says how likely, and it is a different question from whether the patient can have the
+  entity at all. Ranking preeclampsia last for a man still offers it, and the can't-miss list did
+  exactly that, because it is written per topic and was read per topic with no input able to
+  withdraw it. Cells, overlays and can't-miss items carry `impossibleWhen`, the engine removes
+  rather than down-ranks, and `profile.ruledOut` names what went, because a list that quietly
+  shortens itself teaches nothing. Impossibility rests on a recorded fact and never on a proxy:
+  male sex excludes and a recorded postmenopausal state excludes, age does not, because women
+  conceive at every age the slider reaches. `tests/impossible.test.ts` is the gate.
 - The 30-cell hypertension matrix is the owner's teaching framework, not a guideline classification. Apply the fixes in `evidence/hypertension/07-matrix-audit/` before any cell is shown.
 
 ## Writing

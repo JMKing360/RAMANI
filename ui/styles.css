@@ -875,3 +875,7 @@ html.staged .mosaic { max-height: none; height: 100%; }
 /* A drug class arriving on the path. Sized by the same rule as the rest of the
    timeline: 19 user units clears the 9px painted floor at the 720p stage. */
 .arrival { font-family: var(--font-body); font-weight: 700; font-size: 19px; fill: var(--ink-soft); }
+
+/* Entities the patient cannot have. Secondary text, because it is the reasoning
+   behind the list rather than an item in it. */
+.ruledout { margin: 0.6rem 0 0; font-size: 0.74rem; line-height: 1.5; color: var(--grey); }

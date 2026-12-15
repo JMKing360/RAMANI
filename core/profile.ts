@@ -1,6 +1,6 @@
 // Deterministic profile computation. No learning, no randomness: the same findings
 // always give the same profile, and every shift can be traced to the rule that made it.
-import { AXES, isGrid, type AxisId, type Condition, type Lane, type Pocket, type Rule, type Values, type Value } from "./schema";
+import { AXES, isGrid, type AxisId, type CantMiss, type Condition, type Lane, type Pocket, type Rule, type Values, type Value } from "./schema";
 
 /**
  * Keep every coupled pair apart, pushing the one the hand is not on.
@@ -94,6 +94,8 @@ export interface CellResult {
   raw: number;
   weight: number; // share of the profile, 0 to 1
   contributions: Contribution[];
+  /** The patient cannot have this at all, as distinct from carrying no weight today. */
+  impossible: boolean;
 }
 
 export interface OverlayResult { id: string; score: number; contributions: Contribution[] }
@@ -118,6 +120,15 @@ export interface Profile {
   damage: DamageResult[];    // end-organ beds a rule has recorded damage in, outside the distribution
   bedsHit: number;           // how many beds, which dates the disease
   bedsTotal: number;         // how many this pocket can record at all
+  /*
+   * The can't-miss items this patient can actually have. The list is written
+   * per topic and was read per topic, so it offered preeclampsia to a man.
+   * Impossibility is a different question from weight: ranking an entity last
+   * still offers it.
+   */
+  cantMiss: CantMiss[];
+  /** Entities ruled out for this patient, for the line that says what was dropped and why. */
+  ruledOut: { id: string; label: string }[];
 }
 
 export function computeProfile(pocket: Pocket, input: Values): Profile {
@@ -145,10 +156,12 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     const needsClue = pocket.map.requireClue === true || cell.kind === "secondary";
     const off =
       cell.vacant === true ||
+      (cell.impossibleWhen !== undefined && evaluate(cell.impossibleWhen, values)) ||
       (cell.row !== undefined && gated.has(cell.row) && !activeRows.has(cell.row)) ||
       (needsClue && !clue);
     const raw = off ? 0 : Math.max(0, pocket.map.prior + contributions.reduce((t, c) => t + c.delta, 0));
-    return { id: cell.id, raw, weight: 0, contributions };
+    const impossible = cell.impossibleWhen !== undefined && evaluate(cell.impossibleWhen, values);
+    return { id: cell.id, raw, weight: 0, contributions, impossible };
   });
 
   const total = cells.reduce((t, c) => t + c.raw, 0);
@@ -231,5 +244,24 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
       return sa - sb || pa - pb || pocket.rules.indexOf(a) - pocket.rules.indexOf(b);
     });
 
-  return { values, fired, alerts, cells, top, rowWeight, colWeight, axisWeight, activeRows: [...activeRows], overlays, damage, bedsHit, bedsTotal };
+  // What this patient cannot have is removed, not ranked low, and what was
+  // removed is named, so the room sees the engine reason rather than quietly
+  // shortening a list.
+  const ruledOut: { id: string; label: string }[] = [];
+  const impossible = (c: Condition | undefined) => c !== undefined && evaluate(c, values);
+  for (const c of pocket.map.cells)
+    if (impossible(c.impossibleWhen)) ruledOut.push({ id: c.id, label: c.name });
+  for (const o of pocket.overlays ?? [])
+    if (impossible(o.impossibleWhen)) ruledOut.push({ id: o.id, label: o.label });
+  const liveOverlays = overlays.filter((o) => {
+    const decl = (pocket.overlays ?? []).find((d) => d.id === o.id);
+    return !impossible(decl?.impossibleWhen);
+  });
+  const liveCantMiss = pocket.cantMiss.filter((cm) => {
+    if (!impossible(cm.impossibleWhen)) return true;
+    ruledOut.push({ id: cm.id, label: cm.label });
+    return false;
+  });
+
+  return { values, fired, alerts, cells, top, rowWeight, colWeight, axisWeight, activeRows: [...activeRows], overlays: liveOverlays, damage, bedsHit, bedsTotal, cantMiss: liveCantMiss, ruledOut };
 }
