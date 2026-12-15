@@ -1,6 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type Rule, type Values } from "../core";
+import { AXES, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
@@ -25,20 +25,35 @@ function mix(base: string, hue: string, t: number): string {
 
 
 // Derived pressure values. They are read, never entered, so they sit apart from the inputs.
+// What the pair comes to. The engine holds systolic and diastolic apart only by
+// the measurement increment and puts no ceiling on how far apart they go, because
+// the widest pulse pressures are the patients it exists to teach. Not capping
+// means naming: the proportion is read out here, with the one threshold that has
+// a sensitivity and a specificity behind it.
+const LOW_PROPORTIONAL = 0.25;
+
 function Readout({ values }: { values: Values }) {
   const n = (k: string) => (typeof values[k] === "number" ? (values[k] as number) : undefined);
   const fall = n("night_fall");
   const night = n("night_sbp");
+  const prop = n("pp_prop");
   const rows: [string, string][] = [
     ["Pulse pressure", n("pp") !== undefined ? `${n("pp")} mm Hg` : ""],
     ["Mean arterial pressure", n("map") !== undefined ? `${n("map")} mm Hg` : ""],
+    ["Proportional pulse pressure", prop !== undefined ? `${Math.round(prop * 100)}%` : ""],
   ];
   if (night) rows.push(["Night fall from day", fall !== undefined ? `${fall} mm Hg` : ""]);
+  const low = prop !== undefined && prop < LOW_PROPORTIONAL;
   return (
     <div className="readout">
       {rows.filter(([, v]) => v).map(([k, v]) => (
         <div key={k}><span>{k}</span><strong>{v}</strong></div>
       ))}
+      {low && (
+        <p className="readout-note">
+          Below 25%, which carried 91% sensitivity and 83% specificity for a cardiac index under 2.2.
+        </p>
+      )}
     </div>
   );
 }
@@ -186,7 +201,11 @@ export function App() {
   const cellById = useMemo(() => new Map(pocket.map.cells.map((c) => [c.id, c])), [pocket]);
   const resultById = new Map(profile.cells.map((c) => [c.id, c]));
 
-  const set = (id: string, v: Values[string]) => setValues((s) => ({ ...s, [id]: v }));
+  // Setting one finding may move another: the diastolic cannot pass the systolic.
+  // The finding the hand is on is passed through, so it holds still and its
+  // partner gives way (core/profile.ts).
+  const set = (id: string, v: Values[string]) =>
+    setValues((s) => applyCouples(pocket, { ...s, [id]: v }, id));
   const loadPreset = (pv: Values) => {
     setSelected(null);
     setTopics([]);
@@ -287,14 +306,14 @@ export function App() {
     () => pearlsFor(...profile.top.map((c) => c.id), ...profile.overlays.map((o) => o.id), ...profile.fired.map((r) => r.id), ...profile.activeRows),
     [profile],
   );
-  const item = useMemo(() => decisionItem(pocket, profile), [profile]);
+  const item = useMemo(() => decisionItem(pocket, profile), [pocket, profile]);
   const today = new Date();
 
   const groups = useMemo(() => {
     const g = new Map<string, Finding[]>();
     for (const f of pocket.findings) g.set(f.group, [...(g.get(f.group) ?? []), f]);
     return [...g.entries()];
-  }, []);
+  }, [pocket]);
 
   const focus = selected ? cellById.get(selected)! : null;
 
@@ -427,13 +446,14 @@ export function App() {
               {POCKETS.map((p) => (
                 <button key={p.id} className={p.id === pocketId ? "pocket on" : "pocket"}
                   onClick={() => switchPocket(p.id)} title={p.title}>
-                  {p.title}
+                  {p.short ?? p.title}
                 </button>
               ))}
             </div>
           ) : (
             <span className="pocket">{pocket.title}</span>
           )}
+          {POCKETS.length > 1 && <span className="pocket-title">{pocket.title}</span>}
         </div>
         <div className="status">
           {pocket.standards && (
@@ -493,7 +513,9 @@ export function App() {
           <section key={group}>
             <h2>{group}</h2>
             {list.map((f) => <FindingInput key={f.id} f={f} value={values[f.id]} onChange={(v) => set(f.id, v)} />)}
-            {group === "Pressure" && <Readout values={profile.values} />}
+            {(pocket.couples ?? []).some((c) => list.some((f) => f.id === c.lower)) && (
+              <Readout values={profile.values} />
+            )}
           </section>
         ))}
       </aside>

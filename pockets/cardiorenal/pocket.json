@@ -1,6 +1,7 @@
 {
  "id": "cardiorenal",
  "title": "Congestion and the cardiorenal patient",
+ "short": "Cardiorenal",
  "status": "review-pending",
  "disclaimer": "RAMANI teaches reasoning. It is not a validated calculator and it issues no patient-specific orders. Every patient here is a composite. The rows and columns of this map are a draft framework proposed by the engine, not the owner's ruling and not a guideline classification, and they are review-pending along with everything else.",
  "map": {
@@ -879,9 +880,9 @@
     "sbp"
    ],
    "round": 2,
-   "src": "U",
+   "src": "V",
    "cards": [
-    "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+    "cardiorenal/02-physiology-electrolytes/1989-proportional-pulse-pressure"
    ]
   },
   {
@@ -1503,7 +1504,7 @@
    "id": "r-low-pp",
    "when": {
     "f": "pp_prop",
-    "op": "<=",
+    "op": "<",
     "v": 0.25
    },
    "shift": [
@@ -1516,13 +1517,13 @@
      "delta": 0.5
     }
    ],
-   "grade": "P",
-   "because": "A proportional pulse pressure at or below a quarter is the classic bedside surrogate for a low cardiac index, and the cut-off is not carded in this pocket.",
+   "grade": "E",
+   "because": "Proportional pulse pressure below 25 percent had 91 percent sensitivity and 83 percent specificity for a cardiac index below 2.2, and correlated with it at r = 0.82.",
    "cards": [
-    "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+    "cardiorenal/02-physiology-electrolytes/1989-proportional-pulse-pressure"
    ],
    "station": 3,
-   "cutoffs": "U"
+   "cutoffs": "V"
   }
  ],
  "presets": [
@@ -2485,6 +2486,20 @@
    "label": "What to carry out",
    "intent": "Three things, said plainly, and the link to the next talk in the series.",
    "typical": 3
+  }
+ ],
+ "couples": [
+  {
+   "id": "bp-apart",
+   "upper": "sbp",
+   "lower": "dbp",
+   "gap": 5,
+   "label": "Diastolic stays below systolic",
+   "because": "The sliders step in 5 mmHg here, so that is the smallest gap that is two readings. Below it the pair stops being a patient: at 60 over 120 the engine read a proportional pulse pressure of minus one and put 39 percent on cardiogenic shock.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/1989-proportional-pulse-pressure"
+   ]
   }
  ]
 }

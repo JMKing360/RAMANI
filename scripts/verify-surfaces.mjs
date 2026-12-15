@@ -13,10 +13,12 @@
  *   node scripts/verify-surfaces.mjs
  */
 import { chromium } from "playwright";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
-const dist = "file://" + join(dirname(fileURLToPath(import.meta.url)), "..", "dist", "index.html");
+const here = dirname(fileURLToPath(import.meta.url));
+const dist = "file://" + join(here, "..", "dist", "index.html");
 const SHY = "­";
 
 const SURFACES = [["phone", 390, 844], ["tablet", 820, 1180], ["laptop", 1440, 900], ["obs", 1920, 1080]];
@@ -122,6 +124,85 @@ for (const state of STATES) {
     await page.close();
   }
 }
+// The controls on screen have to belong to the pocket on screen. The findings
+// list was memoised with an empty dependency list, which was harmless while there
+// was one pocket and became wrong the moment a switcher shipped: cardiorenal drew
+// hypertension's sliders, a systolic labelled "office, standardized" running to
+// 260 in 2 mmHg steps over a map that declares 60 to 200 in fives. tsc cannot see
+// that and neither can a unit test, because it is a question about what the
+// browser rendered after a state change.
+for (const { id, hash } of [
+  { id: "hypertension", hash: "" },
+  { id: "cardiorenal", hash: "#pocket=cardiorenal" },
+]) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(dist + hash);
+  await page.waitForTimeout(800);
+  const shown = await page.evaluate(() =>
+    [...document.querySelectorAll(".finding.number")].map((d) => ({
+      label: d.querySelector(".label")?.textContent ?? "",
+      min: Number(d.querySelector("input").min),
+      max: Number(d.querySelector("input").max),
+      step: Number(d.querySelector("input").step),
+    })),
+  );
+  const pocket = JSON.parse(readFileSync(join(here, "..", "pockets", id, "pocket.json"), "utf8"));
+  const want = new Map(pocket.findings.filter((f) => f.kind === "number").map((f) => [f.label, f]));
+  const bad = [];
+  for (const s of shown) {
+    const f = want.get(s.label);
+    if (!f) { bad.push(`"${s.label}" is not a finding of this pocket`); continue; }
+    if (s.min !== f.min || s.max !== f.max || s.step !== f.step)
+      bad.push(`"${s.label}" drawn ${s.min}-${s.max}/${s.step}, declared ${f.min}-${f.max}/${f.step}`);
+  }
+  if (shown.length !== want.size) bad.push(`${shown.length} number sliders drawn, ${want.size} declared`);
+  if (bad.length) { failures++; console.log(`  FAIL ${id} sliders: ${bad.slice(0, 3).join(" | ")}`); }
+  else console.log(`  ok   ${id.padEnd(13)} sliders match the pocket                     ${shown.length} drawn`);
+  await page.close();
+}
+
+// A coupled pair must stay apart however the slider is dragged, in the browser
+// and not only in the function.
+for (const { id, hash } of [
+  { id: "hypertension", hash: "" },
+  { id: "cardiorenal", hash: "#pocket=cardiorenal" },
+]) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  await page.goto(dist + hash);
+  await page.waitForTimeout(800);
+  const drag = (label, value) =>
+    page.evaluate(({ label, value }) => {
+      const row = [...document.querySelectorAll(".finding.number")]
+        .find((d) => d.querySelector(".label")?.textContent?.toLowerCase().startsWith(label));
+      const input = row?.querySelector("input[type=range]");
+      if (!input) return false;
+      Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(input, String(value));
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }, { label, value });
+  const pair = () =>
+    page.evaluate(() => {
+      const v = {};
+      for (const d of document.querySelectorAll(".finding.number")) {
+        const k = (d.querySelector(".label")?.textContent ?? "").toLowerCase();
+        if (k.startsWith("systolic")) v.sbp = Number(d.querySelector("input").value);
+        if (k.startsWith("diastolic")) v.dbp = Number(d.querySelector("input").value);
+      }
+      return v;
+    });
+  const bad = [];
+  for (const [label, value] of [["diastolic", 9999], ["systolic", 0], ["diastolic", 9999], ["systolic", 9999]]) {
+    await drag(label, value);
+    await page.waitForTimeout(200);
+    const v = await pair();
+    if (!(v.sbp > v.dbp)) bad.push(`after dragging ${label}: ${v.sbp}/${v.dbp}`);
+  }
+  if (bad.length) { failures++; console.log(`  FAIL ${id} pair: diastolic reached the systolic :: ${bad.join(" ; ")}`); }
+  else console.log(`  ok   ${id.padEnd(13)} the pair stays apart at both slider ends`);
+  await page.close();
+}
+
 // The raised slide reveals one line per click, and the click after the last line
 // dismisses it, so the teacher drives the whole thing with one repeated gesture.
 // Timing matters in the reading: a card part way through its exit animation is

@@ -2,6 +2,47 @@
 // always give the same profile, and every shift can be traced to the rule that made it.
 import { AXES, isGrid, type AxisId, type Condition, type Lane, type Pocket, type Rule, type Values, type Value } from "./schema";
 
+/**
+ * Keep every coupled pair apart, pushing the one the hand is not on.
+ *
+ * `moved` is the finding the user is dragging. That one holds still and the
+ * other gives way, because a slider that fights the hand on it feels broken.
+ * Where the other cannot give way without leaving its own range, it stops at
+ * the edge and the moved one is pulled back instead, so the pair is always
+ * legal and always on the step grid both sliders use.
+ */
+export function applyCouples(pocket: Pocket, values: Values, moved?: string): Values {
+  const out: Values = { ...values };
+  const byId = new Map(pocket.findings.map((f) => [f.id, f]));
+  const snap = (id: string, v: number): number => {
+    const f = byId.get(id);
+    if (!f || f.kind !== "number") return v;
+    const step = f.step ?? 1;
+    const lo = f.min ?? Number.NEGATIVE_INFINITY;
+    const hi = f.max ?? Number.POSITIVE_INFINITY;
+    return Math.min(hi, Math.max(lo, Math.round(v / step) * step));
+  };
+
+  for (const c of pocket.couples ?? []) {
+    const hi = Number(out[c.upper]);
+    const lo = Number(out[c.lower]);
+    if (!Number.isFinite(hi) || !Number.isFinite(lo) || hi - lo >= c.gap) continue;
+
+    if (moved === c.lower) {
+      // The diastolic is being raised, so the systolic moves up out of its way.
+      const want = snap(c.upper, lo + c.gap);
+      out[c.upper] = want;
+      if (want - lo < c.gap) out[c.lower] = snap(c.lower, want - c.gap);
+    } else {
+      // The systolic is being lowered, or a preset arrived; the diastolic gives way.
+      const want = snap(c.lower, hi - c.gap);
+      out[c.lower] = want;
+      if (hi - want < c.gap) out[c.upper] = snap(c.upper, want + c.gap);
+    }
+  }
+  return out;
+}
+
 export function deriveValues(pocket: Pocket, values: Values): Values {
   const out: Values = { ...values };
   for (const d of pocket.derived) {

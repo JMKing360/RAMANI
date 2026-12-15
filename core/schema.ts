@@ -122,6 +122,36 @@ export const Lane = z.object({
   gated: z.boolean().optional(),
 });
 
+/*
+ * Two numbers that must stay apart, and by how much.
+ *
+ * Systolic and diastolic are entered as two sliders, and nothing stopped the
+ * diastolic going above the systolic. That is not merely an ugly number: at
+ * 60/120 the cardiorenal pocket computed a proportional pulse pressure of minus
+ * one, fired the low output rule and put 39 percent on cardiogenic shock, which
+ * is the same profile it gives for a real narrow pulse at 85/72. An impossible
+ * patient was teaching a confident answer.
+ *
+ * `gap` is the smallest difference that is two readings rather than one, so it
+ * is the measurement increment and not a physiological floor. There is no
+ * published minimum pulse pressure in humans, and a floor in mmHg would encode
+ * the wrong physiology anyway: 25 mmHg is 12 percent of a systolic of 200 and
+ * 29 percent of a systolic of 85, which are opposite patients. What the evidence
+ * supports is proportional, so the engine names where the pair sits rather than
+ * forbidding it, and there is deliberately no upper bound: the widest pulse
+ * pressures belong to the patients this is for.
+ */
+export const Couple = z.object({
+  id: z.string(),
+  upper: z.string(),   // the finding that must stay above
+  lower: z.string(),   // the finding that must stay below
+  gap: z.number().positive(),
+  label: z.string(),
+  because: z.string().min(10),
+  src: Src,
+  cards: z.array(z.string()).min(1),
+});
+
 export const Preset = z.object({
   id: z.string(),
   label: z.string(),
@@ -345,6 +375,8 @@ export const PocketMap = z.discriminatedUnion("kind", [GridMap, FieldMap]);
 export const Pocket = z.object({
   id: z.string(),
   title: z.string(),
+  // What the switcher calls it. A title can be a sentence; a chip cannot.
+  short: z.string().max(24).optional(),
   status: z.literal("review-pending"),
   disclaimer: z.string(),
   map: PocketMap,
@@ -360,6 +392,7 @@ export const Pocket = z.object({
   derived: z.array(Derived),
   rules: z.array(Rule),
   presets: z.array(Preset),
+  couples: z.array(Couple).optional(),
   topics: z.array(Topic).optional(),
   changes: z.array(Change).optional(),
   pearls: z.array(Pearl).optional(),
@@ -384,6 +417,7 @@ export type PocketMap = z.infer<typeof PocketMap>;
 export type GridMap = z.infer<typeof GridMap>;
 export type FieldMap = z.infer<typeof FieldMap>;
 export type Preset = z.infer<typeof Preset>;
+export type Couple = z.infer<typeof Couple>;
 export type Overlay = z.infer<typeof Overlay>;
 export type Topic = z.infer<typeof Topic>;
 export type Change = z.infer<typeof Change>;
@@ -550,6 +584,38 @@ export function loadPocket(raw: unknown): Pocket {
 
   for (const pr of p.presets)
     for (const k of Object.keys(pr.values)) if (!inputIds.has(k)) problems.push(`preset ${pr.id}: unknown finding ${k}`);
+
+  // A couple has to be reachable on the sliders it couples, or the engine would
+  // push a value the control cannot represent and the two would fight.
+  const byId = new Map(p.findings.map((f) => [f.id, f]));
+  for (const c of p.couples ?? []) {
+    for (const side of [c.upper, c.lower]) {
+      const f = byId.get(side);
+      if (!f) { problems.push(`couple ${c.id}: unknown finding ${side}`); continue; }
+      if (f.kind !== "number") problems.push(`couple ${c.id}: ${side} is not a number finding`);
+    }
+    const hi = byId.get(c.upper), lo = byId.get(c.lower);
+    if (hi?.kind === "number" && lo?.kind === "number") {
+      const step = Math.max(hi.step ?? 1, lo.step ?? 1);
+      if (c.gap < step) problems.push(`couple ${c.id}: gap ${c.gap} is below the ${step} the sliders step in`);
+      if (c.gap % step !== 0) problems.push(`couple ${c.id}: gap ${c.gap} is not a whole number of ${step} steps`);
+      if ((hi.max ?? 0) - (lo.min ?? 0) < c.gap) problems.push(`couple ${c.id}: the ranges cannot hold a gap of ${c.gap}`);
+    }
+  }
+  for (const pr of p.presets) {
+    for (const c of p.couples ?? []) {
+      const hi = pr.values[c.upper], lo = pr.values[c.lower];
+      if (typeof hi === "number" && typeof lo === "number" && hi - lo < c.gap)
+        problems.push(`preset ${pr.id}: ${c.upper} ${hi} and ${c.lower} ${lo} break ${c.id}`);
+    }
+  }
+  for (const t of p.topics ?? []) {
+    for (const c of p.couples ?? []) {
+      const hi = t.values[c.upper], lo = t.values[c.lower];
+      if (typeof hi === "number" && typeof lo === "number" && hi - lo < c.gap)
+        problems.push(`topic ${t.id}: ${c.upper} ${hi} and ${c.lower} ${lo} break ${c.id}`);
+    }
+  }
 
   if (problems.length) throw new Error(`Pocket ${p.id} failed checks:\n- ${problems.join("\n- ")}`);
   return p;
