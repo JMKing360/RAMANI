@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { isGrid, loadPocket } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
@@ -83,5 +85,31 @@ describe("legibility, measured", () => {
       .filter(([, r]) => r < SECONDARY)
       .map(([k, r]) => `${k}: ${r.toFixed(2)}`);
     expect(fails).toEqual([]);
+  });
+});
+
+/*
+ * Text that sits on top of other text is illegible however good its contrast,
+ * so the same rule covers overlap. The ghosted figure was positioned absolutely
+ * and was therefore free to land on whatever else was in the node: moving it off
+ * the cell name put it onto the Secondary badge instead, and that only showed up
+ * once enough cells carried weight for a badge and a figure to meet. Laid out as
+ * the last item of the meta row it cannot overlap a sibling at all, so the fix is
+ * structural and this holds it there.
+ */
+describe("the ghosted figure cannot land on anything", () => {
+  const css = readFileSync(join(__dirname, "..", "ui", "styles.css"), "utf8");
+  const app = readFileSync(join(__dirname, "..", "ui", "App.tsx"), "utf8");
+  const rule = css.slice(css.indexOf(".cell-ghost {"), css.indexOf("}", css.indexOf(".cell-ghost {")));
+
+  it("is laid out by its row, not floated over the node", () => {
+    expect(rule).not.toMatch(/position\s*:\s*absolute/);
+    expect(rule).toMatch(/margin-left\s*:\s*auto/);
+  });
+
+  it("is rendered inside the meta row", () => {
+    const meta = app.slice(app.indexOf('<span className="cell-meta">'));
+    const close = meta.indexOf("</span>\n                  ");
+    expect(meta.slice(0, close)).toMatch(/className="cell-ghost"/);
   });
 });

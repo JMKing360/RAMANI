@@ -1,0 +1,146 @@
+/*
+ * Where a long word may break, decided here rather than by the browser.
+ *
+ * The defect this replaces: `hyphens: auto` does not mean "break only when a
+ * word cannot fit". It lets the line breaker hyphenate whenever that balances
+ * the rag, so words with room to spare on their own line were split anyway, and
+ * split by a general English dictionary that does not know medical words. That
+ * is where "Hypothyroid dias-tolic" came from. The stylesheet now says
+ * `hyphens: manual`, which breaks a word only at a point marked in the text, so
+ * every break in the engine comes from the table below.
+ *
+ * Break points are morpheme first, not strict syllables, because a reader
+ * recognises "hydro-chlorothiazide" at a glance and has to decode
+ * "hydrochlo-rothiazide". Where the two disagree, the morpheme wins.
+ *
+ * These are medical words, so the table is content and not code: it stays
+ * review-pending until the owner attests it, like every other clinical string.
+ */
+
+/** A break may not strand fewer than this many characters at the start. */
+export const MIN_BEFORE = 2;
+/** A break may not strand fewer than this many characters at the end. */
+export const MIN_AFTER = 3;
+
+/** The soft hyphen. Invisible until the line breaker uses it. */
+export const SHY = "­";
+
+/*
+ * Lowercase word to its break points, marked with a pipe. A pipe is on every
+ * keyboard, so the table stays easy to correct, and it cannot be mistaken for
+ * punctuation inside a drug or disease name.
+ */
+export const BREAKS: Record<string, string> = {
+  aldosterone: "al|dos|ter|one",
+  aldosteronism: "al|dos|ter|on|ism",
+  alternative: "al|ter|na|tive",
+  angiotensin: "an|gio|ten|sin",
+  antihypertensive: "anti|hyper|ten|sive",
+  antihypertensives: "anti|hyper|ten|sives",
+  antimalarial: "anti|ma|lar|ial",
+  aprocitentan: "apro|ci|ten|tan",
+  atherosclerotic: "ath|ero|scle|rotic",
+  bicarbonate: "bi|car|bon|ate",
+  calcineurin: "cal|ci|neu|rin",
+  catecholamine: "cate|chol|amine",
+  catecholamines: "cate|chol|amines",
+  childbearing: "child|bear|ing",
+  chlorothiazide: "chloro|thia|zide",
+  chlorthalidone: "chlor|thal|i|done",
+  coarctation: "co|arc|ta|tion",
+  constricting: "con|strict|ing",
+  cooperative: "co|op|er|a|tive",
+  decongestant: "de|con|ges|tant",
+  decongestants: "de|con|ges|tants",
+  denervation: "de|ner|va|tion",
+  encephalopathy: "en|ceph|a|lop|a|thy",
+  endorsement: "en|dorse|ment",
+  erythrocytosis: "eryth|ro|cy|to|sis",
+  erythropoiesis: "eryth|ro|poi|e|sis",
+  erythropoietin: "eryth|ro|poi|e|tin",
+  fibromuscular: "fibro|mus|cu|lar",
+  glucocorticoids: "gluco|corti|coids",
+  hydralazine: "hy|dral|a|zine",
+  hydrochlorothiazide: "hydro|chloro|thia|zide",
+  hyperkinetic: "hyper|ki|netic",
+  hyperparathyroidism: "hyper|para|thy|roid|ism",
+  hypertension: "hyper|ten|sion",
+  hypertensive: "hyper|ten|sive",
+  hyperthyroid: "hyper|thy|roid",
+  hyperthyroidism: "hyper|thy|roid|ism",
+  hypotension: "hypo|ten|sion",
+  hypothyroid: "hypo|thy|roid",
+  hypothyroidism: "hypo|thy|roid|ism",
+  hypoventilation: "hypo|ven|ti|la|tion",
+  immunoassay: "im|mu|no|as|say",
+  independently: "in|de|pend|ently",
+  microangiopathic: "micro|an|gio|pathic",
+  mineralocorticoid: "mineralo|corti|coid",
+  obstructive: "ob|struc|tive",
+  orthostatic: "ortho|static",
+  overclocked: "over|clocked",
+  palpitations: "pal|pi|ta|tions",
+  paraganglioma: "para|gan|gli|oma",
+  pheochromocytoma: "pheo|chromo|cy|toma",
+  polycythemia: "poly|cy|the|mia",
+  preeclampsia: "pre|ec|lamp|sia",
+  propranolol: "pro|pran|o|lol",
+  psychosocial: "psycho|so|cial",
+  recalcitrant: "re|cal|ci|trant",
+  renovascular: "reno|vas|cu|lar",
+  scleroderma: "scle|ro|derma",
+  sensitivity: "sen|si|tiv|ity",
+  spironolactone: "spiro|no|lac|tone",
+  standardized: "stan|dard|ized",
+  stimulating: "stim|u|lat|ing",
+  sympathectomy: "sym|path|ec|tomy",
+  sympathetic: "sym|pa|thetic",
+  testosterone: "tes|tos|ter|one",
+  ventricular: "ven|tric|u|lar",
+};
+
+/** The break offsets a marked entry asks for, as character counts from the start. */
+export function offsets(marked: string): number[] {
+  const out: number[] = [];
+  let n = 0;
+  for (const part of marked.split("|")) {
+    n += part.length;
+    out.push(n);
+  }
+  out.pop(); // the end of the last part is the end of the word, not a break
+  return out;
+}
+
+/** The word a marked entry spells, with its pipes removed. */
+export const spelled = (marked: string): string => marked.split("|").join("");
+
+/**
+ * The same text with a soft hyphen at every break point the table sanctions,
+ * for the words that `needs` says cannot fit.
+ *
+ * The filter matters as much as the table. A soft hyphen is not only permission
+ * to break, it is an invitation: the line breaker takes one whenever it evens
+ * the rag, exactly as `hyphens: auto` did. Marking every long word therefore
+ * brought the gratuitous breaking straight back, correctly spelled this time
+ * ("sympa-thetic" in a cell with room to spare). So a word is marked only when
+ * it genuinely will not fit the box it is in, which is a measurement and not a
+ * guess. Callers pass that measurement in; the default marks everything, which
+ * is what a test wants and never what a cell wants.
+ */
+export function withBreaks(text: string, needs: (word: string) => boolean = () => true): string {
+  if (!text) return text;
+  return text.replace(/[A-Za-z]+/g, (word) => {
+    const marked = BREAKS[word.toLowerCase()];
+    if (!marked || !needs(word)) return word;
+    const cuts = new Set(offsets(marked));
+    let out = "";
+    for (let i = 0; i < word.length; i++) {
+      out += word[i];
+      if (cuts.has(i + 1)) out += SHY;
+    }
+    return out;
+  });
+}
+
+/** The text as a reader sees it, with the invisible breaks taken back out. */
+export const withoutBreaks = (text: string): string => text.split(SHY).join("");

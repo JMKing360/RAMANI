@@ -1,6 +1,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AXES, combineTopics, computeProfile, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type Pearl, type Rule, type Values } from "../core";
+import { withBreaks } from "../core/breaks";
+import { useWordFit } from "./measure";
 import raw from "../pockets/hypertension/pocket.json";
 import { axisColor, axisLabel, blend, ghost, tokens } from "./tokens";
 import { Mosaic } from "./Mosaic";
@@ -129,6 +131,10 @@ export function App() {
   // Present mode strips everything we cannot card, so a room never sees a placeholder.
   const [present, setPresent] = useState(false);
   const pocket = useMemo(() => (present ? presentable(base) : base), [present]);
+  // A cell name is marked for breaking only if the word will not fit the cell,
+  // measured in the font the cell is painted in. See core/breaks.ts.
+  const fit = useWordFit(".cell-name");
+
   const grid = useMemo(() => (isGrid(pocket.map) ? pocket.map : null), [pocket]);
   const pearlsFor = useMemo(() => {
     const byLink = new Map<string, Pearl[]>();
@@ -296,9 +302,6 @@ export function App() {
                     }}
                     transition={{ duration: tokens.motion.duration, ease }}
                   >
-                    {res.weight > 0.005 && (
-                      <span className="cell-ghost" style={{ color: ghost(hue) }}>{pct(res.weight)}</span>
-                    )}
                     <motion.span
                       className="cell-rail"
                       aria-hidden="true"
@@ -306,12 +309,15 @@ export function App() {
                       animate={{ scaleX: cell.vacant ? 0 : Math.max(0.02, res.weight / maxWeight), backgroundColor: hue }}
                       transition={{ duration: tokens.motion.duration, ease }}
                     />
-                    <span className="cell-name">{cell.vacant ? "" : cell.name}</span>
-                    {showNicknames && cell.note && <span className="cell-note">{cell.note}</span>}
+                    <span className="cell-name">{cell.vacant ? "" : withBreaks(cell.name, fit.needs)}</span>
+                    {showNicknames && cell.note && <span className="cell-note">{withBreaks(cell.note, fit.needs)}</span>}
                     <span className="cell-meta">
                       {cell.kind === "secondary" && !cell.vacant && <span className="badge">Secondary</span>}
                       {cell.kind === "emergency" && !cell.vacant && <span className="badge">Emergency</span>}
                       {pearls.length > 0 && <span className="pearlmark" title={`${pearls.length} pearl${pearls.length > 1 ? "s" : ""}`} />}
+                      {res.weight > 0.005 && (
+                        <span className="cell-ghost" style={{ color: ghost(hue) }}>{pct(res.weight)}</span>
+                      )}
                     </span>
                   </motion.button>
                 );

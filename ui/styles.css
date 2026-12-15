@@ -113,17 +113,23 @@ button { font-family: inherit; }
    is exactly where a long cell name wraps to, so the numeral ran through the
    words. It belongs in the dead space at the foot of the node, behind the meta
    row, where nothing else is competing for the pixels. */
+/* The ghosted figure sits in the meta row rather than floating over the cell.
+   Absolutely positioned, it was free to land on whatever else was at the foot of
+   the node: moving it off the cell name put it straight onto the Secondary badge,
+   which only showed up once enough cells carried weight to pair a badge with a
+   figure. As the last item in that row it cannot overlap a sibling at all, and a
+   badge pushes it right instead of sitting under it. */
 .cell-ghost {
-  position: absolute; right: 0.5rem; bottom: 0.1rem; font-family: var(--font-display);
-  font-weight: 700; font-size: 2.1rem; line-height: 0.82; pointer-events: none; z-index: 0;
-  letter-spacing: -0.04em;
+  margin-left: auto; align-self: flex-end; font-family: var(--font-display);
+  font-weight: 700; font-size: 2.1rem; line-height: 0.82; pointer-events: none;
+  letter-spacing: -0.04em; flex: none;
 }
 /* Weight is carried by a rail at the foot of the node, so the text above it never changes colour. */
 .cell-rail {
   position: absolute; left: 0; right: 0; bottom: 0; height: 3px; transform-origin: left center;
   border-radius: 0 999px 999px 0; z-index: 2;
 }
-.cell-meta { position: absolute; left: 0.65rem; right: 0.65rem; bottom: 0.6rem; color: var(--ink); display: flex; align-items: center; gap: 0.35rem; z-index: 1; }
+.cell-meta { position: absolute; left: 0.65rem; right: 0.65rem; bottom: 0.35rem; color: var(--ink); display: flex; align-items: flex-end; gap: 0.35rem; z-index: 1; min-height: 1.7rem; }
 .badge { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 0.1rem 0.35rem; border: 1.3px solid currentColor; border-radius: 0.25rem; opacity: 0.8; }
 .share { font-size: 0.8rem; font-weight: 700; margin-left: auto; color: var(--ink); }
 .pearlmark { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--pearl); flex: none; }
@@ -389,9 +395,18 @@ button { font-family: inherit; }
 
 /* A cell name must wrap inside its box rather than run past the edge, but
    "anywhere" breaks mid-word and renders "hypertensio n", which is worse than
-   the overflow it fixed. Break only when a word genuinely cannot fit, and
-   hyphenate properly when it has to. */
-.cell-name, .cell-note { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+   the overflow it fixed.
+   "auto" was the fix after that, and it was wrong for a reason worth recording:
+   it does not mean "break only when a word cannot fit". It lets the line breaker
+   hyphenate whenever that evens the rag, using a general English dictionary, so
+   words with a whole line to themselves were split, and split in the wrong place:
+   "Hypothyroid dias-tolic". Measured at the real cell width, four of the words it
+   broke needed no break at all.
+   "manual" breaks a word only where the text itself marks a break, so every break
+   comes from the table in core/breaks.ts and none from a guess. break-word stays
+   as the last resort for a word longer than its box with no break points yet, and
+   tests/breaks.test.ts fails the build if either the table or this line slips. */
+.cell-name, .cell-note { overflow-wrap: break-word; hyphens: manual; -webkit-hyphens: manual; }
 
 /* When the matrix scrolls sideways, the row label has to stay put, or you lose
    which pressure pattern you are looking at the moment you scroll. */
