@@ -4,6 +4,7 @@ import { AXES, combineTopics, computeProfile, applyCouples, decisionItem, isGrid
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
+import CITATIONS from "../core/citations.json";
 import { THEMES, applyTokens, axisColor, axisLabel, axisMark, blend, ghost, setTheme, tokens, type ThemeId } from "./tokens";
 import { Mosaic } from "./Mosaic";
 import { PointDetail, Timeline } from "./Timeline";
@@ -31,6 +32,34 @@ function mix(base: string, hue: string, t: number): string {
 // means naming: the proportion is read out here, with the one threshold that has
 // a sensitivity and a specificity behind it.
 const LOW_PROPORTIONAL = 0.25;
+
+/*
+ * A section that collapses without disappearing.
+ *
+ * The owner's ruling: do not lose important elements in pursuit of
+ * minimalism, cut down and let things collapse so they are still available.
+ * So the heading stays, and the count stays with it, because a heading alone
+ * does not tell you whether it is worth opening. Open state lives here and is
+ * seeded by `startOpen`, so a rail can open the sections a clinician reaches
+ * for first and fold the rest.
+ */
+function Fold({ title, count, startOpen = true, children }: {
+  title: string; count?: number; startOpen?: boolean; children: React.ReactNode;
+}) {
+  const [open, setOpen] = useState(startOpen);
+  return (
+    <section className={open ? "fold open" : "fold"}>
+      <h2>
+        <button type="button" className="foldhead" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span className="caret" aria-hidden="true">{open ? "\u2212" : "+"}</span>
+          <span className="foldtitle">{title}</span>
+          {count !== undefined && <span className="foldcount">{count}</span>}
+        </button>
+      </h2>
+      {open && <div className="foldbody">{children}</div>}
+    </section>
+  );
+}
 
 function Readout({ values }: { values: Values }) {
   const n = (k: string) => (typeof values[k] === "number" ? (values[k] as number) : undefined);
@@ -229,6 +258,27 @@ export function App() {
   const [era, setEra] = useState<string | null>(null);
   const [pulledRaw, setPulled] = useState<string[]>([]);
   /*
+   * Which of the three areas has the frame to itself, if any. The owner
+   * teaches from the map and the map is only whole on a 1920 canvas, so this
+   * is not a convenience: below that width a third of the framework is off
+   * screen with nothing saying so.
+   */
+  const [wide, setWide] = useState<null | "findings" | "map" | "reasoning">(null);
+  /*
+   * The cell raised as a landscape slide in the teacher's window. Separate
+   * from `raised`, which belongs to the stage and travels over the channel:
+   * closing the slide here must not reach into the room.
+   */
+  const [slideCell, setSlideCell] = useState<string | null>(null);
+  const widen = (area: "findings" | "map" | "reasoning") => (
+    <button className={`widen${wide === area ? " on" : ""}`}
+      aria-pressed={wide === area}
+      title={wide === area ? "Back to three columns" : "Give this the whole screen"}
+      onClick={() => setWide(wide === area ? null : area)}>
+      {wide === area ? "RESTORE" : "WIDEN"}
+    </button>
+  );
+  /*
    * Only factors this pocket actually has. A pulled id belongs to one pocket,
    * and a link can carry one in from anywhere, so filtering here is the one
    * place that cannot be forgotten: a reset that misses a setter, or a pasted
@@ -415,7 +465,13 @@ export function App() {
                     data-raise={cell.vacant ? undefined : cell.id}
                     key={cell.id}
                     className={`cell kind-${cell.kind}${cell.vacant ? " vacant" : ""}${lit ? " lit" : ""}${selected === cell.id ? " selected" : ""}`}
-                    onClick={() => !cell.vacant && setSelected(selected === cell.id ? null : cell.id)}
+                    onClick={() => {
+                      if (cell.vacant) return;
+                      // The right rail fills and the slide rises together: the
+                      // owner asked for the same content in both places.
+                      setSelected(cell.id);
+                      setSlideCell(cell.id);
+                    }}
                     animate={{
                       // The fill is capped well short of the hue so body text never loses contrast.
                       // Weight is read from the rail and the ghosted figure, not from how dark the text gets.
@@ -505,25 +561,35 @@ export function App() {
   }
 
   return (
-    <div className="app">
+    <div className={`app${wide ? ` focus-${wide}` : ""}`}>
       <header className="top">
         <div className="brand">
           <span className="wordmark">RAMANI</span>
+          {/*
+            * One bucket visible at a time, chosen from a list, with the core
+            * topic on display beside it (owner ruling, 15 Dec 2026). Chips put
+            * every pocket on the header at once and that does not survive a
+            * third one; a list stays one line however many there are. The
+            * options carry short names, the title is said once.
+            */}
           {POCKETS.length > 1 ? (
-            <div className="pockets" role="group" aria-label="Which pocket">
-              {POCKETS.map((p) => (
-                <button key={p.id} className={p.id === pocketId ? "pocket on" : "pocket"}
-                  onClick={() => switchPocket(p.id)} title={p.title}>
-                  {p.short ?? p.title}
-                </button>
-              ))}
-            </div>
+            <label className="pocketpick">
+              <span className="sr">Which pocket</span>
+              <select value={pocketId} onChange={(e) => switchPocket(e.target.value)}>
+                {POCKETS.map((p) => (
+                  <option key={p.id} value={p.id}>{p.short ?? p.title}</option>
+                ))}
+              </select>
+            </label>
           ) : (
             <span className="pocket">{pocket.title}</span>
           )}
           {/* Only when it says something the chip does not. The hypertension pocket's
               title is the word on its own chip, and printing it twice is the clutter
               the short labels were introduced to remove. */}
+          {/* Only when it says something the list does not. The hypertension
+              pocket's title is the word already on the control, and printing it
+              twice is the clutter the short names exist to remove. */}
           {POCKETS.length > 1 && pocket.title !== (pocket.short ?? pocket.title) && (
             <span className="pocket-title">{pocket.title}</span>
           )}
@@ -564,6 +630,7 @@ export function App() {
       </header>
 
       <aside className="findings">
+        {widen("findings")}
         {!run && <RunPicker pocket={pocket} onStart={(id) => { setRunId(id); setStopAt(0); }} />}
         <section>
           <h2>Topics</h2>
@@ -598,18 +665,24 @@ export function App() {
             <button className="ghost" onClick={() => loadPreset({})}>Reset</button>
           </div>
         </section>
-        {groups.map(([group, list]) => (
-          <section key={group}>
-            <h2>{group}</h2>
+        {/*
+          * The first three sections open, the rest folded. A hypertensive
+          * patient is taken in a fixed order and the clinician is in the top of
+          * it most of the time; the panel should not make them scroll past
+          * everything else to reach the pressure.
+          */}
+        {groups.map(([group, list], i) => (
+          <Fold key={group} title={group} count={list.length} startOpen={i < 3}>
             {list.map((f) => <FindingInput key={f.id} f={f} value={values[f.id]} onChange={(v) => set(f.id, v)} />)}
             {(pocket.couples ?? []).some((c) => list.some((f) => f.id === c.lower)) && (
               <Readout values={profile.values} />
             )}
-          </section>
+          </Fold>
         ))}
       </aside>
 
       <main className="map">
+        {widen("map")}
         <div className="map-head">
           <h1>Where this patient sits</h1>
           {pocket.mosaic && (
@@ -641,6 +714,7 @@ export function App() {
       </main>
 
       <aside className="reasoning">
+        {widen("reasoning")}
         <AnimatePresence mode="wait">
           {view === "timeline" && era ? (
             <motion.div key={"era-" + era} {...fade}>
@@ -799,6 +873,16 @@ export function App() {
           )}
         </AnimatePresence>
       </aside>
+      {/* The raised cell slide lives at the end of the app tree so it covers
+          the whole frame, and it is the teacher's window only: the stage has
+          its own raise, which travels over the channel. */}
+      {slideCell && isGrid(pocket.map) && (() => {
+        const c = pocket.map.cells.find((x) => x.id === slideCell);
+        return c ? (
+          <CellSlide cell={c} grid={pocket.map} result={resultById.get(c.id)}
+            onClose={() => setSlideCell(null)} />
+        ) : null;
+      })()}
     </div>
   );
 }
@@ -929,6 +1013,97 @@ function Why({ contributions }: { contributions: { rule: Rule; delta: number; vi
         </li>
       ))}
     </ul>
+  );
+}
+
+/*
+ * The raised cell slide.
+ *
+ * Landscape, because a map cell is read in a room and a portrait card that
+ * scrolls is a document. Organised on the spine a cardiologist already works
+ * to, which is the engine's own eight stations collapsed to the five that fit
+ * one cell: who sits here, why, what you must not miss, what settles it, and
+ * what would move them out. The owner's ruling was to enhance new thinking and
+ * not to shock the room with a new tool, so the novelty stays in the idea and
+ * the navigation stays the one they know.
+ *
+ * Citations sit at the foot, with their PMIDs, built from the evidence cards at
+ * build time so they cannot drift from the cards. Dismissal is Escape or a
+ * click anywhere: no close button in a corner.
+ */
+function CellSlide({ cell, result, grid, onClose }: {
+  cell: Cell; result?: { weight: number; contributions: { rule: Rule; delta: number }[] };
+  grid: GridMap; onClose: () => void;
+}) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
+    window.addEventListener("keydown", k);
+    return () => window.removeEventListener("keydown", k);
+  }, [onClose]);
+
+  const row = grid.rows.find((r) => r.id === cell.row)?.label ?? "";
+  const col = grid.cols.find((c) => c.id === cell.col)?.label ?? "";
+  const moved = (result?.contributions ?? []).filter((c) => c.delta > 0);
+  const alerts = moved.map((c) => c.rule).filter((r) => r.alert);
+  const cites = cell.cards
+    .map((id) => ({ id, ...(CITATIONS as Record<string, { title: string; pmids: string[]; dois: string[] }>)[id] }))
+    .filter((c) => c.title);
+
+  return (
+    <div className="slide-over cellslide" onClick={onClose} role="dialog" aria-modal="true" aria-label={cell.name}>
+      <motion.div className="cellslide-card" onClick={(e) => e.stopPropagation()}
+        initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: tokens.motion.duration, ease }}>
+        <header>
+          <p className="eyebrow">{row} by {col}</p>
+          <h2>{cell.name}</h2>
+          {result && result.weight > 0 && <span className="cellslide-share">{pct(result.weight)}</span>}
+        </header>
+
+        <div className="cellslide-body">
+          <section>
+            <h3>Who sits here</h3>
+            <p>{cell.teach}</p>
+            {cell.note && <p className="muted">Nickname: {cell.note}</p>}
+          </section>
+
+          <section>
+            <h3>Why they sit here</h3>
+            {moved.length > 0 ? (
+              <ul>{moved.slice(0, 5).map((c) => <li key={c.rule.id}>{c.rule.because}</li>)}</ul>
+            ) : (
+              <p className="muted">No finding has moved this cell yet.</p>
+            )}
+          </section>
+
+          <section>
+            <h3>{cell.kind === "emergency" ? "Do not miss" : "What settles it"}</h3>
+            {alerts.length > 0 ? (
+              <ul>{alerts.slice(0, 4).map((r) => <li key={r.id}>{r.alert}</li>)}</ul>
+            ) : (
+              <p className="muted">
+                {cell.kind === "emergency"
+                  ? "Time-critical. Treat as an emergency until proven otherwise."
+                  : cell.kind === "secondary"
+                    ? "A secondary contributor. Confirm it before you treat it as the whole story."
+                    : "Nothing here changes the immediate plan."}
+              </p>
+            )}
+          </section>
+        </div>
+
+        {cites.length > 0 && (
+          <footer className="cellslide-cites">
+            {cites.map((c) => (
+              <span key={c.id} className="cite">
+                {c.title}
+                {c.pmids.slice(0, 2).map((pm) => <em key={pm}> PMID {pm}</em>)}
+              </span>
+            ))}
+          </footer>
+        )}
+      </motion.div>
+    </div>
   );
 }
 

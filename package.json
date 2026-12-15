@@ -3,12 +3,13 @@
   "version": "1.0.0",
   "description": "RAMANI teaching engine",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "node scripts/build-citations.mjs && vite",
+    "build": "node scripts/build-citations.mjs && vite build",
     "test": "vitest run",
     "typecheck": "tsc",
     "verify": "vite build && node scripts/verify-surfaces.mjs",
-    "colour": "node scripts/measure-colour.mjs"
+    "colour": "node scripts/measure-colour.mjs",
+    "citations": "node scripts/build-citations.mjs"
   },
   "repository": {
     "type": "git",

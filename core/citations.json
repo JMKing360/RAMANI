@@ -1,0 +1,2605 @@
+{
+ "cardiorenal/01-decongestion-trials/2011-DOSE": {
+  "title": "DOSE: Diuretic strategies in patients with acute decompensated heart failure",
+  "pmids": [
+   "21366472"
+  ],
+  "dois": [
+   "10.1056/NEJMoa1005419"
+  ]
+ },
+ "cardiorenal/01-decongestion-trials/2012-CARRESS-HF": {
+  "title": "CARRESS-HF: Ultrafiltration in decompensated heart failure with cardiorenal syndrome",
+  "pmids": [
+   "23131078"
+  ],
+  "dois": [
+   "10.1056/NEJMoa1210357"
+  ]
+ },
+ "cardiorenal/01-decongestion-trials/2013-ROSE-AHF": {
+  "title": "ROSE-AHF: Low dose dopamine or low dose nesiritide in acute heart failure with renal dysfunction",
+  "pmids": [
+   "24247300"
+  ],
+  "dois": [
+   "10.1001/jama.2013.282190"
+  ]
+ },
+ "cardiorenal/01-decongestion-trials/2022-ADVOR": {
+  "title": "ADVOR: Acetazolamide in acute decompensated heart failure with volume overload",
+  "pmids": [
+   "36027559"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2203094"
+  ]
+ },
+ "cardiorenal/01-decongestion-trials/2022-STRONG-HF": {
+  "title": "STRONG-HF: Rapid up-titration of guideline directed therapy after acute heart failure",
+  "pmids": [
+   "36356631"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(22)02076-1"
+  ]
+ },
+ "cardiorenal/01-decongestion-trials/2023-CLOROTIC": {
+  "title": "CLOROTIC: Combining loop with thiazide diuretics for decompensated heart failure",
+  "pmids": [
+   "36423214"
+  ],
+  "dois": [
+   "10.1093/eurheartj/ehac689"
+  ]
+ },
+ "cardiorenal/01-decongestion-trials/2023-PUSH-AHF": {
+  "title": "PUSH-AHF: Natriuresis guided diuretic therapy in acute heart failure",
+  "pmids": [
+   "37640861"
+  ],
+  "dois": [
+   "10.1038/s41591-023-02532-z"
+  ]
+ },
+ "cardiorenal/01-decongestion-trials/2023-TRANSFORM-HF": {
+  "title": "TRANSFORM-HF: Torsemide versus furosemide after discharge",
+  "pmids": [
+   "36648467"
+  ],
+  "dois": [
+   "10.1001/jama.2022.23924"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/1989-proportional-pulse-pressure": {
+  "title": "Proportional pulse pressure: the one validated pulse pressure threshold",
+  "pmids": [
+   "2913385"
+  ],
+  "dois": []
+ },
+ "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF": {
+  "title": "Venous congestion, not low output, drives worsening renal function",
+  "pmids": [
+   "19215833"
+  ],
+  "dois": [
+   "10.1016/j.jacc.2008.05.068"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion": {
+  "title": "Hemoconcentration: a creatinine rise during effective decongestion is not the same as kidney injury",
+  "pmids": [
+   "20606118"
+  ],
+  "dois": [
+   "10.1161/CIRCULATIONAHA.109.933275"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance": {
+  "title": "Hypochloremia and diuretic resistance: chloride as the signal the kidney is reading",
+  "pmids": [
+   "27507113"
+  ],
+  "dois": [
+   "10.1161/CIRCHEARTFAILURE.116.003180"
+  ]
+ },
+ "hypertension/00-guidelines/00-INDEX": {
+  "title": "00-guidelines: Index",
+  "pmids": [
+   "42907045"
+  ],
+  "dois": []
+ },
+ "hypertension/00-guidelines/2023-ESH-verification": {
+  "title": "ESH 2023, verified against the published PDF",
+  "pmids": [
+   "37345492"
+  ],
+  "dois": [
+   "10.1097/HJH.0000000000003480"
+  ]
+ },
+ "hypertension/00-guidelines/2023-ESH": {
+  "title": "2023 ESH Guidelines for the Management of Arterial Hypertension",
+  "pmids": [
+   "37345492"
+  ],
+  "dois": [
+   "10.1097/HJH.0000000000003480"
+  ]
+ },
+ "hypertension/00-guidelines/2024-ESC": {
+  "title": "2024 ESC Guidelines for the Management of Elevated Blood Pressure and Hypertension",
+  "pmids": [
+   "39210715",
+   "39439212",
+   "40005310"
+  ],
+  "dois": [
+   "10.1093/eurheartj/ehae178",
+   "10.1093/ehjcvp/pvae084",
+   "10.3390/medicina61020193"
+  ]
+ },
+ "hypertension/00-guidelines/2025-AHA-ACC": {
+  "title": "2025 AHA/ACC/Multisociety Guideline for High Blood Pressure in Adults",
+  "pmids": [
+   "40811516",
+   "40811497",
+   "40815242",
+   "41259465",
+   "41984986",
+   "42160500",
+   "41204807",
+   "42704524",
+   "41805831",
+   "41514030",
+   "41613356",
+   "41557778"
+  ],
+  "dois": [
+   "10.1161/HYP.0000000000000249",
+   "10.1161/CIR.0000000000001356",
+   "10.1016/j.jacc.2025.05.007",
+   "10.1161/HYPERTENSIONAHA.125.25913",
+   "10.1007/s11886-026-02413-0",
+   "10.1093/ndt/gfag055",
+   "10.1038/s41440-025-02517-0",
+   "10.1016/j.ajpc.2026.101410"
+  ]
+ },
+ "hypertension/00-guidelines/2025-EndoSoc-PA": {
+  "title": "2025 Endocrine Society Clinical Practice Guideline: Primary Aldosteronism",
+  "pmids": [
+   "40658480",
+   "40658500",
+   "40880123"
+  ],
+  "dois": [
+   "10.1210/clinem/dgaf284",
+   "10.1210/clinem/dgaf290",
+   "10.1210/clinem/dgaf472"
+  ]
+ },
+ "hypertension/00-guidelines/2026-ESC-CKD": {
+  "title": "2026 ESC Guidelines: cardiovascular disease and chronic kidney disease",
+  "pmids": [],
+  "dois": [
+   "10.1093/eurheartj/ehag098"
+  ]
+ },
+ "hypertension/00-guidelines/KDIGO-2021-BP-CKD": {
+  "title": "KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in CKD",
+  "pmids": [
+   "33637192",
+   "33637203"
+  ],
+  "dois": [
+   "10.1016/j.kint.2020.11.003",
+   "10.1016/j.kint.2020.10.026",
+   "10.1093/ndt/gfag055]",
+   "10.1007/s11886-026-02413-0]"
+  ]
+ },
+ "hypertension/00-guidelines/comparison-table": {
+  "title": "Cross-guideline comparison: AHA/ACC 2025, ESC 2024, ESH 2023, KDIGO 2021, Endocrine Society 2025",
+  "pmids": [
+   "26414968",
+   "40366680"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(15)00257-3",
+   "10.1001/jama.2025.5129",
+   "10.1093/ndt/gfag055"
+  ]
+ },
+ "hypertension/01-measurement/00-INDEX": {
+  "title": "01-measurement: index",
+  "pmids": [
+   "34269334",
+   "33468518",
+   "27296995"
+  ],
+  "dois": []
+ },
+ "hypertension/01-measurement/2005-DUBLIN": {
+  "title": "Dublin Outcome Study: Superiority of ambulatory over clinic blood pressure measurement in predicting mortality",
+  "pmids": [
+   "15939805"
+  ],
+  "dois": [
+   "10.1161/01.HYP.0000170138.56903.7a"
+  ]
+ },
+ "hypertension/01-measurement/2010-ROTHWELL-VVV": {
+  "title": "Rothwell 2010: Prognostic significance of visit-to-visit variability, maximum systolic blood pressure, and episodic hypertension",
+  "pmids": [
+   "20226988",
+   "20226989",
+   "27511067"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(10)60308-X"
+  ]
+ },
+ "hypertension/01-measurement/2010-TASMINH2": {
+  "title": "TASMINH2: Telemonitoring and self-management in the control of hypertension",
+  "pmids": [
+   "20619448"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(10)60964-6"
+  ]
+ },
+ "hypertension/01-measurement/2011-SPANISH-RESISTANT-ABPM": {
+  "title": "Spanish ABPM Registry, resistant hypertension: Clinical features of 8295 patients with resistant hypertension classified on the basis of ABPM",
+  "pmids": [
+   "21444835",
+   "39247961"
+  ],
+  "dois": [
+   "10.1161/HYPERTENSIONAHA.110.168948",
+   "10.1161/HYPERTENSIONAHA.124.23276"
+  ]
+ },
+ "hypertension/01-measurement/2017-SPRINT-ABPM": {
+  "title": "SPRINT ABPM ancillary study: Effect of intensive versus standard clinic-based hypertension management on ambulatory blood pressure",
+  "pmids": [
+   "27849563"
+  ],
+  "dois": [
+   "10.1161/HYPERTENSIONAHA.116.08076"
+  ]
+ },
+ "hypertension/01-measurement/2018-BANEGAS-NEJM-RETRACTED": {
+  "title": "RETRACTED: Banegas 2018, Relationship between Clinic and Ambulatory Blood-Pressure Measurements and Mortality",
+  "pmids": [
+   "29669232",
+   "31995856",
+   "37156250",
+   "31983311"
+  ],
+  "dois": [
+   "10.1056/NEJMoa1712231",
+   "10.1056/NEJMc2001445"
+  ]
+ },
+ "hypertension/01-measurement/2018-TASMINH4": {
+  "title": "TASMINH4: Efficacy of self-monitored blood pressure, with or without telemonitoring, for titration of antihypertensive medication",
+  "pmids": [
+   "29499873"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(18)30309-X"
+  ]
+ },
+ "hypertension/01-measurement/2019-IDACO-JAMA": {
+  "title": "IDACO (JAMA 2019): Association of Office and Ambulatory Blood Pressure With Mortality and Cardiovascular Outcomes",
+  "pmids": [
+   "31386134",
+   "17920917"
+  ],
+  "dois": [
+   "10.1001/jama.2019.9811"
+  ]
+ },
+ "hypertension/01-measurement/2023-CuffSZ": {
+  "title": "CuffSZ: Effects of Cuff Size on the Accuracy of Blood Pressure Readings (randomized crossover trial)",
+  "pmids": [
+   "37548984"
+  ],
+  "dois": [
+   "10.1001/jamainternmed.2023.3264"
+  ]
+ },
+ "hypertension/01-measurement/2023-SPANISH-ABPM-REGISTRY": {
+  "title": "Spanish ABPM Registry mortality study: Relationship between clinic and ambulatory blood pressure and mortality (59,124 patients)",
+  "pmids": [
+   "37156250"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(23)00733-X"
+  ]
+ },
+ "hypertension/01-measurement/2024-ARMS": {
+  "title": "ARMS: Arm Position and Blood Pressure Readings (crossover randomized clinical trial)",
+  "pmids": [
+   "39373998"
+  ],
+  "dois": [
+   "10.1001/jamainternmed.2024.5213"
+  ]
+ },
+ "hypertension/01-measurement/abpm": {
+  "title": "Ambulatory BP monitoring (ABPM): thresholds, dipping, nocturnal hypertension, prognosis",
+  "pmids": [
+   "40509714",
+   "9397237",
+   "17920917",
+   "31307270",
+   "15939805",
+   "31386134",
+   "18039980",
+   "37156250",
+   "29669232",
+   "31995856",
+   "31983311"
+  ],
+  "dois": []
+ },
+ "hypertension/01-measurement/aobp-attended-unattended-sprint": {
+  "title": "Automated office BP (AOBP), attended vs unattended, and the SPRINT measurement controversy",
+  "pmids": [
+   "30715088",
+   "21300709",
+   "29531173",
+   "27849563",
+   "33044494",
+   "31307270",
+   "32829666"
+  ],
+  "dois": [
+   "10.1136/bmj.d286",
+   "10.1001/jamainternmed.2018.6551",
+   "10.1161/HYPERTENSIONAHA.117.10479",
+   "10.1161/HYPERTENSIONAHA.116.08076",
+   "10.1001/jamainternmed.2020.5028"
+  ]
+ },
+ "hypertension/01-measurement/bp-variability": {
+  "title": "Blood pressure variability (BPV)",
+  "pmids": [
+   "20226988",
+   "20226989",
+   "27511067"
+  ],
+  "dois": []
+ },
+ "hypertension/01-measurement/central-bp-pwv": {
+  "title": "Central BP and pulse wave velocity (PWV): when they matter",
+  "pmids": [
+   "28750701",
+   "16476843",
+   "38563148",
+   "24239664"
+  ],
+  "dois": []
+ },
+ "hypertension/01-measurement/devices-wrist-cuffless-validated": {
+  "title": "Devices in 2026: validated lists, wrist cuffs, cuffless wearables",
+  "pmids": [
+   "32275193",
+   "18443566",
+   "35708294",
+   "37303198"
+  ],
+  "dois": []
+ },
+ "hypertension/01-measurement/home-bp": {
+  "title": "Home BP monitoring (HBPM / SMBP): protocol, thresholds, prognosis, trials",
+  "pmids": [
+   "32567342",
+   "34269334",
+   "29499873",
+   "9794737",
+   "22241136",
+   "28926573",
+   "20619448",
+   "33468518",
+   "31477513"
+  ],
+  "dois": []
+ },
+ "hypertension/01-measurement/office-technique-errors": {
+  "title": "Office BP technique errors and their size in mm Hg",
+  "pmids": [
+   "27977471",
+   "37548984",
+   "39373998",
+   "37745022",
+   "28750701"
+  ],
+  "dois": [
+   "10.1097/HJH.0000000000001197",
+   "10.1016/j.eclinm.2023.102219",
+   "10.1016/j.jacc.2017.05.064"
+  ]
+ },
+ "hypertension/01-measurement/orthostatic-hypotension-treated": {
+  "title": "Orthostatic hypotension (OH) in treated hypertension",
+  "pmids": [
+   "32909814",
+   "31983312",
+   "37847274"
+  ],
+  "dois": []
+ },
+ "hypertension/01-measurement/pseudoresistance": {
+  "title": "Pseudoresistance: every cause of apparent resistant hypertension, and how common each is",
+  "pmids": [
+   "30354828",
+   "30580690",
+   "21824920",
+   "21444835",
+   "39247961",
+   "15882544",
+   "1888244",
+   "32829666",
+   "28777133",
+   "23337469",
+   "24220593",
+   "24694797",
+   "28461599",
+   "29971815",
+   "27576780",
+   "28505066",
+   "34010611",
+   "27296995",
+   "28847892",
+   "37548984",
+   "2163417"
+  ],
+  "dois": []
+ },
+ "hypertension/01-measurement/white-coat-masked": {
+  "title": "White-coat and masked hypertension: prevalence and outcomes",
+  "pmids": [
+   "25135185",
+   "21444835",
+   "39247961",
+   "32829666",
+   "27810041",
+   "28100465",
+   "31477513",
+   "17921809",
+   "20847724",
+   "31181575",
+   "37156250",
+   "30354717"
+  ],
+  "dois": []
+ },
+ "hypertension/02-targets-outcomes/00-INDEX": {
+  "title": "02-targets-outcomes: index",
+  "pmids": [
+   "29531173"
+  ],
+  "dois": []
+ },
+ "hypertension/02-targets-outcomes/1998-HOT": {
+  "title": "HOT: Hypertension Optimal Treatment trial (Effects of intensive blood-pressure lowering and low-dose aspirin in patients with hypertension)",
+  "pmids": [
+   "9635947"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(98)04311-6"
+  ]
+ },
+ "hypertension/02-targets-outcomes/1998-UKPDS-38": {
+  "title": "UKPDS 38: UK Prospective Diabetes Study 38 (Tight blood pressure control and risk of macrovascular and microvascular complications in type 2 diabetes)",
+  "pmids": [
+   "9732337"
+  ],
+  "dois": []
+ },
+ "hypertension/02-targets-outcomes/2002-ALLHAT": {
+  "title": "ALLHAT: Antihypertensive and Lipid-Lowering Treatment to Prevent Heart Attack Trial (Major outcomes in high-risk hypertensive patients randomized to ACE inhibitor or calcium channel blocker vs diuretic)",
+  "pmids": [
+   "12479763"
+  ],
+  "dois": [
+   "10.1001/jama.288.23.2981"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2008-ACCOMPLISH": {
+  "title": "ACCOMPLISH: Avoiding Cardiovascular Events through Combination Therapy in Patients Living with Systolic Hypertension (Benazepril plus amlodipine or hydrochlorothiazide for hypertension in high-risk patients)",
+  "pmids": [
+   "19052124"
+  ],
+  "dois": [
+   "10.1056/NEJMoa0806182"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2008-HYVET": {
+  "title": "HYVET: Hypertension in the Very Elderly Trial (Treatment of Hypertension in Patients 80 Years of Age or Older)",
+  "pmids": [
+   "18378519"
+  ],
+  "dois": [
+   "10.1056/NEJMoa0801369"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2008-ONTARGET": {
+  "title": "ONTARGET: Ongoing Telmisartan Alone and in Combination with Ramipril Global Endpoint Trial (Telmisartan, ramipril, or both in patients at high risk for vascular events)",
+  "pmids": [
+   "18378520"
+  ],
+  "dois": [
+   "10.1056/NEJMoa0801317"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2010-ACCORD-BP": {
+  "title": "ACCORD-BP: Action to Control Cardiovascular Risk in Diabetes, Blood Pressure trial (Effects of Intensive Blood-Pressure Control in Type 2 Diabetes Mellitus)",
+  "pmids": [
+   "20228401"
+  ],
+  "dois": [
+   "10.1056/NEJMoa1001286"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2013-SPS3": {
+  "title": "SPS3: Secondary Prevention of Small Subcortical Strokes, BP target component (Blood-pressure targets in patients with recent lacunar stroke)",
+  "pmids": [
+   "23726159"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(13)60852-1"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2015-SPRINT": {
+  "title": "SPRINT: Systolic Blood Pressure Intervention Trial (A Randomized Trial of Intensive versus Standard Blood-Pressure Control)",
+  "pmids": [
+   "26551272",
+   "29262284",
+   "27195814",
+   "28642330",
+   "29021322",
+   "29531173"
+  ],
+  "dois": [
+   "10.1056/NEJMoa1511939",
+   "10.1161/HYPERTENSIONAHA.117.10479"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2016-Ettehad-meta-analysis": {
+  "title": "Topic card: Ettehad 2016 meta-analysis (Blood pressure lowering for prevention of cardiovascular disease and death: a systematic review and meta-analysis)",
+  "pmids": [
+   "26724178"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(15)01225-8"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2016-HOPE-3-BP": {
+  "title": "HOPE-3 (BP arm): Heart Outcomes Prevention Evaluation 3 (Blood-Pressure Lowering in Intermediate-Risk Persons without Cardiovascular Disease)",
+  "pmids": [
+   "27041480"
+  ],
+  "dois": [
+   "10.1056/NEJMoa1600175"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2019-SPRINT-MIND": {
+  "title": "SPRINT MIND: Effect of Intensive vs Standard Blood Pressure Control on Probable Dementia",
+  "pmids": [
+   "30688979"
+  ],
+  "dois": [
+   "10.1001/jama.2018.21442"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2021-BPLTTC-meta-analyses": {
+  "title": "Topic card: BPLTTC 2021 individual-participant meta-analyses (baseline BP and CVD status; age and BP strata)",
+  "pmids": [
+   "33933205",
+   "34022983",
+   "34461040"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(21)00590-0",
+   "10.1016/S0140-6736(21)01921-8"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2021-SPRINT-final-report": {
+  "title": "SPRINT final report: Final Report of a Trial of Intensive versus Standard Blood-Pressure Control",
+  "pmids": [
+   "34010531",
+   "29262284",
+   "26551272"
+  ],
+  "dois": [
+   "10.1056/NEJMoa1901281"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2021-STEP": {
+  "title": "STEP: Strategy of Blood Pressure Intervention in the Elderly Hypertensive Patients (Trial of Intensive Blood-Pressure Control in Older Patients with Hypertension)",
+  "pmids": [
+   "34491661"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2111437"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2022-CHAP": {
+  "title": "CHAP: Chronic Hypertension and Pregnancy trial (Treatment for Mild Chronic Hypertension during Pregnancy)",
+  "pmids": [
+   "35363951"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2201295"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2022-DCP": {
+  "title": "DCP: Diuretic Comparison Project (Chlorthalidone vs. Hydrochlorothiazide for Hypertension: Cardiovascular Events)",
+  "pmids": [
+   "36516076"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2212270"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2022-TIME": {
+  "title": "TIME: Treatment in Morning versus Evening (Cardiovascular outcomes in adults with hypertension with evening versus morning dosing of usual antihypertensives in the UK)",
+  "pmids": [
+   "36240838"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(22)01786-X"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2024-ESPRIT": {
+  "title": "ESPRIT: Effects of Intensive Systolic Blood Pressure Lowering Treatment in Reducing Risk of Vascular Events (Lowering systolic blood pressure to less than 120 mm Hg versus less than 140 mm Hg in patients with high cardiovascular risk with and without diabetes or previous stroke)",
+  "pmids": [
+   "38945140"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(24)01028-6"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2024-INTERACT4": {
+  "title": "INTERACT4: Fourth Intensive Ambulance-delivered Blood-pressure Reduction in Hyper-Acute Stroke Trial (Intensive Ambulance-Delivered Blood-Pressure Reduction in Hyperacute Stroke)",
+  "pmids": [
+   "38752650"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2314741"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2025-BPROAD": {
+  "title": "BPROAD: Blood Pressure Control Target in Diabetes (Intensive Blood-Pressure Control in Patients with Type 2 Diabetes)",
+  "pmids": [
+   "39555827"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2412006"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2025-BedMed": {
+  "title": "BedMed: Antihypertensive Medication Timing and Cardiovascular Events and Death (with BedMed-Frail)",
+  "pmids": [
+   "40354045",
+   "40354050"
+  ],
+  "dois": [
+   "10.1001/jama.2025.4390",
+   "10.1001/jamanetworkopen.2025.13812"
+  ]
+ },
+ "hypertension/02-targets-outcomes/synthesis": {
+  "title": "Synthesis: how low, for whom, and at what cost",
+  "pmids": [
+   "28390695",
+   "27590221",
+   "29021322",
+   "29531173",
+   "27195814",
+   "28642330"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(17)30754-7",
+   "10.1016/S0140-6736(16)31326-5",
+   "10.1161/CIRCULATIONAHA.117.030848",
+   "10.1161/HYPERTENSIONAHA.117.10479",
+   "10.1001/jama.2016.7050",
+   "10.1681/ASN.2017020148"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2015-PATHWAY-2": {
+  "title": "PATHWAY-2: Spironolactone versus placebo, bisoprolol, and doxazosin to determine the optimal treatment for drug-resistant hypertension",
+  "pmids": [
+   "26414968"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(15)00257-3"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2016-PATHWAY-3": {
+  "title": "PATHWAY-3: Effect of amiloride, or amiloride plus hydrochlorothiazide, versus hydrochlorothiazide on glucose tolerance and blood pressure",
+  "pmids": [
+   "26489809"
+  ],
+  "dois": [
+   "10.1016/S2213-8587(15)00377-0"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms": {
+  "title": "PATHWAY-2 mechanisms: Endocrine and haemodynamic changes in resistant hypertension, and blood pressure responses to spironolactone or amiloride",
+  "pmids": [
+   "29655877"
+  ],
+  "dois": [
+   "10.1016/S2213-8587(18)30071-8"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2018-RADIANCE-HTN-SOLO": {
+  "title": "RADIANCE-HTN SOLO: Endovascular ultrasound renal denervation to treat hypertension",
+  "pmids": [
+   "29803590"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(18)31082-1"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2018-ReHOT": {
+  "title": "ReHOT: Spironolactone Versus Clonidine as a Fourth-Drug Therapy for Resistant Hypertension (Resistant Hypertension Optimal Treatment)",
+  "pmids": [
+   "29463627"
+  ],
+  "dois": [
+   "10.1161/HYPERTENSIONAHA.117.10662"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2019-AMBER": {
+  "title": "AMBER: Patiromer versus placebo to enable spironolactone use in patients with resistant hypertension and chronic kidney disease",
+  "pmids": [
+   "31533906",
+   "36864892"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(19)32135-X"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2020-SPYRAL-HTN-OFF-MED-Pivotal": {
+  "title": "SPYRAL HTN-OFF MED Pivotal: Efficacy of catheter-based renal denervation in the absence of antihypertensive medications",
+  "pmids": [
+   "32234534"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(20)30554-7"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2021-CLICK": {
+  "title": "CLICK: Chlorthalidone for Hypertension in Advanced Chronic Kidney Disease",
+  "pmids": [
+   "34739197"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2110730"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2021-QUARTET": {
+  "title": "QUARTET (and QUARTET USA, pooled analysis): Initial single-pill quadruple quarter-dose therapy vs standard-dose monotherapy",
+  "pmids": [
+   "34469767",
+   "38584159",
+   "41419232"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(21)01922-X",
+   "10.1038/s41440-024-01658-y",
+   "10.1136/openhrt-2025-003843"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2021-RADIANCE-HTN-TRIO": {
+  "title": "RADIANCE-HTN TRIO: Ultrasound renal denervation for hypertension resistant to a triple medication pill",
+  "pmids": [
+   "34010611"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(21)00788-1"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2022-FIDELITY-BP": {
+  "title": "FIDELIO-DKD / FIGARO-DKD / FIDELITY: BP-relevant content only (finerenone)",
+  "pmids": [
+   "36864892",
+   "42360710",
+   "41630895"
+  ],
+  "dois": [
+   "10.1093/ckj/sfac234",
+   "10.1093/ndt/gfag150",
+   "10.1016/j.ekir.2025.10.032"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2022-PRECISION": {
+  "title": "PRECISION: Dual endothelin antagonist aprocitentan for resistant hypertension",
+  "pmids": [
+   "36356632"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(22)02034-7",
+   "10.3949/ccjm.93a.26064"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2023-BrigHTN": {
+  "title": "BrigHTN: Phase 2 Trial of Baxdrostat for Treatment-Resistant Hypertension",
+  "pmids": [
+   "36342143"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2213169"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2023-RADIANCE-II": {
+  "title": "RADIANCE II: Endovascular Ultrasound Renal Denervation to Treat Hypertension",
+  "pmids": [
+   "36853250"
+  ],
+  "dois": [
+   "10.1001/jama.2023.0713"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2023-SPYRAL-HTN-ON-MED": {
+  "title": "SPYRAL HTN-ON MED (pilot 2018, full trial 2023, long-term 2022 to 2026): Renal denervation in patients taking antihypertensive medications",
+  "pmids": [
+   "29803589",
+   "35390320",
+   "37914510",
+   "40391448",
+   "42294771"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(18)30951-6",
+   "10.1016/S0140-6736(22)00455-X",
+   "10.1016/j.jacc.2023.08.045",
+   "10.1161/CIRCINTERVENTIONS.125.015194",
+   "10.1161/JAHA.126.049081"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2024-GMRx2": {
+  "title": "GMRx2 trials: low-dose triple single-pill combination of telmisartan, amlodipine and indapamide",
+  "pmids": [
+   "39426836",
+   "39217570",
+   "41180852"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(24)01744-6",
+   "10.1016/j.jacc.2024.08.025",
+   "10.5334/gh.1481"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2024-KARDIA-1": {
+  "title": "KARDIA-1: RNA Interference With Zilebesiran for Mild to Moderate Hypertension",
+  "pmids": [
+   "38363577",
+   "37467498"
+  ],
+  "dois": [
+   "10.1001/jama.2024.0728"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2024-TARGET-BP-I": {
+  "title": "TARGET BP I: Effect of Alcohol-Mediated Renal Denervation on Blood Pressure in the Presence of Antihypertensive Medications",
+  "pmids": [
+   "38587557"
+  ],
+  "dois": [
+   "10.1161/CIRCULATIONAHA.124.069291"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2025-Advance-HTN": {
+  "title": "Advance-HTN: Lorundrostat Efficacy and Safety in Patients with Uncontrolled Hypertension",
+  "pmids": [
+   "40267417",
+   "37690061"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2501440"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2025-BaxHTN": {
+  "title": "BaxHTN: Efficacy and Safety of Baxdrostat in Uncontrolled and Resistant Hypertension",
+  "pmids": [
+   "40888730",
+   "40850955"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2507109"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2025-KARDIA-2": {
+  "title": "KARDIA-2: Add-On Treatment With Zilebesiran for Inadequately Controlled Hypertension",
+  "pmids": [
+   "40434761"
+  ],
+  "dois": [
+   "10.1001/jama.2025.6681"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2025-Launch-HTN": {
+  "title": "Launch-HTN: Lorundrostat in Participants With Uncontrolled Hypertension and Treatment-Resistant Hypertension",
+  "pmids": [
+   "40587141"
+  ],
+  "dois": [
+   "10.1001/jama.2025.9413"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2025-SPARE": {
+  "title": "SPARE: Spironolactone vs Amiloride for Resistant Hypertension",
+  "pmids": [
+   "40366680",
+   "42618626",
+   "41362675"
+  ],
+  "dois": [
+   "10.1001/jama.2025.5129"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2026-Bax24": {
+  "title": "Bax24: Effect of baxdrostat on ambulatory blood pressure in patients with resistant hypertension",
+  "pmids": [
+   "41794437"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(25)02549-8"
+  ]
+ },
+ "hypertension/03-drugs-resistant/diuretics-in-depth": {
+  "title": "Diuretics in depth: thiazide vs thiazide-like, loop, MRA, ENaC blockers, acetazolamide, sequential nephron blockade, diuretic resistance",
+  "pmids": [
+   "29655877",
+   "26414968",
+   "16432050",
+   "36516076",
+   "22728905",
+   "42618626",
+   "42360710",
+   "26489809",
+   "40366680",
+   "25271206",
+   "34739197"
+  ],
+  "dois": []
+ },
+ "hypertension/03-drugs-resistant/drug-classes": {
+  "title": "Antihypertensive drug classes: site, mechanism, potency, outcomes, harms, interactions, monitoring, fit",
+  "pmids": [
+   "33933205",
+   "26724178",
+   "16432050",
+   "34739197",
+   "12479763",
+   "36516076",
+   "26489809",
+   "26414968",
+   "42360710",
+   "36864892",
+   "10471456",
+   "29655877",
+   "40366680",
+   "11937178",
+   "19052124",
+   "29463627",
+   "40888730",
+   "41794437",
+   "40587141",
+   "40267417",
+   "36356632",
+   "38363577",
+   "40434761",
+   "38314555",
+   "36769420",
+   "25271206"
+  ],
+  "dois": []
+ },
+ "hypertension/03-drugs-resistant/new-agents-2026": {
+  "title": "New antihypertensive agents, status as of 14 December 2026",
+  "pmids": [
+   "36342143",
+   "42535833",
+   "40888730",
+   "41794437",
+   "40913594",
+   "37690061",
+   "40267417",
+   "40587141",
+   "42397328",
+   "36356632",
+   "38363577",
+   "40434761",
+   "38314555",
+   "36769420",
+   "37952131",
+   "25271206"
+  ],
+  "dois": []
+ },
+ "hypertension/03-drugs-resistant/renal-denervation": {
+  "title": "Renal denervation (RDN): approvals, effect sizes, durability, patient selection, CMS coverage (status 14 Dec 2026)",
+  "pmids": [
+   "24678939",
+   "36130612",
+   "35390320",
+   "40391448",
+   "42294771"
+  ],
+  "dois": [
+   "10.3949/ccjm.93a.26064"
+  ]
+ },
+ "hypertension/03-drugs-resistant/resistant-htn-algorithm": {
+  "title": "Resistant hypertension: the 2025 AHA/ACC step order, the 2026 ACC ECDP, and the evidence behind each step",
+  "pmids": [
+   "42831847",
+   "29463627",
+   "34010611",
+   "26414968",
+   "29803589",
+   "38314555",
+   "36769420",
+   "16432050",
+   "36516076",
+   "19052124",
+   "39426836",
+   "34469767",
+   "34739197",
+   "22728905",
+   "29655877",
+   "31533906",
+   "40366680",
+   "40888730",
+   "41794437",
+   "36356632",
+   "10471456"
+  ],
+  "dois": [
+   "10.1016/j.jacc.2025.05.007",
+   "10.3949/ccjm.93a.26064",
+   "10.1016/j.jacc.2026.08.028"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/00-INDEX": {
+  "title": "04 Primary aldosteronism: index",
+  "pmids": [
+   "40880123"
+  ],
+  "dois": []
+ },
+ "hypertension/04-primary-aldosteronism/2006-PAPY": {
+  "title": "PAPY: A prospective study of the prevalence of primary aldosteronism in 1,125 hypertensive patients",
+  "pmids": [
+   "17161262"
+  ],
+  "dois": [
+   "10.1016/j.jacc.2006.07.059"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN": {
+  "title": "DOUMA 2008 (with CALHOUN 2002 and KAYSER 2016): Prevalence of primary hyperaldosteronism in resistant hypertension",
+  "pmids": [
+   "18539224",
+   "12468575",
+   "27172433"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(08)60834-X",
+   "10.1161/01.hyp.0000040261.30455.b6",
+   "10.1210/jc.2016-1472"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2016-SPARTACUS": {
+  "title": "SPARTACUS: Adrenal vein sampling versus CT scan to determine treatment in primary aldosteronism: an outcome-based randomised diagnostic trial",
+  "pmids": [
+   "27325147"
+  ],
+  "dois": [
+   "10.1016/S2213-8587(16)30100-0"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2017-PASO": {
+  "title": "PASO: Outcomes after adrenalectomy for unilateral primary aldosteronism: an international consensus on outcome measures and analysis of remission rates in an international cohort",
+  "pmids": [
+   "28576687"
+  ],
+  "dois": [
+   "10.1016/S2213-8587(17)30135-3"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2018-HUNDEMER-MRA-RENIN": {
+  "title": "HUNDEMER 2018 (and companions): Cardiometabolic outcomes and mortality in medically treated primary aldosteronism",
+  "pmids": [
+   "29129576",
+   "30027227",
+   "29987110",
+   "40658480"
+  ],
+  "dois": [
+   "10.1016/S2213-8587(17)30367-4",
+   "10.1001/jamacardio.2018.2003",
+   "10.1161/HYPERTENSIONAHA.118.11568"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2018-MONTICONE-META": {
+  "title": "MONTICONE 2018: Cardiovascular events and target organ damage in primary aldosteronism compared with essential hypertension: a systematic review and meta-analysis",
+  "pmids": [
+   "29129575"
+  ],
+  "dois": [
+   "10.1016/S2213-8587(17)30319-4"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2019-BUFFOLO-OSA": {
+  "title": "BUFFOLO 2019: Primary Aldosteronism and Obstructive Sleep Apnea: A Cross-Sectional Multi-Ethnic Study",
+  "pmids": [
+   "31679423"
+  ],
+  "dois": [
+   "10.1161/HYPERTENSIONAHA.119.13833"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM": {
+  "title": "BROWN 2020: The Unrecognized Prevalence of Primary Aldosteronism: A Cross-sectional Study",
+  "pmids": [
+   "32449886",
+   "40658480"
+  ],
+  "dois": [
+   "10.7326/M20-0065"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2020-PAPPHY-AF": {
+  "title": "PAPPHY: Atrial fibrillation as presenting sign of primary aldosteronism",
+  "pmids": [
+   "31834121",
+   "31741119"
+  ],
+  "dois": [
+   "10.1097/HJH.0000000000002250"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2023-MATCH-METOMIDATE-PET": {
+  "title": "MATCH: [11C]metomidate PET-CT versus adrenal vein sampling for diagnosing surgically curable primary aldosteronism",
+  "pmids": [
+   "36646800",
+   "39715984",
+   "41852469"
+  ],
+  "dois": [
+   "10.1038/s41591-022-02114-5"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2024-DEXFADROSTAT-PA": {
+  "title": "DEXFADROSTAT-PA: Safety and efficacy of once-daily dexfadrostat phosphate in patients with primary aldosteronism: a randomised, parallel group, multicentre, phase 2 trial",
+  "pmids": [
+   "38618204",
+   "36914591"
+  ],
+  "dois": [
+   "10.1016/j.eclinm.2024.102576"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/2025-SPARK-PA-BAXDROSTAT": {
+  "title": "SPARK-PA: Phase 2a Study of Baxdrostat in Primary Aldosteronism",
+  "pmids": [
+   "40658651",
+   "41811628",
+   "42625106",
+   "40587141"
+  ],
+  "dois": [
+   "10.1056/NEJMc2508629"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/cases": {
+  "title": "Primary aldosteronism: board-style cases",
+  "pmids": [
+   "40658480"
+  ],
+  "dois": []
+ },
+ "hypertension/04-primary-aldosteronism/diagnosis-pathway": {
+  "title": "Diagnosis pathway for primary aldosteronism: who, how, thresholds, interference, confirmation, subtyping",
+  "pmids": [
+   "40658480",
+   "40880123",
+   "26934393",
+   "41645899",
+   "36646800",
+   "39715984"
+  ],
+  "dois": [
+   "10.1210/clinem/dgaf284"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/familial-and-variants": {
+  "title": "Familial hyperaldosteronism and somatic variants",
+  "pmids": [
+   "1731223",
+   "21311022",
+   "23913001",
+   "25907736",
+   "29403011",
+   "29403012",
+   "26934393",
+   "40658480"
+  ],
+  "dois": []
+ },
+ "hypertension/04-primary-aldosteronism/physiology": {
+  "title": "Physiology of aldosterone and primary aldosteronism",
+  "pmids": [
+   "37827219",
+   "40658480",
+   "26934393",
+   "18539224",
+   "29335324",
+   "29129575",
+   "29987110"
+  ],
+  "dois": []
+ },
+ "hypertension/04-primary-aldosteronism/screening-implementation": {
+  "title": "Screening implementation: how often PA testing actually happens, and what broad screening finds (2018 to 2026)",
+  "pmids": [
+   "33370170",
+   "35218017",
+   "29335324",
+   "41419178",
+   "40658480",
+   "41645899"
+  ],
+  "dois": [
+   "10.7326/M20-4873",
+   "10.5694/mja2.51438",
+   "10.3399/bjgp18X694589",
+   "10.1016/j.eprac.2025.12.004"
+  ]
+ },
+ "hypertension/04-primary-aldosteronism/treatment": {
+  "title": "Treatment of primary aldosteronism",
+  "pmids": [
+   "40658480",
+   "26934393",
+   "28576687",
+   "22893716",
+   "29129366",
+   "41629686",
+   "42625106",
+   "41811628",
+   "40587141"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/1989-COARCTATION-OUTCOMES": {
+  "title": "COARCTATION-OUTCOMES: Coarctation of the Aorta: Long-Term Follow-Up and Prediction of Outcome after Surgical Correction (with three later adult cohorts)",
+  "pmids": [
+   "2791247",
+   "11867038",
+   "23850909",
+   "25810155"
+  ],
+  "dois": [
+   "10.1161/01.cir.80.4.840",
+   "10.1016/s0002-9149(01)02293-7",
+   "10.1016/j.jacc.2013.06.016",
+   "10.1136/heartjnl-2014-307035"
+  ]
+ },
+ "hypertension/05-secondary-other/1994-NSAID-BP-META": {
+  "title": "NSAID-BP-META: Do Nonsteroidal Anti-Inflammatory Drugs Affect Blood Pressure? (with Pope 1993 and PRECISION-ABPM 2017)",
+  "pmids": [
+   "8037411",
+   "8435027",
+   "29020251"
+  ],
+  "dois": [
+   "10.7326/0003-4819-121-4-199408150-00011",
+   "10.1093/eurheartj/ehx508"
+  ]
+ },
+ "hypertension/05-secondary-other/2002-PLASMA-METANEPHRINES": {
+  "title": "PLASMA-METANEPHRINES: Biochemical Diagnosis of Pheochromocytoma: Which Test Is Best? (with the supine-sampling and LC-MS/MS follow-up studies)",
+  "pmids": [
+   "11903030",
+   "17200132",
+   "24102244",
+   "30097498",
+   "27166307"
+  ],
+  "dois": [
+   "10.1001/jama.287.11.1427",
+   "10.1373/clinchem.2006.076489",
+   "10.1111/cen.12327",
+   "10.1373/clinchem.2018.291369"
+  ]
+ },
+ "hypertension/05-secondary-other/2009-ASTRAL": {
+  "title": "ASTRAL: Angioplasty and Stenting for Renal Artery Lesions (Revascularization versus Medical Therapy for Renal-Artery Stenosis)",
+  "pmids": [
+   "19907042"
+  ],
+  "dois": [
+   "10.1056/NEJMoa0905368"
+  ]
+ },
+ "hypertension/05-secondary-other/2009-STAR": {
+  "title": "STAR: Stent Placement in Patients with Atherosclerotic Renal Artery Stenosis and Impaired Renal Function",
+  "pmids": [
+   "19414832"
+  ],
+  "dois": [
+   "10.7326/0003-4819-150-12-200906160-00119"
+  ]
+ },
+ "hypertension/05-secondary-other/2010-FMD-REVASC-META": {
+  "title": "FMD-REVASC-META: Efficacy of Revascularization for Renal Artery Stenosis Caused by Fibromuscular Dysplasia (with ARCADIA-POL stenting data)",
+  "pmids": [
+   "20625080",
+   "38084723",
+   "30648921"
+  ],
+  "dois": [
+   "10.1161/HYPERTENSIONAHA.110.152918",
+   "10.1177/1358863X231210523"
+  ]
+ },
+ "hypertension/05-secondary-other/2010-VEGF-INHIBITOR-HTN": {
+  "title": "VEGF-INHIBITOR-HTN: Increased Risk of High-Grade Hypertension with Bevacizumab in Cancer Patients (with bevacizumab and sorafenib companion meta-analyses)",
+  "pmids": [
+   "20186127",
+   "17261421",
+   "18221915"
+  ],
+  "dois": [
+   "10.1038/ajh.2010.25",
+   "10.1053/j.ajkd.2006.11.039",
+   "10.1016/S1470-2045(08)70003-2"
+  ]
+ },
+ "hypertension/05-secondary-other/2011-CNI-HTN": {
+  "title": "CNI-HTN: The Calcineurin Inhibitor Tacrolimus Activates the Renal Sodium Chloride Cotransporter to Cause Hypertension",
+  "pmids": [
+   "21963515",
+   "16157605"
+  ],
+  "dois": [
+   "10.1038/nm.2497",
+   "10.1136/bmj.38569.471007.AE"
+  ]
+ },
+ "hypertension/05-secondary-other/2012-US-FMD-REGISTRY": {
+  "title": "US-FMD-REGISTRY: The United States Registry for Fibromuscular Dysplasia: Results in the First 447 Patients",
+  "pmids": [
+   "22615343",
+   "30648921"
+  ],
+  "dois": [
+   "10.1161/CIRCULATIONAHA.112.091223"
+  ]
+ },
+ "hypertension/05-secondary-other/2013-HIPARCO": {
+  "title": "HIPARCO: Effect of CPAP on Blood Pressure in Patients with Obstructive Sleep Apnea and Resistant Hypertension",
+  "pmids": [
+   "24327037"
+  ],
+  "dois": [
+   "10.1001/jama.2013.281250"
+  ]
+ },
+ "hypertension/05-secondary-other/2014-CORAL": {
+  "title": "CORAL: Cardiovascular Outcomes in Renal Atherosclerotic Lesions (Stenting and Medical Therapy for Atherosclerotic Renal-Artery Stenosis)",
+  "pmids": [
+   "24245566",
+   "25082538"
+  ],
+  "dois": [
+   "10.1056/NEJMoa1310753",
+   "10.1177/1358863X14544715"
+  ]
+ },
+ "hypertension/05-secondary-other/2014-ES-PPGL-GUIDELINE": {
+  "title": "ES-PPGL-GUIDELINE: Pheochromocytoma and Paraganglioma: An Endocrine Society Clinical Practice Guideline (2014), with 2022 to 2026 updates",
+  "pmids": [
+   "24893135",
+   "36752564",
+   "42820462",
+   "39271377",
+   "12000816",
+   "39468778",
+   "41863523",
+   "30097498"
+  ],
+  "dois": [
+   "10.1210/jc.2014-1498"
+  ]
+ },
+ "hypertension/05-secondary-other/2016-SAVE": {
+  "title": "SAVE: Sleep Apnea Cardiovascular Endpoints (CPAP for Prevention of Cardiovascular Events in Obstructive Sleep Apnea)",
+  "pmids": [
+   "27571048"
+  ],
+  "dois": [
+   "10.1056/NEJMoa1606599"
+  ]
+ },
+ "hypertension/05-secondary-other/2017-ARCADIA": {
+  "title": "ARCADIA: Assessment of Renal and Cervical Artery Dysplasia Registry (and ARCADIA-POL)",
+  "pmids": [
+   "28716989",
+   "33998257",
+   "32148126"
+  ],
+  "dois": [
+   "10.1161/HYPERTENSIONAHA.117.09539",
+   "10.1161/JAHA.120.018311",
+   "10.1161/HYPERTENSIONAHA.119.13239"
+  ]
+ },
+ "hypertension/05-secondary-other/2020-CPAP-BP-META": {
+  "title": "CPAP-BP-META: Obstructive Sleep Apnoea Treatment and Blood Pressure: Which Phenotypes Predict a Response? (with the 2025 individual-patient and study-level updates)",
+  "pmids": [
+   "32079643",
+   "39401854",
+   "40254559"
+  ],
+  "dois": [
+   "10.1183/13993003.01945-2019",
+   "10.1183/13993003.00837-2024",
+   "10.1111/jsr.70072"
+  ]
+ },
+ "hypertension/05-secondary-other/2020-ISAACC": {
+  "title": "ISAACC: Impact of Sleep Apnea Syndrome in the Evolution of Acute Coronary Syndrome",
+  "pmids": [
+   "31839558"
+  ],
+  "dois": [
+   "10.1016/S2213-2600(19)30271-1"
+  ]
+ },
+ "hypertension/05-secondary-other/2020-PRESCRIPT": {
+  "title": "PRESCRIPT: Efficacy of Alpha-Blockers on Hemodynamic Control during Pheochromocytoma Resection (with the Groeben 2020 international multicentre review)",
+  "pmids": [
+   "31714582",
+   "31903598"
+  ],
+  "dois": [
+   "10.1210/clinem/dgz188",
+   "10.1002/bjs.11378"
+  ]
+ },
+ "hypertension/05-secondary-other/2024-SURMOUNT-OSA": {
+  "title": "SURMOUNT-OSA: Tirzepatide for the Treatment of Obstructive Sleep Apnea and Obesity",
+  "pmids": [
+   "38912654"
+  ],
+  "dois": [
+   "10.1056/NEJMoa2404881"
+  ]
+ },
+ "hypertension/05-secondary-other/2025-CATALYST": {
+  "title": "CATALYST: Hypercortisolism in Patients with Difficult-to-Control Type 2 Diabetes Despite Standard-of-Care Therapies: Prevalence and Treatment with Mifepristone",
+  "pmids": [
+   "40249765",
+   "40550011",
+   "39013654",
+   "41702207",
+   "42394388",
+   "42533758",
+   "37318239"
+  ],
+  "dois": [
+   "10.2337/dc24-2841",
+   "10.2337/dc25-1055",
+   "10.1136/bmjopen-2023-081121"
+  ]
+ },
+ "hypertension/05-secondary-other/cases": {
+  "title": "Board-Style Cases: Secondary Hypertension (Other Than Primary Aldosteronism)",
+  "pmids": [
+   "2900930"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-acromegaly-rare-endocrine": {
+  "title": "Topic: Acromegaly and Other Rare Endocrine Causes",
+  "pmids": [
+   "33168155",
+   "33079272"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis": {
+  "title": "Topic: Atherosclerotic Renal Artery Stenosis (ARAS)",
+  "pmids": [
+   "12218965",
+   "15080378",
+   "21968750",
+   "2900930",
+   "19414832"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-coarctation": {
+  "title": "Topic: Coarctation of the Aorta in Adults",
+  "pmids": [
+   "25810155"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension": {
+  "title": "Topic: Drug- and Substance-Induced Hypertension",
+  "pmids": [
+   "40203844",
+   "29253389",
+   "11494093",
+   "8759093",
+   "9818630"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-erythrocytosis-viscosity": {
+  "title": "Erythrocytosis, blood viscosity and blood pressure",
+  "pmids": [
+   "10411372",
+   "2006992",
+   "34191621",
+   "38088425",
+   "31551193",
+   "33054402",
+   "33346699",
+   "33347839"
+  ],
+  "dois": [
+   "10.1016/s0895-7061(99)00011-4",
+   "10.1177/10742484211027394",
+   "10.1097/HJH.0000000000003638",
+   "10.1016/j.jsxm.2019.08.013",
+   "10.2217/bmm-2020-0249"
+  ]
+ },
+ "hypertension/05-secondary-other/topic-fibromuscular-dysplasia": {
+  "title": "Topic: Fibromuscular Dysplasia (FMD)",
+  "pmids": [
+   "30648921",
+   "22615343",
+   "25082538",
+   "30560699",
+   "32475314"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-hypercortisolism": {
+  "title": "Topic: Hypercortisolism (Cushing Syndrome and Mild Autonomous Cortisol Secretion)",
+  "pmids": [
+   "37318239",
+   "18334580",
+   "42533758",
+   "42946534"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-monogenic-hypertension": {
+  "title": "Topic: Monogenic Hypertension (Liddle, Gordon, AME, CAH forms) with Tubule Mechanism",
+  "pmids": [
+   "28915228",
+   "7954808",
+   "22266938"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-obstructive-sleep-apnea": {
+  "title": "Topic: Obstructive Sleep Apnea (OSA) and Hypertension",
+  "pmids": [
+   "21968750",
+   "10805822",
+   "7560081",
+   "14718429",
+   "20016520",
+   "24327037"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma": {
+  "title": "Topic: Pheochromocytoma and Paraganglioma (PPGL)",
+  "pmids": [
+   "42820462",
+   "11903030",
+   "15080378",
+   "36469797",
+   "37318239",
+   "24102244",
+   "39468778",
+   "41863523",
+   "31714582"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-pregnancy-secondary": {
+  "title": "Topic: Pregnancy-Related Secondary Hypertension Considerations",
+  "pmids": [
+   "33248478",
+   "35098440"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-renal-parenchymal-disease": {
+  "title": "Topic: Renal Parenchymal Disease (CKD as a Cause and Consequence of Hypertension)",
+  "pmids": [
+   "19962808",
+   "19218474"
+  ],
+  "dois": []
+ },
+ "hypertension/05-secondary-other/topic-thyroid-parathyroid": {
+  "title": "Topic: Thyroid and Parathyroid Disease",
+  "pmids": [
+   "3338842",
+   "41239190",
+   "33057988",
+   "33693666"
+  ],
+  "dois": []
+ },
+ "hypertension/06-physiology/00-INDEX": {
+  "title": "06-physiology: index",
+  "pmids": [
+   "29655877",
+   "40658480",
+   "25565204",
+   "27546606",
+   "1534335",
+   "20083680",
+   "16476843",
+   "34739197",
+   "31408137",
+   "2845584",
+   "2759678",
+   "11239411",
+   "11498583",
+   "7954808",
+   "20360309",
+   "24855283",
+   "29141174",
+   "27443572",
+   "2828236",
+   "17000623",
+   "11489784",
+   "12796414",
+   "16105818",
+   "19332353",
+   "7050706",
+   "3063284",
+   "15564546",
+   "33637192",
+   "40811516",
+   "41259465",
+   "39210715",
+   "37345492",
+   "25767285"
+  ],
+  "dois": []
+ },
+ "hypertension/06-physiology/01-pressure-natriuresis": {
+  "title": "Pressure natriuresis and the renal set point for long-term blood pressure",
+  "pmids": [
+   "2063193",
+   "6353230",
+   "17090678",
+   "12519920",
+   "26927007",
+   "27443572",
+   "11230313",
+   "27546606",
+   "19412173",
+   "23339169",
+   "23312287",
+   "22064430"
+  ],
+  "dois": [
+   "10.1126/science.2063193",
+   "10.1056/NEJM198310273091702",
+   "10.1073/pnas.0605545103",
+   "10.1056/NEJMoa020549",
+   "10.1161/CIRCULATIONAHA.115.018526",
+   "10.1161/01.hyp.37.2.429",
+   "10.1016/j.kint.2016.05.032",
+   "10.1038/nm.1960",
+   "10.1161/HYPERTENSIONAHA.111.00566",
+   "10.1016/j.cmet.2012.11.013",
+   "10.1038/nm.2541"
+  ]
+ },
+ "hypertension/06-physiology/02-nephron-segment-by-segment": {
+  "title": "The nephron segment by segment: transporters, drugs, and electrolyte signatures",
+  "pmids": [
+   "24721891",
+   "17090678",
+   "24334175",
+   "20360309",
+   "11239411",
+   "11498583",
+   "25565204",
+   "34739197",
+   "7954808",
+   "29655877",
+   "24855283",
+   "29141174"
+  ],
+  "dois": [
+   "10.2215/CJN.08580813",
+   "10.1073/pnas.0605545103",
+   "10.1161/CIRCULATIONAHA.113.005081",
+   "10.1016/j.cmet.2014.12.006",
+   "10.1056/NEJMoa2110730",
+   "10.1016/S2213-8587(18)30071-8"
+  ]
+ },
+ "hypertension/06-physiology/03-potassium-and-acid-base": {
+  "title": "Potassium and acid base in hypertension",
+  "pmids": [
+   "24721891",
+   "25565204",
+   "29655877",
+   "18541823",
+   "40658480",
+   "10471456",
+   "15295047",
+   "36342143",
+   "40888730",
+   "37690061",
+   "26371733",
+   "21788894",
+   "34459569",
+   "38379029",
+   "23558164"
+  ],
+  "dois": [
+   "10.2215/CJN.08580813",
+   "10.1016/j.cmet.2014.12.006",
+   "10.1016/S2213-8587(18)30071-8",
+   "10.1001/archinte.168.11.1159",
+   "10.1210/clinem/dgaf284",
+   "10.1056/NEJM199909023411001",
+   "10.1056/NEJMoa040135",
+   "10.1056/NEJMoa2213169",
+   "10.1056/NEJMoa2507109",
+   "10.1001/jama.2023.16029",
+   "10.1097/MNH.0b013e328349b8f9",
+   "10.1056/NEJMoa2105675",
+   "10.1038/s41371-024-00896-4",
+   "10.1136/bmj.f1378"
+  ]
+ },
+ "hypertension/06-physiology/04-raas-and-hormones": {
+  "title": "RAAS and the hormonal control of blood pressure",
+  "pmids": [
+   "10969042",
+   "12829792",
+   "25767283",
+   "19373213",
+   "29655877",
+   "37690061",
+   "2845584",
+   "2902493",
+   "18541823",
+   "26414968",
+   "36342143",
+   "40888730",
+   "25767284",
+   "2828236",
+   "14610101",
+   "14769680",
+   "36356632",
+   "40658480"
+  ],
+  "dois": [
+   "10.1161/01.res.87.5.e1",
+   "10.1073/pnas.1432869100",
+   "10.1161/CIRCRESAHA.116.303587",
+   "10.1038/ajh.2009.63",
+   "10.1016/S2213-8587(18)30071-8",
+   "10.1001/jama.2023.16029",
+   "10.1126/science.2845584",
+   "10.1016/s0140-6736(88)90742-8",
+   "10.1001/archinte.168.11.1159",
+   "10.1016/S0140-6736(15)00257-3",
+   "10.1056/NEJMoa2213169",
+   "10.1161/CIRCRESAHA.116.303604",
+   "10.1161/01.HYP.0000103160.35395.9E",
+   "10.1161/01.CIR.0000112582.16683.EA",
+   "10.1016/S0140-6736(22)02034-7",
+   "10.1210/clinem/dgaf284",
+   "10.1056/NEJMoa2507109"
+  ]
+ },
+ "hypertension/06-physiology/05-volume-and-fluids": {
+  "title": "Volume, sodium and pressure: the fluid compartments in hypertension",
+  "pmids": [
+   "23339169",
+   "19412173",
+   "23312287",
+   "27546606",
+   "26927007",
+   "29655877",
+   "34739197",
+   "19373213",
+   "26414968",
+   "12019280",
+   "18541823",
+   "14769680"
+  ],
+  "dois": [
+   "10.1161/HYPERTENSIONAHA.111.00566",
+   "10.1038/nm.1960",
+   "10.1016/j.cmet.2012.11.013",
+   "10.1016/j.kint.2016.05.032",
+   "10.1161/CIRCULATIONAHA.115.018526",
+   "10.1016/S2213-8587(18)30071-8",
+   "10.1056/NEJMoa2110730",
+   "10.1038/ajh.2009.63",
+   "10.1161/01.hyp.0000016176.16042.2f",
+   "10.1001/archinte.168.11.1159",
+   "10.1016/S0140-6736(15)00257-3",
+   "10.1161/01.CIR.0000112582.16683.EA"
+  ]
+ },
+ "hypertension/06-physiology/06-vessels-and-stiffness": {
+  "title": "Vessels: stiffness, wave reflection, central pressure and the microcirculation",
+  "pmids": [
+   "9236450",
+   "22948697",
+   "24239664",
+   "20338492",
+   "20083680",
+   "17000623",
+   "16476843",
+   "2355955",
+   "11489784",
+   "12796414",
+   "26927007"
+  ],
+  "dois": [
+   "10.1161/01.cir.96.1.308",
+   "10.1001/2012.jama.10503",
+   "10.1016/j.jacc.2013.09.063",
+   "10.1016/j.jacc.2009.10.061",
+   "10.1161/CIRCULATIONAHA.109.886655",
+   "10.1161/CIRCULATIONAHA.105.595496",
+   "10.1056/NEJM199007053230105",
+   "10.1161/CIRCULATIONAHA.115.018526"
+  ]
+ },
+ "hypertension/06-physiology/07-autonomic-and-airflow": {
+  "title": "Autonomic control and airflow: baroreflex, renal nerves, sleep apnea and obesity",
+  "pmids": [
+   "2063193",
+   "14610101",
+   "7721398",
+   "25767284",
+   "24855203",
+   "2759678",
+   "16105818",
+   "23172929",
+   "24678939",
+   "32234534",
+   "29803590",
+   "19332353",
+   "7560081",
+   "21060007",
+   "17296647",
+   "20726285",
+   "10805822",
+   "11725173",
+   "24327037",
+   "25767285",
+   "10807594",
+   "25480301",
+   "14769680",
+   "21968750"
+  ],
+  "dois": [
+   "10.1126/science.2063193",
+   "10.1161/01.HYP.0000103160.35395.9E",
+   "10.1161/01.hyp.25.4.560",
+   "10.1161/CIRCRESAHA.116.303604",
+   "10.1161/CIRCRESAHA.114.302524",
+   "10.1161/01.hyp.14.2.177",
+   "10.1161/HYPERTENSIONAHA.111.00194",
+   "10.1056/NEJMoa1402670",
+   "10.1016/S0140-6736(20)30554-7",
+   "10.1016/S0140-6736(18)31082-1",
+   "10.1172/JCI118235",
+   "10.1161/HYPERTENSIONAHA.110.154427",
+   "10.1378/chest.06-1442",
+   "10.1056/NEJM200005113421901",
+   "10.1097/00004872-200112000-00022",
+   "10.1001/jama.2013.281250",
+   "10.1161/CIRCRESAHA.116.305697",
+   "10.1152/ajprenal.2000.278.5.F817",
+   "10.1016/j.cell.2014.10.058",
+   "10.1161/01.CIR.0000112582.16683.EA"
+  ]
+ },
+ "hypertension/06-physiology/08-target-organs": {
+  "title": "Target organs: what the damage tells you and what to monitor",
+  "pmids": [
+   "18456100",
+   "1534335",
+   "25559473",
+   "2139921",
+   "15547161",
+   "8622246",
+   "8114238",
+   "20483451",
+   "11466120",
+   "7050706",
+   "3063284",
+   "12519920",
+   "10807594",
+   "24334175",
+   "34739197",
+   "33637192",
+   "15564546",
+   "23867200",
+   "31408137",
+   "12642361"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(08)60655-8",
+   "10.1016/0735-1097(92)90617-v",
+   "10.1056/NEJM199005313222203",
+   "10.1001/jama.292.19.2343",
+   "10.1016/S0140-6736(10)60674-5",
+   "10.1001/jama.286.4.421",
+   "10.1056/NEJM198209093071104",
+   "10.1093/ajh/1.4.335",
+   "10.1056/NEJMoa020549",
+   "10.1152/ajprenal.2000.278.5.F817",
+   "10.1161/CIRCULATIONAHA.113.005081",
+   "10.1056/NEJMoa2110730",
+   "10.1056/NEJMra032865",
+   "10.1016/S1474-4422(13)70124-8",
+   "10.1001/jama.2019.10551",
+   "10.1161/01.cir.0000056521.67546.aa"
+  ]
+ },
+ "hypertension/06-physiology/09-clinical-reasoning-map": {
+  "title": "The clinical reasoning map: from bedside clue to dominant mechanism to drug",
+  "pmids": [
+   "19373213",
+   "12019280",
+   "14610101",
+   "9236450",
+   "16476843",
+   "40658480",
+   "26414968",
+   "29655877",
+   "2845584",
+   "11498583",
+   "34739197",
+   "15295047",
+   "10805822",
+   "24327037",
+   "12642361",
+   "11725173",
+   "17296647",
+   "21968750",
+   "10807594",
+   "24334175",
+   "20483451",
+   "40888730",
+   "36356632",
+   "37690061",
+   "11466120",
+   "25767284",
+   "2902493",
+   "25565204"
+  ],
+  "dois": [
+   "10.1038/ajh.2009.63",
+   "10.1161/01.hyp.0000016176.16042.2f",
+   "10.1016/S0140-6736(15)00257-3",
+   "10.1016/S2213-8587(18)30071-8",
+   "10.1210/clinem/dgaf284",
+   "10.1056/NEJMoa2507109",
+   "10.1001/jama.2023.16029",
+   "10.1016/S0140-6736(22)02034-7",
+   "10.1056/NEJMoa2110730",
+   "10.1056/NEJMoa040135",
+   "10.1001/jama.2013.281250",
+   "10.1056/NEJM200005113421901",
+   "10.1097/00004872-200112000-00022",
+   "10.1378/chest.06-1442",
+   "10.1161/01.cir.0000056521.67546.aa",
+   "10.1152/ajprenal.2000.278.5.F817",
+   "10.1161/CIRCULATIONAHA.113.005081",
+   "10.1016/S0140-6736(10)60674-5",
+   "10.1001/jama.286.4.421",
+   "10.1161/01.cir.96.1.308",
+   "10.1161/CIRCULATIONAHA.105.595496",
+   "10.1161/01.HYP.0000103160.35395.9E",
+   "10.1161/CIRCRESAHA.116.303604",
+   "10.1126/science.2845584",
+   "10.1016/s0140-6736(88)90742-8",
+   "10.1016/j.cmet.2014.12.006"
+  ]
+ },
+ "hypertension/07-matrix-audit/00-INDEX": {
+  "title": "07-matrix-audit: Index",
+  "pmids": [
+   "3338842",
+   "29766366",
+   "18279771",
+   "12618519",
+   "21968750",
+   "40815242",
+   "17606839",
+   "28258421"
+  ],
+  "dois": []
+ },
+ "hypertension/07-matrix-audit/1999-AB-CD-crossover": {
+  "title": "AB/CD crossover: Optimisation of antihypertensive treatment by crossover rotation of four major classes",
+  "pmids": [
+   "10376615",
+   "12574784"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(98)07614-4",
+   "10.1038/sj.jhh.1001511"
+  ]
+ },
+ "hypertension/07-matrix-audit/2002-Taler-HD": {
+  "title": "Taler-HD: Resistant hypertension, comparing hemodynamic management to specialist care",
+  "pmids": [
+   "12019280"
+  ],
+  "dois": [
+   "10.1161/01.hyp.0000016176.16042.2f"
+  ]
+ },
+ "hypertension/07-matrix-audit/2006-CONTROL": {
+  "title": "CONTROL: Value of noninvasive hemodynamics to achieve blood pressure control in hypertensive subjects",
+  "pmids": [
+   "16520405",
+   "20042450",
+   "38990869"
+  ],
+  "dois": [
+   "10.1161/01.HYP.0000209642.11448.e0"
+  ]
+ },
+ "hypertension/07-matrix-audit/2009-RTGT": {
+  "title": "RTGT: Plasma renin test-guided drug treatment algorithm for treated but uncontrolled hypertension",
+  "pmids": [
+   "19373213",
+   "4355699"
+  ],
+  "dois": [
+   "10.1038/ajh.2009.63"
+  ]
+ },
+ "hypertension/07-matrix-audit/2010-PEAR-renin": {
+  "title": "PEAR (renin analysis): Plasma renin activity predicts BP responses to beta-blocker and thiazide as monotherapy and add-on therapy",
+  "pmids": [
+   "20725057",
+   "22413836"
+  ],
+  "dois": [
+   "10.1038/ajh.2010.98"
+  ]
+ },
+ "hypertension/07-matrix-audit/2018-PATHWAY-2-mechanisms": {
+  "title": "PATHWAY-2 (renin interaction and mechanisms substudies)",
+  "pmids": [
+   "26414968",
+   "29655877",
+   "30053988"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(15)00257-3",
+   "10.1016/S2213-8587(18)30071-8"
+  ]
+ },
+ "hypertension/07-matrix-audit/2023-PHYSIC": {
+  "title": "PHYSIC (Sundström 2023): Heterogeneity in blood pressure response to 4 antihypertensive drugs",
+  "pmids": [
+   "37039792"
+  ],
+  "dois": [
+   "10.1001/jama.2023.3322"
+  ]
+ },
+ "hypertension/07-matrix-audit/cell-audit": {
+  "title": "Hypertension Precision Matrix: Cell-by-Cell Evidence Audit",
+  "pmids": [
+   "9236450",
+   "11244010",
+   "15723980",
+   "25767285",
+   "21968750",
+   "3522418",
+   "2046107",
+   "9297994",
+   "29766366",
+   "31021876",
+   "15867140",
+   "25634830",
+   "14594573",
+   "33787312",
+   "34739197",
+   "25558032",
+   "27443572",
+   "2063193",
+   "26927006",
+   "11136953",
+   "2138234",
+   "1937687",
+   "29655877",
+   "29129576",
+   "43077311",
+   "24245566",
+   "2900930",
+   "22718380",
+   "31990314",
+   "1848264",
+   "2362331",
+   "8446138",
+   "10376615",
+   "25631543",
+   "25415766",
+   "27179657",
+   "3338842",
+   "18541823",
+   "26414968",
+   "12019280",
+   "34010611",
+   "12468575",
+   "18279771",
+   "9482291",
+   "12034659",
+   "24893135",
+   "31714582",
+   "2382917",
+   "35057750",
+   "12618519",
+   "35363951",
+   "4355699",
+   "26634615"
+  ],
+  "dois": []
+ },
+ "hypertension/07-matrix-audit/defense-brief": {
+  "title": "Defense Brief: Six Hard Questions About the Hypertension Precision Matrix",
+  "pmids": [
+   "4355699",
+   "1848264",
+   "9236450",
+   "28258421",
+   "37039792",
+   "10376615",
+   "19373213",
+   "38990869",
+   "2382917",
+   "9482291",
+   "24245566",
+   "26414968",
+   "21968750",
+   "12468575",
+   "25767285",
+   "20725057",
+   "29655877",
+   "3522418",
+   "27443572",
+   "12019280",
+   "1937687",
+   "27179657",
+   "3338842",
+   "14594573",
+   "25631543",
+   "18279771",
+   "2900930",
+   "12618519",
+   "8446138",
+   "12574784"
+  ],
+  "dois": []
+ },
+ "hypertension/07-matrix-audit/phenotype-guided-therapy-evidence": {
+  "title": "The Evidence for Phenotype- or Mechanism-Guided Antihypertensive Selection",
+  "pmids": [
+   "10376615",
+   "20725057",
+   "29655877",
+   "19373213",
+   "37039792",
+   "12574784",
+   "38951961",
+   "4355699",
+   "4257928",
+   "26414968",
+   "17606839",
+   "12019280",
+   "16520405",
+   "22718380",
+   "26876066",
+   "26634615",
+   "34580169",
+   "20042450",
+   "38990869",
+   "32633141",
+   "8446138",
+   "40815242",
+   "33219353",
+   "35342886",
+   "40421951"
+  ],
+  "dois": []
+ },
+ "hypertension/07-matrix-audit/prior-literature": {
+  "title": "Prior Literature: Who Else Has Proposed Hypertension Phenotyping Frameworks",
+  "pmids": [
+   "229862",
+   "6034593",
+   "7068177",
+   "23321405",
+   "4257928",
+   "4355699",
+   "3522418",
+   "1848264",
+   "1937687",
+   "2063193",
+   "9236450",
+   "10376615",
+   "12019280",
+   "15867140",
+   "20725057",
+   "25767285",
+   "26927006",
+   "27443572",
+   "28258421",
+   "29655877",
+   "29766366",
+   "33219353",
+   "37039792",
+   "41477187",
+   "41376588",
+   "12574784"
+  ],
+  "dois": [
+   "10.1001/jama.1949.02900400005002",
+   "10.1155/ijhy/7193567"
+  ]
+ },
+ "hypertension/08-history/1967-VA-COOP-I": {
+  "title": "VA Cooperative Study I: Effects of treatment on morbidity in hypertension. Results in patients with diastolic blood pressures averaging 115 through 129 mm Hg",
+  "pmids": [
+   "4862069",
+   "26942184"
+  ],
+  "dois": [
+   "10.3389/fcvm.2016.00003"
+  ]
+ },
+ "hypertension/08-history/1970-VA-COOP-II": {
+  "title": "VA Cooperative Study II: Effects of treatment on morbidity in hypertension. II. Results in patients with diastolic blood pressure averaging 90 through 114 mm Hg",
+  "pmids": [
+   "4914579",
+   "26942184"
+  ],
+  "dois": []
+ },
+ "hypertension/08-history/1979-HDFP": {
+  "title": "HDFP: Hypertension Detection and Follow-up Program. Five-year findings. I. Reduction in mortality of persons with high blood pressure, including mild hypertension",
+  "pmids": [
+   "490882",
+   "490883",
+   "7033578",
+   "26942184"
+  ],
+  "dois": [
+   "10.1001/jama.1979.03300230028022"
+  ]
+ },
+ "hypertension/08-history/1991-SHEP": {
+  "title": "SHEP: Systolic Hypertension in the Elderly Program. Prevention of stroke by antihypertensive drug treatment in older persons with isolated systolic hypertension",
+  "pmids": [
+   "2046107",
+   "26942184"
+  ],
+  "dois": []
+ },
+ "hypertension/08-history/essential-hypertension-term": {
+  "title": "\"Essential hypertension\": origin, meaning, drift, and the case for retiring it",
+  "pmids": [
+   "26942184",
+   "40931086",
+   "16894244",
+   "18140347",
+   "32449886",
+   "29133356"
+  ],
+  "dois": [
+   "10.7326/M20-0065]",
+   "10.3389/fcvm.2016.00003",
+   "10.1038/s41371-025-01066-w",
+   "10.1038/jhh.2013.40"
+  ]
+ },
+ "hypertension/08-history/fdr-case": {
+  "title": "Teaching case: Franklin D. Roosevelt (1882 to 1945)",
+  "pmids": [
+   "4908628",
+   "38260768",
+   "7885424",
+   "24737195",
+   "14562158",
+   "40811516",
+   "26942184"
+  ],
+  "dois": [
+   "10.7326/0003-4819-72-4-579",
+   "10.18502/jmehm.v16i9.14304"
+  ]
+ },
+ "hypertension/08-history/timeline": {
+  "title": "Hypertension: dated timeline from first measurement to December 2026",
+  "pmids": [
+   "7884783",
+   "26942184",
+   "8674166",
+   "20776269",
+   "31407844",
+   "16894244",
+   "18909456",
+   "4908628",
+   "38260768",
+   "18140347",
+   "15439685",
+   "13061307",
+   "13751193",
+   "14090850",
+   "4862069",
+   "4914579",
+   "576159",
+   "490882",
+   "2861880",
+   "2046107",
+   "1445513",
+   "12479763",
+   "18378519",
+   "26551272",
+   "29133356",
+   "34491661",
+   "38945140",
+   "39555827",
+   "40811516"
+  ],
+  "dois": [
+   "10.3389/fcvm.2016.00003",
+   "10.1136/bmj.2.3679.43",
+   "10.1016/0002-9343(48)90441-0",
+   "10.1136/hrt.11.4.350",
+   "10.1001/jama.1953.03690160001001",
+   "10.7326/0003-4819-55-1-33",
+   "10.1177/1753944716644131",
+   "10.1136/bmj.291.6488.97",
+   "10.1136/bmj.304.6824.405",
+   "10.1001/jama.288.23.2981",
+   "10.1056/NEJMoa0801369",
+   "10.1056/NEJMoa1511939",
+   "10.1161/HYP.0000000000000065",
+   "10.1056/NEJMoa2111437",
+   "10.1016/S0140-6736(24)01028-6",
+   "10.1056/NEJMoa2412006",
+   "10.1161/HYP.0000000000000249"
+  ]
+ },
+ "hypertension/09-end-organ-damage/2007-eye-in-hypertension": {
+  "title": "Retinal signs carry prognosis independently of the usual risk factors",
+  "pmids": [
+   "17276782"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(07)60198-6"
+  ]
+ },
+ "hypertension/09-end-organ-damage/2015-CKD-PC-egfr-albuminuria": {
+  "title": "Albuminuria adds more to cardiovascular prediction than eGFR does",
+  "pmids": [
+   "26028594"
+  ],
+  "dois": [
+   "10.1016/S2213-8587(15)00040-6"
+  ]
+ },
+ "hypertension/09-end-organ-damage/2018-aldosterone-GLS": {
+  "title": "Aldosterone lowers global longitudinal strain at the same blood pressure",
+  "pmids": [
+   "28902663"
+  ],
+  "dois": [
+   "10.1097/HJH.0000000000001534"
+  ]
+ },
+ "hypertension/09-end-organ-damage/2019-HFA-PEFF": {
+  "title": "The HFA-PEFF algorithm, for the diastolic half of hypertensive heart disease",
+  "pmids": [
+   "31504452",
+   "32133741"
+  ],
+  "dois": [
+   "10.1093/eurheartj/ehz641",
+   "10.1002/ejhf.1741",
+   "10.1093/eurheartj/ehaa1016"
+  ]
+ },
+ "hypertension/09-end-organ-damage/2019-hypertensive-heart-disease-imaging": {
+  "title": "Hypertensive heart disease is fibrosis and dysfunction, not only mass",
+  "pmids": [
+   "30637533"
+  ],
+  "dois": [
+   "10.1007/s11906-019-0910-6"
+  ]
+ },
+ "hypertension/DECK-CORRECTIONS": {
+  "title": "Deck corrections: findings that contradict existing deck lines or common teaching",
+  "pmids": [
+   "40658480",
+   "32449886",
+   "26414968",
+   "40366680",
+   "40888730",
+   "16432050",
+   "36516076",
+   "34739197",
+   "18539224",
+   "31307270",
+   "40509714",
+   "18378520",
+   "24206457",
+   "29021322",
+   "28777133",
+   "21444835",
+   "37548984",
+   "29669232",
+   "37156250",
+   "18378519",
+   "26551272",
+   "24102244",
+   "29655877",
+   "40249765"
+  ],
+  "dois": [
+   "10.1210/clinem/dgaf284",
+   "10.7326/M20-0065",
+   "10.1016/S0140-6736(15)00257-3",
+   "10.1001/jama.2025.5129",
+   "10.1056/NEJMoa2507109",
+   "10.1056/NEJMoa2212270",
+   "10.1056/NEJMoa2110730",
+   "10.1056/NEJMoa1303154",
+   "10.1001/jamainternmed.2023.3264",
+   "10.1016/S0140-6736(23)00733-X"
+  ]
+ },
+ "hypertension/VERIFICATION-REPORT": {
+  "title": "Verification Report: HTN Mastery evidence base (folders 00 to 08)",
+  "pmids": [
+   "4862069",
+   "26551272",
+   "20228401",
+   "39555827",
+   "38945140",
+   "34491661",
+   "18378519",
+   "36516076",
+   "34739197",
+   "26414968",
+   "29655877",
+   "40366680",
+   "40888730",
+   "36853250",
+   "32234534",
+   "37914510",
+   "40391448",
+   "40587141",
+   "36356632",
+   "41794437",
+   "29129576",
+   "32449886",
+   "28576687",
+   "40658480",
+   "24245566",
+   "19907042",
+   "28716989",
+   "38084723",
+   "12000816",
+   "39271377",
+   "24102244",
+   "17200132",
+   "11903030",
+   "31714582",
+   "21968750",
+   "11725173",
+   "17296647",
+   "40254559",
+   "32079643",
+   "27571048",
+   "38912654",
+   "40249765",
+   "37548984",
+   "37156250",
+   "29669232",
+   "21444835",
+   "1534335",
+   "34459569",
+   "2046107",
+   "12479763",
+   "18378520",
+   "36240838",
+   "40354045",
+   "30688979",
+   "29021322",
+   "16432050",
+   "28777133",
+   "18539224",
+   "12468575",
+   "33933205",
+   "34461040",
+   "34774144",
+   "33794209",
+   "42387214",
+   "40885583",
+   "26724178",
+   "24206457"
+  ],
+  "dois": [
+   "10.1056/NEJMoa1511939",
+   "10.1056/NEJMoa1001286",
+   "10.1056/NEJMoa2412006",
+   "10.1016/S0140-6736(24)01028-6",
+   "10.1056/NEJMoa2111437",
+   "10.1056/NEJMoa0801369",
+   "10.1056/NEJMoa2212270",
+   "10.1056/NEJMoa2110730",
+   "10.1016/S0140-6736(15)00257-3",
+   "10.1016/S2213-8587(18)30071-8",
+   "10.1001/jama.2025.5129",
+   "10.1001/jama.2023.0713",
+   "10.1016/S0140-6736(20)30554-7",
+   "10.1016/j.jacc.2023.08.045",
+   "10.1016/S2213-8587(17)30367-4",
+   "10.7326/M20-0065",
+   "10.1016/S2213-8587(17)30135-3",
+   "10.1056/NEJMoa1310753",
+   "10.1056/NEJMoa0905368",
+   "10.1177/1358863X231210523",
+   "10.1001/jamainternmed.2023.3264",
+   "10.1016/S0140-6736(23)00733-X",
+   "10.1056/NEJMoa2105675",
+   "10.1016/S0140-6736(21)01920-6",
+   "10.1038/s41591-026-04514-3",
+   "10.1007/s11906-026-01399-y",
+   "10.1056/NEJMoa1303154"
+  ]
+ }
+}
