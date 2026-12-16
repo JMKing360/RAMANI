@@ -147,7 +147,25 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     ];
     return targets.length > 0 && targets.every((t) => cannot.get(t) === true);
   };
-  const fired = pocket.rules.filter((r) => evaluate(r.when, values) && !moot(r));
+  /*
+   * A safety detector is never withheld by a node it happens to move. Reading
+   * the entities a rule concerns off its shift targets is a fair default and
+   * the wrong inference for an alert whose subject is something else: an
+   * emergency rule that nudges one entity-specific clue node, and nothing
+   * else, disappeared whole the moment that entity became impossible, taking
+   * its alert and its can't-miss item with it, on a condition that never
+   * mentioned the fact doing the excluding. Neither pocket authors that
+   * pattern, which is why nobody saw it, and the engine accepted it.
+   *
+   * A detector whose own item is impossible still goes, which is what
+   * withdraws a pregnancy emergency from a man, and that comes from the item's
+   * own declaration rather than from whichever node the rule moves. So the
+   * live list is settled before the rules are, which it can be: it depends on
+   * the values and on nothing that fires.
+   */
+  const liveCantMiss = pocket.cantMiss.filter((cm) => cm.impossibleWhen === undefined || !evaluate(cm.impossibleWhen, values));
+  const guarding = new Set(liveCantMiss.flatMap((cm) => cm.detectedBy));
+  const fired = pocket.rules.filter((r) => evaluate(r.when, values) && (guarding.has(r.id) || !moot(r)));
   const map = pocket.map;
   const grid = isGrid(map);
   const rows: Lane[] = grid ? map.rows : [];
@@ -303,11 +321,8 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     const decl = (pocket.overlays ?? []).find((d) => d.id === o.id);
     return !impossible(decl?.impossibleWhen);
   });
-  const liveCantMiss = pocket.cantMiss.filter((cm) => {
-    if (!impossible(cm.impossibleWhen)) return true;
-    ruledOut.push({ id: cm.id, label: cm.label });
-    return false;
-  });
+  for (const cm of pocket.cantMiss)
+    if (impossible(cm.impossibleWhen)) ruledOut.push({ id: cm.id, label: cm.label });
 
   return { values, fired, alerts, cells, top, rowWeight, colWeight, axisWeight, activeRows: [...activeRows], overlays: liveOverlays, damage, bedsHit, bedsTotal, cantMiss: liveCantMiss, ruledOut };
 }

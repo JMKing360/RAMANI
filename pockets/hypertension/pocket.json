@@ -3192,14 +3192,14 @@
     }
    ],
    "grade": "E",
-   "because": "Paroxysms of headache, sweating and palpitations are an indication to screen for pheochromocytoma.",
+   "because": "Paroxysms of headache, sweating and palpitations are an indication to screen for pheochromocytoma. The pressure numbers here are not the indication: they only hold this rule apart from the catecholamine crisis above it, and they are the severe-range threshold carded in the 2025 AHA/ACC document.",
    "cards": [
     "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma",
     "hypertension/05-secondary-other/2002-PLASMA-METANEPHRINES"
    ],
    "alert": "Screen with plasma free metanephrines drawn supine.",
    "station": 5,
-   "cutoffs": "U"
+   "cutoffs": "V"
   },
   {
    "id": "crisis.renal",

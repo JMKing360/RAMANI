@@ -110,3 +110,73 @@ describe("profile computation", () => {
     expect(a.cells.map((c) => c.weight)).toEqual(b.cells.map((c) => c.weight));
   });
 });
+
+/*
+ * A safety detector must not be withheld because of a node it happens to move.
+ *
+ * `moot` reads the entities a rule concerns off its shift targets, which is a
+ * fair default and the wrong inference for an alert whose subject is something
+ * else. An emergency rule that nudges one entity-specific clue node, and
+ * nothing else, disappeared whole the moment that entity became impossible,
+ * taking its alert and its can't-miss item with it, on a condition that never
+ * mentioned the fact doing the excluding. Nothing in either pocket authored
+ * that pattern, which is why nobody saw it, and the engine accepted it.
+ *
+ * A rule that detects a can't-miss item the patient can still have is now
+ * never withheld. A detector whose own item is impossible still goes, which is
+ * what withdraws a pregnancy emergency from a man, and that comes from the
+ * item's own declaration rather than from whichever node the rule moves.
+ */
+describe("a detector is not withheld by a node it happens to move", () => {
+  const guarded = () => {
+    const p = structuredClone(tiny) as never as {
+      map: { cells: { id: string; impossibleWhen?: unknown }[] };
+      rules: unknown[];
+      cantMiss: unknown[];
+    };
+    p.map.cells[0].impossibleWhen = { f: "flag", is: true };
+    p.rules.push({
+      id: "guard",
+      when: { f: "y", op: ">=", v: 1 },
+      shift: [{ node: "r1.c1", delta: 3 }],
+      grade: "E",
+      because: "the emergency fires on y alone and has nothing to do with the flag",
+      cards: ["c"],
+      alert: "Can't miss: the emergency.",
+      station: 2,
+      priority: 1,
+      cutoffs: "V",
+    });
+    p.cantMiss.push({
+      id: "cm-guard",
+      label: "The emergency",
+      window: "today",
+      cue: "y at or above one",
+      detectedBy: ["guard"],
+      src: "V",
+      cards: ["c"],
+    });
+    return loadPocket(p as never);
+  };
+
+  it("fires the detector when the clue node it moves is impossible", () => {
+    const p = computeProfile(guarded(), { y: 2, flag: true });
+    expect(p.fired.map((r) => r.id)).toContain("guard");
+    expect(p.alerts.map((a) => a.alert)).toContain("Can't miss: the emergency.");
+  });
+
+  it("still gives the clue node no weight, because the patient cannot have it", () => {
+    const p = computeProfile(guarded(), { y: 2, flag: true });
+    expect(p.cells.find((c) => c.id === "r1.c1")!.weight).toBe(0);
+    expect(p.ruledOut.map((r) => r.id)).toContain("r1.c1");
+  });
+
+  it("withdraws the detector when its own can't-miss item is impossible", () => {
+    const base = guarded();
+    const p = structuredClone(base) as never as { cantMiss: { impossibleWhen?: unknown }[] };
+    p.cantMiss[0].impossibleWhen = { f: "flag", is: true };
+    const profile = computeProfile(p as never, { y: 2, flag: true });
+    expect(profile.fired.map((r) => r.id)).not.toContain("guard");
+    expect(profile.alerts.map((a) => a.alert ?? "")).not.toContain("Can't miss: the emergency.");
+  });
+});

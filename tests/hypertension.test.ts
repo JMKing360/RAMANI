@@ -228,6 +228,22 @@ describe("topics, practice changes and decision items", () => {
    * a patient on three drugs and a diuretic, which is the most ordinary patient
    * in this lecture.
    */
+  /*
+   * The indication to screen for phaeochromocytoma is qualitative: paroxysms of
+   * headache, sweating and palpitations. The only numbers in that rule were
+   * holding it apart from the catecholamine crisis above it, and a U tag on
+   * them took the whole rule out of Present mode, so a room heard nothing about
+   * screening a patient with paroxysms at a normal pressure.
+   */
+  it("still tells a room to screen for a phaeochromocytoma in Present mode", () => {
+    const live = presentable(pocket);
+    const v = { ...initialValues(pocket), sbp: 150, dbp: 92, paroxysms: true };
+    const said = computeProfile(live, v as never).alerts.map((a) => a.alert ?? "").join(" | ");
+    expect(said).toMatch(/metanephrines/i);
+    // and not as a crisis, because the pressure is nowhere near severe range
+    expect(said).not.toMatch(/catecholamine crisis/i);
+  });
+
   it("never offers the answer twice", () => {
     const v = { ...initialValues(pocket), sbp: 156, dbp: 94, drugs: 3, diuretic: true, adherence: "taking as prescribed" };
     const item = decisionItem(pocket, computeProfile(pocket, v as never))!;

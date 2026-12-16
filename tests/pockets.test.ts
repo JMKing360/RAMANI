@@ -359,3 +359,55 @@ describe("Test Me, across every declared patient in every pocket", () => {
     });
   }
 });
+
+/*
+ * A rule's source tag is the provenance of the numbers in it, so a rule tagged
+ * V asserts that every threshold it uses is verified in a card. That makes the
+ * pocket able to contradict itself: the severe-range threshold of 180 over 120
+ * is carded V with page citations, `severe` and `crisis.enceph` tag it V, and
+ * `pheo.screen` tagged the identical pair U. A U tag is the one that costs
+ * teaching, because Present mode strips the whole rule, and what went with it
+ * was a qualitative indication that needs no number at all: paroxysms of
+ * headache, sweating and palpitations are a reason to screen for
+ * phaeochromocytoma, and the numbers were only holding the rule apart from the
+ * catecholamine crisis above it. A room heard nothing about screening.
+ */
+describe("source tags agree with each other about the same number", () => {
+  const thresholds = (c: unknown): string[] => {
+    if (Array.isArray(c)) return c.flatMap(thresholds);
+    if (c === null || typeof c !== "object") return [];
+    const o = c as Record<string, unknown>;
+    const here = typeof o.op === "string" && typeof o.v === "number" ? [`${String(o.f)} ${o.op} ${o.v}`] : [];
+    return [...here, ...Object.values(o).flatMap(thresholds)];
+  };
+
+  for (const pocket of POCKETS) {
+    const verified = new Set(pocket.rules.filter((r) => r.cutoffs === "V").flatMap((r) => thresholds(r.when)));
+    const understated = pocket.rules
+      .filter((r) => r.cutoffs !== undefined && r.cutoffs !== "V")
+      .map((r) => ({ r, nums: thresholds(r.when) }))
+      .filter(({ nums }) => nums.length > 0 && nums.every((n) => verified.has(n)));
+
+    it(`${pocket.id}: no rule is tagged U over numbers another rule calls verified`, () => {
+      const lost = understated.filter(({ r }) => r.cutoffs === "U").map(({ r, nums }) => `${r.id} (${nums.join(", ")})`);
+      expect(lost, "Present mode strips these rules whole over numbers this pocket already verifies").toEqual([]);
+    });
+
+    /*
+     * A reading, not a pass or a fail. An S tag still reaches a room, so an
+     * understated one is an honesty problem and not a teaching loss, and
+     * promoting it is a claim about a card that has to be made by opening the
+     * card. The list goes in front of whoever runs the suite rather than being
+     * discovered a third time.
+     */
+    it(`${pocket.id}: report the tags its own numbers outrank`, () => {
+      const soft = understated.filter(({ r }) => r.cutoffs === "S");
+      if (soft.length > 0) {
+        console.warn(
+          `  ${pocket.id}: ${soft.length} rules tagged S use only thresholds this pocket tags V elsewhere. Open each card before promoting: ${soft.map(({ r }) => r.id).join(", ")}`,
+        );
+      }
+      expect(soft.length).toBeLessThanOrEqual(pocket.rules.length);
+    });
+  }
+});
