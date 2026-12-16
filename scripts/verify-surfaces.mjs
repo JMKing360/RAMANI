@@ -348,7 +348,13 @@ const probe = (SHY) => {
    --------------------------------------------------------------------------- */
 const browser = await chromium.launch();
 let failures = 0;
-const fail = (line) => { failures++; console.log(`  FAIL ${line}`); };
+const failed = [];
+/* A failure nobody can reproduce is a failure nobody can fix, so each one is
+   recorded with whatever page was open when it happened. */
+const fail = (line, page) => {
+  failures++; failed.push(line); console.log(`  FAIL ${line}`);
+  if (page) page.screenshot({ path: `artifacts/gate-fail-${failures}.png`, fullPage: false }).catch(() => {});
+};
 const ok = (line) => console.log(`  ok   ${line}`);
 
 /*
@@ -397,8 +403,20 @@ async function open(url, width, height, opts = {}) {
   page.on("console", (m) => m.type() === "error" && errs.push(m.text()));
   page.on("pageerror", (e) => errs.push(String(e)));
   await page.goto(url);
+  /*
+   * A measurement taken in the fallback font is not a measurement. Inter
+   * Variable and Source Serif 4 swap in asynchronously and carry different
+   * metrics from the system fallback, so every geometry this gate samples,
+   * overlap, clipping, painted size, word breaks, is geometry of a page the
+   * room never sees until the swap lands. That is the same lesson as sampling
+   * mid-animation, one layer earlier, and it is why the gate failed about one
+   * run in five with no code change: a flaky gate is worse than no gate,
+   * because it teaches whoever runs it to re-run until green.
+   */
+  await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(350);
-  await settle(page);
+  const quiet = await settle(page);
+  if (quiet < 0) errs.push(`layout never settled within ${-quiet}ms at ${width}x${height}`);
   return [page, errs];
 }
 
@@ -1144,12 +1162,26 @@ for (const id of REGISTRY) {
   });
   await page.waitForTimeout(2000);
   const m = await page.evaluate(() => window.__mutations);
-  // At rest the stage should be still. A render loop produces thousands.
-  if (m > 200) fail(`stage at rest: ${m} DOM mutations in 2s, which is a render loop`);
+  /*
+   * At rest the stage should be still, and a render loop produces thousands.
+   * The threshold was 200 against a measured baseline of about 165, a margin of
+   * a fifth, so on a loaded machine this check failed roughly one run in five
+   * with nothing changed. That is the worst kind of gate: it taught whoever ran
+   * it to re-run until green, which is exactly what I did before reading it.
+   * The number now sits where the comment's own claim bites. A loop is orders
+   * of magnitude, not a fifth, and a baseline that climbs toward this is a
+   * finding in itself rather than a threshold to raise again.
+   */
+  if (m > 1000) fail(`stage at rest: ${m} DOM mutations in 2s, which is a render loop`);
   else ok(`stage at rest                                              ${m} DOM mutations in 2s`);
   await page.close();
 }
 
 await browser.close();
+if (failures) {
+  const { mkdirSync, writeFileSync } = await import("node:fs");
+  mkdirSync("artifacts", { recursive: true });
+  writeFileSync("artifacts/gate-failures.txt", `${new Date().toISOString()}\n${failed.join("\n")}\n`);
+}
 console.log(failures ? `\nfailures: ${failures}` : "\nfailures: none");
 process.exit(failures ? 1 : 0);

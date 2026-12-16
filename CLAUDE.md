@@ -92,6 +92,17 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 
 ## Engineering
 - Every piece of state in App is reset when the pocket switches, or named in the gate's exceptions list with the reason it survives. The list of setters grows every time state is added, and that is exactly how this defect kept coming back: `tests/pockets.test.ts` reads the source and fails on any setter the reset does not call. It caught the raised cell slide within minutes of it being written.
+- A gate's threshold sits where its own claim bites, not just above the last measurement. The
+  stage-at-rest check failed when DOM mutations passed 200 against a measured baseline of about
+  165, a margin of a fifth, so it failed roughly one run in five with nothing changed, while its
+  own comment said a render loop produces thousands. A flaky gate is worse than no gate, because
+  it teaches whoever runs it to re-run until green, and that is what I did before I read it: I
+  committed on a red gate and then re-ran until it passed. Every failure now writes a screenshot
+  and a line to artifacts/, because a failure nobody can reproduce is a failure nobody can fix.
+- The gate waits for document.fonts.ready before it measures. Inter Variable and Source Serif 4
+  swap in asynchronously and carry different metrics from the fallback, so overlap, clipping,
+  painted size and word breaks sampled before the swap describe a page the room never sees. Same
+  lesson as measuring mid-animation, one layer earlier.
 - A measurement taken while something is still animating is not a measurement. The browser gate samples only once two consecutive frames give identical geometry, because fixed waits were reading widths that never settle and reporting them as defects.
 - Absorb changes into existing files; avoid new docs when one already covers the ground.
 - Pockets are data, validated by schema; the core knows no disease. `ui/pockets.ts` is the only file in the engine that names one, and adding the next pocket is one import and one line there.
