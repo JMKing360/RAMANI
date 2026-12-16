@@ -2158,6 +2158,7 @@
   },
   {
    "id": "pa.screen",
+   "about": ["pa", "sdh.endocrine"],
    "when": {
     "all": [
      {
@@ -2261,6 +2262,7 @@
   },
   {
    "id": "hypok.alkalosis",
+   "about": [],
    "when": {
     "all": [
      {
@@ -2313,6 +2315,7 @@
   },
   {
    "id": "hypok.on.diuretic",
+   "about": ["pa"],
    "when": {
     "all": [
      {
@@ -2678,7 +2681,7 @@
     "hypertension/07-matrix-audit/cell-audit",
     "hypertension/04-primary-aldosteronism/2019-BUFFOLO-OSA"
    ],
-   "alert": "Treat sleep apnea for sleep and symptoms; CPAP lowers pressure only modestly. Screen for primary aldosteronism when the hypertension is also resistant, not for sleep apnea alone.",
+   "alert": "Treat sleep apnea for sleep and symptoms; CPAP lowers pressure only modestly. Sleep apnea on its own is not what earns an endocrine work-up.",
    "station": 6
   },
   {
@@ -3543,6 +3546,7 @@
   },
   {
    "id": "complaint.weakness",
+   "about": [],
    "station": 1,
    "priority": 30,
    "grade": "E",
@@ -3574,7 +3578,7 @@
     "hypertension/00-guidelines/2025-AHA-ACC"
    ],
    "because": "Weakness, cramps and polyuria with a low potassium are the symptoms of the kaliuresis, not of the pressure, and they point at mineralocorticoid excess.",
-   "alert": "These symptoms are the potassium, not the pressure. Screen for primary aldosteronism before replacing and moving on."
+   "alert": "These symptoms are the potassium, not the pressure. Measure aldosterone and renin before replacing and moving on."
   },
   {
    "id": "complaint.headache",
@@ -4467,6 +4471,7 @@
   },
   {
    "id": "af.unexplained",
+   "about": ["pa", "sdh.endocrine"],
    "when": {
     "f": "af",
     "eq": "AF, no other cause identified"

@@ -188,7 +188,20 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     if (cell.col) colWeight[cell.col] = (colWeight[cell.col] ?? 0) + cells[i].weight;
   });
 
-  // The projection every pocket shares. A lane that touches several axes splits its weight between them.
+  /*
+   * The projection every pocket shares. A lane that touches several axes splits
+   * its weight between them.
+   *
+   * The scale: rows carry one between them and columns carry one between them,
+   * because every cell belongs to exactly one of each, and each overlay that
+   * projects adds a further half. So a total of two is the floor and a patient
+   * with one overlay reads 250 percent, which a reviewer took for an exclusion
+   * leaking mass. It is not a probability and never was. The bar normalises to
+   * its own maximum, so no total reaches the room, and renormalising to one
+   * would be worse than leaving it: an arriving overlay would then shrink every
+   * lane's share and the cells would appear to move when nothing about them
+   * had. `tests/impossible.test.ts` holds the arithmetic instead.
+   */
   const axisWeight = Object.fromEntries(AXES.map((a) => [a, 0])) as Record<AxisId, number>;
   if (grid) {
     for (const lane of [...rows, ...cols]) {
@@ -206,6 +219,12 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
   if (overlayTotal) {
     for (const o of pocket.overlays ?? []) {
       if (!o.axes) continue;
+      // Removal has to be complete. A withdrawn entity was dropped from the
+      // cells, dropped from the overlay list and named in ruledOut, and still
+      // paid its axes, because this asked only whether a rule had shifted it.
+      // The rule can legitimately still fire for a second entity the patient
+      // can have, so the shift exists and must not be spent here.
+      if (cannot.get(o.id) === true) continue;
       const hit = fired.some((r) => r.shift.some((s) => s.overlay === o.id && s.delta > 0));
       if (!hit) continue;
       for (const a of o.axes) axisWeight[a] += 0.5 / o.axes.length;
@@ -250,8 +269,21 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
   const bedsHit = damage.length;
   const bedsTotal = (pocket.damage ?? []).length;
 
+  /*
+   * A rule fires when any entity it concerns is still open, because "hidden
+   * endocrine cause" survives the exclusion of primary aldosteronism: cortisol
+   * excess and pheochromocytoma do not turn on renin. Its alert is a narrower
+   * thing, and it can name the one entity that has just gone. `about` is what
+   * the alert concerns; until now it was unioned into the rule's own targets,
+   * so it could only widen the test and never narrow it, which left the field
+   * that exists to carry impossibility into the alerts unable to do it. An
+   * empty `about` says the alert outlives any one entity and always speaks.
+   */
+  const alertMoot = (r: Rule) =>
+    r.about !== undefined && r.about.length > 0 && r.about.every((t) => cannot.get(t) === true);
+
   const alerts = fired
-    .filter((r) => r.alert)
+    .filter((r) => r.alert && !alertMoot(r))
     .sort((a, b) => {
       const [sa, pa] = journeyOrder(a);
       const [sb, pb] = journeyOrder(b);

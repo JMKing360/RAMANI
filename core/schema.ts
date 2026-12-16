@@ -117,12 +117,26 @@ export const Rule = z.object({
   // Within a station, lower priority goes first (can't-miss items use 1). Default 50.
   priority: z.number().int().min(1).max(99).optional(),
   /*
-   * Entity ids this rule is about, for a rule whose alert concerns something the
-   * patient may be unable to have. Impossibility reached cells, overlays and
-   * can't-miss items but not alerts, so with sex recorded male the engine
-   * withdrew preeclampsia from the list and printed "evaluate for preeclampsia
-   * and HELLP" on the same screen. The condition stays declared once, on the
-   * entity, and the rule points at it, so the two cannot drift apart.
+   * Entity ids this rule's ALERT is about, for a rule whose alert concerns
+   * something the patient may be unable to have. Impossibility reached cells,
+   * overlays and can't-miss items but not alerts, so with sex recorded male the
+   * engine withdrew preeclampsia from the list and printed "evaluate for
+   * preeclampsia and HELLP" on the same screen. The condition stays declared
+   * once, on the entity, and the rule points at it, so the two cannot drift
+   * apart.
+   *
+   * It names what the alert concerns, which is narrower than what the rule
+   * concerns, and the distinction is the whole point: af.unexplained raises
+   * primary aldosteronism and the resistant row's hidden endocrine cause
+   * together, a high renin excludes only the first, and the rule must keep its
+   * weight on the second while its alert stops ordering an aldosterone
+   * work-up. For a long time this field was unioned into the rule's own shift
+   * targets, so it could only widen the test and never narrow it, which left
+   * the field that exists to carry impossibility into the alerts unable to
+   * carry it anywhere. An empty array says the alert outlives any one entity
+   * and always speaks, and saying so is required rather than optional wherever
+   * a rule with an alert shifts a withdrawable entity, so that the author
+   * decides it and no gate has to guess from the prose.
    */
   about: z.array(z.string()).optional(),
   grade: Grade,
