@@ -234,6 +234,199 @@
   "pmids": [],
   "dois": []
  },
+ "ckm/00-guideline/00-INDEX": {
+  "title": "evidence/ckm/00-guideline: index",
+  "pmids": [
+   "42265997"
+  ],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/2026-CKM-MASLD": {
+  "title": "MASLD and the Fibrosis-4 index in CKM syndrome",
+  "pmids": [],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/2026-CKM-PREVENT": {
+  "title": "PREVENT equations as the 2026 CKM guideline uses them",
+  "pmids": [],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/2026-CKM-SDOH": {
+  "title": "Social determinants of health and interdisciplinary care in CKM syndrome",
+  "pmids": [],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/2026-CKM-diabetes-therapy": {
+  "title": "Type 2 diabetes therapy in CKM syndrome stages 2 to 3",
+  "pmids": [],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/2026-CKM-heart-failure": {
+  "title": "Heart failure and pre-heart failure in CKM syndrome",
+  "pmids": [],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/2026-CKM-kidney-ladder": {
+  "title": "Kidney protective therapy ladder in CKM syndrome stages 2 to 3",
+  "pmids": [],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/2026-CKM-monitoring": {
+  "title": "Monitoring and follow-up after starting CKM therapies",
+  "pmids": [],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/2026-CKM-obesity": {
+  "title": "Obesity assessment and management in CKM syndrome",
+  "pmids": [],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/2026-CKM-other-conditions": {
+  "title": "Other conditions the CKM guideline makes central: OSA, VTE, pregnancy, AF, advanced CKD, LDL-C, CAC",
+  "pmids": [],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/2026-CKM-staging": {
+  "title": "CKM syndrome staging: stages 0 to 4 (2026 AHA/ACC/ADA/ASN)",
+  "pmids": [],
+  "dois": [
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
+ "ckm/00-guideline/POCKET-NOTES": {
+  "title": "Notes for whoever builds the CKM pocket",
+  "pmids": [],
+  "dois": []
+ },
+ "ckm/01-risk-and-ckd/00-INDEX": {
+  "title": "01-risk-and-ckd: Index",
+  "pmids": [
+   "42927774",
+   "40162642"
+  ],
+  "dois": [
+   "10.1093/eurheartj/ehag884"
+  ]
+ },
+ "ckm/01-risk-and-ckd/2026-ESC-CKD-risk-equations": {
+  "title": "ESC 2026 CKD: kidney failure and cardiovascular risk equations, and their thresholds",
+  "pmids": [
+   "42661426"
+  ],
+  "dois": [
+   "10.1093/eurheartj/ehag098",
+   "10.1093/eurheartj/ehag098.\""
+  ]
+ },
+ "ckm/01-risk-and-ckd/2026-ESC-CKD-slide-set-provenance": {
+  "title": "What the \"2026 official slides CKD\" deck is, and how it is tagged",
+  "pmids": [
+   "42661426",
+   "42927774"
+  ],
+  "dois": [
+   "10.1093/eurheartj/ehag098",
+   "10.1093/eurheartj/ehag884"
+  ]
+ },
+ "ckm/01-risk-and-ckd/2026-ESC-CKD-staging-heat-map": {
+  "title": "CKD definition, KDIGO categories and the risk heat map, as the ESC 2026 slide set prints them",
+  "pmids": [
+   "42661426"
+  ],
+  "dois": [
+   "10.1093/eurheartj/ehag098"
+  ]
+ },
+ "ckm/01-risk-and-ckd/2026-ESC-CKD-therapy-thresholds": {
+  "title": "ESC 2026 CKD: therapy thresholds by eGFR and albuminuria",
+  "pmids": [
+   "42661426"
+  ],
+  "dois": [
+   "10.1093/eurheartj/ehag098",
+   "10.1093/eurheartj/ehag098.\""
+  ]
+ },
+ "ckm/01-risk-and-ckd/2026-Khan-CPR-framework-and-limits": {
+  "title": "The C-P-R framework, the PREVENT threshold table, and the limits of risk prediction in CKM",
+  "pmids": [
+   "42263012",
+   "42263147"
+  ],
+  "dois": [
+   "10.1016/j.jacc.2026.05.007"
+  ]
+ },
+ "ckm/01-risk-and-ckd/2026-Khan-risk-benefit-statement": {
+  "title": "AHA/ACC scientific statement: predicted risk and expected benefit in CKM syndrome",
+  "pmids": [
+   "42263012",
+   "42263147"
+  ],
+  "dois": [
+   "10.1016/j.jacc.2026.05.007",
+   "10.1161/CIR.0000000000001447"
+  ]
+ },
+ "ckm/01-risk-and-ckd/2026-Khan-risk-enhancers": {
+  "title": "CKM risk enhancers and ASCVD risk enhancers, side by side",
+  "pmids": [
+   "42263012"
+  ],
+  "dois": [
+   "10.1016/j.jacc.2026.05.007"
+  ]
+ },
+ "ckm/01-risk-and-ckd/2026-expected-benefit-ARR-NNT": {
+  "title": "Expected benefit: relative risk reduction, absolute risk reduction and NNT across risk strata",
+  "pmids": [
+   "42263012",
+   "42263147",
+   "40162642",
+   "42086979"
+  ],
+  "dois": [
+   "10.1016/j.jacc.2026.05.007",
+   "10.1056/NEJMoa2501006",
+   "10.1038/s41591-026-04437-z"
+  ]
+ },
+ "ckm/01-risk-and-ckd/divergences-ESC-2026-vs-US-2026": {
+  "title": "Divergences: 2026 ESC/ERA CKD guideline versus the 2026 US CKM framework",
+  "pmids": [
+   "42661426",
+   "42927774",
+   "42265997",
+   "42263012",
+   "42086979"
+  ],
+  "dois": [
+   "10.1093/eurheartj/ehag098",
+   "10.1093/eurheartj/ehag884",
+   "10.1016/j.jacc.2026.03.056"
+  ]
+ },
  "hypertension/00-guidelines/00-INDEX": {
   "title": "00-guidelines: Index",
   "pmids": [
