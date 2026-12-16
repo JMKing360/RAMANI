@@ -666,6 +666,58 @@ export function loadPocket(raw: unknown): Pocket {
       if (!c.vacant && !reachable.has(c.id)) problems.push(`node ${c.id}: no rule can light it; give it a clue or mark it vacant`);
   }
 
+  /*
+   * Where a U tag may sit at all.
+   *
+   * The owner's rule is that [U] never appears in Present mode, and Present
+   * mode keeps that rule by removing the thing. So a U tag is only honest on
+   * something that can be removed without leaving a hole or silently
+   * falsifying what is left: a pearl, a history point, a divergence, a
+   * can't-miss item, a cause behind a mosaic factor, and a rule through its
+   * cut-offs. A mosaic factor carries no tag of its own, by the way, and the
+   * first version of this check tested one anyway: dead code of exactly the
+   * kind the rule about a bed nothing can raise is written against. The rest
+   * are load-bearing. A grid map must be full, so a node
+   * cannot be dropped; a derived value cannot, because every rule that reads
+   * it would quietly evaluate false and the room would see a rule that simply
+   * never fires; a couple cannot, because the sliders would cross; a mosaic
+   * needs three factors and a field map needs a curve. Stripping any of those
+   * is worse than not authoring them, and the project already has the right
+   * tool for a slot nothing can fill, which is `vacant` with the reason in
+   * teach, not a tag that Present mode has to work around.
+   */
+  const unstrippable: [string, { id: string; src?: Src }[]][] = [
+    ["node", p.map.cells],
+    ["derived", p.derived],
+    ["couple", p.couples ?? []],
+    ["curve", isGrid(p.map) ? [] : p.map.curves],
+  ];
+  for (const [what, xs] of unstrippable)
+    for (const x of xs)
+      if (x.src === "U")
+        problems.push(
+          `${what} ${x.id}: tagged U, and Present mode cannot remove a ${what} without leaving a hole` +
+            (what === "node" ? "; card it or mark it vacant with the reason in teach" : "; card it or do not author it"),
+        );
+
+  /*
+   * A bed nothing can raise is the same defect as an alert nothing can fire,
+   * and Present mode is where it appears: the lecture surface strips every
+   * U-tagged rule, so a bed reached only by one of those prints to a room and
+   * cannot be reached from the console in front of it. This is the can't-miss
+   * defect in another costume, and that one was found in a room.
+   */
+  const bedRules = new Map<string, string[]>((p.damage ?? []).map((d) => [d.id, []]));
+  for (const r of p.rules)
+    for (const s of r.shift)
+      if (s.damage !== undefined) {
+        const seenRules = bedRules.get(s.damage);
+        if (seenRules === undefined) problems.push(`rule ${r.id}: unknown damage bed ${s.damage}`);
+        else if (r.cutoffs !== "U") seenRules.push(r.id);
+      }
+  for (const [bed, rs] of bedRules)
+    if (rs.length === 0) problems.push(`damage ${bed}: no rule that survives Present mode can raise it`);
+
   for (const t of p.topics ?? [])
     for (const k of Object.keys(t.values)) if (!inputIds.has(k)) problems.push(`topic ${t.id}: unknown finding ${k}`);
 
@@ -741,9 +793,18 @@ export function loadPocket(raw: unknown): Pocket {
 /** Live teaching runs only rules whose cut-offs are sourced: an unsourced number never reaches a learner. */
 /**
  * Present mode. Nothing unverified reaches a room: a cut-off we cannot card, a
- * history point whose year is a placeholder, a pearl or a practice change resting
- * on a secondary reading. The owner's rule is that [U] never appears in Present
+ * history point whose year is a placeholder, a pearl or a divergence resting on
+ * a secondary reading. The owner's rule is that [U] never appears in Present
  * mode, so this strips it rather than dimming it.
+ *
+ * It used to claim a practice change among those, which it has never been able
+ * to do, because a change carries a grade and a verification date and no source
+ * tag at all. What keeps the rule true is not the list below but the pair of
+ * load-time checks above: a tag is refused wherever removing the thing would
+ * leave a hole, so everything that can carry one can also go. The guarantee is
+ * asserted by a walk of the whole tree in `tests/present.test.ts`, because a
+ * filter written field by field has the same hole as a gate that names one
+ * pocket, and this one had it.
  */
 export function presentable(p: Pocket): Pocket {
   const keep = <T extends { src?: Src }>(xs: T[] | undefined) => (xs ?? []).filter((x) => x.src !== "U");
