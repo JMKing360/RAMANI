@@ -11,10 +11,10 @@ RULING, a standing rule rather than a task.
 
 | # | Request | Status |
 |---|---|---|
-| A1 | Diastolic may never exceed systolic; the two numbers stay apart; minimum and maximum pulse pressure from science and not guesswork | DONE. The `bp-apart` couple, gap is the measurement increment, no mmHg floor or cap, the proportion read out against Stevenson and Perloff |
+| A1 | Diastolic may never exceed systolic; the two numbers stay apart; minimum and maximum pulse pressure from science and not guesswork | PARTIAL, corrected by audit. The couple holds at both extremes and is gated. But three of four value-setting paths bypass `applyCouples` (preset, topic, hash), so a future topic pair could produce an illegal couple through a public URL; on the run-stop path the lower value is silently rewritten with nothing said; and the proportional readout exists only in cardiorenal, so this pocket cites a threshold it does not compute |
 | A2 | Proceed with everything doable directly, including the cardiorenal pocket | DONE |
-| A3 | Screen the entire logic ground; options that contribute nothing whether selected or not; catch the faults | PARTIAL. 28 found, dead controls and always-true rules now at zero. Inert options remain: `gls` borderline, `diastolic` grade 1 and indeterminate, `dipping` extreme dipper |
-| A4 | When a comorbidity is selected it must influence the map and the location of cells that apply, and the behaviour of the mosaic | PARTIAL. Most comorbidities move the map. Coronary disease and gout still produce text only. **No comorbidity touches the mosaic at all** |
+| A3 | Screen the entire logic ground; options that contribute nothing whether selected or not; catch the faults | PARTIAL, corrected by audit. Always-true rules, dead shift targets and unraisable beds verified at zero across both pockets. Dead controls are NOT zero: cardiorenal `orthopnea` is read by nothing. Inert options are more than three: add cardiorenal `lvef` reduced, which behaves identically to not recorded, and `smoking` former. And `sbp_range` is derived, consumed by nothing and printed nowhere, while the rule that should use it fires on any range above zero and calls 2 mmHg wide |
+| A4 | When a comorbidity is selected it must influence the map and the location of cells that apply, and the behaviour of the mosaic | PARTIAL, corrected by audit. Four comorbidities do not move the map, not two: coronary disease and gout are text only, and HFrEF and stroke shift damage only, which by ruling never moves anyone across the map. No finding lights a mosaic factor, though the mosaic does rank pulled profiles by the patient's own cell weight |
 | A5 | On the mosaic, unselected elements are always indirectly moving (volume influences cardiac output); work out the interrelationships, weigh them, reflect them adequately | OPEN. The axis coupling does not exist. This is the largest open item |
 | A6 | That is the depth of logic we need | RULING |
 | A7 | Dedicate an agent to catch every fracture of logic in the pearls | DONE. 39 fields straightened, framing only |
@@ -33,7 +33,7 @@ RULING, a standing rule rather than a task.
 | B5 | The left panel must align with what medical people know | DONE. Nine clinical sections |
 | B6 | Comorbidities are very important | PARTIAL, see A4 |
 | B7 | End-organ disease is important | DONE. Four damage beds, scored outside the distribution |
-| B8 | Hypertensive heart disease is often not LVH: CKD, retinopathy, reduced strain, diastolic dysfunction | DONE. Normal geometry with reduced strain or a grade 2 filling pattern reaches the heart |
+| B8 | Hypertensive heart disease is often not LVH: CKD, retinopathy, reduced strain, diastolic dysfunction | PARTIAL, corrected by audit. True in Explore, false in the mode the room sees: both rules that reach the heart from a normal geometry are tagged U, so Present mode strips them and only an abnormal geometry survives. `tests/damage.test.ts` asserts against the raw pocket and never against `presentable()`, which is why the suite stayed green. Same defect as E26, and this row contradicted it |
 | B9 | Age, sex, BMI and urine ACR must stand out and be reachable quickly | OPEN. No spine band exists |
 | B10 | The left side has sprawled and the interface is cluttered | OPEN |
 | B11 | An intentional path to minimalist essential items without cutting out too much | OPEN |
@@ -76,7 +76,7 @@ RULING, a standing rule rather than a task.
 | D6 | Rule only on what is truly indeterminate; decide the rest and say what was decided | RULING |
 | D7 | Judge another AI's review independently | DONE, twice |
 | D8 | Find the prior hypertension presentation on Drive or email | DONE. Both decks found and recorded |
-| D9 | Finding the strongest way to use the prior matrix and the multiple-diseases concept is extremely important | OPEN. Recommendation given, not yet built |
+| D9 | Finding the strongest way to use the prior matrix and the multiple-diseases concept is extremely important | PARTIAL, corrected by audit in the opposite direction: more is built than I credited. The concept is already the spine of the 10 March route at stops 9, 11 and 17, with `combineTopics` as the mechanism. What is missing is the prior deck's own devices, the wrong-approach panel, the two-patient opening and the three board questions |
 
 ## E. Known clinical defects still open
 
@@ -101,3 +101,17 @@ Found by the clinical panel on 15 December, not yet fixed. Numbered as that revi
 - The cardiorenal map's rows and columns, still my draft.
 - The source for the extreme-dipper stroke claim, which is not in the trial the delivered deck cites.
 - Attestation of clinical content, which only he can give.
+
+
+## G. Found by the audit, in no row above
+
+| # | Finding | Status |
+|---|---|---|
+| G1 | The accumulation beat did not accumulate on the map. At stop 11 the teacher says watch sleep apnea and kidney disease land, and both live in the resistant row, which is gated on the drug count, with the patient on no drugs | FIXED. The engine was right and the stop was wrong: that patient is on treatment, so the stop now says so |
+| G2 | Stop 9 loads two topics whose diastolic values both merge as max, so the stiff-artery phenotype contributes nothing to a composite that the script says sits across several boxes | OPEN. The engine has no way to express "lower" in a composite |
+| G3 | Matrix-audit fixes CLAUDE.md requires before any cell is shown: fix 4, the volume crisis rename, is not applied and its own rule's alert already disagrees with the cell name; fix 6 is partly applied, with two narrow nicknames kept on broadened cells | OPEN |
+| G4 | The verification report and deck corrections both still forbid putting a 2025 numeric PA cut-off on a slide, which the guideline card now carries as verified and the engine says aloud | OPEN. The rule about correcting a number everywhere, in reverse |
+| G5 | Colour defects measured in a commit message and never acted on: the accent hex is byte-identical to the volume axis, the stiff-aorta cell retains 2 percent of its chroma, and eight axis pairs separate by chroma alone, which a 4:2:0 encoder discards | OPEN |
+| G6 | README promises six tools and three modes; one tool exists and Study mode does not | OPEN |
+| G7 | E15 is broader than recorded: both hypokalemia routes to primary aldosteronism require an alkalosis the guideline does not require | OPEN |
+| G8 | The readout labels the night figure "Night fall from day" while computing it from the office systolic, so the label asserts the very thing E13 says is wrong | OPEN |

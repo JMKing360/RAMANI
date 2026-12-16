@@ -596,3 +596,33 @@ describe("US and European guidance side by side", () => {
     expect(d.src).toBe("V");
   });
 });
+
+/*
+ * The thesis beat of the 10 March talk. An outside audit loaded this stop on
+ * the stage and found the teacher saying "watch what happens to the map" over
+ * a map where neither condition he names carries any weight: sleep apnea and
+ * chronic kidney disease both live in the resistant row, which is gated on the
+ * drug count, and the patient was on no drugs. The engine was right and the
+ * stop was wrong, so the stop now puts the patient on the therapy such a
+ * patient would actually be on.
+ */
+describe("the accumulation beat accumulates on the map", () => {
+  const stop = pocket.runs!.find((r) => r.id === "htn-2027")!.stops.find((s) => s.id === "combine")!;
+  const at = () => computeProfile(pocket, {
+    ...combineTopics(pocket, stop.topics ?? []),
+    ...(stop.values ?? {}),
+  } as never);
+
+  it("lights a sleep apnea cell and a kidney cell, not just the volume one", () => {
+    const lit = at().cells.filter((c) => c.weight > 0).map((c) => c.id);
+    expect(lit).toContain("resistant.neuro");
+    expect(lit).toContain("resistant.renal");
+    expect(lit).toContain("sdh.volume");
+  });
+
+  it("names three drivers out loud and can show all three", () => {
+    const p = at();
+    expect(p.overlays.map((o) => o.id)).toEqual(expect.arrayContaining(["osa", "ckd"]));
+    expect(p.top.filter((c) => c.weight > 0).length).toBeGreaterThanOrEqual(3);
+  });
+});

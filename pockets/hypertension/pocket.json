@@ -6902,13 +6902,18 @@
      "beat": "Most patients are several patients",
      "minutes": 3,
      "view": "grid",
-     "say": "Let's make that concrete. I'm going to add sleep apnea and chronic kidney disease to the same person, and watch what happens to the map. Nothing gets replaced. It accumulates. This is the part that the essential versus secondary question cannot handle, because the question assumes one answer, and the patient in front of you has three. Volume, and a sympathetic drive overnight, and a kidney that has stopped letting go of sodium. You can treat all three. You just have to see all three first.",
+     "say": "Let's make that concrete. This is the same person, now on three drugs including a diuretic, and I'm adding sleep apnea and chronic kidney disease. Watch what happens to the map. Nothing gets replaced. It accumulates, and the resistant row is where a patient with three drivers ends up. Volume, and a sympathetic drive overnight, and a kidney that has stopped letting go of sodium. You can treat all three. You just have to see all three first, and the question of essential versus secondary cannot hold three answers at once, which is why it keeps failing you.",
      "topics": [
       "primary",
       "osa",
       "ckd"
      ],
-     "section": "patient"
+     "section": "patient",
+     "values": {
+      "drugs": 3,
+      "diuretic": true,
+      "adherence": "taking as prescribed"
+     }
     },
     {
      "id": "target",
