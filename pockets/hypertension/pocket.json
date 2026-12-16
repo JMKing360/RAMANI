@@ -7229,7 +7229,7 @@
   {
    "id": "dm-retina",
    "label": "Retina",
-   "teach": "The only vascular bed open to direct inspection. Hemorrhages, exudates or papilledema reclassify the encounter irrespective of the reading.",
+   "teach": "The only vascular bed open to direct inspection. Hemorrhages, exudates or papilledema are grade 3 retinopathy, and papilledema makes it grade 4: both record target-organ damage at any pressure. They reach a hypertensive emergency together with the pressure, not instead of it, because a diabetic retinopathy at a normal pressure is not an emergency. Mild arteriolar changes record nothing.",
    "cards": [
     "hypertension/09-end-organ-damage/2007-eye-in-hypertension",
     "hypertension/06-physiology/08-target-organs"

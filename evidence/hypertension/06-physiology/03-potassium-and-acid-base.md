@@ -98,7 +98,7 @@ The honest reading: most of the measured blood pressure effect in SSaSS tracked 
 
 ## Bedside consequence
 
-- Do not use hypokalemia to decide whom to screen for primary aldosteronism. A quarter of PATHWAY-2 patients had inappropriate aldosterone with a mean potassium of 4.02 mmol/L, and the 2025 Endocrine Society guideline suggests screening all hypertensives with aldosterone, renin and the ratio.
+- Do not use hypokalemia to decide whom to screen for primary aldosteronism. A quarter of PATHWAY-2 substudy 1 patients had inappropriate aldosterone with a cohort potassium in the normal potassium of 4.02 mmol/L, and the 2025 Endocrine Society guideline suggests screening all hypertensives with aldosterone, renin and the ratio.
 - In a hypokalemic hypertensive, replete potassium as treatment, not only as safety. Low potassium turns NCC on.
 - In hypokalemia, a spot urine potassium to creatinine ratio above 1.5 mmol per mmol (13 mEq per g) points to renal wasting; below that, look for gut losses, sweat or shift.
 - Stop quoting TTKG as a number. The urea recycling analysis invalidates its core assumption, and its failure is worst in exactly the patients on MR and ENaC blockade in whom you would want it.
@@ -140,3 +140,7 @@ A single panel, 16:9. Title "Salt substitute, 75 percent NaCl and 25 percent KCl
 - PMID 23558164, DOI 10.1136/bmj.f1378 (Aburto, BMJ 2013)
 - PMID 26371733, American Family Physician 2015;92:487-495 (Viera and Wouk), read via aafp.org, secondary source
 Retrieved via PubMed and the sources named.
+
+## Unreviewed correction
+
+A correction to the PATHWAY-2 mechanisms substudies exists: Lancet Diabetes Endocrinol 2018 Aug;6(8):e16, DOI 10.1016/S2213-8587(18)30211-0, PMID 30053988. Its content has not been read. Any PATHWAY-2 substudy number above should be checked against it before it reaches a slide.

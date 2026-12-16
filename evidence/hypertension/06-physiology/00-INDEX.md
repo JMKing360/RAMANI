@@ -24,7 +24,7 @@ Owner: Dr. Job Mogire. Date of this pass: 14 December 2026.
 
 ## The five things most likely to change a lecture
 
-1. **Hypokalemia is a bad gate for aldosterone screening.** 25 percent of PATHWAY-2 patients had inappropriately high aldosterone with a mean potassium of 4.02 mmol/L (PMID 29655877), and the 2025 Endocrine Society guideline now suggests screening every hypertensive with aldosterone, renin and the ratio (PMID 40658480).
+1. **Hypokalemia is a bad gate for aldosterone screening.** 31 of 126 PATHWAY-2 substudy 1 patients, 25 percent (95% CI 17 to 33), had inappropriately high aldosterone, and the cohort's potassium was in the normal range (PMID 29655877), and the 2025 Endocrine Society guideline now suggests screening every hypertensive with aldosterone, renin and the ratio (PMID 40658480).
 2. **Low dietary potassium is a sodium-retaining signal with a molecular target.** Plasma potassium sets distal convoluted tubule voltage, voltage sets intracellular chloride, and low chloride activates WNK kinases and NCC, so the body accepts a higher blood pressure to defend potassium (PMID 25565204).
 3. **Salt resistance is probably not faster sodium excretion.** Controlled human comparisons show salt-resistant subjects retain sodium and expand volume much as salt-sensitive subjects do (PMID 27546606), which contradicts the standard teaching of the pressure natriuresis story even while the renal set-point argument stands.
 4. **The hypertensive heart is more often eccentric than concentric.** In 165 untreated essential hypertensives, 52 percent had normal geometry, 27 percent eccentric hypertrophy, 13 percent concentric remodelling and only 8 percent concentric hypertrophy (PMID 1534335).

@@ -68,7 +68,7 @@ The initial eGFR dip on an ACE inhibitor, ARB, SGLT2 inhibitor or thiazide is he
 
 The hypertensive fundus is the only directly visible arteriolar bed. Classical signs: generalised and focal arteriolar narrowing, arteriovenous nicking, flame haemorrhages, cotton wool spots, hard exudates, and disc swelling defining malignant (accelerated) hypertension. The modern clinical review is Wong and Mitchell (N Engl J Med 2004;351:2310-2317. PMID 15564546. DOI 10.1056/NEJMra032865); no abstract is available in PubMed, so the grading detail and the prognostic associations usually drawn from it are [U] here and need the full text before they are quoted with numbers.
 
-What is safe to teach now: the presence of haemorrhages, exudates or papilloedema changes the diagnosis to a hypertensive emergency requiring prompt, controlled lowering, irrespective of the pressure reading; and mild signs (nicking, narrowing) are common, interobserver agreement for them is poor, and they should not drive management. [Inference, standard practice; the poor interobserver agreement claim is [U]]
+What is safe to teach now: haemorrhages, exudates or papilloedema record target-organ damage at any pressure, and together with a severe-range pressure they make the encounter a hypertensive emergency requiring prompt, controlled lowering. They do not reclassify the encounter on their own: diabetic retinopathy at a normal pressure is not a hypertensive emergency (corrected 16 December 2026, to match the executable rule); and mild signs (nicking, narrowing) are common, interobserver agreement for them is poor, and they should not drive management. [Inference, standard practice; the poor interobserver agreement claim is [U]]
 
 ## 6. Brain: cerebral small vessel disease
 
@@ -93,7 +93,7 @@ Both halves must be taught together: intensive treatment slowed white matter les
 | Albuminuria at any level | Glomerular hypertension or endothelial injury; continuous risk with no threshold | RAAS blockade, SGLT2 inhibition, intensified pressure control; serial ACR is the cheapest response marker available |
 | eGFR under 60 with low renin and hyperkalemia | Volume-dependent, hyporeninemic pattern | Diuretic forward, MRA cautiously, expect sodium sensitivity |
 | Hyperfiltration (high GFR, high filtration fraction, obesity or early diabetes) | Afferent dilation, pressure transmitted to the glomerulus | SGLT2 inhibition, RAAS blockade, weight; a falling eGFR here may be protection, not injury |
-| Retinal haemorrhages, exudates or papilloedema | Breakdown of autoregulation, acute severe load | Hypertensive emergency: admit and lower in a controlled way |
+| Retinal haemorrhages, exudates or papilloedema | Breakdown of autoregulation, acute severe load | Records damage at any pressure; a hypertensive emergency when the pressure is severe-range, so admit and lower in a controlled way |
 | White matter hyperintensities or lacunes | Small vessel disease, often with a non-dipping or surging pattern | Obtain ambulatory monitoring; consider the nocturnal pattern; intensive control slows lesion growth modestly |
 | Large morning surge or non-dipping | Autonomic and apnea mechanisms | Screen for apnea; consider dosing timing; the surge carried RR 2.7 for stroke in Kario's cohort |
 | No target organ damage at high office pressure | The load may not be real or may be recent | Confirm with home or ambulatory monitoring before escalating |
@@ -109,7 +109,7 @@ This table is a teaching construct. The mechanism column follows from the cited 
 - Quantify albuminuria in every hypertensive and repeat it. Risk is continuous below the microalbuminuria threshold, and the ratio is the most responsive marker you have: chlorthalidone cut it by 50 percentage points in stage 4 CKD.
 - A falling eGFR after starting an ACE inhibitor, ARB, SGLT2 inhibitor or thiazide in a hyperfiltering patient is usually the drug working. Recheck, do not reflexively stop.
 - Hypertensive heart failure carries 5 year survival of 24 to 31 percent. Use that number with patients who feel well and want to defer treatment.
-- Haemorrhages, exudates or papilloedema reclassify the visit as an emergency. Mild arteriolar changes do not.
+- Haemorrhages, exudates or papilloedema record damage at any pressure, and reclassify the visit as an emergency when the pressure is severe-range. Mild arteriolar changes record nothing.
 - When you find white matter disease or lacunes, get ambulatory monitoring and look at the nocturnal pattern and the morning surge before you simply add a drug.
 - If a patient has high office pressure and genuinely no target organ damage, confirm the pressure before you treat harder.
 
