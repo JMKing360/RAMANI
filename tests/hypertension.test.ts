@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { combineTopics, computeProfile, decisionItem, inventory, loadPocket, presentable, type GridMap } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
+import { initialValues } from "../ui/pockets";
 
 const pocket = loadPocket(raw);
 const root = join(__dirname, "..");
@@ -197,6 +198,43 @@ describe("topics, practice changes and decision items", () => {
   it("pregnancy with severe-range pressure outranks every other step", () => {
     const item = decisionItem(pocket, profileOf(["primary", "pregnancy", "pa"]))!;
     expect(item.answer.id).toBe("pregnancy.severe");
+  });
+
+  /*
+   * It outranked every other step only where nothing at the Complaint station
+   * happened to fire. Station 1 is Complaint and station 2 is Can't miss,
+   * because that is the order a clinician meets an encounter in, and the
+   * decision item was reading that narrative order as an order of action. Give
+   * the same pregnant woman weakness and a low potassium and Test Me asked
+   * which step comes first, marked "measure aldosterone and renin" correct,
+   * and offered lowering a severe-range pressure within the hour as a
+   * distractor. A fellow who answered correctly was told they were wrong, on
+   * the one surface fellows actually touch.
+   */
+  it("still outranks it when a complaint fires at an earlier station", () => {
+    const v = { ...initialValues(pocket), sex: "female", pregnant: true, sbp: 168, dbp: 112, weakness_cramps: true, k: 3.1 };
+    const p = computeProfile(pocket, v as never);
+    expect(p.alerts.map((a) => a.id)).toContain("complaint.weakness");
+    const item = decisionItem(pocket, p)!;
+    expect(item.answer.id).toBe("pregnancy.severe");
+    expect(item.options.find((o) => o.id === "complaint.weakness")?.correct ?? false).toBe(false);
+  });
+
+  /*
+   * The answer was taken from the fired alerts and the distractors were taken
+   * from the fired alerts again without removing it, so whenever the answer was
+   * not the very first of them it appeared twice, both copies marked correct,
+   * with one distractor lost and two options carrying the same key. Reached by
+   * a patient on three drugs and a diuretic, which is the most ordinary patient
+   * in this lecture.
+   */
+  it("never offers the answer twice", () => {
+    const v = { ...initialValues(pocket), sbp: 156, dbp: 94, drugs: 3, diuretic: true, adherence: "taking as prescribed" };
+    const item = decisionItem(pocket, computeProfile(pocket, v as never))!;
+    expect(item.answer.id).toBe("resistant");
+    const ids = item.options.map((o) => o.id);
+    expect(ids.filter((x, i) => ids.indexOf(x) !== i)).toEqual([]);
+    expect(item.options.filter((o) => o.correct)).toHaveLength(1);
   });
 
   it("an aortic presentation outranks an incidental endocrine screen", () => {

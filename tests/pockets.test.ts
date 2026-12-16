@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { combineTopics, computeProfile, isGrid, presentable, type Pocket } from "../core";
+import { combineTopics, computeProfile, decisionItem, isGrid, presentable, type Pocket } from "../core";
 import { POCKETS } from "../ui/pockets";
 import CITATIONS from "../core/citations.json";
 
@@ -310,4 +310,52 @@ describe("switching pocket resets everything", () => {
     const gone = Object.keys(ROOM_STATE).filter((s) => !setters.includes(s));
     expect(gone, `ROOM_STATE names state App no longer has: ${gone.join(", ")}`).toEqual([]);
   });
+});
+
+/*
+ * The decision item is Test Me, which is the surface fellows actually touch, so
+ * a wrong answer there is worse than a wrong answer anywhere else in the engine:
+ * it tells a fellow who reasoned correctly that they reasoned wrongly. Two
+ * defects reached it, and both were found by looking at an ordinary patient
+ * rather than by any test. The answer was drawn from the fired alerts and the
+ * distractors were drawn from the same list without removing it, so it appeared
+ * twice whenever it was not the very first of them. And the ranking read the
+ * journey, which is the order a clinician meets an encounter in, as an order of
+ * action, so a complaint at station 1 outranked a severe-range pressure in
+ * pregnancy at station 2.
+ *
+ * Swept over every patient each pocket declares, because a property asserted on
+ * one hand-picked patient is a property that holds for that patient.
+ */
+describe("Test Me, across every declared patient in every pocket", () => {
+  for (const pocket of POCKETS) {
+    const patients: [string, Record<string, unknown>][] = [
+      ...pocket.presets.map((p) => [`preset ${p.id}`, p.values] as [string, Record<string, unknown>]),
+      ...(pocket.topics ?? []).map((t) => [`topic ${t.id}`, combineTopics(pocket, [t.id])] as [string, Record<string, unknown>]),
+    ];
+
+    it(`${pocket.id}: offers the answer once and only once`, () => {
+      for (const [who, values] of patients) {
+        const item = decisionItem(pocket, computeProfile(pocket, values as never));
+        if (!item) continue;
+        const ids = item.options.map((o) => o.id);
+        expect(ids.filter((x, i) => ids.indexOf(x) !== i), `${who}: duplicated option`).toEqual([]);
+        expect(item.options.filter((o) => o.correct), `${who}: not exactly one correct option`).toHaveLength(1);
+        expect(item.options.length, `${who}: one option is not a question`).toBeGreaterThan(1);
+        expect(item.options.some((o) => o.id === item.answer.id), `${who}: the answer is not among the options`).toBe(true);
+      }
+    });
+
+    it(`${pocket.id}: never puts a step before an active can't-miss item`, () => {
+      for (const [who, values] of patients) {
+        const profile = computeProfile(pocket, values as never);
+        const item = decisionItem(pocket, profile);
+        if (!item) continue;
+        const guarding = new Set(profile.cantMiss.flatMap((c) => c.detectedBy));
+        const firing = profile.alerts.filter((a) => guarding.has(a.id));
+        if (firing.length === 0) continue;
+        expect(guarding.has(item.answer.id), `${who}: ${item.answer.id} answers over ${firing.map((f) => f.id).join(", ")}`).toBe(true);
+      }
+    });
+  }
 });

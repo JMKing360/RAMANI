@@ -51,23 +51,55 @@ export interface DecisionItem {
 
 const order = (r: Rule) => [r.station ?? 9, r.priority ?? 50] as const;
 
-// "Which step comes first?" The answer is the fired alert earliest on the journey (can't miss before
-// confirm before treat), then by priority. Distractors are later steps this patient also needs, then
-// steps the findings do not call for. Deterministic: same findings, same item.
+/*
+ * "Which step comes first?" This asks what to do, and the journey says what to
+ * meet, which are not the same order and were read as if they were. Station 1
+ * is Complaint and station 2 is Can't miss, because that is the order a
+ * clinician meets an encounter in, so a pregnant woman at 168 over 112 with
+ * weakness and a low potassium was told the first step was to measure
+ * aldosterone and renin, with lowering the pressure within the hour offered
+ * beside it as a wrong answer. A fellow who answered correctly was marked
+ * wrong, on the surface fellows actually touch.
+ *
+ * So a fired rule that detects a can't-miss item the patient can still have
+ * leads, whatever station it sits at, and the rest keep the journey order
+ * under it. The band comes from the pocket's own `detectedBy`, not from a
+ * station number, because the core knows no disease and no pocket's numbering
+ * is the engine's to assume. Distractors are later steps this patient also
+ * needs, then steps the findings do not call for. Deterministic: same
+ * findings, same item.
+ */
 export function decisionItem(pocket: Pocket, profile: Profile, size = 4): DecisionItem | null {
+  const guarding = new Set(profile.cantMiss.flatMap((c) => c.detectedBy));
+  const band = (r: Rule) => (guarding.has(r.id) ? 0 : 1);
   const fired = profile.alerts
     .slice()
-    .sort((a, b) => order(a)[0] - order(b)[0] || order(a)[1] - order(b)[1] || pocket.rules.indexOf(a) - pocket.rules.indexOf(b));
+    .sort(
+      (a, b) =>
+        band(a) - band(b) ||
+        order(a)[0] - order(b)[0] ||
+        order(a)[1] - order(b)[1] ||
+        pocket.rules.indexOf(a) - pocket.rules.indexOf(b),
+    );
   if (fired.length === 0) return null;
   // A step the learner can take is one that moves the profile. Rules that only
   // orient the reader still teach, and still appear as options, but they are not
   // the answer to "what comes first": otherwise an observation at the bedside
-  // outranks confirming resistance.
-  const answer = fired.find((r) => r.shift.length > 0) ?? fired[0];
+  // outranks confirming resistance. That preference stays inside the leading
+  // band, so safety is never passed over for something that happens to shift.
+  const lead = fired.filter((r) => band(r) === band(fired[0]));
+  const answer = lead.find((r) => r.shift.length > 0) ?? lead[0];
   const firedIds = new Set(profile.fired.map((r) => r.id));
-  const later = fired.slice(1, size - 1);
+  // Without removing the answer first, the distractors were drawn from the same
+  // list and it appeared twice whenever it was not the very first of them: both
+  // copies marked correct, one distractor lost, two options on the same key.
+  // Reached by a patient on three drugs and a diuretic.
+  const later = fired.filter((r) => r.id !== answer.id).slice(0, size - 2);
   const unneeded = pocket.rules.filter((r) => r.alert && !firedIds.has(r.id) && r.station !== answer.station);
-  const pool = [answer, ...later, ...unneeded].slice(0, size);
+  const seen = new Set<string>();
+  const pool = [answer, ...later, ...unneeded].filter((r) => !seen.has(r.id) && seen.add(r.id)).slice(0, size);
+  // One option is not a question.
+  if (pool.length < 2) return null;
   // stable shuffle by id so the answer is not always first
   const opts = pool
     .map((r) => ({ id: r.id, text: r.alert!, correct: r.id === answer.id, rule: r, fired: firedIds.has(r.id) }))
