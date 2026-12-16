@@ -439,6 +439,17 @@
    "10.1001/jama.2019.9811"
   ]
  },
+ "hypertension/01-measurement/2020-JAMP": {
+  "title": "JAMP: nighttime blood pressure phenotype and cardiovascular prognosis",
+  "pmids": [
+   "33131317",
+   "33347334"
+  ],
+  "dois": [
+   "10.1161/CIRCULATIONAHA.120.049730",
+   "10.1161/CIR.0000000000000944"
+  ]
+ },
  "hypertension/01-measurement/2023-CuffSZ": {
   "title": "CuffSZ: Effects of Cuff Size on the Accuracy of Blood Pressure Readings (randomized crossover trial)",
   "pmids": [
@@ -2698,6 +2709,13 @@
    "10.1001/jamainternmed.2023.3264",
    "10.1016/S0140-6736(23)00733-X"
   ]
+ },
+ "hypertension/PRIOR-DECK": {
+  "title": "The owner's prior decks",
+  "pmids": [
+   "33131317"
+  ],
+  "dois": []
  },
  "hypertension/VERIFICATION-REPORT": {
   "title": "Verification Report: HTN Mastery evidence base (folders 00 to 08)",
