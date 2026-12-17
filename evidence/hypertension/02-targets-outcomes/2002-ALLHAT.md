@@ -23,6 +23,7 @@ Exclusion: symptomatic HF or known EF below 35% [U].
 - Lisinopril 10 to 40 mg/d (n 9054) [V]
 - Step-2/3 add-ons: atenolol, clonidine, reserpine; then hydralazine [U].
 - BP: 5-year SBP higher by 0.8 mm Hg with amlodipine (P=0.03) and 2 mm Hg with lisinopril (P<0.001) vs chlorthalidone; 5-year DBP 0.8 mm Hg lower with amlodipine [V]. In Black participants the lisinopril SBP gap was larger, about 4 mm Hg [U].
+- Number of drugs: mean 2.0 (SD 1.0) drugs at 5 y, all arms combined, with 63% on 2 or more [V abstract] (Cushman WC et al., J Clin Hypertens 2002;4:393-404. PMID 12461301. DOI 10.1111/j.1524-6175.2002.02045.x). Achieved SBP by arm at 5 y is not in the abstracts read [U]: settled by the blood pressure table of the JAMA paper.
 
 ## Endpoints
 Primary: fatal CHD or nonfatal MI [V].
@@ -61,4 +62,5 @@ Harms: new-onset diabetes and hypokalemia more common with chlorthalidone [U: nu
 
 ## Sources
 - PubMed PMID 12479763 (abstract opened).
+- PubMed PMID 12461301 (abstract opened, 17 Dec 2026).
 - ClinicalTrials.gov NCT00000542 (brief eligibility text via API v2).

@@ -78,3 +78,42 @@ KDIGO deliberately avoids the word "hypertension" for treatment decisions and us
 
 ## CKD criteria (from the KDIGO 2024 CKD guideline, not this one)
 - CKD criteria (KDIGO 2024 CKD guideline, Table 1): GFR under 60, or one or more markers of damage for at least 3 months, among them ACR 30 mg/g or more, urine sediment abnormalities, persistent hematuria and structural abnormalities on imaging. A1 under 30, A2 30 to 300, A3 above 300 mg/g [S, read through a summary of the PDF by the panel's causes seat; open the table before promoting]. DOI 10.1016/j.kint.2023.10.018.
+
+### The KDIGO heat map: GFR and albuminuria categories and the risk colour of each cell (evidence seat, 17 Dec 2026)
+Which edition: the grid and its thresholds are those of KDIGO 2012. The KDIGO 2024 CKD guideline (Kidney Int 2024;105(4S):S117-S314. PMID 38490803. DOI 10.1016/j.kint.2023.10.018) has no abstract in PubMed and its text was not opened, so "unchanged in 2024" is [S]: it rests on the line above and on the 2026 AHA/ACC/ADA/ASN guideline, which reproduces the KDIGO heat map as its Figure 2 and uses the same categories (Ndumele CE et al., J Am Coll Cardiol 2026;87(22S), DOI 10.1016/j.jacc.2026.03.056; card ckm/00-guideline/2026-CKM-staging.md). What settles it: Figure 1 or 2 of the KDIGO 2024 PDF.
+
+Thresholds [V, PMC full text]: Chen TK, Knicely DH, Grams ME, JAMA 2019;322:1294-1304. PMID 31573641. DOI 10.1001/jama.2019.14745. PMC7015670, which states the six GFR categories and the three ACR categories and attributes the figure to KDIGO 2012. The descriptors are [S] (standard KDIGO wording, not in the text read). In SI units the ACR boundaries are 3 and 30 mg/mmol [S].
+
+| GFR category | eGFR (mL/min/1.73 m2) | Descriptor (KDIGO 2012) |
+|---|---|---|
+| G1 | 90 or higher | Normal or high |
+| G2 | 60 to 89 | Mildly decreased |
+| G3a | 45 to 59 | Mildly to moderately decreased |
+| G3b | 30 to 44 | Moderately to severely decreased |
+| G4 | 15 to 29 | Severely decreased |
+| G5 | below 15 | Kidney failure |
+
+| Albuminuria category | Urine ACR (mg/g) | Descriptor |
+|---|---|---|
+| A1 | below 30 | Normal to mildly increased |
+| A2 | 30 to 300 | Moderately increased |
+| A3 | above 300 | Severely increased |
+
+The 18 cells:
+
+| | A1 | A2 | A3 |
+|---|---|---|---|
+| G1 | green | yellow | orange |
+| G2 | green | yellow | orange |
+| G3a | yellow | orange | red |
+| G3b | orange | red | red |
+| G4 | red | red | red |
+| G5 | red | red | red |
+
+Colour key [V, PMC full text, Chen 2019 figure legend]: green, low risk (no CKD if there is no other marker of kidney disease); yellow, moderately increased risk; orange, high risk; red, very high risk. The risk is of CKD progression among other outcomes.
+
+Cell assignment: the split between the non-red and the red cells is [V, guideline PDF]: the 2026 AHA/ACC/ADA/ASN guideline's footnote names moderate to high risk as G1 to G2 with A2 to A3, G3a with A1 to A2 and G3b with A1, and very high risk as G3a with A3, G3b with A2 to A3 and G4 to G5, which matches the grid cell for cell. Which of the non-red cells is yellow and which is orange is [S]: it is the standard KDIGO 2012 assignment and no text opened in that pass states it cell by cell. The ESC 2026 slide set prints the same 18 cells and is itself [S] (ckm/01-risk-and-ckd/2026-ESC-CKD-staging-heat-map.md). What settles it: the KDIGO figure itself.
+
+Divergence at one boundary: KDIGO writes A2 as 30 to 300 and A3 as above 300 mg/g; the 2026 AHA/ACC/ADA/ASN footnote writes A2 as 30 to below 300 and A3 as 300 or higher. A value of exactly 300 falls in different cells. KDIGO owns the classification, so a figure of the grid uses KDIGO's wording.
+
+Engine note: the grid is a prognosis grid. Under the engine's rule a reduced eGFR is the kidney as a cause and albuminuria is damage, so its two axes are not the same kind of thing on the map.

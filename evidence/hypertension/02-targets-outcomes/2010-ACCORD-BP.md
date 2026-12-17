@@ -32,7 +32,7 @@ Exclusion [V]:
 - Intensive: SBP below 120 mm Hg. Standard: SBP below 140 mm Hg [V].
 - Visits: intensive monthly for 4 months then every 2 months; standard at months 1 and 4 then every 4 months [V].
 - Achieved SBP after year 1: 119.3 vs 133.5 (difference 14.2). DBP 64.4 vs 70.5 [V].
-- Drugs after year 1: 3.4 vs 2.1 [V].
+- Drugs after year 1: 3.4 (95% CI 3.4 to 3.5) vs 2.1 [V, PMC full text, PMC4123215, Results, blood pressure paragraph].
 
 ## Endpoints
 Primary: nonfatal MI, nonfatal stroke, or CV death (3-point MACE) [V]. Note: heart failure was NOT in the primary composite (contrast SPRINT).

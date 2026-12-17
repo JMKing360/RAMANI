@@ -38,7 +38,7 @@ Exclusion [V: paper and ClinicalTrials.gov NCT01206062]:
 - Standard: target SBP 135 to 139 mm Hg; dose reduced if SBP below 130 at one visit or below 135 at two consecutive visits [V].
 - Formulary covered all major classes free of charge; chlorthalidone encouraged as first-line thiazide-type diuretic, amlodipine as preferred CCB, loop diuretics for advanced CKD, beta-blockers for CAD [V].
 - Measurement: mean of 3 automated readings (Omron 907) after 5 minutes of seated rest [V]. Whether staff left the room was not mandated (see Considerations).
-- Achieved SBP at 1 year: 121.4 vs 136.2 mm Hg (difference 14.8). DBP at 1 year 68.7 vs 76.3 [V]. Mean SBP over follow-up 121.5 vs 134.6 mm Hg; mean drug count 2.8 vs 1.8 [V].
+- Achieved SBP at 1 year: 121.4 vs 136.2 mm Hg (difference 14.8). DBP at 1 year 68.7 vs 76.3 [V]. Mean SBP over follow-up 121.5 vs 134.6 mm Hg; mean drug count 2.8 vs 1.8 [V]. Follow-up 3.26 y; the count is of drugs at exit of each visit, as the Figure 2 legend defines it [V, PMC full text, PMC4689591].
 
 ## Endpoints
 Primary: first of MI, non-MI acute coronary syndrome, stroke, acute decompensated heart failure, or CV death [V].

@@ -6,7 +6,10 @@ Scope: trials that set who gets treated, how low, and with what first-line drug.
 |---|---|
 | 1998-HOT.md | DBP targets 90/85/80 separated by only about 4 mm Hg; benefit signal only in diabetes (51% fewer major events at 80 or less); on-treatment nadir 82.6 is observational. |
 | 1998-UKPDS-38.md | In type 2 diabetes, 144/82 vs 154/87 cut stroke 44%, microvascular end points 37%, HF 56%; NNT 6.1 over 10 years for any complication. |
+| 2002-AASK.md | Lower versus usual pressure goal: achieved 128/78 vs 141/85 [V abstract], on 3.04 vs 2.39 drug classes [S, page summary; Table 2 not read by eye]. |
+| 2002-PSC.md | One million adults, 61 cohorts: from 115 over 75, each 20 mm Hg of usual systolic pressure goes with a twofold difference in ischaemic heart disease death at ages 40 to 69; observational; abstract only. |
 | 2002-ALLHAT.md | Chlorthalidone, amlodipine, lisinopril equal for fatal CHD or nonfatal MI; chlorthalidone least HF; made thiazides first-line in JNC 7. |
+| 2005-ASCOT-BPLA.md | Amlodipine adding perindopril vs atenolol adding bendroflumethiazide: primary HR 0.90 (0.79 to 1.02), stroke 0.77, death 0.89, new diabetes 0.70; abstract only. |
 | 2008-ONTARGET.md | Telmisartan equals ramipril; the combination added hypotension and renal dysfunction (13.5 vs 10.2%) with no benefit. |
 | 2008-ACCOMPLISH.md | Benazepril plus amlodipine beat benazepril plus HCTZ (9.6 vs 11.8%, HR 0.80) at nearly identical BP. |
 | 2008-HYVET.md | Age 80 or older, SBP 160 or more, fit: treatment to 150/80 cut death 21% and HF 64%; primary stroke endpoint P 0.06; fewer SAEs than placebo. |

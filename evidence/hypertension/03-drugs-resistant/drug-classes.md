@@ -66,7 +66,7 @@ Evidence anchors used repeatedly:
 - Site: AT1 receptor (vasculature, adrenal zona glomerulosa, proximal tubule).
 - Outcomes: LIFE (9193, ECG-LVH): losartan vs atenolol primary composite RR 0.87 (0.77 to 0.98), stroke RR 0.75, for similar BP [V, PMID 11937178].
 - Harms: hyperkalaemia, creatinine rise, teratogenicity; far less cough and angioedema than ACEi.
-- Interactions: do not combine with ACEi or aliskiren in routine care (dual RAAS blockade harm [U: ONTARGET/ALTITUDE not opened here]).
+- Interactions: do not combine with ACEi or aliskiren in routine care. Dual RAS blockade, carded 17 Dec 2026: ONTARGET, no benefit from the combination (RR 0.99) with renal dysfunction 13.5% vs 10.2% and pressure 2.4/1.4 mm Hg lower [V, 02-targets-outcomes/2008-ONTARGET.md, PMID 18378520]. VA NEPHRON-D (Fried LF et al., N Engl J Med 2013;369:1892-1903. PMID 24206457. DOI 10.1056/NEJMoa1303154): 1448 patients, stopped early; primary HR 0.88 (0.70 to 1.12); hyperkalemia 6.3 vs 2.6 and acute kidney injury 12.2 vs 6.7 events per 100 person-years [V abstract]. ALTITUDE, aliskiren added to an ACE inhibitor or ARB (Parving HH et al., N Engl J Med 2012;367:2204-2213. PMID 23121378. DOI 10.1056/NEJMoa1208799): 8561 patients, stopped early; primary HR 1.08 (0.98 to 1.20); potassium 6 mmol/L or higher in 11.2% vs 7.2%; hypotension 12.1% vs 8.3% [V abstract]. Guidelines: ACE inhibitor, ARB and/or renin inhibitor together is COR 3 Harm, LOE A (2025 AHA/ACC); ACE inhibitor with ARB is Class III, Level A (2024 ESC).
 - Suits: as ACEi, plus ACEi-intolerant.
 - Fails: as ACEi.
 - Matrix: RAAS x first-line drug.
@@ -125,7 +125,13 @@ Evidence anchors used repeatedly:
 
 ## 13. Direct renin inhibitor (aliskiren)
 - Site: renin active site. Lowers PRA.
-- Role: rarely used; no outcome benefit and harm with ACEi or ARB in diabetes [U: ALTITUDE not opened].
+- Role: rarely used; no outcome benefit and harm when added to an ACEi or ARB: ALTITUDE, primary HR 1.08 (0.98 to 1.20), numbers in section 6 [V abstract, PMID 23121378].
+- Efficacy on pressure: Gradman AH et al., Circulation 2005;111:1012-1018. PMID 15723979. DOI 10.1161/01.CIR.0000156466.02908.ED [V abstract]. Plasma renin activity falls while renin concentration rises, so the assay has to be named [S, 06-physiology/04-raas-and-hormones.md section 9].
+
+## 13b. Angiotensin receptor and neprilysin inhibitor (sacubitril with valsartan)
+- Site: neprilysin, which degrades natriuretic peptides, with an ARB at the AT1 receptor.
+- Pressure: LCZ696 lowered pressure beyond valsartan [V abstract] (Ruilope LM et al., Lancet 2010;375:1255-1266. PMID 20236700. DOI 10.1016/S0140-6736(09)61966-8). Outcome trial of the pair, in heart failure: McMurray JJV et al., N Engl J Med 2014;371:993-1004. PMID 25176015. DOI 10.1056/NEJMoa1409077. The 2024 ESC guideline notes it was first developed for hypertension.
+- Why it is paired with an ARB and not an ACE inhibitor is [U] here: no source opened.
 
 ## 14. Aldosterone synthase inhibitors (baxdrostat, lorundrostat)
 - Site: adrenal zona glomerulosa CYP11B2; blocks the last steps of aldosterone synthesis while sparing CYP11B1 (cortisol).
@@ -173,4 +179,4 @@ Evidence anchors used repeatedly:
 3. Outcome bar panel from ALLHAT (6-year HF rates): chlorthalidone 7.7%, lisinopril 8.7%, amlodipine 10.2%.
 
 ## Sources
-PMIDs opened (abstracts unless stated): 33933205, 26724178, 12479763, 36516076, 16432050, 34739197, 26489809, 26414968 (full text), 29655877, 40366680, 10471456, 36864892, 42360710, 11937178, 19052124, 29463627, 40888730 (full text), 41794437, 40587141, 40267417, 36356632, 38363577, 40434761, 38314555 (full text), 36769420, 25271206. FDA labels/letters for Baxfendy (NDA 219878) and Tryvio (NDA 217686). CCJM 2026;93(12):724 (secondary). Epocrates summary of 2026 ACC ECDP (secondary).
+PMIDs opened (abstracts unless stated): 33933205, 26724178, 12479763, 36516076, 16432050, 34739197, 26489809, 26414968 (full text), 29655877, 40366680, 10471456, 36864892, 42360710, 11937178, 19052124, 29463627, 40888730 (full text), 41794437, 40587141, 40267417, 36356632, 38363577, 40434761, 38314555 (full text), 36769420, 25271206. Abstracts opened 17 Dec 2026: 24206457, 23121378, 15723979, 20236700, 25176015. FDA labels/letters for Baxfendy (NDA 219878) and Tryvio (NDA 217686). CCJM 2026;93(12):724 (secondary). Epocrates summary of 2026 ACC ECDP (secondary).

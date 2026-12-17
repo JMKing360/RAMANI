@@ -30,7 +30,23 @@ Paradise contraindications include renal artery diameter below 3 mm or above 8 m
 | RADIANCE II (2023) | Ultrasound | Off drugs | 224 | Daytime ABPM SBP, 2 mo | -6.3 (-9.3 to -3.2) | [V, 36853250] |
 | SPYRAL ON MED (full, 2023) | RF | On 1 to 3 drugs | 337 | 24 h SBP, 6 mo | -1.9 (-4.4 to 0.5), p=0.12: NOT met; office -4.9 (p=0.0015) | [V, 37914510] |
 | TARGET BP I (2024) | Alcohol | On 2 to 5 drugs | 301 | 24 h SBP, 3 mo | -3.2 (-6.3 to 0.0), p=0.0487; office ns | [V, 38587557] |
-| Pooled 10 sham trials | mixed | mixed | n/a | 24 h SBP | -4.4 (95% CI -6.1 to -2.7); sign of the CI corrected by audit | [S: meta-analysis as cited in CCJM 2026; original not opened] |
+| SYMPLICITY HTN-3 (2014, first generation) | RF, single electrode | Severe resistant | 535 (364/171) | 24 h SBP, 6 mo (secondary; the primary was office SBP) | -1.96 (-4.97 to 1.06): NOT met | [V, 24678939] |
+| REQUIRE (2022) | Ultrasound | Resistant, on drugs (Japan, South Korea) | 143 (72/71) | 24 h SBP, 3 mo | -0.1 (-5.5 to 5.3), p=0.971: NOT met | [V, 34654905; card 2022-REQUIRE.md] |
+| Iberis-HTN (2024) | RF, multi-electrode | On standardized triple therapy (China) | 217 (107/110) | 24 h SBP, 6 mo | -9.4 (-12.8 to -5.9) | [V, 39229700; card 2024-Iberis-HTN.md] |
+| Netrod RDN (2024) | RF, six-electrode | China | 205 (139/66) per the meta-analysis table | 24 h SBP, 6 mo | not available: PubMed holds no abstract | [U: Li Y et al., Eur Heart J 2024;45:4761-4764, PMID 39431289, DOI 10.1093/eurheartj/ehae703, PMC11578641; settled by opening the PMC full text] |
+| Pooled 10 sham trials, 2478 patients | mixed | on or off drugs | 2478 | 24 h SBP | -4.4 (95% CI -6.1 to -2.7); the journal abstract prints it as a reduction of 4.4 (2.7 to 6.1) | [V, 39355923, abstract and PMC full text read 17 Dec 2026] |
+
+Arm sizes of the six trials above, RDN/sham: SOLO 146 (74/72); SPYRAL OFF MED Pivotal 331 (166/165); TRIO 136 (69/67); RADIANCE II 224 (150/74); SPYRAL ON MED 337 (206/131); TARGET BP I 301 (148/153) [V, abstracts]. The SPYRAL HTN-ON MED pilot, 80 (38/42), 24 h SBP -7.4 (-12.5 to -2.3) at 6 months [V, PMID 29803589], is a subset of the full trial and is never a row of its own.
+
+**The pooled estimate, checked against the original (evidence seat, 17 Dec 2026).** Vukadinovic D, Lauder L, Kandzari DE, et al. Circulation 2024;150:1599-1611. PMID 39355923. DOI 10.1161/CIRCULATIONAHA.124.069709. PMC11560572 (abstract and PMC full text read). The tag of the pooled row is promoted from [S] to [V].
+- Ten trials graded high quality, 2478 patients, on or off drugs [V].
+- 24 h SBP, RDN minus sham: -4.4 (95% CI -6.1 to -2.7) [V]. 24 h DBP -2.6 (-3.6 to -1.5) [V]. Office SBP -6.6 (-9.7 to -3.6) [V]. Daytime SBP -5.2 (-7.6 to -2.8) [V, PMC full text].
+- Heterogeneity for 24 h SBP: I2 68%, its sources named as Iberis-HTN and Netrod RDN [V, PMC full text]. Without those two: -3.3 (95% CI -4.3 to -2.2), I2 5% [V, PMC full text]. That is the estimate closest to the six trials first listed in this table.
+- On-drug versus off-drug trials: no difference (P for interaction 0.62 for 24 h SBP) [V].
+- By modality, ambulatory SBP: RF -5.2; ultrasound -4.8; alcohol -2.4; P for interaction 0.18 [V, PMC full text].
+- The ten trials are not the six first listed here: they include first-generation and Chinese trials, so the pooled estimate is never drawn under six rows as if it summarised them.
+- No trial has cardiovascular outcomes; the 2025 guideline gives COR 2b, LOE B-R (00-guidelines/2025-AHA-ACC.md section 10).
+- The endpoints differ: the RADIANCE trials report daytime ambulatory SBP and the others 24 h SBP; TRIO reports a median difference; SPYRAL OFF MED Pivotal a Bayesian credible interval.
 
 Teaching synthesis (inference): modern RDN lowers ambulatory SBP by about 4 to 6 mm Hg vs sham, office SBP somewhat more, with an "always-on" effect that does not depend on adherence. That is similar in size to adding one more drug at standard dose.
 
@@ -83,6 +99,7 @@ Inference for clinic: best candidates are adherent patients with confirmed out-o
 
 ## Sources
 - PubMed PMIDs (abstracts): 24678939, 36130612, 29803590, 32234534, 34010611, 36853250, 37914510, 35390320, 40391448, 42294771, 38587557, 26414968.
+- Opened 17 Dec 2026: PMID 39355923 (abstract and PMC11560572 full text), 34654905, 39229700, 29803589 (abstracts); 39431289 has no abstract in PubMed.
 - FDA Paradise device page (P220023) and PMA database record P220026 (opened).
 - CMS NCD 20.40 page and CED page (opened); CIToday 10 July 2025 (secondary).
 - CCJM 2026 DOI 10.3949/ccjm.93a.26064; PMC12995957; ACC Key Takeaways B26080; Epocrates ECDP summary (secondary).

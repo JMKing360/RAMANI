@@ -41,7 +41,7 @@ Status key: confirmed = matches primary source; corrected = file was wrong or mi
 | 32 | SPYRAL OFF MED Pivotal | 03/2020-SPYRAL...md | 24 h -3.9 (-6.2 to -1.6); office -6.5 (-9.6 to -3.5) | same | PMID 32234534, DOI 10.1016/S0140-6736(20)30554-7 | confirmed |
 | 33 | SPYRAL ON MED primary | 03/2023-SPYRAL-HTN-ON-MED.md | 24 h -1.9 (-4.4 to 0.5), P 0.12; office -4.9 | same | PMID 37914510, DOI 10.1016/j.jacc.2023.08.045 | confirmed |
 | 34 | SPYRAL ON MED 24 months | same; renal-denervation.md | 24 h -5.7 (P 0.039); office -8.7 | same | PMID 40391448 | confirmed |
-| 35 | Pooled sham RDN meta-analysis CI | 03/renal-denervation.md | -4.4 (95% CI 2.7 to 6.1) | CI sign inverted; should be -6.1 to -2.7 | internal consistency | corrected (original meta-analysis still not opened) |
+| 35 | Pooled sham RDN meta-analysis CI | 03/renal-denervation.md | -4.4 (95% CI 2.7 to 6.1) | CI sign inverted; should be -6.1 to -2.7 | internal consistency | corrected; original opened 17 Dec 2026 (PMID 39355923, abstract and PMC full text): the sign and the interval stand and the row is now [V] |
 | 36 | Launch-HTN | 03/2025-Launch-HTN.md | -9.1 (-13.3 to -4.9) | same | PMID 40587141 | confirmed |
 | 37 | PRECISION aprocitentan | 03/2022-PRECISION.md | -3.8 (12.5 mg), -3.7 (25 mg) vs placebo | same; edema 9%, 18%, 2% | PMID 36356632 | confirmed |
 | 38 | Bax24 | 03/2026-Bax24.md | 24 h SBP -14.0 (-17.2 to -10.8) | same | PMID 41794437 | confirmed |

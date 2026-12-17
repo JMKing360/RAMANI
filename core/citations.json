@@ -730,6 +730,25 @@
    "41805831",
    "41514030",
    "41613356",
+   "29133354",
+   "12975389",
+   "37141231",
+   "32330233",
+   "32975166",
+   "9099655",
+   "11136953",
+   "23558163",
+   "33586450",
+   "34459569",
+   "23558164",
+   "28024910",
+   "32500831",
+   "29253389",
+   "23525435",
+   "37491419",
+   "27680663",
+   "24582191",
+   "19272490",
    "41557778"
   ],
   "dois": [
@@ -740,7 +759,21 @@
    "10.1007/s11886-026-02413-0",
    "10.1093/ndt/gfag055",
    "10.1038/s41440-025-02517-0",
-   "10.1016/j.ajpc.2026.101410"
+   "10.1016/j.ajpc.2026.101410",
+   "10.1161/01.HYP.0000094221.86888.AE",
+   "10.1093/advances/nmaa041",
+   "10.1161/JAHA.120.016804",
+   "10.1136/bmj.f1326",
+   "10.1161/CIRCULATIONAHA.120.050371",
+   "10.1136/bmj.f1378",
+   "10.1016/j.ijcard.2016.12.048",
+   "10.1161/JAHA.119.015719",
+   "10.1016/S2468-2667(17)30003-8",
+   "10.1161/JAHA.112.004473",
+   "10.1136/bjsports-2022-106503",
+   "10.1161/JAHA.116.003231",
+   "10.1016/j.mayocp.2013.10.030",
+   "10.1016/j.amjmed.2008.09.038"
   ]
  },
  "hypertension/00-guidelines/2025-EndoSoc-PA": {
@@ -778,14 +811,18 @@
   "title": "KDIGO 2021 Clinical Practice Guideline for the Management of Blood Pressure in CKD",
   "pmids": [
    "33637192",
-   "33637203"
+   "33637203",
+   "38490803",
+   "31573641"
   ],
   "dois": [
    "10.1016/j.kint.2020.11.003",
    "10.1016/j.kint.2020.10.026",
    "10.1093/ndt/gfag055",
    "10.1007/s11886-026-02413-0",
-   "10.1016/j.kint.2023.10.018"
+   "10.1016/j.kint.2023.10.018",
+   "10.1016/j.jacc.2026.03.056",
+   "10.1001/jama.2019.14745"
   ]
  },
  "hypertension/00-guidelines/comparison-table": {
@@ -1104,13 +1141,42 @@
   ],
   "dois": []
  },
+ "hypertension/02-targets-outcomes/2002-AASK": {
+  "title": "AASK: achieved pressure and number of drug classes by pressure goal",
+  "pmids": [
+   "12435255"
+  ],
+  "dois": [
+   "10.1001/jama.288.19.2421"
+  ]
+ },
  "hypertension/02-targets-outcomes/2002-ALLHAT": {
   "title": "ALLHAT: Antihypertensive and Lipid-Lowering Treatment to Prevent Heart Attack Trial (Major outcomes in high-risk hypertensive patients randomized to ACE inhibitor or calcium channel blocker vs diuretic)",
   "pmids": [
-   "12479763"
+   "12479763",
+   "12461301"
   ],
   "dois": [
-   "10.1001/jama.288.23.2981"
+   "10.1001/jama.288.23.2981",
+   "10.1111/j.1524-6175.2002.02045.x"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2002-PSC": {
+  "title": "Prospective Studies Collaboration: age-specific relevance of usual blood pressure to vascular mortality",
+  "pmids": [
+   "12493255"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(02)11911-8"
+  ]
+ },
+ "hypertension/02-targets-outcomes/2005-ASCOT-BPLA": {
+  "title": "ASCOT-BPLA: amlodipine adding perindopril versus atenolol adding bendroflumethiazide",
+  "pmids": [
+   "16154016"
+  ],
+  "dois": [
+   "10.1016/S0140-6736(05)67185-1"
   ]
  },
  "hypertension/02-targets-outcomes/2008-ACCOMPLISH": {
@@ -1453,6 +1519,15 @@
    "10.3949/ccjm.93a.26064"
   ]
  },
+ "hypertension/03-drugs-resistant/2022-REQUIRE": {
+  "title": "REQUIRE: ultrasound renal denervation in resistant hypertension on drugs (Japan and South Korea)",
+  "pmids": [
+   "34654905"
+  ],
+  "dois": [
+   "10.1038/s41440-021-00754-7"
+  ]
+ },
  "hypertension/03-drugs-resistant/2023-BrigHTN": {
   "title": "BrigHTN: Phase 2 Trial of Baxdrostat for Treatment-Resistant Hypertension",
   "pmids": [
@@ -1499,6 +1574,16 @@
    "10.1016/S0140-6736(24)01744-6",
    "10.1016/j.jacc.2024.08.025",
    "10.5334/gh.1481"
+  ]
+ },
+ "hypertension/03-drugs-resistant/2024-Iberis-HTN": {
+  "title": "Iberis-HTN: multi-electrode radiofrequency renal denervation on standardized triple therapy",
+  "pmids": [
+   "39229700",
+   "39355923"
+  ],
+  "dois": [
+   "10.1161/CIRCULATIONAHA.124.069215"
   ]
  },
  "hypertension/03-drugs-resistant/2024-KARDIA-1": {
@@ -1612,11 +1697,17 @@
    "29655877",
    "40366680",
    "11937178",
+   "18378520",
+   "24206457",
+   "23121378",
    "19052124",
    "29463627",
    "760743",
    "4700009",
    "6116286",
+   "15723979",
+   "20236700",
+   "25176015",
    "40888730",
    "41794437",
    "40587141",
@@ -1628,7 +1719,13 @@
    "36769420",
    "25271206"
   ],
-  "dois": []
+  "dois": [
+   "10.1056/NEJMoa1303154",
+   "10.1056/NEJMoa1208799",
+   "10.1161/01.CIR.0000156466.02908.ED",
+   "10.1016/S0140-6736(09)61966-8",
+   "10.1056/NEJMoa1409077"
+  ]
  },
  "hypertension/03-drugs-resistant/new-agents-2026": {
   "title": "New antihypertensive agents, status as of 14 December 2026",
@@ -1657,11 +1754,16 @@
   "pmids": [
    "24678939",
    "36130612",
+   "39431289",
+   "29803589",
+   "39355923",
    "35390320",
    "40391448",
    "42294771"
   ],
   "dois": [
+   "10.1093/eurheartj/ehae703",
+   "10.1161/CIRCULATIONAHA.124.069709",
    "10.3949/ccjm.93a.26064"
   ]
  },
@@ -1688,6 +1790,7 @@
    "40888730",
    "41794437",
    "36356632",
+   "39355923",
    "10471456"
   ],
   "dois": [
@@ -2541,7 +2644,16 @@
   "title": "RAAS and the hormonal control of blood pressure",
   "pmids": [
    "10969042",
+   "11815627",
+   "10924499",
    "12829792",
+   "12045255",
+   "10977869",
+   "29873596",
+   "29351514",
+   "31427727",
+   "20236700",
+   "25176015",
    "25767283",
    "19373213",
    "29655877",
@@ -2564,7 +2676,15 @@
   ],
   "dois": [
    "10.1161/01.res.87.5.e1",
+   "10.1074/jbc.M200581200",
+   "10.1074/jbc.M002615200",
    "10.1073/pnas.1432869100",
+   "10.1172/JCI14276",
+   "10.1152/physrev.00038.2017",
+   "10.1152/physrev.00023.2016",
+   "10.1038/s41569-019-0244-8",
+   "10.1016/S0140-6736(09)61966-8",
+   "10.1056/NEJMoa1409077",
    "10.1161/CIRCRESAHA.116.303587",
    "10.1038/ajh.2009.63",
    "10.1016/S2213-8587(18)30071-8",
@@ -3382,6 +3502,7 @@
    "32234534",
    "37914510",
    "40391448",
+   "39355923",
    "40587141",
    "36356632",
    "41794437",

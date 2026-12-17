@@ -89,11 +89,51 @@ Key to sources used below:
 - Physical activity (structured aerobic and/or resistance): COR 1, LOE A [V e141, 5.1]. Isometric handgrip, transcendental meditation, slow breathing listed with expected effects [V e142 Table 12]. Transcendental meditation COR 2b, LOE B-R; breathing control or yoga COR 2b, LOE B-R [V e141].
 - OSA with overweight or obesity: weight loss combined with CPAP to lower SBP: COR 2a, LOE B-R [V e140, 3.2.3.3].
 
+### Table 12, row by row (evidence seat, 17 Dec 2026)
+Table 12, "Lifestyle and Stress Reduction Interventions to Lower Blood Pressure", Circulation 2025;152:e142 (PMID 40811497, DOI 10.1161/CIR.0000000000001356), modified from the 2017 table (Whelton PK et al., Hypertension 2018;71:1269-1324, PMID 29133354). Read from the owner's guideline PDF [V e142 Table 12]. SBP changes are in mm Hg; the ranges are the guideline's approximations.
+
+The guideline's own caution: inclusion criteria and comparators differ between the interventions, so the ranges do not rank them against each other [V e142 Table 12].
+
+| Intervention | Dose or goal | SBP change with hypertension | SBP change without hypertension |
+|---|---|---|---|
+| Weight loss | Sustained loss of 5% or more of body weight, or BMI down by 3 kg/m2 or more; about 1 mm Hg per kg lost | -6 to -8 | -3 to -5 |
+| DASH eating pattern | Diet rich in fruit, vegetables, whole grains and low-fat dairy, with less saturated and total fat | -5 to -8 | -3 to -7 |
+| Sodium reduction | Below 2300 mg/d as the optimal goal, aiming for an ideal below 1500 mg/d | -6 to -8 | -1 to -4 |
+| Salt substitute | Replace sodium chloride with a substitute of 25 to 30% potassium chloride | -5 to -7 | -5 |
+| Potassium | 3500 to 5000 mg/d, ideally from diet, or a moderate supplement below 80 mmol | -6 | -3 to -6 |
+| Alcohol moderation | Abstinence as the optimal goal; in drinkers, cut intake by more than half to at most 2 drinks/d in men or 1 in women | -4 to -6 | -3 |
+| Aerobic exercise | 90 to 150 min/wk at 65 to 75% of heart rate reserve | -4 to -8 | -2 to -7 |
+| Dynamic resistance | 90 to 150 min/wk at 50 to 80% of 1-repetition maximum; 6 exercises, 3 sets each, 10 repetitions per set | -2 to -7 | -2 to -5 |
+| Isometric resistance | Handgrip 4 x 2 min with 1 min rest, at 30 to 40% of maximum voluntary contraction, 3 sessions/wk | -5 to -10 | -4 to -6 |
+| Transcendental meditation | 2 x 20 min/d | -5 to -7 | -5 |
+| Slow breathing | Device-guided breathing below 10 breaths/min for 15 min/d | -5 | -5 |
+
+All rows [V e142 Table 12, guideline PDF].
+
+The primary meta-analyses behind the rows, each with its own numbers [V abstract unless stated]:
+- Weight loss: Neter JE et al., Hypertension 2003;42:878-884. PMID 12975389. DOI 10.1161/01.HYP.0000094221.86888.AE. 25 RCTs, 4874 participants; a net loss of 5.1 kg gave SBP -4.44 (95% CI -5.93 to -2.95) and DBP -3.57; per kg, SBP -1.05 (-1.43 to -0.66). Yang S et al., J Clin Hypertens 2023;25:404-415, PMID 37141231, is the guideline's reference and its abstract was not read.
+- DASH: Filippou CD et al., Adv Nutr 2020;11:1150-1160. PMID 32330233. DOI 10.1093/advances/nmaa041. 30 RCTs, 5545 participants; SBP -3.2 (-4.2 to -2.3), DBP -2.5 (-3.5 to -1.5); hypertension status did not modify the effect. This pooled estimate sits below the table's range. Fu J et al., J Am Heart Assoc 2020;9:e016804. PMID 32975166. DOI 10.1161/JAHA.120.016804 (network meta-analysis, 120 articles, 14 923 participants): DASH against usual care, SBP 6.97 lower (95% credible interval 4.50 to 9.47). Trials: Appel LJ et al., N Engl J Med 1997;336:1117-1124, PMID 9099655; Sacks FM et al., N Engl J Med 2001;344:3-10, PMID 11136953.
+- Sodium: Aburto NJ et al., BMJ 2013;346:f1326. PMID 23558163. DOI 10.1136/bmj.f1326. In adults SBP lower by 3.39 mm Hg (2.46 to 4.31) and DBP by 1.54 (0.98 to 2.11). Filippini T et al., Circulation 2021;143:1542-1567. PMID 33586450. DOI 10.1161/CIRCULATIONAHA.120.050371. 85 trials, an approximately linear dose-response over 0.4 to 7.6 g/d with no flattening at either end, steeper in hypertension.
+- Salt substitute: Neal B et al., N Engl J Med 2021;385:1067-1077, PMID 34459569, is the guideline's reference and its abstract was not read in this pass; no primary number is carded here.
+- Potassium: Aburto NJ et al., BMJ 2013;346:f1378. PMID 23558164. DOI 10.1136/bmj.f1378. 22 RCTs, 1606 participants; SBP lower by 3.49 mm Hg (1.82 to 5.15), DBP by 1.96; the effect was seen in hypertension and not in those without it; SBP lower by 7.16 (1.91 to 12.41) at an intake of 90 to 120 mmol/d. Filippini T et al., Int J Cardiol 2017;230:127-135. PMID 28024910. DOI 10.1016/j.ijcard.2016.12.048: in hypertension SBP lower by 4.48 (3.07 to 5.90), DBP by 2.96. Filippini T et al., J Am Heart Assoc 2020;9:e015719. PMID 32500831. DOI 10.1161/JAHA.119.015719: a U-shaped relation, the fall weakening above a 30 mmol/d difference and pressure rising above about 80 mmol/d.
+- Alcohol: Roerecke M et al., Lancet Public Health 2017;2:e108-e120. PMID 29253389. DOI 10.1016/S2468-2667(17)30003-8. 36 trials, 2865 participants; no significant fall at 2 or fewer drinks/d at baseline; at 6 or more drinks/d with about a 50% cut, SBP -5.50 (-6.70 to -4.30), DBP -3.97 (-4.70 to -3.25).
+- Aerobic exercise: Cornelissen VA, Smart NA, J Am Heart Assoc 2013;2:e004473. PMID 23525435. DOI 10.1161/JAHA.112.004473 (93 trials, 5223 participants): endurance SBP -3.5 (-4.6 to -2.3) overall; -8.3 (-10.7 to -6.0) in hypertension, -2.1 (-3.3 to -0.83) in prehypertension, -0.75 (-2.2 to 0.69) with normal pressure. Edwards JJ et al., Br J Sports Med 2023;57:1317-1326. PMID 37491419. DOI 10.1136/bjsports-2022-106503 (270 trials, 15 827 participants): -4.49/-2.53.
+- Dynamic resistance: MacDonald HV et al., J Am Heart Assoc 2016;5:e003231. PMID 27680663. DOI 10.1161/JAHA.116.003231 (64 studies, 2344 participants): SBP -3.0, DBP -2.1 overall; about 6/5 in hypertension, 3/3 in prehypertension, 0/1 with normal pressure. Cornelissen 2013: SBP -1.8 (-3.7 to -0.011). Edwards 2023: -4.55/-3.04.
+- Isometric resistance: Carlson DJ et al., Mayo Clin Proc 2014;89:327-334. PMID 24582191. DOI 10.1016/j.mayocp.2013.10.030 (9 trials, 223 participants): SBP -6.77 (-7.93 to -5.62), DBP -3.96. Cornelissen 2013 (5 groups): -10.9 (-14.5 to -7.4). Edwards 2023: -8.24/-4.00, ranked first for SBP (SUCRA 98.3%). Small trials.
+- Meditation and slow breathing: Fu 2020 as above; Ooi 2017 is the guideline's other reference and was not read.
+
+Three things a figure of this table carries. The ranges are the guideline's approximations and are wider than several of the pooled estimates behind them. Potassium without hypertension is given as -3 to -6 in the table, while Aburto 2013 (PMID 23558164) found no effect in people without hypertension: a divergence between the table and one of its own references. The potassium dose has a ceiling: Filippini 2020 found pressure rising at supplements above about 80 mmol/d, which is the reason for the table's "below 80 mmol".
+
 ## 8. Drug therapy
 - First-line classes: thiazide-type diuretics, long-acting dihydropyridine CCBs, ACE inhibitors, ARBs: COR 1, LOE A [V e149, 5.2.3].
 - Stage 2: start two first-line drugs from different classes, ideally a single-pill combination: COR 1, LOE B-R [V e149, 5.2.4]. (The recommendation box prints stage 2 with "and" between the SBP and DBP limits, unlike Table 4.) Supporting text extends initial combination to some high-risk stage 1 patients [V e152].
 - Stage 1: single first-line drug with titration and sequential addition: COR 2a, LOE C-EO [V e149, 5.2.4].
 - Do not combine ACEi, ARB and/or renin inhibitor: COR 3: Harm, LOE A [V e149, 5.2.4].
+- Which two drugs (Section 5.2.4, e149 to e153, guideline PDF, read 17 Dec 2026): the supportive text says the available trial evidence supports a RAS blocker with either a thiazide-type diuretic or a dihydropyridine CCB as initial therapy, and that few trials compare combinations head to head [V e152]. The synopsis gives the class rationale that a RAS blocker with a thiazide offsets the potassium effects of each [V e149 synopsis]. The section does not cite ACCOMPLISH, and it does not rank the CCB pair above the thiazide pair.
+- Avoid two drugs of one class, or two that act on the same control system [V e153]. Stated exceptions: a thiazide-type with a potassium-sparing diuretic; a thiazide-type with a loop diuretic; a dihydropyridine with a nondihydropyridine CCB in selected patients [V e153].
+- Beta blocker with a nondihydropyridine CCB: avoid routine use, for bradycardia and heart block [V e150 Table 13 comment].
+- Preferred triple: ACE inhibitor or ARB, CCB and thiazide-like diuretic [V e178 Figure 8].
+- Why two drugs at all: the section's reference 2 is Wald DS et al., Am J Med 2009;122:290-300. PMID 19272490. DOI 10.1016/j.amjmed.2008.09.038. In 42 factorial trials (10 968 participants), adding a drug of another class gave about five times the extra systolic fall of doubling the first drug's dose; the ratio of the extra fall from doubling the dose to that from adding a drug was 0.22 (95% CI 0.19 to 0.25) [V abstract].
 - Beta-blockers: not first-line unless CHD or HF; reserve for compelling indications [V e149, e151 Table 13].
 - No race-based first-line choice in the recommendation [V e149]; note the supporting text names non-Hispanic Black adults among examples of high-risk stage 1 patients for initial combination [V e152]. Rationale paper Circulation 2026, PMID 41557778 [S; not in guideline text].
 - GLP-1 receptor agonist (incretin mimetics) for weight management as adjunct to lower BP with BMI 27 or higher: COR 2b, LOE B-R [V e160, 5.3.2].

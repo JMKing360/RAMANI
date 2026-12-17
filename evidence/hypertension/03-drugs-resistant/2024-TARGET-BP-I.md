@@ -10,7 +10,7 @@ Does chemical (alcohol-mediated) RDN lower ambulatory BP vs sham in patients on 
 Prospective, international, sham-controlled, randomised 1:1, patient- and assessor-blinded; primary at 3 months; NCT02910414 [V]. Sponsor Ablative Solutions [S].
 
 ## Population
-- N=301 [V].
+- N=301: RDN 148, sham 153 [V].
 - Inclusion: office SBP 150 to 180, DBP 90 or higher, 24 h SBP 135 to 170, on 2 to 5 drugs [V].
 - Baseline details not in abstract [U].
 

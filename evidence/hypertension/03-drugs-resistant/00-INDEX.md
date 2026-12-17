@@ -26,6 +26,8 @@ Folder scope: pharmacology and resistant hypertension, current to 14 December 20
 | 2021-RADIANCE-HTN-TRIO.md | Ultrasound RDN on a triple single pill: median daytime SBP -4.5 vs sham; 86% of referred patients dropped out after standardisation. |
 | 2023-RADIANCE-II.md | Pivotal ultrasound RDN: daytime SBP -6.3 vs sham; FDA approval 7 Nov 2023. |
 | 2024-TARGET-BP-I.md | Alcohol-mediated RDN: 24 h SBP -3.2 vs sham (p=0.0487); office BP not different; not FDA-approved. |
+| 2022-REQUIRE.md | Ultrasound RDN on drugs in Japan and South Korea: 24 h SBP -0.1 vs sham (p=0.971); primary not met. |
+| 2024-Iberis-HTN.md | RF RDN on standardized triple therapy in China: 24 h SBP -9.4 vs sham; one of two trials behind the pooled heterogeneity. |
 | 2022-FIDELITY-BP.md | Finerenone lowers SBP about 3.6 mm Hg (about 5.7 in resistant CKD) with far less hyperkalaemia than spironolactone; SBP mediates about 21% of its CV benefit. |
 | 2021-QUARTET.md | Quarter-dose quadpill beat full-dose monotherapy by about 7 mm Hg with a 19-point control advantage at 1 year; QUARTET USA small and non-significant on SBP. |
 | 2024-GMRx2.md | Low-dose triple pill beat every dual (home SBP 2.5 to 5.4 mm Hg) and placebo; Widaplik approved June 2025 including initial therapy. |
