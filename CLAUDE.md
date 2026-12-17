@@ -72,15 +72,19 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 - A number with no stated scale will be read as a probability. The axis vector totals two before any overlay and 250 percent with one, which a reviewer reported as an exclusion leaking mass; rows carry one between them and columns carry one between them, because every cell belongs to exactly one of each. Nothing misprinted, because the bar normalises to its own maximum, and renormalising to one would be worse: an arriving overlay would shrink every lane's share and the cells would appear to move when nothing about them had. The contract is written where the projection is and asserted for every pocket.
 - The most recently published guidance that actually addresses the question wins, every time
   (owner ruling, 15 Dec 2026). Newest that addresses it, not newest overall: AHA/ACC 2025 sets the
-  out-of-office thresholds because its Table 7 answers them, while ESC 2024 still defines nocturnal
-  hypertension because the 2025 document does not. The guidance that loses is recorded as a
+  out-of-office thresholds because its Table 7 answers them, and it answers the night threshold too, 110 over 65 for an office 130 over 80, which two reviewers found
+  the engine had missed: the night rule sat at the European 120 and said "by both", so a night mean of 110 to 119
+  fired nothing (17 Dec 2026). ESC 2024's 120 over 70 is the divergence. The guidance that loses is recorded as a
   divergence and never left in a rule. This has already been live: the home and 24-hour rules sat on
   ESC values behind a note saying the US table could not be opened, months after it was opened and
   carded, so the engine called an office of 132 with a home mean of 134 white coat and reassured a
   patient with sustained hypertension.
-- An alert may quote no figure that is not in a card. One reaching the lecture surface claimed night
-  systolic carried 591 percent of clinic systolic's information, which is in no card here and is not
-  a quantity that can exist.
+- An alert may quote no figure that is not in a card. The example this rule was written on was wrong and is
+  corrected here (panel, 17 Dec 2026): an alert said night systolic carried 591 percent of clinic systolic's
+  information, the builder struck it as "in no card and not a quantity that can exist", and it is in two cards
+  tagged V, the Spanish ambulatory registry's relative informativeness against clinic systolic (PMID 37156250).
+  The rule stands; the lesson is the other one in this file, that "it is not in the base" is a claim to check by
+  search before a figure is removed.
 - The owner rules only on what is truly indeterminate (15 Dec 2026). Where the cards, the guidelines
   and these rules settle a question, decide it and say what was decided; escalate a genuine tie.
 - The 30-cell hypertension matrix is the owner's teaching framework, not a guideline classification. The audit in `evidence/hypertension/07-matrix-audit/` grades each cell and proposes fixes; a fix that empties or replaces one of the owner's cells is the owner's to rule on, and `evidence/hypertension/PRIOR-DECK.md` records what became of each.

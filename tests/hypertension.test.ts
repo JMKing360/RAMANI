@@ -660,8 +660,11 @@ describe("the pressure picture", () => {
   });
 
   it("flags nocturnal hypertension from the night mean, at the carded threshold", () => {
+    // The 2025 AHA/ACC table puts the night equivalent of an office 130 over 80 at 110 over 65, and the
+    // newer guidance wins. The rule sat at the European 120 and said "by both", so 110 to 119 was silent.
     expect(run({ sbp: 134, dbp: 84, night_sbp: 122 }).alerts.map((a) => a.id)).toContain("nocturnal.htn");
-    expect(run({ sbp: 134, dbp: 84, night_sbp: 112 }).alerts.map((a) => a.id)).not.toContain("nocturnal.htn");
+    expect(run({ sbp: 134, dbp: 84, night_sbp: 112 }).alerts.map((a) => a.id)).toContain("nocturnal.htn");
+    expect(run({ sbp: 134, dbp: 84, night_sbp: 108 }).alerts.map((a) => a.id)).not.toContain("nocturnal.htn");
   });
 
   /*

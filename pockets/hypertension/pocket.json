@@ -4276,7 +4276,7 @@
    "when": {
     "f": "night_sbp",
     "op": ">=",
-    "v": 120
+    "v": 110
    },
    "shift": [
     {
@@ -4289,12 +4289,13 @@
     }
    ],
    "grade": "E",
-   "cutoffs": "S",
+   "cutoffs": "V",
    "station": 3,
    "priority": 45,
-   "because": "Night mean systolic of 120 or more is nocturnal hypertension by both the European and the ambulatory thresholds, and night pressure predicts outcome better than the daytime reading.",
+   "because": "A night mean systolic of 110 or more is the ambulatory equivalent of an office 130 over 80 in the 2025 AHA/ACC table, which is the newer guidance and sets the threshold. The 2024 ESC definition of nocturnal hypertension is 120 over 70, the equivalent of an office 140 over 90, and is recorded as the divergence. Night pressure predicts outcome better than the daytime reading.",
    "cards": [
-    "hypertension/01-measurement/abpm"
+    "hypertension/01-measurement/abpm",
+    "hypertension/00-guidelines/2025-AHA-ACC"
    ],
    "alert": "Nocturnal hypertension: treat the cause rather than moving the dose to bedtime, which did not improve outcomes in TIME or BedMed."
   },
