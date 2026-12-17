@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { computeProfile, combineTopics, loadPocket, presentable, readouts, type GridMap } from "../core";
+import { acrossMap, cellCauses, computeProfile, combineTopics, loadPocket, presentable, readouts, type GridMap } from "../core";
 import raw from "../pockets/cardiorenal/pocket.json";
 
 const pocket = loadPocket(raw);
@@ -458,5 +458,140 @@ describe("a number nobody measured is not a normal number", () => {
   it("records the pressure as a pair in every declared patient, or not at all", () => {
     const patches = [...pocket.presets.map((x) => x.values), ...(pocket.topics ?? []).map((t) => t.values), ...(pocket.runs ?? []).flatMap((r) => r.stops.map((s) => s.values ?? {}))];
     for (const v of patches) expect("sbp" in v, JSON.stringify(v)).toBe("dbp" in v);
+  });
+});
+
+/*
+ * Only the rule whose condition is the definition may say cardiogenic shock
+ * (renal and cardiorenal seat, P9, 17 Dec 2026). A cold periphery with a
+ * lactate of 2.6 at 170 over 100 led with a cell named Cardiogenic shock at
+ * the strongest step while the alert beside it said the definition was not
+ * met, a cold periphery alone did the same, Catecholamine-dependent circulation
+ * came second with no catecholamine on record, and Congested with a low index
+ * lit in a patient nobody had found congested. The cell is named for the
+ * mechanism now, the emergency is named in the band by the rule that defines
+ * it, and a row is opened before a column can light a cell in it.
+ */
+describe("shock is named by its definition, and the cell names the mechanism", () => {
+  const profile = (v: Record<string, unknown>) => computeProfile(pocket, at(v));
+  const cell = (id: string) => (pocket.map as GridMap).cells.find((c) => c.id === id)!;
+  const lit = (v: Record<string, unknown>) => profile(v).cells.filter((c) => c.weight > 0).map((c) => c.id);
+  const band = (v: Record<string, unknown>) => acrossMap(pocket, profile(v)).cantMiss.map((c) => c.label);
+  const clamped = { cold: "cool", lactate: 2.6, sbp: 170, dbp: 100 };
+
+  it("names the forward cell of the hypoperfused row for the mechanism, with shock as one culprit among three", () => {
+    const c = cell("lo-fwd");
+    expect(c.name).toBe("Forward failure");
+    expect(c.kind).toBe("primary");
+    expect(c.causes!.map((k) => k.recordedBy ?? k.suspectedBy)).toEqual([["r-shock"], ["r-hypoperfusion-signs"], ["r-low-pp"]]);
+    expect(c.cards).toContain("cardiorenal/03-perfusion-and-shock/2000-nonhypotensive-shock-SHOCK-registry");
+  });
+
+  it("does not say cardiogenic shock of a clamped-down patient at 170 over 100, on the map or in the band", () => {
+    const p = profile(clamped);
+    expect(p.top[0].id).toBe("lo-fwd");
+    expect(band(clamped).join(" ")).not.toMatch(/cardiogenic shock/i);
+    expect(cellCauses(pocket, p, "lo-fwd").filter((k) => k.here).map((k) => k.id)).not.toContain("shock");
+    expect(cellCauses(pocket, p, "lo-fwd").find((k) => k.here === "recorded")!.label).toMatch(/held pressure/);
+    // and the patient is still in the can't-miss band, under what is on record
+    expect(band(clamped).length).toBe(1);
+  });
+
+  it("says it in the band, and marks it in the cell, once the definition is met", () => {
+    const v = { cold: "cool", lactate: 3.1, sbp: 85, dbp: 68 };
+    expect(band(v)).toEqual(["Cardiogenic shock"]);
+    expect(cellCauses(pocket, profile(v), "lo-fwd").find((k) => k.here === "recorded")!.label).toMatch(/Cardiogenic shock, definition met/);
+  });
+
+  it("gives the words to r-shock alone: no other rule detects the item or says them in an alert", () => {
+    const item = pocket.cantMiss.find((c) => c.label === "Cardiogenic shock")!;
+    expect(item.detectedBy).toEqual(["r-shock"]);
+    for (const r of pocket.rules.filter((x) => x.id !== "r-shock"))
+      expect(r.alert ?? "", r.id).not.toMatch(/cardiogenic shock/i);
+    // The two halves stay in the can't-miss band, as the owner ruled for the systolic below 90.
+    const guarding = new Set(pocket.cantMiss.flatMap((c) => c.detectedBy));
+    expect(guarding.has("r-hypotension")).toBe(true);
+    expect(guarding.has("r-hypoperfusion-signs")).toBe(true);
+  });
+
+  it("across pressure, periphery and lactate, says cardiogenic shock only where r-shock fired", () => {
+    for (const sbp of [undefined, 85, 90, 110, 170])
+      for (const cold of ["not assessed", "warm", "cool"])
+        for (const lactate of [undefined, 1.2, 2.0, 2.6]) {
+          const v: Record<string, unknown> = { cold, lvef: "reduced" };
+          if (sbp !== undefined) { v.sbp = sbp; v.dbp = sbp - 15; }
+          if (lactate !== undefined) v.lactate = lactate;
+          const p = profile(v);
+          const words = [
+            ...acrossMap(pocket, p).cantMiss.map((c) => c.label),
+            ...p.cells.filter((c) => c.weight > 0).map((c) => cell(c.id).name),
+            ...p.cells.filter((c) => c.weight > 0).flatMap((c) => cellCauses(pocket, p, c.id).filter((k) => k.here).map((k) => k.label)),
+            ...p.alerts.map((a) => a.alert ?? ""),
+          ].join(" | ");
+          expect(/cardiogenic shock/i.test(words), JSON.stringify(v)).toBe(p.fired.some((r) => r.id === "r-shock"));
+        }
+  });
+
+  it("opens a row before a column can light a cell in it", () => {
+    // A cold periphery lit Congested with a low index in a patient nobody had found congested.
+    expect(lit({ cold: "cool" })).toEqual(["lo-fwd"]);
+    expect(lit({ cold: "cool", jvp: "elevated" })).toContain("cr-fwd");
+    // A urine sodium of 30 in a patient nobody examined is not a loop ceiling in the congested row.
+    expect(lit({ urine_na: 30 })).toEqual([]);
+    expect(lit({ urine_na: 30, jvp: "elevated" })).toContain("cr-tub");
+  });
+
+  it("lets a raised lactate alone open the row and name no column", () => {
+    const p = profile({ lactate: 2.4 });
+    expect(p.activeRows).toEqual(["low-output"]);
+    expect(p.cells.filter((c) => c.weight > 0)).toEqual([]);
+    expect(acrossMap(pocket, p).unplaced).toEqual(["Hypoperfused"]);
+    expect(p.alerts.map((a) => a.id)).toContain("r-hypoperfusion");
+  });
+
+  it("weighs a cool periphery as hypoperfusion first and as a forward-flow sign second", () => {
+    const cold = pocket.rules.find((r) => r.id === "r-cold")!;
+    expect(cold.shift).toEqual([{ row: "low-output", delta: 1.0 }, { col: "forward", delta: 0.4 }]);
+    expect(pocket.rules.find((r) => r.id === "r-hypoperfusion")!.shift).toEqual([{ row: "low-output", delta: 0.7 }]);
+    const signs = pocket.rules.find((r) => r.id === "r-hypoperfusion-signs")!;
+    expect(signs.shift).toEqual([{ row: "low-output", delta: 0.6 }, { node: "lo-fwd", delta: 0.6 }]);
+    expect(signs.because).toMatch(/43 percent/);
+    expect(signs.because).toMatch(/infarct/);
+    expect(signs.alert).not.toMatch(/43 percent|37 percent/);
+  });
+
+  it("withdraws Cold and wet by name once a dry examination is on record", () => {
+    const wet = profile({ cold: "cool", jvp: "elevated" });
+    expect(wet.cells.find((c) => c.id === "lo-back")!.weight).toBeGreaterThan(0);
+    const dry = profile({ cold: "cool", jvp: "not elevated", edema: "absent" });
+    expect(dry.cells.find((c) => c.id === "lo-back")!.impossible).toBe(true);
+    expect(dry.ruledOut.map((r) => r.id)).toContain("lo-back");
+    // A measured venous pressure of 8 or more overrules the clear neck here as everywhere.
+    expect(profile({ cold: "cool", jvp: "not elevated", edema: "absent", cvp: 12 }).ruledOut.map((r) => r.id)).not.toContain("lo-back");
+  });
+
+  it("declares the catecholamine cell vacant, with the reason, until the pocket has a vasoactive input", () => {
+    const c = cell("lo-nh");
+    expect(c.vacant).toBe(true);
+    expect(c.teach).toMatch(/vasoactive input/);
+    expect(profile({ cold: "cool", lactate: 3.1, sbp: 85, dbp: 68, nsaid: true }).cells.find((x) => x.id === "lo-nh")!.weight).toBe(0);
+    expect((pocket.mosaic?.factors ?? []).some((f) => f.profiles.includes("lo-nh"))).toBe(false);
+  });
+
+  /*
+   * Two things the ruling did not foresee, each resolved by the reading that
+   * claims least and recorded in the ledger. A measured central venous
+   * pressure opens the congested row as a raised JVP does, or a venous
+   * pressure of 16 in a patient nobody examined lit nothing and asked for
+   * nothing. And chloride-depleted resistance is a named cause, lit off its
+   * row when the patient is not in the resistant row, or a chloride of 92
+   * moved nothing at all.
+   */
+  it("still reads a measured venous pressure, and a low chloride, in a patient who is in no other row", () => {
+    expect(lit({ cvp: 16 })).toEqual(["cr-back"]);
+    const p = profile({ chloride: 92 });
+    expect(p.cells.find((c) => c.id === "rs-lyte")!.offRow).toBe(true);
+    expect(cell("rs-lyte").kind).toBe("secondary");
+    expect(profile({ ...{ jvp: "elevated", edema: "present" }, urine_na: 35, loop_dose: 240, chloride: 92 }).cells.find((c) => c.id === "rs-lyte")!.offRow).toBeUndefined();
   });
 });

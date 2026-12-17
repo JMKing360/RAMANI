@@ -13,7 +13,8 @@
     "axes": [
      "volume",
      "kidney"
-    ]
+    ],
+    "gated": true
    },
    {
     "id": "resistant",
@@ -22,7 +23,8 @@
      "volume",
      "kidney",
      "hormones"
-    ]
+    ],
+    "gated": true
    },
    {
     "id": "dry-rising",
@@ -30,7 +32,8 @@
     "axes": [
      "volume",
      "kidney"
-    ]
+    ],
+    "gated": true
    },
    {
     "id": "low-output",
@@ -224,7 +227,7 @@
     "row": "resistant",
     "col": "electrolyte",
     "name": "Chloride-depleted resistance",
-    "kind": "primary",
+    "kind": "secondary",
     "teach": "Hypochloremia was present in 31.5 percent of an outpatient loop diuretic cohort and carried a sevenfold odds of poor diuretic response. It is on the panel already and it is rarely looked at.",
     "cards": [
      "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
@@ -347,6 +350,25 @@
     "name": "Cold and wet",
     "kind": "primary",
     "teach": "Congestion and hypoperfusion together. The hardest patient on the map, because decongestion and perfusion pull in opposite directions and both arguments are correct.",
+    "impossibleWhen": {
+     "all": [
+      {
+       "f": "jvp",
+       "eq": "not elevated"
+      },
+      {
+       "f": "edema",
+       "eq": "absent"
+      },
+      {
+       "not": {
+        "f": "cvp",
+        "op": ">=",
+        "v": 8
+       }
+      }
+     ]
+    },
     "cards": [
      "cardiorenal/03-perfusion-and-shock/2003-Nohria-profiles",
      "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
@@ -358,16 +380,53 @@
     "id": "lo-fwd",
     "row": "low-output",
     "col": "forward",
-    "name": "Cardiogenic shock",
-    "kind": "emergency",
-    "teach": "Hypoperfusion with rising lactate. The kidney here is one organ among several and the problem has stopped being a diuretic problem.",
+    "name": "Forward failure",
+    "kind": "primary",
+    "teach": "Hypoperfusion with the forward side as the mechanism. Whether it is shock is a definition with two halves, and the band above the map says which half is on record.",
     "cards": [
      "cardiorenal/03-perfusion-and-shock/2015-CardShock",
-     "cardiorenal/03-perfusion-and-shock/2003-Nohria-profiles"
+     "cardiorenal/03-perfusion-and-shock/2003-Nohria-profiles",
+     "cardiorenal/03-perfusion-and-shock/2000-nonhypotensive-shock-SHOCK-registry"
+    ],
+    "causes": [
+     {
+      "id": "shock",
+      "label": "Cardiogenic shock, definition met",
+      "recordedBy": [
+       "r-shock"
+      ],
+      "src": "V",
+      "cards": [
+       "cardiorenal/03-perfusion-and-shock/2015-CardShock"
+      ]
+     },
+     {
+      "id": "held-pressure",
+      "label": "Hypoperfusion at a held pressure",
+      "recordedBy": [
+       "r-hypoperfusion-signs"
+      ],
+      "src": "V",
+      "cards": [
+       "cardiorenal/03-perfusion-and-shock/2000-nonhypotensive-shock-SHOCK-registry",
+       "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF"
+      ]
+     },
+     {
+      "id": "narrow-pulse",
+      "label": "Low output read from a narrow pulse",
+      "suspectedBy": [
+       "r-low-pp"
+      ],
+      "src": "V",
+      "cards": [
+       "cardiorenal/02-physiology-electrolytes/1989-proportional-pulse-pressure"
+      ]
+     }
     ],
     "src": "V",
     "entity": "A",
-    "note": "Stop treating the kidney"
+    "note": "Shock is named in the band, by its definition"
    },
    {
     "id": "lo-tub",
@@ -400,15 +459,15 @@
     "id": "lo-nh",
     "row": "low-output",
     "col": "neurohormonal",
-    "name": "Catecholamine-dependent circulation",
+    "name": "Vacant: no vasoactive input",
     "kind": "secondary",
-    "teach": "A catecholamine-dependent circulation is not what low dose dopamine produces. ROSE-AHF tested 2 micrograms/kg/min against placebo and produced 229 mL of extra urine over 72 hours with a confidence interval crossing zero.",
+    "teach": "Left vacant until the pocket has a vasoactive input. No finding records a catecholamine or an inotrope, so no rule can light a catecholamine-dependent circulation, and a cell nothing can light is not offered as a position on the map. What the base holds about it is kept here. A catecholamine-dependent circulation is not what low dose dopamine produces: ROSE-AHF tested 2 micrograms/kg/min against placebo and produced 229 mL of extra urine over 72 hours with a confidence interval crossing zero.",
     "cards": [
      "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
     ],
     "src": "V",
-    "entity": "B",
-    "note": "Not renal dose dopamine"
+    "note": "Not renal dose dopamine",
+    "vacant": true
    },
    {
     "id": "lo-intr",
@@ -606,8 +665,7 @@
     "profiles": [
      "cr-nh",
      "rs-nh",
-     "dr-nh",
-     "lo-nh"
+     "dr-nh"
     ],
     "causes": [
      {
@@ -973,10 +1031,14 @@
     {
      "node": "cr-back",
      "delta": 0.5
+    },
+    {
+     "row": "congested-rising",
+     "delta": 0.4
     }
    ],
    "grade": "P",
-   "because": "The only threshold the card states is that worsening renal function was less frequent in patients who reached a central venous pressure below 8, which is a decongestion target rather than an admission cut-off, and the 18 against 12 it also reports are the two group means, the lower of them belonging to the patients who kept their renal function.",
+   "because": "The only threshold the card states is that worsening renal function was less frequent in patients who reached a central venous pressure below 8, which is a decongestion target rather than an admission cut-off, and the 18 against 12 it also reports are the two group means, the lower of them belonging to the patients who kept their renal function. A measured venous pressure at or above that level opens the congested row as its bedside form, a raised JVP, does.",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
    ],
@@ -1400,11 +1462,11 @@
     },
     {
      "col": "forward",
-     "delta": 0.8
+     "delta": 0.4
     }
    ],
    "grade": "P",
-   "because": "Cool peripheries is the bedside sign that the problem has moved from the venous side to the arterial side, and the wet and cold profile carried a multivariate hazard ratio of 2.73 for death or urgent transplantation within class III and IV alone.",
+   "because": "Cool peripheries is the bedside sign of hypoperfusion, and the wet and cold profile carried a multivariate hazard ratio of 2.73 for death or urgent transplantation within class III and IV alone. It says the patient is underperfused. It is weaker evidence of which column the cause sits in, so the row is opened at full weight and the forward column at less.",
    "cards": [
     "cardiorenal/03-perfusion-and-shock/2003-Nohria-profiles",
     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF",
@@ -1423,17 +1485,13 @@
     {
      "row": "low-output",
      "delta": 0.7
-    },
-    {
-     "col": "forward",
-     "delta": 0.5
     }
    ],
    "alert": "Lactate at or above 2. In acute heart failure with no cold periphery, 43 percent of patients sit here and their one year mortality was 36 against 21 percent.",
    "station": 3,
    "priority": 10,
    "grade": "E",
-   "because": "A lactate at or above 2 was present in 43 percent of acute heart failure admissions who looked warm, with organ damage markers already moving and a one year mortality of 36 against 21 percent, so hypoperfusion is not something the hands alone can reach.",
+   "because": "A lactate at or above 2 was present in 43 percent of acute heart failure admissions who looked warm, with organ damage markers already moving and a one year mortality of 36 against 21 percent, so hypoperfusion is not something the hands alone can reach. A raised lactate on its own opens the row and names no column: its card ties it to organ injury markers and mortality and not to a measured output.",
    "cards": [
     "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF",
     "cardiorenal/03-perfusion-and-shock/2015-CardShock"
@@ -1512,12 +1570,22 @@
      }
     ]
    },
-   "shift": [],
+   "shift": [
+    {
+     "row": "low-output",
+     "delta": 0.6
+    },
+    {
+     "node": "lo-fwd",
+     "delta": 0.6
+    }
+   ],
    "grade": "P",
-   "because": "A cold periphery and a raised lactate are two of the hypoperfusion signs CardShock enrolled on, and without a systolic below 90 or a vasopressor its definition is not met. That is no reassurance: in the SCAI staging hypoperfusion is what separates stage C from stage B, hospital mortality stepped from 7.1 to 12.4 percent across that line in 10,004 cardiac intensive care admissions, and a pressure held up by vasoconstriction is still a pressure. The lactate here is the 2 at which 43 percent of warm admissions already sat, so the pair is a reason to find the cause and not a diagnosis.",
+   "because": "A cold periphery and a raised lactate are two of the hypoperfusion signs CardShock enrolled on, and without a systolic below 90 or a vasopressor its definition is not met. That is no reassurance: in the SCAI staging hypoperfusion is what separates stage C from stage B, hospital mortality stepped from 7.1 to 12.4 percent across that line in 10,004 cardiac intensive care admissions, and a pressure held up by vasoconstriction is still a pressure. The lactate here is the 2 at which 43 percent of warm admissions already sat, so the pair is a reason to find the cause and not a diagnosis. Hypoperfusion at a held pressure is separately named and separately lethal: in the SHOCK registry, 49 patients with hypoperfusion and a systolic above 90 off vasopressors had an in-hospital mortality of 43 percent, against 66 percent in 943 with hypotension. Those were infarcts, so the figure is quoted as an infarct population's and not as the congested patient's risk, and it stays out of the alert.",
    "cards": [
     "cardiorenal/03-perfusion-and-shock/2015-CardShock",
-    "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF"
+    "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF",
+    "cardiorenal/03-perfusion-and-shock/2000-nonhypotensive-shock-SHOCK-registry"
    ],
    "station": 2,
    "priority": 1,
@@ -2765,16 +2833,30 @@
    "id": "cm-shock",
    "label": "Cardiogenic shock",
    "window": "Recognize within the hour and escalate; this is no longer a diuretic decision",
-   "cue": "Systolic below 90 with a cold periphery or a lactate above 2. Either half on its own is a reason to look for the other",
+   "cue": "Systolic below 90 with a cold periphery or a lactate above 2",
    "detectedBy": [
-    "r-shock",
+    "r-shock"
+   ],
+   "src": "V",
+   "cards": [
+    "cardiorenal/03-perfusion-and-shock/2015-CardShock",
+    "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF"
+   ]
+  },
+  {
+   "id": "cm-hypoperfusion",
+   "label": "Hypotension or hypoperfusion, one half on record",
+   "window": "Look for the other half within the hour; one half is not shock by definition and is no reassurance",
+   "cue": "A systolic below 90 with no hypoperfusion sign on record, or a cold periphery with a lactate at or above 2 and no systolic below 90 on record",
+   "detectedBy": [
     "r-hypoperfusion-signs",
     "r-hypotension"
    ],
    "src": "V",
    "cards": [
     "cardiorenal/03-perfusion-and-shock/2015-CardShock",
-    "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF"
+    "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF",
+    "cardiorenal/03-perfusion-and-shock/2000-nonhypotensive-shock-SHOCK-registry"
    ]
   },
   {

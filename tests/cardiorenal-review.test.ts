@@ -117,7 +117,7 @@ describe("hypoperfusion is reachable without the cold toggle", () => {
  * Hyperkalemia went the same way. An alert that cannot fire is worse than no
  * alert, because a teacher reads it as cover.
  */
-describe("Present mode keeps all three can't-miss items", () => {
+describe("Present mode keeps every can't-miss item", () => {
   const live = presentable(pocket);
 
   it("loses none of them", () => {
@@ -414,6 +414,8 @@ describe("every overlay a rule can raise", () => {
 describe("every can't-miss item cites a card that addresses it", () => {
   const must: Record<string, RegExp> = {
     "cm-shock": /cardiogenic shock|lactate/i,
+    // P9: the two halves of the definition, each on its own, under what is on record and not under the syndrome's name.
+    "cm-hypoperfusion": /hypoperfusion/i,
     "cm-obstruction": /hydronephrosis|obstruction/i,
     "cm-hyperkalemia": /potassium|hyperkalemia/i,
   };

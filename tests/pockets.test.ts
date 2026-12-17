@@ -794,6 +794,75 @@ describe("no fired rule has every secondary cause it named thrown away", () => {
 });
 
 /*
+ * A row is opened by a rule before a column can light a cell in it (renal and
+ * cardiorenal seat, P9, 17 Dec 2026). A cell's score is a sum of row, column
+ * and node shifts, so with a row left ungated a column shift lit its column in
+ * every row at once: a cold periphery lit Congested with a low index in a
+ * patient nobody had found congested, and a default urine sodium lit Loop
+ * ceiling not reached beside a neck and legs recorded as clear. Every row of
+ * every grid is a state the patient has to be in, and a lit cell is in a row a
+ * fired rule opened, or is a secondary cause carried off its row and marked so.
+ *
+ * And only the rule whose condition is the definition may say the emergency.
+ * A can't-miss item is a named emergency, and its name is said of a patient,
+ * in the band, on a lit cell or on a culprit marked in the patient, only when
+ * a rule that detects that item has fired: a cold periphery with a lactate of
+ * 2.6 at 170 over 100 led with a cell named Cardiogenic shock while the alert
+ * beside it said the definition was not met.
+ */
+describe("a row is opened by a rule before a column can light a cell in it", () => {
+  for (const pocket of POCKETS) {
+    const ids = (pocket.topics ?? []).map((t) => t.id);
+    const patients: [string, Record<string, unknown>][] = [
+      ["rest", {}],
+      ...(pocket.presets ?? []).map((x): [string, Record<string, unknown>] => [x.id, x.values]),
+      ...ids.map((a): [string, Record<string, unknown>] => [a, combineTopics(pocket, [a])]),
+      ...ids.flatMap((a) => ids.filter((b) => a < b).map((b): [string, Record<string, unknown>] => [`${a}+${b}`, combineTopics(pocket, [a, b])])),
+    ];
+    it(`${pocket.id}: every row is a state a rule has to open`, () => {
+      if (!isGrid(pocket.map)) return;
+      expect(pocket.map.rows.filter((r) => !r.gated).map((r) => r.id)).toEqual([]);
+      for (const r of pocket.map.rows)
+        expect(pocket.rules.some((x) => x.shift.some((s) => s.row === r.id && s.delta > 0)), `nothing can open ${r.id}`).toBe(true);
+    });
+    it(`${pocket.id}: no cell is lit in a row no rule has opened, in any declared patient or pair of topics`, () => {
+      const decl = new Map(pocket.map.cells.map((c) => [c.id, c]));
+      const loose: string[] = [];
+      for (const [who, v] of patients) {
+        const p = computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+        const opened = new Set(p.fired.flatMap((r) => r.shift.filter((s) => s.row && s.delta > 0).map((s) => s.row!)));
+        for (const c of p.cells.filter((x) => x.weight > 0)) {
+          const d = decl.get(c.id)!;
+          if (d.row === undefined || opened.has(d.row)) continue;
+          const named = p.fired.some((r) => r.shift.some((s) => s.node === c.id && s.delta > 0));
+          if (!(c.offRow && d.kind === "secondary" && named)) loose.push(`${who}: ${c.id}`);
+        }
+      }
+      expect([...new Set(loose)].slice(0, 12)).toEqual([]);
+    });
+    it(`${pocket.id}: an emergency is named of a patient only when a rule that detects it has fired`, () => {
+      const said: string[] = [];
+      for (const [who, v] of patients) {
+        const p = computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+        const fired = new Set(p.fired.map((r) => r.id));
+        const names = [
+          ...acrossMap(pocket, p).cantMiss.map((x) => x.label),
+          ...p.cells.filter((c) => c.weight > 0).flatMap((c) => [
+            pocket.map.cells.find((x) => x.id === c.id)!.name,
+            ...cellCauses(pocket, p, c.id).filter((k) => k.here === "recorded" || k.here === "suspected" || k.here === "reached").map((k) => k.label),
+          ]),
+        ].map((x) => x.toLowerCase());
+        for (const cm of pocket.cantMiss) {
+          if (cm.detectedBy.some((id) => fired.has(id))) continue;
+          if (names.some((n) => n.includes(cm.label.toLowerCase()))) said.push(`${who}: ${cm.label}`);
+        }
+      }
+      expect([...new Set(said)].slice(0, 12)).toEqual([]);
+    });
+  }
+});
+
+/*
  * No more than seven cells per patient profile (owner ruling, 17 Dec 2026).
  * Swept over every declared patient and every pair of topics of every pocket.
  */
