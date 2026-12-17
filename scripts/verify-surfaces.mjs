@@ -1146,6 +1146,70 @@ for (const id of REGISTRY) {
 }
 
 /*
+ * The stage is on the canvas. It was centred by a grid whose track grows to
+ * hold an item wider than the canvas, so on anything smaller than the design
+ * size it sat down and to the right with two edges cut off: 160 and 90 pixels
+ * at 1280 by 720, the size this file's own header calls verified. Every check
+ * here measured boxes inside the stage against the stage and none measured the
+ * stage against the viewport. A stage with no run open also stopped two thirds
+ * down, because its body fell into the heading's row.
+ */
+for (const [w, h] of [[1920, 1080], [1280, 720], [1024, 576], [1366, 768]]) {
+  const bad = [];
+  for (const hash of [`#run=htn-2027&stop=3&stage=1`, `#stage=1`, `#pocket=${REGISTRY[1]}&stage=1`]) {
+    const [page, errs] = await open(dist + hash, w, h);
+    const r = await page.evaluate(() => {
+      const box = (sel) => { const e = document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return { l: b.left, t: b.top, r: b.right, b: b.bottom }; };
+      return { stage: box(".stage"), body: box(".stage-body"), graphic: box(".stage-body .grid, .stage-body .timeline, .stage-body .mosaic"), vw: window.innerWidth, vh: window.innerHeight };
+    });
+    const s = r.stage;
+    if (!s) { bad.push(`${hash}: no stage`); await page.close(); continue; }
+    if (s.l < -1 || s.t < -1 || s.r > r.vw + 1 || s.b > r.vh + 1)
+      bad.push(`${hash}: the stage runs off the canvas, ${Math.round(s.l)},${Math.round(s.t)} to ${Math.round(s.r)},${Math.round(s.b)} on ${r.vw}x${r.vh}`);
+    if (Math.abs(s.r - s.l - r.vw) > 2 && Math.abs(s.b - s.t - r.vh) > 2) bad.push(`${hash}: the stage fills neither dimension of the canvas`);
+    if (Math.abs((s.l + s.r) / 2 - r.vw / 2) > 1.5 || Math.abs((s.t + s.b) / 2 - r.vh / 2) > 1.5) bad.push(`${hash}: the stage is off centre`);
+    if (r.graphic && r.body && (r.graphic.b - r.body.t) / (r.body.b - r.body.t) < 0.92) bad.push(`${hash}: the graphic stops ${Math.round(100 * (r.graphic.b - r.body.t) / (r.body.b - r.body.t))}% of the way down its body`);
+    if (r.body && (r.body.b - r.body.t) / (s.b - s.t) < 0.6) bad.push(`${hash}: the body takes only ${Math.round(100 * (r.body.b - r.body.t) / (s.b - s.t))}% of the stage`);
+    if (errs.length) bad.push(`console: ${errs[0].slice(0, 90)}`);
+    await page.close();
+  }
+  if (bad.length) fail(`stage on a ${w}x${h} canvas: ${bad.slice(0, 3).join(" | ")}`);
+  else ok(`the stage sits on a ${String(w).padStart(4)}x${String(h).padEnd(4)} canvas, centred and filled`);
+}
+
+/*
+ * The owner picked a topic and nothing on the map moved. The entity was scored
+ * and the right rail said so, and the room is never shown the right rail. Every
+ * topic of every pocket has to change what the stage shows against the patient
+ * at rest: a cell, a row, or the band drawn over the map.
+ */
+for (const id of REGISTRY) {
+  const pocket = pocketFile(id);
+  const look = (page) => page.evaluate(() => [
+    document.querySelector(".stage-body")?.innerText ?? "",
+    [...document.querySelectorAll(".stage-body .cell")].map((c) => getComputedStyle(c).backgroundColor + getComputedStyle(c).borderColor).join(),
+    [...document.querySelectorAll(".stage-body .row-head .bar-fill")].map((b) => Math.round(b.getBoundingClientRect().width)).join(),
+  ].join("||"));
+  const [restPage] = await open(`${dist}#pocket=${id}&stage=1`, 1280, 720);
+  const rest = await look(restPage);
+  await restPage.close();
+  const silent = [];
+  for (const t of pocket.topics ?? []) {
+    const [page] = await open(`${dist}#pocket=${id}&topics=${t.id}&stage=1`, 1280, 720);
+    if ((await look(page)) === rest) silent.push(t.label);
+    const over = await page.evaluate(() => {
+      const a = document.querySelector(".across"); if (!a) return false;
+      const g = document.querySelector(".stage-body .grid").getBoundingClientRect(), b = a.getBoundingClientRect();
+      return b.bottom > g.top + 1;
+    });
+    if (over) silent.push(`${t.label} (the band runs onto the map)`);
+    await page.close();
+  }
+  if (silent.length) fail(`${id.padEnd(13)} topics that leave the stage as it was at rest: ${silent.join(", ")}`);
+  else ok(`${id.padEnd(13)} every topic changes what the room sees              ${(pocket.topics ?? []).length} topics`);
+}
+
+/*
  * A pulled factor steps outward and its name is drawn beyond it, and the one at
  * the top stepped out of the picture: pulling the dominant factor of a hormonal
  * patient printed its name with the upper half cut off, and a coupling ring

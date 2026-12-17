@@ -186,6 +186,22 @@ button { font-family: inherit; }
 .axislane.live .name { color: var(--ink); }
 @media (max-width: 1340px) { .axislane .name { letter-spacing: 0.02em; font-size: 0.6rem; } }
 
+/* The map and the band drawn over it. The band is in flow above the grid and
+   never beside it, so a long name wraps inside the band and cannot reach a cell. */
+.mapview { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-width: 0; }
+.across { display: flex; flex-wrap: wrap; gap: 0.35rem 1.1rem; align-items: center; overflow: hidden; padding-bottom: 0.55rem; }
+.across-group { display: inline-flex; flex-wrap: wrap; gap: 0.35rem 0.4rem; align-items: center; }
+.across-title { font-size: 0.85rem; font-weight: 700; color: var(--grey); margin-right: 0.15rem; }
+.across-chip { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; font-weight: 700; color: var(--ink); padding: 0.2rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; background: var(--raised); }
+.across-miss .across-chip { border-color: var(--ink); }
+.across { grid-row: 1; }
+/* Placed by name. With no band drawn the map was the only child and fell into
+   the band's row, which is as tall as its content and no taller, so on the
+   stage the grid stopped short of the canvas. */
+.mapview > .scroller { grid-row: 2; }
+.badge.offrow { border-style: dashed; }
+.offrow-note { font-size: 0.8rem; line-height: 1.45; font-weight: 700; color: var(--ink-soft); margin: 0.3rem 0 0; }
+.across-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex: none; }
 .grid { display: grid; gap: 0.45rem; align-items: stretch; }
 .col-head { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); padding-bottom: 0.3rem; }
 .row-head { display: flex; flex-direction: column; justify-content: center; font-size: 0.8rem; font-weight: 700; color: var(--ink); padding-right: 0.6rem; }
@@ -605,10 +621,11 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
 
 .stage-fit {
   width: 100vw; height: 100vh; height: 100dvh;
-  display: grid; place-items: center;
+  position: relative;
   background: var(--ground); overflow: hidden;
 }
 .stage {
+  position: absolute; left: 50%; top: 50%;
   transform-origin: center center;
   display: grid; grid-template-rows: auto minmax(0, 1fr) auto;
   padding: 2.4rem 3rem 1.6rem; gap: 1.4rem;
@@ -628,7 +645,12 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
   text-wrap: balance;
 }
 .stage { overflow: hidden; }
-.stage-body { min-height: 0; overflow: hidden; display: grid; align-content: stretch; }
+/* Each part names its own row. Placed by order, the body of a stage with no
+   run open, which has no heading above it, fell into the heading's row and took
+   only the height of its content, so the map stopped two thirds down the canvas. */
+.stage-head { grid-row: 1; }
+.stage-body { grid-row: 2; min-height: 0; overflow: hidden; display: grid; align-content: stretch; }
+.stage-foot { grid-row: 3; }
 /* On stage the matrix has a fixed height to fill, so cells share it evenly.
    height: 100% only resolves if everything above it in the chain has a height to
    resolve against, and the scroller wrapper that keeps a wide graphic from dragging
@@ -637,6 +659,7 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
    four row pocket filled 72 percent of the frame and a five row pocket 82, leaving
    a dead band under the matrix that a recording would show. */
 .stage-body > * { height: 100%; min-height: 0; }
+.stage-body .mapview { height: 100%; min-height: 0; }
 .stage-body .scroller { height: 100%; min-height: 0; }
 .stage-body .grid { height: 100%; align-content: stretch; }
 .stage-body .cell { padding: 0.5rem 0.6rem; }

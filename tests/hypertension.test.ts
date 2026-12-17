@@ -60,8 +60,11 @@ describe("hypertension reasoning", () => {
 describe("state rows", () => {
   it("keeps crisis and resistant cells dark until a finding switches the row on", () => {
     const r = computeProfile(pocket, { sbp: 150, dbp: 92, renin: "suppressed", aldo: "10 or more", osa: true } as never);
-    const dark = r.cells.filter((c) => /^(crisis|resistant)\./.test(c.id));
-    expect(dark.every((c) => c.weight === 0)).toBe(true);
+    // Sleep apnea is a named cause and is carried to its own cell, marked as
+    // outside the patient's row. Nothing else in a state row may hold weight.
+    const state = r.cells.filter((c) => /^(crisis|resistant)\./.test(c.id) && c.weight > 0);
+    expect(state.map((c) => [c.id, c.offRow])).toEqual([["resistant.neuro", true]]);
+    expect(r.activeRows).not.toContain("resistant");
     expect(r.top[0].id).toBe("sdh.endocrine");
   });
 });
@@ -78,7 +81,7 @@ describe("secondary causes need a clue", () => {
 describe("pressure pattern rows", () => {
   it("lights only the measured pressure pattern", () => {
     const r = computeProfile(pocket, { sbp: 152, dbp: 92, osa: true, bmi: 34 } as never);
-    expect(r.cells.filter((c) => c.weight > 0).every((c) => c.id.startsWith("sdh."))).toBe(true);
+    expect(r.cells.filter((c) => c.weight > 0 && !c.offRow).every((c) => c.id.startsWith("sdh."))).toBe(true);
   });
   it("shows no profile when pressure is below threshold", () => {
     const r = computeProfile(pocket, { sbp: 122, dbp: 76 } as never);
@@ -760,7 +763,7 @@ describe("the accumulation beat accumulates on the map", () => {
  * declared in the pocket with its grade, its reason and its cards, and the
  * engine carries a factor's own share one hop along it.
  */
-import { COUPLING_SCALE, mosaicActivity, readouts } from "../core";
+import { COUPLING_SCALE, acrossMap, mosaicActivity, readouts } from "../core";
 
 describe("mosaic coupling", () => {
   const clone = () => JSON.parse(JSON.stringify(raw)) as { mosaic: { couplings: Record<string, unknown>[] } };
@@ -844,7 +847,7 @@ describe("mosaic coupling", () => {
    */
   const REACHED_BY: Record<string, Record<string, unknown>> = {
     "volume>output": { egfr: 40 },
-    "volume>caliber": combineTopics(pocket, ["primary", "stiff"]),
+    "volume>caliber": (pocket.presets ?? []).find((x) => x.id === "wide-pp")!.values,
     "chemical>volume": { renin: "suppressed", aldo: "10 or more", k: 3.1, hco3: 30 },
     "chemical>caliber": hypothyroid,
     "neural>output": combineTopics(pocket, ["osa", "resistant"]),
@@ -888,5 +891,104 @@ describe("mosaic coupling", () => {
   it("refuses a coupling out of a factor no cell can fill, because it could never move anything", () => {
     const r = clone(); r.mosaic.couplings[0].from = "viscosity";
     expect(() => loadPocket(r)).toThrow(/viscosity drives no cell/);
+  });
+});
+
+/*
+ * The owner picked Primary aldosteronism with Older, stiff arteries and the map
+ * read Stiff-aorta ISH, 100 percent. The screen was positive and every rule
+ * about it had fired, but each one names a cell in the systolic and diastolic
+ * row or the resistant row, the patient's pattern was isolated systolic, and a
+ * gated row that is not the patient's stays dark. So the evidence was thrown
+ * away without a word and what was left was renormalised to a whole. Paroxysms
+ * alone, sleep apnea in a patient who is not resistant and hypothyroidism at a
+ * systolic of 140 went the same way. A row gate decides where a pattern's
+ * weight may go. It is not a reason to discard a named entity.
+ */
+describe("evidence for a named entity is never thrown away by the row gate", () => {
+  const at = (v: Record<string, unknown>) => computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+  const cell = (p: ReturnType<typeof at>, id: string) => p.cells.find((c) => c.id === id)!;
+
+  it("primary aldosteronism in an older patient with a stiff aorta takes its share, in its own cell, marked off its row", () => {
+    const p = at(combineTopics(pocket, ["pa", "stiff"]));
+    expect(p.activeRows).toEqual(["ish"]);
+    expect(cell(p, "ish.vascular").weight).toBeLessThan(0.85);
+    expect(cell(p, "sdh.endocrine").weight).toBeGreaterThan(0.15);
+    expect(cell(p, "sdh.endocrine").offRow).toBe(true);
+    expect(cell(p, "ish.vascular").offRow).toBeFalsy();
+    expect(p.cells.reduce((t, c) => t + c.weight, 0)).toBeCloseTo(1, 10);
+    expect(p.top.map((c) => c.id)).toContain("sdh.endocrine");
+  });
+  it("carries one cell per rule, the one it names most strongly, and never a second", () => {
+    const p = at(combineTopics(pocket, ["pa", "stiff"]));
+    // pa.screen names the aldosteronism cell and, less strongly, the resistant row's hidden endocrine cause.
+    expect(cell(p, "resistant.endocrine").weight).toBe(0);
+  });
+  it("paroxysms alone light the cell their rule names", () => {
+    const p = at({ paroxysms: true });
+    expect(cell(p, "resistant.endocrine").weight).toBeGreaterThan(0);
+    expect(cell(p, "resistant.endocrine").offRow).toBe(true);
+  });
+  it("sleep apnea in a patient who is not resistant lights its cell", () => {
+    const p = at({ osa: true });
+    expect(cell(p, "resistant.neuro").weight).toBeGreaterThan(0);
+    expect(cell(p, "resistant.neuro").offRow).toBe(true);
+  });
+  it("hypothyroidism at a systolic and diastolic pressure lights its cell", () => {
+    const p = at({ tsh: "overt hypothyroidism" });
+    expect(cell(p, "idh.endocrine").offRow).toBe(true);
+    expect(cell(p, "idh.endocrine").weight).toBeGreaterThan(0);
+  });
+  it("leaves a patient on the entity's own row exactly as it was: on the row, unmarked, nothing doubled", () => {
+    const p = at({ renin: "suppressed", aldo: "10 or more" });
+    expect(p.activeRows).toContain("sdh");
+    expect(cell(p, "sdh.endocrine").offRow).toBeFalsy();
+    expect(cell(p, "resistant.endocrine").weight).toBe(0);
+    expect(p.cells.filter((c) => c.offRow)).toEqual([]);
+  });
+  it("carries nothing the patient cannot have", () => {
+    const p = at({ ...combineTopics(pocket, ["pa", "stiff"]), renin: "high" });
+    expect(cell(p, "sdh.endocrine").weight).toBe(0);
+  });
+  it("keeps the patient's own rows as the active ones", () => {
+    expect(at({ osa: true }).activeRows).not.toContain("resistant");
+  });
+});
+
+/*
+ * A patient with a pressure pattern and an empty map. The resistance rule for a
+ * combined elevation stopped at 60 and the stiffness rule needs a low
+ * diastolic, so a 62-year-old at 168 over 96 lit nothing at all, and that is
+ * the declared patient behind the Hypertensive heart disease topic. Kidney
+ * sodium retention was named in the systolic and diastolic row only, so an
+ * older patient with a reduced eGFR and a stiff aorta read as stiff aorta, 100
+ * percent. What is still empty is said out loud and listed here as the owner's.
+ */
+describe("a patient with a pressure pattern is not shown an empty map in silence", () => {
+  const at = (v: Record<string, unknown>) => computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+  const lit = (v: Record<string, unknown>) => at(v).cells.filter((c) => c.weight > 0).map((c) => c.id);
+
+  it("a combined elevation after 60 still lights the resistance cell, and says the aorta adds to it", () => {
+    expect(lit({ age: 62, sbp: 168, dbp: 96 })).toContain("sdh.vascular");
+    expect(lit(pocket.topics!.find((t) => t.id === "hhd")!.values).length).toBeGreaterThan(0);
+    expect(pocket.rules.find((r) => r.id === "resistance.sdh.older")!.because).toMatch(/aorta/);
+  });
+  it("a reduced eGFR reaches the volume cell of an isolated systolic patient too", () => {
+    const p = at(combineTopics(pocket, ["ckd", "stiff"]));
+    expect(p.activeRows).toEqual(["ish"]);
+    expect(p.cells.find((c) => c.id === "ish.volume")!.weight).toBeGreaterThan(0);
+  });
+  it("leaves empty only what the matrix has no cell for, and says so over the map", () => {
+    const empty: string[] = [];
+    for (const age of [25, 35, 45, 55, 62, 70, 80, 90])
+      for (const [sbp, dbp] of [[150, 95], [165, 70], [126, 88], [190, 110]]) {
+        const p = at({ age, sbp, dbp });
+        if (p.activeRows.length && !p.cells.some((c) => c.weight > 0)) {
+          empty.push(`${age} ${sbp}/${dbp}`);
+          expect(acrossMap(pocket, p).unplaced, `${age} ${sbp}/${dbp}`).toEqual(["Isolated systolic"]);
+        } else expect(acrossMap(pocket, p).unplaced).toEqual([]);
+      }
+    // Isolated systolic hypertension before 60: no cell in the matrix, the owner's to rule on.
+    expect(empty).toEqual(["25 165/70", "35 165/70", "45 165/70", "55 165/70"]);
   });
 });

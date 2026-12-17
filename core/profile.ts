@@ -93,6 +93,8 @@ export interface CellResult {
   id: string;
   raw: number;
   weight: number; // share of the profile, 0 to 1
+  /** Lit outside the patient's own row, because a rule named it and the gate would otherwise have discarded what the rule said. */
+  offRow?: boolean;
   contributions: Contribution[];
   /** The patient cannot have this at all, as distinct from carrying no weight today. */
   impossible: boolean;
@@ -173,6 +175,51 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
   const activeRows = new Set(fired.flatMap((r) => r.shift.filter((s) => s.row && s.delta > 0).map((s) => s.row!)));
   const gated = new Set(rows.filter((r) => r.gated).map((r) => r.id));
 
+  /*
+   * Evidence for a named entity is never thrown away by the row gate.
+   *
+   * A gated row stays dark until the patient is in it, which is right for a
+   * pattern's weight: salt evidence should not light the volume cell of every
+   * row. A rule that names a cell is saying something else, that this entity is
+   * in play, and the matrix files each entity in one row. So primary
+   * aldosteronism in an older patient with a stiff aorta, whose pattern is
+   * isolated systolic, had every rule about it fire into the systolic and
+   * diastolic row, which was dark, and the map read Stiff-aorta ISH at 100
+   * percent with a positive screen on record. Paroxysms alone, sleep apnea in a
+   * patient who is not resistant and hypothyroidism off its own pattern went
+   * the same way, with nothing said.
+   *
+   * This is for secondary causes only. A secondary cell is an entity, and an
+   * entity is in play whatever row the patient is in. A primary archetype is a
+   * pattern, and a state row withheld on purpose has to stay withheld: four
+   * drugs in a patient who is not taking them is apparent resistance, and
+   * carrying the volume-resistant cell out of a row the engine has just
+   * declined to open would undo that.
+   *
+   * A rule that fires and names secondary cells, none of which is in a row the
+   * patient is in, carries the one it names most strongly: that cell is lit
+   * outside its row and marked so. One cell per rule, because several rules name the same
+   * entity in more than one row and rely on the gate to choose between them. A
+   * rule with any named cell on the patient's own rows is left exactly as it
+   * was. A carried cell holds only what rules said about it by name: no prior
+   * and no lane weight, since neither belongs to a row the patient is not in.
+   */
+  const cellById = new Map(pocket.map.cells.map((c) => [c.id, c]));
+  const dark = (id: string) => {
+    const c = cellById.get(id);
+    return c?.row !== undefined && gated.has(c.row) && !activeRows.has(c.row);
+  };
+  const open = (id: string) => {
+    const c = cellById.get(id);
+    return c !== undefined && c.vacant !== true && !(c.impossibleWhen !== undefined && evaluate(c.impossibleWhen, values));
+  };
+  const carried = new Set<string>();
+  for (const rule of fired) {
+    const named = rule.shift.filter((s) => s.node !== undefined && s.delta > 0 && open(s.node) && cellById.get(s.node)!.kind === "secondary");
+    if (!named.length || named.some((s) => !dark(s.node!))) continue;
+    carried.add(named.reduce((best, s) => (s.delta > best.delta ? s : best)).node!);
+  }
+
   const cells: CellResult[] = pocket.map.cells.map((cell) => {
     const contributions: Contribution[] = [];
     for (const rule of fired)
@@ -191,8 +238,12 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
       (cell.impossibleWhen !== undefined && evaluate(cell.impossibleWhen, values)) ||
       (cell.row !== undefined && gated.has(cell.row) && !activeRows.has(cell.row)) ||
       (needsClue && !clue);
-    const raw = off ? 0 : Math.max(0, pocket.map.prior + contributions.reduce((t, c) => t + c.delta, 0));
     const impossible = cell.impossibleWhen !== undefined && evaluate(cell.impossibleWhen, values);
+    if (carried.has(cell.id)) {
+      const said = contributions.filter((c) => c.via === "node");
+      return { id: cell.id, raw: Math.max(0, said.reduce((t, c) => t + c.delta, 0)), weight: 0, contributions: said, impossible, offRow: true };
+    }
+    const raw = off ? 0 : Math.max(0, pocket.map.prior + contributions.reduce((t, c) => t + c.delta, 0));
     return { id: cell.id, raw, weight: 0, contributions, impossible };
   });
 

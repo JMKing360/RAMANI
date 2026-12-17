@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { computeProfile } from "../core/profile";
+import type { GridMap } from "../core";
 import { POCKETS, initialValues } from "../ui/pockets";
 
 const htn = POCKETS.find((p) => p.id === "hypertension")!;
@@ -114,7 +115,13 @@ describe("a ruled-out entity projects nothing", () => {
     // The overlay carries hormones and volume. Nothing else in this patient
     // reaches hormones, so any hormones mass at all is the withdrawn entity.
     expect(pa.axes).toContain("hormones");
-    expect(p.axisWeight.hormones).toBe(0);
+    // What the lanes put on hormones is the patient's own. The hidden endocrine
+    // cause is still open after a high renin and is lit, so the axis is not
+    // empty; the withdrawn overlay's half is what must not be on top of it.
+    const lanes = [...(htn.map as GridMap).rows, ...(htn.map as GridMap).cols]
+      .filter((l) => l.axes.includes("hormones"))
+      .reduce((t, l) => t + (p.rowWeight[l.id] ?? p.colWeight[l.id] ?? 0) / l.axes.length, 0);
+    expect(p.axisWeight.hormones).toBeCloseTo(lanes, 10);
   });
 
   it("still lets the entities the patient can have reach the axes", () => {

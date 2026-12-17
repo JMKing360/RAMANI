@@ -2851,12 +2851,16 @@
      "delta": 1.5
     },
     {
+     "node": "ish.volume",
+     "delta": 1.5
+    },
+    {
      "overlay": "ckd",
      "delta": 3
     }
    ],
    "grade": "E",
-   "because": "Reduced eGFR impairs pressure natriuresis, so kidney-driven sodium retention is likely, and it changes drug choice.",
+   "because": "Reduced eGFR impairs pressure natriuresis, so kidney-driven sodium retention is likely at any pressure pattern, and it changes drug choice.",
    "cards": [
     "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
     "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
@@ -3558,6 +3562,43 @@
    "cutoffs": "V",
    "station": 4,
    "because": "Before the aorta stiffens, a combined systolic and diastolic elevation is carried mostly by raised resistance rather than by a wide pulse pressure.",
+   "cards": [
+    "hypertension/06-physiology/06-vessels-and-stiffness",
+    "hypertension/06-physiology/09-clinical-reasoning-map",
+    "hypertension/07-matrix-audit/cell-audit"
+   ]
+  },
+  {
+   "id": "resistance.sdh.older",
+   "when": {
+    "all": [
+     {
+      "f": "sbp",
+      "op": ">=",
+      "v": 130
+     },
+     {
+      "f": "dbp",
+      "op": ">=",
+      "v": 80
+     },
+     {
+      "f": "age",
+      "op": ">=",
+      "v": 60
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "sdh.vascular",
+     "delta": 1
+    }
+   ],
+   "grade": "P",
+   "cutoffs": "S",
+   "station": 4,
+   "because": "A raised diastolic is a raised mean pressure, and mean pressure is output times resistance at any age. After about 60 a stiffening aorta adds to the systolic on top of it, so the resistance cell is lit and is not the whole of this patient.",
    "cards": [
     "hypertension/06-physiology/06-vessels-and-stiffness",
     "hypertension/06-physiology/09-clinical-reasoning-map",

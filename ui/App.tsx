@@ -1,6 +1,6 @@
 import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { AXES, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
+import { AXES, acrossMap, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
@@ -438,6 +438,8 @@ export function App() {
         ) : view === "mosaic" && pocket.mosaic ? (
           <Mosaic pocket={pocket} profile={profile} pulled={pulled} onToggle={togglePull} />
         ) : (
+        <div className="mapview">
+        <Across pocket={pocket} profile={profile} />
         <div className="scroller">
         <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${grid!.cols.length}, 1fr)` }}>
           <div />
@@ -499,6 +501,7 @@ export function App() {
                     </span>
                     {showNicknames && cell.note && <span className="cell-note">{withBreaks(cell.note, fit.needs)}</span>}
                     <span className="cell-meta">
+                      {res.offRow && <span className="badge offrow" title="This cause is in play. The patient is not in the row the matrix files it in.">Off its row</span>}
                       {cell.kind === "secondary" && !cell.vacant && <span className="badge">Secondary</span>}
                       {cell.kind === "emergency" && !cell.vacant && <span className="badge">Emergency</span>}
                       {pearls.length > 0 && <span className="pearlmark" title={`${pearls.length} pearl${pearls.length > 1 ? "s" : ""}`} />}
@@ -511,6 +514,7 @@ export function App() {
               })}
             </RowCells>
           ))}
+        </div>
         </div>
         </div>
         );
@@ -788,6 +792,11 @@ export function App() {
                       <button className="lead-name" onClick={() => setSelected(r.id)}>{cell.name}</button>
                       <span className="share">{pct(r.weight)}</span>
                     </div>
+                    {r.offRow && (
+                      <p className="offrow-note">
+                        In play, and outside the row the matrix files it in: {baseGrid?.rows.find((x) => x.id === cell.row)?.label}. This patient's row is {baseGrid?.rows.filter((x) => profile.activeRows.includes(x.id)).map((x) => x.label).join(" and ") || "not set"}.
+                      </p>
+                    )}
                     <p className="teach">{cell.teach}</p>
                     <Why contributions={r.contributions.filter((c) => c.via !== "row")} />
                     {pearlsFor(r.id).map((p) => <PearlCard key={p.id} pearl={p} />)}
@@ -1019,6 +1028,50 @@ const fade = {
   exit: { opacity: 0, y: -6 },
   transition: { duration: 0.25, ease },
 };
+
+/*
+ * Drawn over the map: what the profile holds that no cell can show. The owner
+ * picked Paroxysms and nothing on the map moved, because a cause that cuts
+ * across the map has no cell and its only home was the right rail, which the
+ * room never sees. A detected emergency leads, a cause in play follows, and a
+ * damaged bed comes last under its own word, so a consequence is never read as
+ * a cause. The band takes no room until it has something to say.
+ */
+function Across({ pocket, profile }: { pocket: Parameters<typeof acrossMap>[0]; profile: Parameters<typeof acrossMap>[1] }) {
+  const a = acrossMap(pocket, profile);
+  const groups: [string, string, { id: string; label: string; axis?: AxisId }[]][] = [
+    ["miss", "Can't miss", a.cantMiss],
+    ["cause", "In play across the map", a.causes],
+    ["damage", "Already damaged", a.damage],
+  ];
+  const shown = groups.filter(([, , xs]) => xs.length > 0);
+  return (
+    <AnimatePresence initial={false}>
+      {(shown.length > 0 || a.unplaced.length > 0) && (
+        <motion.div className="across" aria-label="Across the map"
+          initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: tokens.motion.duration, ease }}>
+          {a.unplaced.length > 0 && (
+            <span className="across-group across-empty">
+              <span className="across-title">{a.unplaced.join(", ")}: no cell on this map has a clue for this patient yet</span>
+            </span>
+          )}
+          {shown.map(([kind, title, xs]) => (
+            <span key={kind} className={`across-group across-${kind}`}>
+              <span className="across-title">{title}</span>
+              {xs.map((x) => (
+                <span key={x.id} className="across-chip">
+                  {kind === "cause" && <span className="across-dot" style={{ backgroundColor: axisMark(x.axis ? axisColor[x.axis] : tokens.color.accent) }} />}
+                  {x.label}
+                </span>
+              ))}
+            </span>
+          ))}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
 
 function RowCells({ rowId, label, weight, children }: { rowId: string; label: string; weight: number; children: React.ReactNode }) {
   return (

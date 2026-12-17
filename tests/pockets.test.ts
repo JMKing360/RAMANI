@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COUPLING_SCALE, combineTopics, computeProfile, decisionItem, isGrid, mosaicActivity, presentable, readouts, type Pocket } from "../core";
+import { COUPLING_SCALE, acrossMap, combineTopics, computeProfile, decisionItem, isGrid, mosaicActivity, presentable, readouts, type Pocket } from "../core";
 import { POCKETS, initialValues } from "../ui/pockets";
 import CITATIONS from "../core/citations.json";
 
@@ -656,6 +656,84 @@ describe("a U tag withholds a number, not a state", () => {
         .filter((r) => r.cutoffs === "U" && !/"op":/.test(JSON.stringify(r.when)) && !UNVERIFIED_STATE[`${pocket.id}/${r.id}`])
         .map((r) => r.id);
       expect(loose).toEqual([]);
+    });
+  }
+});
+
+/*
+ * The owner picked Paroxysms and nothing on the map moved. The rule fired, the
+ * entity was scored and the right rail said so, but the only cell the rule
+ * reaches sits in the resistant row, which that patient is not in, and the
+ * room never sees the right rail. A cause that cuts across the map, a bed the
+ * pressure has damaged and an emergency a rule has detected were all in the
+ * profile and none of them was on the surface a room is shown. They are drawn
+ * over the map now, and a topic that leaves the map and that band exactly as
+ * they were at rest is a topic that teaches nothing to anyone watching.
+ */
+describe("every topic leaves a trace on the surface the room sees", () => {
+  const seen = (pocket: Pocket, values: Record<string, unknown>) => {
+    const p = computeProfile(pocket, values as never);
+    const a = acrossMap(pocket, p);
+    return JSON.stringify([
+      p.cells.map((c) => c.weight.toFixed(3)), p.activeRows,
+      a.cantMiss.map((x) => x.id), a.causes.map((x) => x.id), a.damage.map((x) => x.id),
+    ]);
+  };
+  for (const pocket of POCKETS) {
+    it(`${pocket.id}: no topic leaves the map and its band as they were at rest`, () => {
+      const rest = seen(pocket, initialValues(pocket));
+      const silent = (pocket.topics ?? []).filter((t) => seen(pocket, { ...initialValues(pocket), ...t.values }) === rest).map((t) => t.id);
+      expect(silent).toEqual([]);
+    });
+  }
+  it("puts a detected emergency, a cause in play and a damaged bed over the map, each under its own name", () => {
+    const htn = POCKETS.find((p) => p.id === "hypertension")!;
+    const at = (v: Record<string, unknown>) => acrossMap(htn, computeProfile(htn, { ...initialValues(htn), ...v } as never));
+    expect(at({}).cantMiss).toEqual([]);
+    expect(at({ paroxysms: true }).causes.map((c) => c.id)).toEqual(["ppgl"]);
+    expect(at({ neuro_sx: true, sbp: 196, dbp: 124 }).cantMiss.map((c) => c.id)).toEqual(["enceph"]);
+    const hhd = at({ lvh: "normal geometry", gls: "reduced" });
+    expect(hhd.damage.map((d) => d.label)).toEqual(["Heart"]);
+    expect(hhd.bedsTotal).toBeGreaterThan(1);
+  });
+  it("offers nothing as detected that only could happen", () => {
+    const htn = POCKETS.find((p) => p.id === "hypertension")!;
+    const p = computeProfile(htn, { ...initialValues(htn), sex: "female", pregnant: true, sbp: 128, dbp: 78 } as never);
+    expect(p.cantMiss.some((c) => c.id === "preeclampsia")).toBe(true);
+    expect(acrossMap(htn, p).cantMiss.map((c) => c.id)).not.toContain("preeclampsia");
+  });
+});
+
+/*
+ * The general form of the two faults the owner found by clicking. A rule that
+ * fires and names a cell has said something about the patient, and the engine
+ * may not end with every cell it named at zero unless the patient cannot have
+ * any of them. Swept over every declared patient and every pair of topics,
+ * because the owner's two were both pairs nobody had looked at.
+ */
+describe("no fired rule has every secondary cause it named thrown away", () => {
+  for (const pocket of POCKETS) {
+    it(`${pocket.id}: across every declared patient and every pair of topics`, () => {
+      const ids = (pocket.topics ?? []).map((t) => t.id);
+      const patients: [string, Record<string, unknown>][] = [
+        ...(pocket.presets ?? []).map((x): [string, Record<string, unknown>] => [x.id, x.values]),
+        ...ids.map((a): [string, Record<string, unknown>] => [a, combineTopics(pocket, [a])]),
+        ...ids.flatMap((a) => ids.filter((b) => a < b).map((b): [string, Record<string, unknown>] => [`${a}+${b}`, combineTopics(pocket, [a, b])])),
+      ];
+      const lost: string[] = [];
+      for (const [name, v] of patients) {
+        const p = computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+        const cell = new Map(p.cells.map((c) => [c.id, c]));
+        const decl = new Map(pocket.map.cells.map((c) => [c.id, c]));
+        for (const r of p.fired) {
+          const named = r.shift.filter((s) => s.node && s.delta > 0).map((s) => s.node!);
+          // Secondary causes: an entity is in play whatever row the patient is in.
+          // A primary archetype in a row the patient is not in is rightly dark.
+          const open = named.filter((id) => decl.get(id)!.kind === "secondary" && !decl.get(id)!.vacant && !cell.get(id)!.impossible);
+          if (open.length && open.every((id) => cell.get(id)!.weight === 0)) lost.push(`${name}: ${r.id}`);
+        }
+      }
+      expect([...new Set(lost)].slice(0, 12)).toEqual([]);
     });
   }
 });

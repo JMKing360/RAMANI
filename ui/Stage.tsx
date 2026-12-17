@@ -44,7 +44,16 @@ export function Stage({
 
   return (
     <div className="stage-fit">
-      <div className="stage" style={{ width: DESIGN_W, height: DESIGN_H, transform: `scale(${scale})` }}>
+      {/*
+        * Centred by its own translate, never by the grid it used to sit in. A
+        * grid track grows to hold an item wider than the canvas, so on anything
+        * smaller than the design size the stage was centred in a track that
+        * began at the left edge and then scaled about its own middle: at
+        * 1280 by 720 it sat 160 right and 90 down, with the right and the foot
+        * of every slide cut off. It was right at 1920 by 1080, where the track
+        * is the canvas, which is the only size anyone had looked at.
+        */}
+      <div className="stage" style={{ width: DESIGN_W, height: DESIGN_H, transform: `translate(-50%, -50%) scale(${scale})` }}>
         {stop && (
           <header className="stage-head">
             <span className="stage-section">{section?.label ?? ""}</span>

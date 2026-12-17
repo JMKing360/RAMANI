@@ -1,6 +1,6 @@
 // Topics, practice changes and decision items. Like the rest of the core, this file knows no disease:
 // everything it reasons about comes from the pocket.
-import type { Change, Divergence, HistoryPoint, MosaicCoupling, Pocket, Rule, Values } from "./schema";
+import { isGrid, type AxisId, type Change, type Divergence, type HistoryPoint, type MosaicCoupling, type Pocket, type Rule, type Values } from "./schema";
 import type { Profile } from "./profile";
 
 // Combine topic bundles into one composite patient. When two topics set the same finding,
@@ -227,6 +227,45 @@ export function mosaicActivity(pocket: Pocket, profile: Profile): FactorActivity
       .sort((a, b) => b.share - a.share);
     return { id: f.id, direct: sum(f.profiles), indirect: via[0]?.share ?? 0, via };
   });
+}
+
+export interface AcrossMap {
+  /** Emergencies a fired rule has detected, not the ones that merely could happen. */
+  cantMiss: { id: string; label: string }[];
+  /** Causes and modifiers in play, strongest first. */
+  causes: { id: string; label: string; axis?: AxisId }[];
+  /** Beds the exposure has already damaged. */
+  damage: { id: string; label: string }[];
+  bedsTotal: number;
+  /** Rows the patient is in where no cell has a clue, so the map is empty there and has to say so. */
+  unplaced: string[];
+}
+
+/*
+ * What the profile holds that no cell can show. A cause that cuts across the
+ * map has no cell by definition, a damaged bed is kept off the map by rule,
+ * because damage is not a cause, and an emergency defined by the organ it has
+ * injured activates its row and lights nothing in it. All three lived in the
+ * right rail only, and the room is never shown the right rail.
+ */
+export function acrossMap(pocket: Pocket, profile: Profile): AcrossMap {
+  const fired = new Set(profile.fired.map((r) => r.id));
+  const overlay = new Map((pocket.overlays ?? []).map((o) => [o.id, o]));
+  const bed = new Map((pocket.damage ?? []).map((d) => [d.id, d]));
+  return {
+    cantMiss: profile.cantMiss.filter((c) => c.detectedBy.some((id) => fired.has(id))).map((c) => ({ id: c.id, label: c.label })),
+    causes: profile.overlays.flatMap((o) => {
+      const d = overlay.get(o.id);
+      return d ? [{ id: o.id, label: d.label, ...(d.axes?.[0] ? { axis: d.axes[0] } : {}) }] : [];
+    }),
+    damage: profile.damage.flatMap((x) => (bed.get(x.id) ? [{ id: x.id, label: bed.get(x.id)!.label }] : [])),
+    bedsTotal: profile.bedsTotal,
+    // An empty map reads as a patient with nothing wrong, or as a fault. Where
+    // the patient is in a row and nothing in it is lit, the map names the row.
+    unplaced: profile.cells.some((c) => c.weight > 0) || !isGrid(pocket.map)
+      ? []
+      : pocket.map.rows.filter((r) => profile.activeRows.includes(r.id)).map((r) => r.label),
+  };
 }
 
 export interface ReadoutLine { id: string; label: string; text: string; flag?: string }
