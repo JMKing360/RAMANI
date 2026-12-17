@@ -1212,6 +1212,8 @@ function Bar({ value }: { value: number }) {
 
 /** The most culprits a cell names on the map. The slide lists every one. */
 const CELL_CHIPS = 2;
+/** What the slide and the rail say of an etiology filed in another cell, where a filed culprit reads "In this patient". */
+const REACH_LEAD = "Reached through";
 
 function GradeChip({ g }: { g: Rule["grade"] }) {
   const label = { E: "Evidence", P: "Physiology", C: "Contested" }[g];
@@ -1273,21 +1275,31 @@ function CellSlide({ cell, result, closes, causes, grid, onClose }: {
    * list as complete.
    */
   /*
-   * A cell an etiology reaches says so before anything else: the mechanism
-   * that gets it here, from the pocket, under the same budget as the reasons,
-   * so three etiologies reaching one cell cannot run the slide off its card.
-   * The grade of every reach is on the list of culprits, where no budget hides it.
+   * A cell an etiology reaches says so before anything else, and it says so
+   * with the reasons, not in the list of culprits: that list is who is filed
+   * here, and a reach is a mechanism of an etiology filed in another cell.
+   * Kept in the list, three reaches with their marks ran it over the citations,
+   * because the first column has no budget and the second does.
+   *
+   * Every reach is named with its grade, so a contested one is always seen to
+   * be contested, and the names are paid for first. The mechanism sentences
+   * are then taken in order under what is left of the same budget as the
+   * reasons, and the ones that do not fit are counted.
    */
   const reached = causes.filter((k) => k.here === "reached" && k.reach);
-  const shownReach: CellCause[] = [];
+  const filed = causes.filter((k) => !k.reach);
   const shownReasons: { rule: Rule; delta: number }[] = [];
   let budget = 520;
+  for (const k of reached) budget -= REACH_LEAD.length + k.label.length + 12;
+  const withWhy = new Set<string>();
   for (const k of reached) {
     if (budget - k.reach!.because.length < 0) break;
     budget -= k.reach!.because.length;
-    shownReach.push(k);
+    withWhy.add(k.id);
   }
-  const hiddenReach = reached.length - shownReach.length;
+  const hiddenReach = reached.length - withWhy.size;
+  // The line that counts what was left out is read too.
+  if (hiddenReach > 0) budget -= 50;
   for (const c of moved) {
     if (shownReasons.length >= 5 || budget - c.rule.because.length < 0) break;
     budget -= c.rule.because.length;
@@ -1318,14 +1330,12 @@ function CellSlide({ cell, result, closes, causes, grid, onClose }: {
             {result?.prevalence && (
               <p className="prevalence"><strong>How often, in {result.prevalence.population}.</strong> {result.prevalence.text}</p>
             )}
-            {causes.length > 0 && (
+            {filed.length > 0 && (
               <ul className="cell-causes">
-                {causes.map((k) => (
-                  <li key={k.id} className={k.here === "recorded" || k.here === "reached" ? "live" : k.here === "ruled out" ? "out" : ""}>
+                {filed.map((k) => (
+                  <li key={k.id} className={k.here === "recorded" ? "live" : k.here === "ruled out" ? "out" : ""}>
                     <span>{k.label}</span>
-                    {k.here === "reached"
-                      ? <em>Reached through <GradeChip g={k.reach!.grade} /></em>
-                      : k.here && <em>{k.here === "recorded" ? "In this patient" : k.here === "suspected" ? "Suspected here" : "Ruled out"}</em>}
+                    {k.here && <em>{k.here === "recorded" ? "In this patient" : k.here === "suspected" ? "Suspected here" : "Ruled out"}</em>}
                   </li>
                 ))}
               </ul>
@@ -1334,15 +1344,15 @@ function CellSlide({ cell, result, closes, causes, grid, onClose }: {
 
           <section>
             <h3>Why they sit here</h3>
-            {shownReach.length > 0 && (
+            {reached.length > 0 && (
               <ul className="reach-why">
-                {shownReach.map((k) => (
-                  <li key={k.id}><strong>Reached through {k.label}.</strong> {noWidow(k.reach!.because)}</li>
+                {reached.map((k) => (
+                  <li key={k.id}><GradeChip g={k.reach!.grade} /> <strong>{REACH_LEAD} {k.label}.</strong>{withWhy.has(k.id) ? ` ${noWidow(k.reach!.because)}` : null}</li>
                 ))}
               </ul>
             )}
             {hiddenReach > 0 && (
-              <p className="muted">{noWidow(`${hiddenReach} more recorded cause${hiddenReach > 1 ? "s reach" : " reaches"} this cell.`)}</p>
+              <p className="muted">{noWidow(`The mechanism of ${hiddenReach} more is not shown on this slide.`)}</p>
             )}
             {moved.length > 0 ? (
               <>
@@ -1414,7 +1424,7 @@ function CellDetail({ cell, result, causes, onClose, grid }: { cell: Cell; resul
           {reached.map((k) => (
             <li key={k.id}>
               <GradeChip g={k.reach!.grade} />
-              <span><strong>Reached through {k.label}.</strong> {k.reach!.because}</span>
+              <span><strong>{REACH_LEAD} {k.label}.</strong> {k.reach!.because}</span>
             </li>
           ))}
         </ul>

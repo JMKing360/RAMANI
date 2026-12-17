@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { MULTI_SEP, cellCauses, combineTopics, computeProfile, decisionItem, inventory, loadPocket, presentable, type GridMap } from "../core";
+import { MULTI_SEP, REACH_SCALE, cellCauses, combineTopics, computeProfile, decisionItem, inventory, loadPocket, presentable, type GridMap } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 import { initialValues } from "../ui/pockets";
 
@@ -592,10 +592,19 @@ describe("architecture rework, 14 Dec 2026", () => {
 
   });
 
+  // Rewritten for the mechanisms seat's BUILD 3a (17 Dec 2026). This asked for the volume cell among
+  // the leading profiles, which it was while the kidney rule shifted it: at an eGFR of 45 it then
+  // outranked the cell the kidney is filed in. The volume cell is reached now, lit at a lent step
+  // below the renal cell, and a lent step is not a leading profile.
   it("CKD reaches the map outside the resistant lane", () => {
-    const r = run({ sbp: 152, dbp: 88, egfr: 28, uacr: 420 });
-    expect(r.top.length).toBeGreaterThan(0);
-    expect(r.top.map((c) => c.id)).toContain("sdh.volume");
+    const r = run({ ...initialValues(pocket), sbp: 152, dbp: 88, egfr: 28, uacr: 420 });
+    expect(r.top.map((c) => c.id)).toContain("sdh.renal");
+    const volume = r.cells.find((c) => c.id === "sdh.volume")!;
+    const renal = r.cells.find((c) => c.id === "sdh.renal")!;
+    expect(volume.step).toBe("supported");
+    expect(volume.reached?.map((x) => x.by)).toEqual(["ckd"]);
+    expect(volume.raw).toBeLessThan(renal.raw);
+    expect(r.top.map((c) => c.id)).not.toContain("sdh.volume");
     expect(r.overlays[0].id).toBe("ckd");
   });
 });
@@ -770,11 +779,18 @@ describe("the accumulation beat accumulates on the map", () => {
     ...(stop.values ?? {}),
   } as never);
 
+  // Moved with the mechanisms seat's BUILD 3a (17 Dec 2026). The combined volume cell used to be
+  // lit here on the kidney rule's own shift, which is retired. The volume this patient shows is the
+  // resistant row's, on its own clue and reached by the kidney, and the combined volume cell is
+  // counted below the seventh and not thrown away.
   it("lights a sleep apnea cell and a kidney cell, not just the volume one", () => {
-    const lit = at().cells.filter((c) => c.weight > 0).map((c) => c.id);
+    const p = at();
+    const lit = p.cells.filter((c) => c.weight > 0).map((c) => c.id);
     expect(lit).toContain("resistant.neuro");
     expect(lit).toContain("resistant.renal");
-    expect(lit).toContain("sdh.volume");
+    expect(lit).toContain("resistant.volume");
+    expect(p.cells.find((c) => c.id === "resistant.volume")!.reached?.map((x) => x.by)).toContain("ckd");
+    expect(p.cells.find((c) => c.id === "sdh.volume")!.capped).toBe(true);
   });
 
   it("names three drivers out loud and can show all three", () => {
@@ -817,7 +833,14 @@ describe("mosaic coupling", () => {
     expect(a.volume.indirect).toBeGreaterThan(a.volume.direct);
     // What volume passes on is its own share, the little it holds while salt
     // sensitivity is still open, and none of what chemical lent it.
-    const own = computeProfile(pocket, { ...initialValues(pocket), renin: "suppressed", aldo: "10 or more", k: 3.1, hco3: 30 } as never).cells.find((c) => c.id === "sdh.volume")!.weight;
+    // Since the mechanisms seat's ruling 0.4 (17 Dec 2026) the volume cell is also lit on the map, as
+    // reached through aldosteronism, and that lent weight is no more volume's own than the ring is:
+    // its own share is what it held before the loan, and that is still all it passes on.
+    const profile = computeProfile(pocket, { ...initialValues(pocket), renin: "suppressed", aldo: "10 or more", k: 3.1, hco3: 30 } as never);
+    const cell = profile.cells.find((c) => c.id === "sdh.volume")!;
+    expect(cell.reached?.map((x) => x.by)).toEqual(["pa"]);
+    const own = cell.ownRaw! / profile.cells.reduce((t, c) => t + c.raw, 0);
+    expect(own).toBeLessThan(cell.weight);
     expect(a.output.via.find((v) => v.from === "volume")!.share).toBeCloseTo(own * COUPLING_SCALE.conditional, 10);
   });
   it("carries exactly the source's own weight in the cells the coupling names, at its tier", () => {
@@ -1586,7 +1609,10 @@ describe("identifiable causes: coarctation, the resistant row's culprits and the
     const repaired = at({ age: 34, sbp: 148, dbp: 74, arm_leg: "arm systolic above leg" });
     expect(got(repaired, "ish.vascular").contributions.map((c) => c.rule.id)).toContain("exam.arm.leg");
     expect(here(repaired, "ish.vascular", "coarctation")).toBe("suspected");
-    expect(cell("resistant.vascular").causes!.map((k) => k.id)).toEqual(["aging", "coarctation"]);
+    // Moved with the mechanisms seat's BUILD 1c and 3c (17 Dec 2026): two filed culprits, then the two
+    // etiologies whose physiology reaches this cell, each marked as a reach and not as a filing.
+    expect(cell("resistant.vascular").causes!.map((k) => k.id)).toEqual(["aging", "coarctation", "pa", "ckd"]);
+    expect(cell("resistant.vascular").causes!.filter((k) => k.reach).map((k) => k.id)).toEqual(["pa", "ckd"]);
   });
 
   it("says nothing on a recorded absence of a gradient, which does not exclude a repaired coarctation", () => {
@@ -2159,5 +2185,251 @@ describe("each etiology across the map: what is not a reach", () => {
     expect(here({ tsh: "overt hypothyroidism" }, "caliber").Hypothyroidism).toBe("recorded");
     expect(here({ diabetes: true }, "volume").Diabetes).toBe("recorded");
     expect(here({}, "caliber")).toEqual({});
+  });
+});
+
+/*
+ * Each etiology across the map: the footprints (mechanisms seat, 17 Dec 2026).
+ * A footprint is a lent share: the reached cell is lent a share of the cell the
+ * etiology is filed in, and reads Supported at most for an obligate reach and
+ * Weak for a conditional one. The patients below are the ones the seat verified
+ * on its scratch copy, and the numbers are read off the filed cell rather than
+ * written here, because no number comes from the scale.
+ */
+describe("each etiology across the map: the footprints", () => {
+  const at = (v: Record<string, unknown>, topics: string[] = []) =>
+    computeProfile(pocket, { ...initialValues(pocket), ...combineTopics(pocket, topics), ...v } as never);
+  const got = (p: ReturnType<typeof at>, id: string) => p.cells.find((c) => c.id === id)!;
+  const via = (p: ReturnType<typeof at>, id: string) => (got(p, id).reached ?? []).map((x) => x.by);
+  const here = (p: ReturnType<typeof at>, id: string, cause: string) => cellCauses(pocket, p, id).find((k) => k.id === cause)?.here;
+  const decl = (id: string) => pocket.map.cells.find((c) => c.id === id)!;
+  const PA = { renin: "suppressed", aldo: "10 or more" };
+  const CONFIRMED = "confirmed on a sleep study";
+  const RESISTANT = { drugs: 3, diuretic: true };
+
+  it("aldosteronism at a combined pressure: the endocrine cell leads, the volume cell is Supported through it, the resistance cell keeps its own step and names it", () => {
+    const p = at({ ...PA, age: 50, sbp: 152, dbp: 94 });
+    expect(got(p, "sdh.endocrine").step).toBe("leading");
+    expect(got(p, "sdh.volume").step).toBe("supported");
+    expect(got(p, "sdh.volume").raw).toBeCloseTo(got(p, "sdh.endocrine").raw * REACH_SCALE.obligate, 10);
+    expect(via(p, "sdh.volume")).toEqual(["pa"]);
+    expect(here(p, "sdh.volume", "pa")).toBe("reached");
+    // The pattern rule lights the resistance cell on its own evidence; the loan is smaller and is not added.
+    expect(got(p, "sdh.vascular").step).toBe("leading");
+    expect(got(p, "sdh.vascular").raw).toBeCloseTo(got(p, "sdh.vascular").ownRaw!, 10);
+    expect(via(p, "sdh.vascular")).toEqual(["pa"]);
+    // A lent step is never a leading profile in the reading rail.
+    expect(p.top.map((c) => c.id)).not.toContain("sdh.volume");
+  });
+
+  it("aldosteronism at an isolated systolic pressure: lent from the endocrine cell carried off its row", () => {
+    const p = at({ ...PA, age: 45, sbp: 150, dbp: 70 });
+    expect(p.activeRows).toEqual(["ish"]);
+    expect(got(p, "sdh.endocrine").offRow).toBe(true);
+    expect(got(p, "sdh.endocrine").step).toBe("leading");
+    expect(got(p, "ish.volume").step).toBe("supported");
+    expect(got(p, "ish.volume").raw).toBeCloseTo(got(p, "sdh.endocrine").raw * REACH_SCALE.obligate, 10);
+    expect(got(p, "ish.vascular").step).toBe("weak");
+    expect(via(p, "ish.vascular")).toEqual(["pa"]);
+    // Nothing in the combined row is lit for it: a reach is never carried off its row.
+    expect(got(p, "sdh.volume").raw).toBe(0);
+    expect(got(p, "sdh.vascular").raw).toBe(0);
+  });
+
+  it("aldosteronism in a resistant patient: the hidden endocrine cell leads and lends to both rows the patient is in", () => {
+    const p = at({ ...PA, ...RESISTANT, age: 56, sbp: 152, dbp: 92 });
+    expect(got(p, "resistant.endocrine").step).toBe("leading");
+    const filed = Math.max(got(p, "resistant.endocrine").raw, got(p, "sdh.endocrine").raw);
+    expect(got(p, "sdh.volume").step).toBe("supported");
+    expect(got(p, "sdh.volume").raw).toBeCloseTo(filed * REACH_SCALE.obligate, 10);
+    expect(got(p, "resistant.vascular").step).toBe("weak");
+    expect(got(p, "resistant.vascular").raw).toBeCloseTo(filed * REACH_SCALE.conditional, 10);
+    // The resistant volume cell has a rule of its own, and its standing is that rule's.
+    expect(got(p, "resistant.volume").contributions.some((c) => c.via === "node" && c.delta > 0)).toBe(true);
+    expect(via(p, "resistant.volume")).toContain("pa");
+  });
+
+  it("teaches the aorta in aldosteronism as contested, and the volume and resistance reaches on evidence", () => {
+    const reach = (id: string) => decl(id).causes!.find((k) => k.id === "pa")!.reach!;
+    for (const id of ["sdh.volume", "ish.volume", "resistant.volume"]) expect(reach(id), id).toMatchObject({ tier: "obligate", grade: "E" });
+    expect(reach("sdh.vascular")).toMatchObject({ tier: "conditional", grade: "E" });
+    for (const id of ["ish.vascular", "resistant.vascular"]) expect(reach(id), id).toMatchObject({ tier: "conditional", grade: "C" });
+    expect(reach("ish.vascular").because).toMatch(/contested/);
+    // Refused by the seat: no neurogenic, renal or metabolic cell names aldosteronism as a reach.
+    for (const c of pocket.map.cells.filter((x) => /\.(neuro|renal|metabolic)$/.test(x.id)))
+      expect((c.causes ?? []).some((k) => k.id === "pa" && k.reach), c.id).toBe(false);
+  });
+
+  it("a renin that rules aldosteronism out withdraws every cell it reached", () => {
+    const p = at({ renin: "not suppressed", aldo: "10 or more", age: 50, sbp: 152, dbp: 94 });
+    expect(p.ruledOut.map((x) => x.id)).toContain("pa");
+    for (const c of p.cells) expect((c.reached ?? []).map((x) => x.by), c.id).not.toContain("pa");
+  });
+
+  it("kidney disease at a combined pressure: the renal cell leads, volume is Supported and the neurogenic cell Weak", () => {
+    const p = at({ egfr: 45, sbp: 152, dbp: 94 });
+    expect(got(p, "sdh.renal").step).toBe("leading");
+    expect(got(p, "sdh.volume").step).toBe("supported");
+    expect(got(p, "sdh.volume").raw).toBeCloseTo(got(p, "sdh.renal").raw * REACH_SCALE.obligate, 10);
+    expect(via(p, "sdh.volume")).toEqual(["ckd"]);
+    expect(got(p, "sdh.neuro").step).toBe("weak");
+    expect(via(p, "sdh.neuro")).toEqual(["ckd"]);
+    // The defect the ruling was written on: the volume cell outranked the cell the kidney is filed in.
+    expect(got(p, "sdh.volume").raw).toBeLessThan(got(p, "sdh.renal").raw);
+  });
+
+  it("retires the two volume shifts in the kidney rule and the rule that repeated it, and leaves dialysis its own", () => {
+    const ckd = pocket.rules.find((r) => r.id === "ckd")!;
+    expect(ckd.shift.filter((x) => x.node?.endsWith(".volume"))).toEqual([]);
+    expect(ckd.shift.filter((x) => x.node?.endsWith(".renal")).map((x) => x.node).sort()).toEqual(["idh.renal", "ish.renal", "resistant.renal", "sdh.renal"]);
+    expect(pocket.rules.some((r) => r.id === "ckd.volume")).toBe(false);
+    // On dialysis volume is the pressure, and DRIP is a trial of exactly that.
+    const dialysis = pocket.rules.find((r) => r.id === "dialysis")!;
+    expect(dialysis.shift.filter((x) => x.node?.endsWith(".volume")).map((x) => x.node).sort()).toEqual(["ish.volume", "resistant.volume", "sdh.volume"]);
+    expect(got(at({ dialysis: true, sbp: 152, dbp: 94 }), "sdh.volume").step).toBe("leading");
+  });
+
+  it("kidney disease reaches the stiffness cell of the resistant row only, where the systolic row has a filed cell of its own", () => {
+    const p = at({ egfr: 45, ...RESISTANT, sbp: 152, dbp: 92 });
+    expect(via(p, "resistant.vascular")).toEqual(["ckd"]);
+    expect(got(p, "resistant.vascular").step).toBe("weak");
+    expect(decl("ish.vascular").causes!.some((k) => k.id === "ckd")).toBe(false);
+    // Not examined by the seat and so not built: a resistance cell for kidney disease.
+    expect(decl("sdh.vascular").causes!.some((k) => k.id === "ckd")).toBe(false);
+  });
+
+  it("obesity at a combined pressure: the metabolic cell leads, volume is Supported, the neurogenic cell Weak, and no resistance cell is lit for it", () => {
+    const p = at({ bmi: 34, sbp: 152, dbp: 94 });
+    expect(got(p, "sdh.metabolic").step).toBe("leading");
+    expect(got(p, "sdh.volume").step).toBe("supported");
+    expect(got(p, "sdh.volume").raw).toBeCloseTo(got(p, "sdh.metabolic").raw * REACH_SCALE.obligate, 10);
+    expect(got(p, "sdh.neuro").step).toBe("weak");
+    expect(via(p, "sdh.neuro")).toEqual(["obesity"]);
+    // Resistance is lower in the obese at the same pressure, so the reach is refused.
+    expect(via(p, "sdh.vascular")).toEqual([]);
+    for (const id of ["sdh.vascular", "idh.vascular", "idh.volume"]) expect((decl(id).causes ?? []).some((k) => k.id === "obesity"), id).toBe(false);
+    // In the resistant row the same sodium retention is an inference, and is graded as one.
+    expect(decl("resistant.volume").causes!.find((k) => k.id === "obesity")!.reach).toMatchObject({ tier: "conditional", grade: "P" });
+    expect(decl("resistant.volume").causes!.find((k) => k.id === "obesity")!.reach!.because).toMatch(/in this row it is an inference\.$/);
+  });
+
+  it("a confirmed apnea reaches the combined neurogenic cell under 60 at 140 over 90, and nowhere at 60 and over", () => {
+    const young = at({ osa: CONFIRMED, age: 50, sbp: 150, dbp: 94 });
+    expect(young.fired.map((r) => r.id)).toContain("osa.under60");
+    expect(got(young, "sdh.neuro").step).toBe("weak");
+    expect(via(young, "sdh.neuro")).toEqual(["osa"]);
+    expect(here(young, "sdh.neuro", "osa")).toBe("reached");
+    const old = at({ osa: CONFIRMED, age: 66, sbp: 150, dbp: 94 });
+    expect(old.fired.map((r) => r.id)).not.toContain("osa.under60");
+    expect(got(old, "sdh.neuro").reached).toBeUndefined();
+    expect(got(old, "sdh.neuro").step).toBeUndefined();
+    // The cohort's own three numbers, and none of them the engine's.
+    expect(at({ osa: CONFIRMED, age: 50, sbp: 138, dbp: 88 }).fired.map((r) => r.id)).not.toContain("osa.under60");
+    expect(at({ osa: "suspected", age: 50, sbp: 150, dbp: 94 }).fired.map((r) => r.id)).not.toContain("osa.under60");
+    const r = pocket.rules.find((x) => x.id === "osa.under60")!;
+    expect(r.cutoffs).toBe("V");
+    expect(r.shift).toEqual([]);
+    const card = readFileSync(cardPath("hypertension/05-secondary-other/topic-obstructive-sleep-apnea"), "utf8");
+    expect(card).toMatch(/2\.38 \(95 percent CI 1\.30 to 4\.38\) at an apnea-hypopnea index of 15 to 29\.9/);
+    expect(card).toMatch(/at 60 and over no adjusted association was found/);
+  });
+
+  it("a confirmed apnea reaches the diastolic resistance cell, and no systolic, endocrine or volume cell", () => {
+    const p = at({ osa: CONFIRMED, age: 34, sbp: 126, dbp: 88 });
+    expect(p.activeRows).toEqual(["idh"]);
+    expect(via(p, "idh.vascular")).toEqual(["osa"]);
+    expect(decl("idh.vascular").causes!.find((k) => k.id === "osa")!.reach).toMatchObject({ tier: "conditional", grade: "P" });
+    for (const c of pocket.map.cells.filter((x) => /^ish\.|\.(endocrine|volume)$/.test(x.id) || x.id === "idh.neuro"))
+      expect((c.causes ?? []).some((k) => k.id === "osa" && k.reach), c.id).toBe(false);
+    // An older patient with a stiff aorta and apnea: nothing in the systolic row is lent to.
+    const ish = at({ osa: CONFIRMED, age: 74, sbp: 168, dbp: 72 });
+    for (const c of ish.cells) expect((c.reached ?? []).map((x) => x.by), c.id).not.toContain("osa");
+  });
+
+  it("a prescribed glucocorticoid reaches the resistance cell as reactivity, and no volume, metabolic or neurogenic cell", () => {
+    const p = at({ substances: "glucocorticoid", sbp: 152, dbp: 94 });
+    expect(via(p, "sdh.vascular")).toEqual(["steroid"]);
+    expect(decl("sdh.vascular").causes!.find((k) => k.id === "steroid")!.reach).toMatchObject({ tier: "conditional", grade: "E" });
+    for (const c of pocket.map.cells.filter((x) => /\.(volume|metabolic|neuro)$/.test(x.id)))
+      expect((c.causes ?? []).some((k) => k.id === "steroid" && k.reach), c.id).toBe(false);
+    // Endogenous excess is suspected only, and a suspicion lends nothing.
+    const cushing = at({ endocrine_habitus: "cushingoid", sbp: 152, dbp: 94 });
+    expect(via(cushing, "sdh.vascular")).toEqual([]);
+  });
+
+  it("hypothyroidism reaches the combined resistance cell, and hyperthyroidism reaches nothing", () => {
+    const p = at({ tsh: "overt hypothyroidism", sbp: 150, dbp: 100 });
+    expect(via(p, "sdh.vascular")).toEqual(["hypothyroid"]);
+    const k = decl("sdh.vascular").causes!.find((x) => x.id === "hypothyroid")!;
+    expect(k.reach).toMatchObject({ tier: "conditional", grade: "P" });
+    expect(k.src).toBe("S");
+    const hyper = at({ tsh: "overt hyperthyroidism", sbp: 150, dbp: 100 });
+    expect(hyper.cells.flatMap((c) => c.reached ?? [])).toEqual([]);
+    expect(pocket.map.cells.some((c) => (c.causes ?? []).some((x) => /hyperthyroid/i.test(x.id) && x.reach))).toBe(false);
+  });
+
+  it("diabetes reaches the combined volume cell as Weak, and names a culprit in the supine cell without lending to it", () => {
+    const p = at({ diabetes: true, sbp: 150, dbp: 92 });
+    expect(got(p, "sdh.volume").step).toBe("weak");
+    expect(got(p, "sdh.volume").raw).toBeCloseTo(got(p, "sdh.metabolic").raw * REACH_SCALE.conditional, 10);
+    expect(via(p, "sdh.volume")).toEqual(["diabetes"]);
+    expect(decl("ish.neuro").causes!.map((k) => k.id)).toEqual(["primary", "diabetic"]);
+    expect(decl("ish.neuro").causes!.some((k) => k.reach)).toBe(false);
+    const supine = at({ supine_oh: true, diabetes: true, sbp: 160, dbp: 80 });
+    expect(supine.alerts.map((a) => a.id)).toContain("supine.oh.diabetes");
+    expect(here(supine, "ish.neuro", "diabetic")).toBe("suspected");
+    expect(got(supine, "ish.neuro").reached).toBeUndefined();
+    expect(at({ supine_oh: true, sbp: 160, dbp: 80 }).alerts.map((a) => a.id)).not.toContain("supine.oh.diabetes");
+    const r = pocket.rules.find((x) => x.id === "supine.oh.diabetes")!;
+    expect(r.shift).toEqual([]);
+    expect(r.grade).toBe("P");
+    const card = readFileSync(cardPath("hypertension/07-matrix-audit/cell-audit"), "utf8");
+    for (const n of ["200", "79.4", "9.3"]) { expect(r.alert, n).toContain(n); expect(card, n).toContain(n); }
+  });
+
+  it("three recorded etiologies reaching one cell are one loan and not three", () => {
+    const one = at({ ...PA, age: 50, sbp: 152, dbp: 94 });
+    const three = at({ ...PA, age: 50, sbp: 152, dbp: 94, egfr: 45, bmi: 34 });
+    expect(via(three, "sdh.volume")).toEqual(["pa", "ckd", "obesity"]);
+    expect(got(three, "sdh.volume").raw).toBeCloseTo(got(one, "sdh.volume").raw, 10);
+    expect(got(three, "sdh.volume").step).toBe("supported");
+  });
+
+  it("keeps a lent share out of the Volume disc, so the ring Chemical lends it still stands clear", () => {
+    const p = at(PA);
+    const act = mosaicActivity(pocket, p);
+    const volume = act.find((f) => f.id === "volume")!;
+    const total = p.cells.reduce((t, c) => t + c.raw, 0);
+    const own = pocket.mosaic!.factors.find((f) => f.id === "volume")!.profiles
+      .reduce((t, id) => { const c = got(p, id); return t + (c.reached ? c.ownRaw! : c.raw); }, 0) / total;
+    expect(volume.direct).toBeCloseTo(own, 10);
+    expect(volume.indirect).toBeGreaterThan(volume.direct);
+    expect(volume.via[0].from).toBe("chemical");
+  });
+
+  it("lights no reach for an etiology the engine can only suspect: no result input, no footprint", () => {
+    const ids = new Set(pocket.map.cells.flatMap((c) => (c.causes ?? []).filter((k) => k.reach).map((k) => k.id)));
+    expect([...ids].sort()).toEqual(["ckd", "diabetes", "hypothyroid", "obesity", "osa", "pa", "steroid"]);
+    for (const c of pocket.map.cells)
+      for (const k of c.causes ?? [])
+        if (/ppgl|ras|fmd|cortisol/.test(k.id)) expect(k.reach, `${c.id} ${k.id}`).toBeUndefined();
+  });
+
+  it("gives every reach a reason of at least a sentence, cards that exist, and no figure read off the scale", () => {
+    for (const c of pocket.map.cells)
+      for (const k of (c.causes ?? []).filter((x) => x.reach)) {
+        expect(k.reach!.because.length, `${c.id} ${k.id}`).toBeGreaterThan(60);
+        expect(k.reach!.because, `${c.id} ${k.id}`).not.toMatch(/0\.4|0\.2|40 percent|20 percent/);
+        for (const id of k.cards) expect(existsSync(cardPath(id)), id).toBe(true);
+      }
+  });
+
+  it("keeps every reach in the room: none is tagged U and none is recorded by a rule Present mode strips", () => {
+    const shown = presentable(pocket);
+    const count = (p: typeof pocket) => p.map.cells.flatMap((c) => (c.causes ?? []).filter((k) => k.reach)).length;
+    expect(count(shown)).toBe(count(pocket));
+    expect(count(pocket)).toBe(19);
+    const p = computeProfile(shown, { ...initialValues(shown), ...PA, age: 50, sbp: 152, dbp: 94 } as never);
+    expect(p.cells.find((c) => c.id === "sdh.volume")!.reached?.map((x) => x.by)).toEqual(["pa"]);
   });
 });

@@ -96,6 +96,18 @@ const STATES = [
   "#theme=paper&pocket=cardiorenal&topics=t-congested,t-resistant",
   "#theme=paper&run=htn-2027&stop=9&stage=1",
   "#theme=instrument&topics=resistant,osa",
+  /*
+   * The state with the most culprit lines in one cell (mechanisms seat, ruling
+   * 0.5, 17 Dec 2026): aldosteronism with kidney disease and obesity, where
+   * three recorded etiologies reach the combined volume cell and three more
+   * reach the neurogenic one, each line reading "via" and wrapping. A cell
+   * that names a reach was never on screen in any state above. It is swept in
+   * the teacher's window, on the stage, in Present mode and on paper.
+   */
+  "#topics=pa,ckd,osa",
+  "#topics=pa,ckd,osa&stage=1",
+  "#topics=pa,ckd,osa&present=1",
+  "#theme=paper&topics=pa,ckd,osa",
 ];
 
 /* ---------------------------------------------------------------------------
@@ -1152,6 +1164,83 @@ for (const id of REGISTRY) {
   if (errs.length) bad.push(`console: ${errs[0].slice(0, 90)}`);
   if (bad.length) fail(`${id} cell slide: ${bad.slice(0, 4).join(" | ")}`);
   else ok(`${id.padEnd(13)} the raised cell slide is landscape and cited`);
+  await page.close();
+}
+
+/*
+ * The slide of a cell an etiology reaches (mechanisms seat, ruling 0.3). The
+ * cell reads "via" and its slide reads "Reached through", with the mechanism
+ * and the grade, and with three etiologies reaching one cell the slide still
+ * has to hold: the mechanisms are taken under the same budget as the reasons
+ * and what is left is counted. The cell raised is whichever carries the most
+ * reach lines, read off the page, so the check names no cell and no disease
+ * beyond the state it opens. The second state adds a suspected culprit to the
+ * same cell, whose longer line is what first ran the list over the citations.
+ * It is held at the laptop size, where the slide gate above holds every slide:
+ * on a phone the slide of a class cell overflowed before any reach was written,
+ * and that debt is a row in docs/REQUESTS.md.
+ */
+for (const state of ["#topics=pa,ckd,osa", "#topics=primary,pa,ckd"]) {
+  const [w, h] = [1440, 900];
+  const [page, errs] = await open(dist + state, w, h);
+  const bad = [];
+  const found = await page.evaluate(() => {
+    const cells = [...document.querySelectorAll("button.cell")]
+      .map((c) => ({ c, n: c.querySelectorAll(".cell-cause.reached").length }))
+      .sort((a, b) => b.n - a.n);
+    if (!cells.length || cells[0].n === 0) return { n: 0 };
+    const lines = [...cells[0].c.querySelectorAll(".cell-cause.reached")].map((x) => (x.textContent || "").trim());
+    cells[0].c.click();
+    return { n: cells[0].n, lines, reachedCells: cells.filter((x) => x.n > 0).length };
+  });
+  if (!found.n) bad.push("no cell on screen names a reach, so the state this check opens no longer shows one");
+  else {
+    if (found.lines.some((t) => !/^via \S/.test(t))) bad.push(`a reach line does not read "via": ${found.lines.join(" | ")}`);
+    if (found.reachedCells < 2) bad.push("only one cell names a reach in the state chosen to have several");
+    await page.waitForTimeout(200);
+    await settle(page);
+    const r = await page.evaluate(() => {
+      const card = document.querySelector(".cellslide-card");
+      if (!card) return { none: true };
+      const box = card.getBoundingClientRect();
+      const inside = (el) => {
+        const b = el.getBoundingClientRect();
+        return b.top >= box.top - 0.5 && b.bottom <= box.bottom + 0.5 && b.left >= box.left - 0.5 && b.right <= box.right + 0.5;
+      };
+      const lines = [...card.querySelectorAll(".reach-why li")];
+      const named = lines.map((li) => (li.querySelector("strong")?.textContent || "").replace(/^Reached through\s+/, "").replace(/\.$/, ""));
+      const filed = [...card.querySelectorAll(".cell-causes li span")].map((x) => (x.textContent || "").trim());
+      return {
+        named,
+        marks: lines.filter((li) => /^Reached through \S/.test(li.querySelector("strong")?.textContent || "")).length,
+        graded: lines.filter((li) => li.querySelector(".grade")).length,
+        why: lines.filter((li) => (li.textContent || "").length > 120).length,
+        // A reach is a mechanism of an etiology filed elsewhere, so it is never also listed among the cell's own culprits.
+        filedToo: named.filter((n) => filed.includes(n)),
+        scrolls: card.scrollHeight > card.clientHeight + 1,
+        clipped: [...card.querySelectorAll("*")]
+          .filter((el) => (el.textContent || "").trim() && el.children.length === 0 && !inside(el))
+          .map((el) => `${typeof el.className === "string" ? el.className : el.tagName} "${(el.textContent || "").trim().slice(0, 20)}"`)
+          .slice(0, 3),
+        viewport: box.right <= window.innerWidth + 0.5 && box.bottom <= window.innerHeight + 0.5,
+      };
+    });
+    if (r.none) bad.push("clicking the reached cell raised no slide");
+    else {
+      const missing = found.lines.map((t) => t.replace(/^via\s+/, "")).filter((n) => !r.named.includes(n));
+      if (missing.length) bad.push(`the cell reads via ${missing.join(", ")} and the slide does not say Reached through it`);
+      if (r.marks < r.named.length) bad.push("a reach on the slide does not read Reached through");
+      if (r.graded < r.named.length) bad.push("a reach on the slide carries no grade, so a contested one cannot be told apart");
+      if (r.why < 1) bad.push("the slide gives no mechanism for any reach");
+      if (r.filedToo.length) bad.push(`${r.filedToo.join(", ")} is reached and also listed among the cell's own culprits, as if it were filed here`);
+      if (r.scrolls) bad.push("the slide scrolls");
+      if (r.clipped.length) bad.push(`text clipped by the slide: ${r.clipped.join("; ")}`);
+      if (!r.viewport) bad.push("the slide runs off the viewport");
+    }
+  }
+  if (errs.length) bad.push(`console: ${errs[0].slice(0, 90)}`);
+  if (bad.length) fail(`reached cell and its slide, ${state} at ${w}x${h}: ${bad.slice(0, 4).join(" | ")}`, page);
+  else ok(`a reached cell reads via, and its slide Reached through     ${state}, ${found.n} reach lines in one cell`);
   await page.close();
 }
 

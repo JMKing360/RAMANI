@@ -130,7 +130,68 @@
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/08-history/1991-SHEP"
     ],
-    "note": "The Salty Senior"
+    "note": "The Salty Senior",
+    "causes": [
+     {
+      "id": "salt",
+      "label": "High sodium intake with salt sensitivity",
+      "suspectedBy": [
+       "sodium.high",
+       "lowrenin.volume",
+       "salt.aging"
+      ],
+      "cards": [
+       "hypertension/06-physiology/01-pressure-natriuresis"
+      ]
+     },
+     {
+      "id": "pa",
+      "label": "Primary aldosteronism",
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.endocrine",
+        "resistant.endocrine"
+       ],
+       "tier": "obligate",
+       "grade": "E",
+       "because": "Aldosterone holds sodium at the collecting duct. Six weeks after spironolactone was stopped in ten adenoma patients the sodium space was still expanded in every one, and extracellular water runs a few percent above essential hypertension. The load is extracellular sodium and not plasma volume, which escape returns toward normal."
+      },
+      "cards": [
+       "hypertension/04-primary-aldosteronism/physiology",
+       "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"
+      ]
+     },
+     {
+      "id": "ckd",
+      "label": "Chronic kidney disease",
+      "overlay": "ckd",
+      "recordedBy": [
+       "ckd"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.renal",
+        "ish.renal",
+        "idh.renal",
+        "resistant.renal"
+       ],
+       "tier": "obligate",
+       "grade": "E",
+       "because": "Fewer nephrons excrete a sodium load only at a higher pressure. In a randomized crossover in stage 3 to 4 disease, salt restriction lowered ambulatory pressure and extracellular volume together, and a thiazide-like diuretic still lowers pressure in stage 4."
+      },
+      "cards": [
+       "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+       "hypertension/03-drugs-resistant/2021-CLICK",
+       "hypertension/06-physiology/01-pressure-natriuresis"
+      ]
+     }
+    ]
    },
    {
     "id": "ish.neuro",
@@ -143,7 +204,30 @@
     "cards": [
      "hypertension/07-matrix-audit/cell-audit"
     ],
-    "note": "The Supine Surge"
+    "note": "The Supine Surge",
+    "causes": [
+     {
+      "id": "primary",
+      "label": "Primary autonomic failure",
+      "suspectedBy": [
+       "supine.oh"
+      ],
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     },
+     {
+      "id": "diabetic",
+      "label": "Diabetic autonomic neuropathy",
+      "suspectedBy": [
+       "supine.oh.diabetes"
+      ],
+      "src": "V",
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     }
+    ]
    },
    {
     "id": "ish.vascular",
@@ -182,6 +266,28 @@
       "src": "V",
       "cards": [
        "hypertension/05-secondary-other/topic-coarctation"
+      ]
+     },
+     {
+      "id": "pa",
+      "label": "Primary aldosteronism",
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.endocrine",
+        "resistant.endocrine"
+       ],
+       "tier": "conditional",
+       "grade": "C",
+       "because": "Aortic pulse wave velocity is higher than in essential hypertension across twelve case-control studies and falls after adrenalectomy. It is taught as contested because the fall tracks the fall in pressure, and in the largest haemodynamic comparison the velocity matched untreated essential hypertension at the same pressure."
+      },
+      "cards": [
+       "hypertension/04-primary-aldosteronism/physiology",
+       "hypertension/06-physiology/06-vessels-and-stiffness"
       ]
      }
     ]
@@ -252,7 +358,111 @@
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/06-physiology/01-pressure-natriuresis"
     ],
-    "note": "The Salt Responder"
+    "note": "The Salt Responder",
+    "causes": [
+     {
+      "id": "salt",
+      "label": "High sodium intake with salt sensitivity",
+      "suspectedBy": [
+       "sodium.high",
+       "lowrenin.volume",
+       "salt.aging"
+      ],
+      "cards": [
+       "hypertension/06-physiology/01-pressure-natriuresis"
+      ]
+     },
+     {
+      "id": "pa",
+      "label": "Primary aldosteronism",
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.endocrine",
+        "resistant.endocrine"
+       ],
+       "tier": "obligate",
+       "grade": "E",
+       "because": "Aldosterone holds sodium at the collecting duct. Six weeks after spironolactone was stopped in ten adenoma patients the sodium space was still expanded in every one, and extracellular water runs a few percent above essential hypertension. The load is extracellular sodium and not plasma volume, which escape returns toward normal."
+      },
+      "cards": [
+       "hypertension/04-primary-aldosteronism/physiology",
+       "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"
+      ]
+     },
+     {
+      "id": "ckd",
+      "label": "Chronic kidney disease",
+      "overlay": "ckd",
+      "recordedBy": [
+       "ckd"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.renal",
+        "ish.renal",
+        "idh.renal",
+        "resistant.renal"
+       ],
+       "tier": "obligate",
+       "grade": "E",
+       "because": "Fewer nephrons excrete a sodium load only at a higher pressure. In a randomized crossover in stage 3 to 4 disease, salt restriction lowered ambulatory pressure and extracellular volume together, and a thiazide-like diuretic still lowers pressure in stage 4."
+      },
+      "cards": [
+       "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+       "hypertension/03-drugs-resistant/2021-CLICK",
+       "hypertension/06-physiology/01-pressure-natriuresis"
+      ]
+     },
+     {
+      "id": "obesity",
+      "label": "Obesity",
+      "recordedBy": [
+       "obesity"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.metabolic",
+        "idh.metabolic",
+        "resistant.metabolic"
+       ],
+       "tier": "obligate",
+       "grade": "E",
+       "because": "Obesity expands blood volume and output and makes the pressure salt-sensitive, and weight loss removed the salt sensitivity in the adolescents who lost weight. Resistance is lower than in a lean patient at the same pressure, so this is a volume state and not a resistance one."
+      },
+      "cards": [
+       "hypertension/06-physiology/07-autonomic-and-airflow",
+       "hypertension/06-physiology/01-pressure-natriuresis"
+      ]
+     },
+     {
+      "id": "diabetes",
+      "label": "Diabetes",
+      "recordedBy": [
+       "diabetes"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.metabolic",
+        "ish.metabolic",
+        "resistant.metabolic"
+       ],
+       "tier": "conditional",
+       "grade": "P",
+       "because": "Diabetes retains sodium: eight of twelve hypertensive patients with type 2 diabetes were salt-sensitive in a balance study and retained more sodium on a high intake. Exchangeable sodium is raised while circulating volume is normal or low, so this is a sodium state more than a volume one."
+      },
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     }
+    ]
    },
    {
     "id": "sdh.neuro",
@@ -318,6 +528,70 @@
       "cards": [
        "hypertension/07-matrix-audit/cell-audit"
       ]
+     },
+     {
+      "id": "osa",
+      "label": "Obstructive sleep apnea",
+      "overlay": "osa",
+      "recordedBy": [
+       "osa.under60"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "resistant.neuro"
+       ],
+       "tier": "conditional",
+       "grade": "E",
+       "because": "Daytime sympathetic traffic is raised in apnea and falls over months of CPAP, and under 60 the hypertension that travels with apnea is the combined kind. CPAP moves the pressure by a few mm Hg, so the cell is lent a little and no more."
+      },
+      "cards": [
+       "hypertension/05-secondary-other/topic-obstructive-sleep-apnea",
+       "hypertension/06-physiology/07-autonomic-and-airflow"
+      ]
+     },
+     {
+      "id": "ckd",
+      "label": "Chronic kidney disease",
+      "overlay": "ckd",
+      "recordedBy": [
+       "ckd"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.renal",
+        "resistant.renal"
+       ],
+       "tier": "conditional",
+       "grade": "E",
+       "because": "Nerve traffic is raised in kidney disease at the same extracellular volume, rises as the eGFR falls, and is unchanged by losing a healthy kidney, so it is the diseased kidney and not the nephron count that drives it. Its share of the pressure has not been measured."
+      },
+      "cards": [
+       "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+       "hypertension/06-physiology/07-autonomic-and-airflow"
+      ]
+     },
+     {
+      "id": "obesity",
+      "label": "Obesity",
+      "recordedBy": [
+       "obesity"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.metabolic",
+        "idh.metabolic",
+        "resistant.metabolic"
+       ],
+       "tier": "conditional",
+       "grade": "E",
+       "because": "Muscle sympathetic nerve traffic is more than doubled in obesity with normal plasma norepinephrine, and a hypocaloric diet lowers it."
+      },
+      "cards": [
+       "hypertension/06-physiology/07-autonomic-and-airflow"
+      ]
      }
     ]
    },
@@ -355,6 +629,67 @@
       "src": "V",
       "cards": [
        "hypertension/05-secondary-other/topic-coarctation"
+      ]
+     },
+     {
+      "id": "pa",
+      "label": "Primary aldosteronism",
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.endocrine",
+        "resistant.endocrine"
+       ],
+       "tier": "conditional",
+       "grade": "E",
+       "because": "Established aldosteronism is carried by resistance as often as by flow: in ten adenoma patients the older five held the pressure with output back at baseline and resistance up by a third, and resistance arteries are remodeled and more fibrotic than in essential hypertension at the same pressure."
+      },
+      "cards": [
+       "hypertension/04-primary-aldosteronism/physiology"
+      ]
+     },
+     {
+      "id": "steroid",
+      "label": "Glucocorticoid, prescribed",
+      "recordedBy": [
+       "drug.glucocorticoid"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.endocrine",
+        "resistant.endocrine"
+       ],
+       "tier": "conditional",
+       "grade": "E",
+       "because": "A pure glucocorticoid raised mean pressure in healthy men with no rise in output or weight, by raising the response of resistance vessels to norepinephrine and angiotensin II. That is reactivity and not volume, which is why an MRA does not prevent it."
+      },
+      "cards": [
+       "hypertension/05-secondary-other/topic-hypercortisolism"
+      ]
+     },
+     {
+      "id": "hypothyroid",
+      "label": "Hypothyroidism",
+      "recordedBy": [
+       "thyroid.hypo"
+      ],
+      "src": "S",
+      "reach": {
+       "from": [
+        "sdh.endocrine",
+        "idh.endocrine"
+       ],
+       "tier": "conditional",
+       "grade": "P",
+       "because": "Hypothyroidism raises systemic vascular resistance, and thyroxine alone normalized the pressure in half of thirty untreated hypertensive hypothyroid patients. The resistance itself is secondary-sourced in this base."
+      },
+      "cards": [
+       "hypertension/05-secondary-other/topic-thyroid-parathyroid"
       ]
      }
     ]
@@ -606,6 +941,38 @@
     "teach": "High resistance with a compliant aorta, the usual hemodynamics of isolated diastolic hypertension in young adults.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit"
+    ],
+    "causes": [
+     {
+      "id": "resistance",
+      "label": "Raised resistance with a compliant aorta",
+      "suspectedBy": [
+       "resistance.idh"
+      ],
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     },
+     {
+      "id": "osa",
+      "label": "Obstructive sleep apnea",
+      "overlay": "osa",
+      "recordedBy": [
+       "osa"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "resistant.neuro"
+       ],
+       "tier": "conditional",
+       "grade": "P",
+       "because": "In newly diagnosed apnea the diastolic pressure is the first to rise, which is what sympathetic constriction of resistance vessels produces. Both series are cross-sectional."
+      },
+      "cards": [
+       "hypertension/05-secondary-other/topic-obstructive-sleep-apnea"
+      ]
+     }
     ]
    },
    {
@@ -675,7 +1042,90 @@
      "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms",
      "hypertension/03-drugs-resistant/2025-SPARE"
     ],
-    "note": "The Sodium Trap"
+    "note": "The Sodium Trap",
+    "causes": [
+     {
+      "id": "sodium",
+      "label": "Sodium retention on three drugs",
+      "suspectedBy": [
+       "resistant.sodium",
+       "sodium.high"
+      ],
+      "cards": [
+       "hypertension/03-drugs-resistant/2015-PATHWAY-2",
+       "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"
+      ]
+     },
+     {
+      "id": "pa",
+      "label": "Primary aldosteronism",
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.endocrine",
+        "resistant.endocrine"
+       ],
+       "tier": "obligate",
+       "grade": "E",
+       "because": "Aldosterone holds sodium at the collecting duct. Six weeks after spironolactone was stopped in ten adenoma patients the sodium space was still expanded in every one, and extracellular water runs a few percent above essential hypertension. The load is extracellular sodium and not plasma volume, which escape returns toward normal."
+      },
+      "cards": [
+       "hypertension/04-primary-aldosteronism/physiology",
+       "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"
+      ]
+     },
+     {
+      "id": "ckd",
+      "label": "Chronic kidney disease",
+      "overlay": "ckd",
+      "recordedBy": [
+       "ckd"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.renal",
+        "ish.renal",
+        "idh.renal",
+        "resistant.renal"
+       ],
+       "tier": "obligate",
+       "grade": "E",
+       "because": "Fewer nephrons excrete a sodium load only at a higher pressure. In a randomized crossover in stage 3 to 4 disease, salt restriction lowered ambulatory pressure and extracellular volume together, and a thiazide-like diuretic still lowers pressure in stage 4."
+      },
+      "cards": [
+       "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+       "hypertension/03-drugs-resistant/2021-CLICK",
+       "hypertension/06-physiology/01-pressure-natriuresis"
+      ]
+     },
+     {
+      "id": "obesity",
+      "label": "Obesity",
+      "recordedBy": [
+       "obesity"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.metabolic",
+        "idh.metabolic",
+        "resistant.metabolic"
+       ],
+       "tier": "conditional",
+       "grade": "P",
+       "because": "Obesity expands blood volume and output and makes the pressure salt-sensitive, and weight loss removed the salt sensitivity in the adolescents who lost weight. Resistance is lower than in a lean patient at the same pressure, so this is a volume state and not a resistance one. No study of obese resistant patients was read, so in this row it is an inference."
+      },
+      "cards": [
+       "hypertension/06-physiology/07-autonomic-and-airflow",
+       "hypertension/06-physiology/01-pressure-natriuresis"
+      ]
+     }
+    ]
    },
    {
     "id": "resistant.neuro",
@@ -774,6 +1224,48 @@
       "src": "V",
       "cards": [
        "hypertension/05-secondary-other/topic-coarctation"
+      ]
+     },
+     {
+      "id": "pa",
+      "label": "Primary aldosteronism",
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "sdh.endocrine",
+        "resistant.endocrine"
+       ],
+       "tier": "conditional",
+       "grade": "C",
+       "because": "Aortic pulse wave velocity is higher than in essential hypertension across twelve case-control studies and falls after adrenalectomy. It is taught as contested because the fall tracks the fall in pressure, and in the largest haemodynamic comparison the velocity matched untreated essential hypertension at the same pressure."
+      },
+      "cards": [
+       "hypertension/04-primary-aldosteronism/physiology",
+       "hypertension/06-physiology/06-vessels-and-stiffness"
+      ]
+     },
+     {
+      "id": "ckd",
+      "label": "Chronic kidney disease",
+      "overlay": "ckd",
+      "recordedBy": [
+       "ckd"
+      ],
+      "src": "V",
+      "reach": {
+       "from": [
+        "resistant.renal"
+       ],
+       "tier": "conditional",
+       "grade": "P",
+       "because": "A lower eGFR went with a stiffer aorta independently of pressure, age and glucose in a cross-sectional cohort of 2,564. The direction is not shown."
+      },
+      "cards": [
+       "hypertension/06-physiology/06-vessels-and-stiffness"
       ]
      }
     ]
@@ -4280,6 +4772,44 @@
    ]
   },
   {
+   "id": "osa.under60",
+   "about": [
+    "osa"
+   ],
+   "when": {
+    "all": [
+     {
+      "f": "osa",
+      "eq": "confirmed on a sleep study"
+     },
+     {
+      "f": "age",
+      "op": "<",
+      "v": 60
+     },
+     {
+      "f": "sbp",
+      "op": ">=",
+      "v": 140
+     },
+     {
+      "f": "dbp",
+      "op": ">=",
+      "v": 90
+     }
+    ]
+   },
+   "shift": [],
+   "cutoffs": "V",
+   "grade": "E",
+   "station": 6,
+   "alert": "Under 60, an apnea-hypopnea index of 15 or more went with over twice the odds of a combined pressure of 140 over 90 or more. At 60 and over it did not, and isolated systolic hypertension showed no association at any age.",
+   "because": "The three numbers are the Sleep Heart Health Study's own: the association was found under 60, for systolic and diastolic hypertension defined at 140 and 90, and nowhere else, so the reach is held to that patient.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-obstructive-sleep-apnea"
+   ]
+  },
+  {
    "id": "ckd",
    "when": {
     "f": "egfr",
@@ -4290,14 +4820,6 @@
     {
      "node": "resistant.renal",
      "delta": 2
-    },
-    {
-     "node": "sdh.volume",
-     "delta": 1.5
-    },
-    {
-     "node": "ish.volume",
-     "delta": 1.5
     },
     {
      "overlay": "ckd",
@@ -4325,42 +4847,6 @@
    ],
    "station": 4,
    "cutoffs": "V"
-  },
-  {
-   "id": "ckd.volume",
-   "when": {
-    "all": [
-     {
-      "f": "egfr",
-      "op": "<",
-      "v": 60
-     },
-     {
-      "f": "sbp",
-      "op": ">=",
-      "v": 130
-     },
-     {
-      "f": "dbp",
-      "op": ">=",
-      "v": 80
-     }
-    ]
-   },
-   "shift": [
-    {
-     "node": "sdh.volume",
-     "delta": 1
-    }
-   ],
-   "grade": "P",
-   "because": "Kidney disease drives sodium and volume retention.",
-   "cards": [
-    "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
-    "hypertension/06-physiology/01-pressure-natriuresis"
-   ],
-   "station": 4,
-   "cutoffs": "S"
   },
   {
    "id": "albuminuria",
@@ -4831,6 +5317,29 @@
    "alert": "Treat at bedtime and sleep head-up; avoid lowering daytime upright pressure. Benefit of treating it is unproven.",
    "station": 6,
    "cutoffs": "S"
+  },
+  {
+   "id": "supine.oh.diabetes",
+   "when": {
+    "all": [
+     {
+      "f": "supine_oh",
+      "is": true
+     },
+     {
+      "f": "diabetes",
+      "is": true
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "P",
+   "station": 5,
+   "alert": "Diabetes with supine hypertension and orthostatic hypotension: think of diabetic autonomic neuropathy before a primary autonomic failure. Among 200 older hypertensive type 2 diabetics, orthostatic hypotension was found in 79.4 percent of reverse dippers against 9.3 percent of dippers.",
+   "because": "The cohort tied orthostatic hypotension to a reversed night pattern in diabetes and did not measure supine pressure, so naming the neuropathy here is an inference and lends the cell nothing.",
+   "cards": [
+    "hypertension/07-matrix-audit/cell-audit"
+   ]
   },
   {
    "id": "pregnancy",
