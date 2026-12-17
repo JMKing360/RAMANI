@@ -98,3 +98,66 @@ describe("the talk", () => {
     expect(run.stops[run.stops.length - 1].section).toBe("close");
   });
 });
+
+/*
+ * The up-titration holds, and whose numbers they are.
+ *
+ * The rule claimed to reproduce STRONG-HF and held the potassium at 5.5, which
+ * is not STRONG-HF's number: it is the higher of two heart failure cohorts'
+ * definitions of hyperkalaemia, borrowed from a card that answers a different
+ * question, which is the level at which mortality rises rather than the level
+ * at which the trial stopped titrating. The trial's protocol-specified safety
+ * indicators are eGFR below 30, potassium above 5.0, systolic below 95, heart
+ * rate below 55 and NT-proBNP more than 10 percent above the predischarge
+ * value, and the eGFR indicator was missing from the rule altogether. So a
+ * patient at a potassium of 5.2 with an eGFR of 25 was up-titrated by an engine
+ * citing the trial that would have held them twice.
+ */
+describe("up-titration holds on STRONG-HF's own indicators", () => {
+  const settled = { creat_delta: 0.1, jvp: false, edema: false, potassium: 4.0, egfr: 75 };
+  const fires = (v: Record<string, unknown>) => computeProfile(pocket, v as never).fired.map((r) => r.id);
+
+  it("up-titrates the patient the trial would have up-titrated", () => {
+    expect(fires(settled)).toContain("r-uptitrate");
+  });
+
+  it("holds above a potassium of 5.0, which is the trial's number and not 5.5", () => {
+    expect(fires({ ...settled, potassium: 5.2 })).not.toContain("r-uptitrate");
+    // and the mortality flag, which is a different question, still waits for 5.5
+    expect(fires({ ...settled, potassium: 5.2 })).not.toContain("r-hyperkalemia");
+    expect(fires({ ...settled, potassium: 5.6 })).toContain("r-hyperkalemia");
+  });
+
+  it("holds below an eGFR of 30", () => {
+    expect(fires({ ...settled, egfr: 25 })).not.toContain("r-uptitrate");
+    expect(fires({ ...settled, egfr: 30 })).toContain("r-uptitrate");
+  });
+
+  it("still holds on worsening renal function and on congestion", () => {
+    expect(fires({ ...settled, creat_delta: 0.4 })).not.toContain("r-uptitrate");
+    expect(fires({ ...settled, jvp: true })).not.toContain("r-uptitrate");
+    expect(fires({ ...settled, edema: true })).not.toContain("r-uptitrate");
+  });
+
+  /*
+   * Hypokalaemia was not one of the trial's safety indicators, so it does not
+   * go into a rule that cites the trial. It gets its own, because in this
+   * base's own cohort a potassium below 3.5 carried an adjusted hazard ratio of
+   * 2.35 against normokalaemia, higher than hyperkalaemia's 1.55, and an engine
+   * that says nothing at 2.5 while lighting the up-titration node is teaching
+   * the opposite of what its own cards hold.
+   */
+  it("says something at a potassium of 2.5", () => {
+    const p = computeProfile(pocket, { ...settled, potassium: 2.5 } as never);
+    expect(p.alerts.map((a) => a.alert ?? "").join(" | ")).toMatch(/2\.35/);
+    expect(p.alerts.some((a) => (a.station ?? 9) <= 2)).toBe(true);
+  });
+
+  it("keeps the trial's claim and the cohort's claim in separate rules", () => {
+    const uptitrate = pocket.rules.find((r) => r.id === "r-uptitrate")!;
+    const hypok = pocket.rules.find((r) => r.id === "r-hypokalemia")!;
+    expect(uptitrate.because).not.toMatch(/hypokal/i);
+    expect(hypok.because).toMatch(/STRONG-HF/);
+    expect(hypok.grade).toBe("P");
+  });
+});

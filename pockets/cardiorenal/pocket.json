@@ -1454,7 +1454,25 @@
    ],
    "station": 2,
    "priority": 1,
-   "alert": "Potassium at or above 5.5. This is where heart failure cohorts show excess mortality, adjusted hazard ratio 1.55 against normokalemia, and it is one of the six findings that delayed up-titration in STRONG-HF.",
+   "alert": "Potassium at or above 5.5. This is where heart failure cohorts show excess mortality, adjusted hazard ratio 1.55 against normokalemia. STRONG-HF held its up-titration lower down the scale, above 5.0, so a patient between the two is already past the trial's hold and short of this flag.",
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-hypokalemia",
+   "when": {
+    "f": "potassium",
+    "op": "<",
+    "v": 3.5
+   },
+   "shift": [],
+   "grade": "P",
+   "because": "Hypokalemia was not one of STRONG-HF's safety indicators, so it does not belong in the rule that cites the trial, and it stands here on its own card: in the cohort behind that card a potassium below 3.5 carried an adjusted hazard ratio of 2.35 against normokalemia, above the 1.55 of hyperkalemia at the other end, in a patient about to be given more of a drug that wastes potassium. Reading that association as a reason to pause is an inference and not a trial result, which is what the grade says. No can't-miss item stands behind it, because the window and the cue such an item needs are not in this base and inventing them is the thing this project exists to avoid.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/topic-potassium-in-heart-failure"
+   ],
+   "station": 2,
+   "priority": 2,
+   "alert": "Potassium below 3.5. In the cohort behind this card the low end carried an adjusted hazard ratio of 2.35 against normokalemia, above the 1.55 of hyperkalemia, so replace it before adding more of anything that wastes it.",
    "cutoffs": "V"
   },
   {
@@ -1630,8 +1648,13 @@
      },
      {
       "f": "potassium",
-      "op": "<",
-      "v": 5.5
+      "op": "<=",
+      "v": 5.0
+     },
+     {
+      "f": "egfr",
+      "op": ">=",
+      "v": 30
      }
     ]
    },
@@ -1642,9 +1665,10 @@
     }
    ],
    "grade": "E",
-   "because": "STRONG-HF reached full doses within two weeks of discharge and cut the 180 day endpoint by 8.1 percent absolute, and it delayed up-titration for worsening congestion, hyperkalemia, worsening renal function, hypotension, bradycardia or a significant natriuretic peptide rise, of which this pocket can check the first three.",
+   "because": "STRONG-HF reached full doses within two weeks of discharge and cut the 180 day endpoint by 8.1 percent absolute, and its protocol held the up-titration of a renin angiotensin blocker or a mineralocorticoid receptor antagonist at an estimated glomerular filtration rate below 30, a potassium above 5.0 or a systolic below 95. This pocket holds no arterial pressure, no heart rate and no natriuretic peptide, so it checks the first two and reads worsening renal function as well through a creatinine rise of 0.3 mg/dL. The potassium here is the trial's 5.0 and not the 5.5 at which two heart failure cohorts set hyperkalemia, because those answer the level at which mortality rises and this one answers the level at which the trial stopped titrating.",
    "cards": [
-    "cardiorenal/01-decongestion-trials/2022-STRONG-HF"
+    "cardiorenal/01-decongestion-trials/2022-STRONG-HF",
+    "cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS"
    ],
    "station": 6,
    "cutoffs": "V"

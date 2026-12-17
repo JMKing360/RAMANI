@@ -7,7 +7,7 @@
  "cardiorenal/01-decongestion-trials/00-INDEX": {
   "title": "Decongestion trials: index",
   "pmids": [
-   "31423712"
+   "37820896"
   ],
   "dois": []
  },
@@ -51,7 +51,8 @@
   "title": "STRONG-HF: Rapid up-titration of guideline directed therapy after acute heart failure",
   "pmids": [
    "36356631",
-   "31423712"
+   "31423712",
+   "37820896"
   ],
   "dois": [
    "10.1016/S0140-6736(22)02076-1",
@@ -74,6 +75,15 @@
   ],
   "dois": [
    "10.1038/s41591-023-02532-z"
+  ]
+ },
+ "cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS": {
+  "title": "STRONG-HF safety indicators: the numbers the hold criteria were actually set at",
+  "pmids": [
+   "37820896"
+  ],
+  "dois": [
+   "10.1016/j.cardfail.2023.09.002"
   ]
  },
  "cardiorenal/01-decongestion-trials/2023-TRANSFORM-HF": {

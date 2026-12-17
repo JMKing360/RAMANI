@@ -265,10 +265,23 @@ describe("the up-titration window carries the holds that came with it", () => {
     expect(fired({ ...decongested, creat_delta: 0.4 })).not.toContain("r-uptitrate");
   });
 
-  it("names the six criteria and which three this pocket cannot check", () => {
-    expect(rule("r-uptitrate").because).toMatch(/bradycardia/);
-    expect(cardText("cardiorenal/01-decongestion-trials/2022-STRONG-HF")).toMatch(/31423712/);
-    expect(cardText("cardiorenal/01-decongestion-trials/2022-STRONG-HF")).toMatch(/hold criteria/i);
+  /*
+   * It named the criteria in words because the card said no number existed for
+   * any of them, which was true of the two papers the card had read and false
+   * of the trial. The thresholds are the trial's own and now carded, so the
+   * rule states them and still names what this pocket cannot check.
+   */
+  it("states the trial's own thresholds and names what it cannot check", () => {
+    const because = rule("r-uptitrate").because;
+    expect(because).toMatch(/below 30/);
+    expect(because).toMatch(/above 5\.0/);
+    expect(because).toMatch(/no heart rate|no natriuretic peptide|no arterial pressure/);
+    expect(rule("r-uptitrate").cards).toContain("cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS");
+    const card = cardText("cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS");
+    expect(card).toMatch(/37820896/);
+    expect(card).toMatch(/30 mL\/min\/1\.73 m2/);
+    // the old card no longer claims the numbers do not exist
+    expect(cardText("cardiorenal/01-decongestion-trials/2022-STRONG-HF")).toMatch(/37820896/);
   });
 });
 
