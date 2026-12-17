@@ -52,8 +52,8 @@ button { font-family: inherit; }
  * control that brings it back. Below the width where the reading rail drops
  * under the map there is no column to fold, so the controls are not offered.
  */
-.app.l-wide { --col-l: min(34rem, 36vw); }
-.app.r-wide { --col-r: min(40rem, 40vw); }
+.app.l-wide { --col-l: min(28rem, 30vw); }
+.app.r-wide { --col-r: min(32rem, 34vw); }
 .app.l-collapsed { --col-l: 2.6rem; }
 .app.r-collapsed { --col-r: 2.6rem; }
 .findings.col-collapsed, .reasoning.col-collapsed { padding: 0.5rem 0.35rem; overflow: hidden; }
