@@ -564,7 +564,8 @@
    "10.1016/j.kint.2020.11.003",
    "10.1016/j.kint.2020.10.026",
    "10.1093/ndt/gfag055]",
-   "10.1007/s11886-026-02413-0]"
+   "10.1007/s11886-026-02413-0]",
+   "10.1016/j.kint.2023.10.018"
   ]
  },
  "hypertension/00-guidelines/comparison-table": {
@@ -1922,13 +1923,19 @@
  },
  "hypertension/05-secondary-other/screening-grid": {
   "title": "Screening Grid: Secondary Hypertension Other Than Primary Aldosteronism",
-  "pmids": [],
+  "pmids": [
+   "15080378",
+   "7930562",
+   "3606286",
+   "21968750"
+  ],
   "dois": []
  },
  "hypertension/05-secondary-other/topic-acromegaly-rare-endocrine": {
   "title": "Topic: Acromegaly and Other Rare Endocrine Causes",
   "pmids": [
    "33168155",
+   "16181242",
    "33079272"
   ],
   "dois": []
@@ -1939,6 +1946,8 @@
    "12218965",
    "15080378",
    "21968750",
+   "24342757",
+   "7930562",
    "2900930",
    "19414832"
   ],
@@ -1947,7 +1956,13 @@
  "hypertension/05-secondary-other/topic-coarctation": {
   "title": "Topic: Coarctation of the Aorta in Adults",
   "pmids": [
-   "25810155"
+   "25810155",
+   "34247510",
+   "9597414",
+   "10915229",
+   "32529324",
+   "23041096",
+   "21161708"
   ],
   "dois": []
  },
@@ -1999,6 +2014,8 @@
   "pmids": [
    "37318239",
    "18334580",
+   "22406465",
+   "7930562",
    "42533758",
    "42946534"
   ],
@@ -2031,6 +2048,7 @@
    "42820462",
    "11903030",
    "15080378",
+   "7930562",
    "36469797",
    "37318239",
    "24102244",
@@ -2052,7 +2070,14 @@
   "title": "Topic: Renal Parenchymal Disease (CKD as a Cause and Consequence of Hypertension)",
   "pmids": [
    "19962808",
+   "3606286",
+   "7930562",
+   "24079679",
+   "15533729",
+   "2215576",
+   "25399733",
    "19218474",
+   "21846854",
    "19153263",
    "28157814",
    "17699236",
@@ -2064,7 +2089,10 @@
  "hypertension/05-secondary-other/topic-thyroid-parathyroid": {
   "title": "Topic: Thyroid and Parathyroid Disease",
   "pmids": [
+   "22467117",
+   "16896276",
    "3338842",
+   "7930562",
    "41239190",
    "33057988",
    "33693666"
@@ -2313,6 +2341,7 @@
    "25767284",
    "24855203",
    "2759678",
+   "31378103",
    "16105818",
    "23172929",
    "24678939",
@@ -2340,6 +2369,7 @@
    "10.1161/CIRCRESAHA.116.303604",
    "10.1161/CIRCRESAHA.114.302524",
    "10.1161/01.hyp.14.2.177",
+   "10.1161/HYPERTENSIONAHA.119.13009",
    "10.1161/HYPERTENSIONAHA.111.00194",
    "10.1056/NEJMoa1402670",
    "10.1016/S0140-6736(20)30554-7",

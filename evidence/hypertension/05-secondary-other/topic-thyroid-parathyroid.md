@@ -1,7 +1,8 @@
 # Topic: Thyroid and Parathyroid Disease
 
 ## 1. Hyperthyroidism
-- Pattern: isolated systolic hypertension with wide pulse pressure; high cardiac output, tachycardia, reduced systemic vascular resistance (thyroid hormone relaxes vascular smooth muscle) [S].
+- Pattern: isolated systolic hypertension with wide pulse pressure; high cardiac output, tachycardia, reduced systemic vascular resistance (thyroid hormone relaxes vascular smooth muscle) [V for the pattern, S for the smooth muscle mechanism].
+- Isolated systolic hypertension in 28 of 61 hyperthyroid premenopausal women, attributed by the authors to raised output and lowered resistance [V, abstract, Marcisz 2012, Neuro Endocrinol Lett 33:81, PMID 22467117]. Systolic pressure, rate and output fall with treatment [S, review abstract, Prisant 2006, PMID 16896276]. No series of hypertensives gives a hyperthyroid prevalence, so the cell has no prevalence row.
 - Mechanism: increased beta-adrenergic sensitivity and receptor density, increased stroke volume and heart rate, decreased SVR, RAAS activation in response to low SVR [S].
 - Treatment: beta-blocker (propranolol also reduces T4 to T3 conversion at high doses) while restoring euthyroidism [S].
 - Prevalence of hyperthyroidism as a cause in resistant hypertension: thyroid disorders 0.8% in Pedrosa 2011 [V].
@@ -10,6 +11,7 @@
 - Pattern: diastolic hypertension with narrow pulse pressure; increased SVR, reduced cardiac output, arterial stiffness, low-renin and salt-sensitive [S].
 - Verified data (Streeten 1988, PMID 3338842):
   - 40 thyrotoxic patients made hypothyroid by radioiodine: diastolic BP rose, exceeding 90 mm Hg in 16 (40%); thyroxine lowered systolic and diastolic BP, with diastolic below 90 mm Hg in 9 of 16 [V].
+  - Primary hypothyroidism in 3.0% of 4429 consecutively referred hypertensives in a second series [V, abstract, Anderson 1994, PMID 7930562].
   - Among 688 consecutive referred hypertensives, hypothyroidism in 25 (3.6%); thyroid replacement normalized diastolic BP off all antihypertensives in 32% of those followed, that is 1.2% of the whole cohort [V].
 - Screening: TSH is part of the basic hypertension work-up in guidelines [S].
 

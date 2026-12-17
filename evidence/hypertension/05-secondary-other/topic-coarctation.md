@@ -28,6 +28,13 @@
 - Sydney adults (151): hypertension 44%, recoarctation 34%, descending aneurysm 18% [V, Choudhary 2015].
 - Exercise-induced hypertension and masked hypertension are common after repair, so ABPM and exercise BP are useful [S].
 
+## Pressure pattern, native and repaired
+- Native coarctation in adults (Mayo, 172 repaired, median age 38): right arm pressure before repair 149 over 89 (men 154 over 92, women 142 over 87); diastolic 80 and 76 at one year (men, women) with systolic 138 and 133; hypertension stage 1 or 2 in 78%, 70% and 73% at baseline, one and three years; of 176 identified, 146 were found by echocardiography, and 108 of those 146 were investigated for hypertension unresponsive to treatment [V, full text, Egbe 2021, Hypertension 78:672, PMID 34247510].
+- After repair the hypertension is systolic: daytime systolic hypertension in 20% of recordings within ten years of surgery and 49% beyond, with no diastolic hypertension on ambulatory monitoring [V, abstract, Johnson 1998, Eur Heart J 19:638, PMID 9597414]; daytime systolic hypertension in 29% of 78 patients, diastolic hypertension rare [V, abstract, Bald 2000, Blood Press Monit 5:163, PMID 10915229]; isolated systolic in 25 of 29 hypertensive children (86.2%) among 90 after repair, 46.7% of whom were hypertensive [V, abstract, Sendzikaite 2020, Pediatr Nephrol 35:2147, PMID 32529324].
+- Systematic review of 26 papers: median late hypertension 32.5%, range 25 to 68% [V, abstract, Canniffe 2013, Int J Cardiol 167:2456, PMID 23041096].
+- Normotensive repaired adults: pulse wave velocity 6.8 against 5.4 m/s in controls, and residual stenosis did not change resting pressure or stiffness [V, abstract, Trojnarska 2011, Clin Res Cardiol 100:447, PMID 21161708].
+- So the pattern follows the state: combined before repair, systolic after it. The 20 mm Hg gradient above stays [S] and is no longer quoted by the engine. Read by the panel's causes seat, 17 Dec 2026.
+
 ## 6. Management
 - Adults with significant native or recurrent coarctation: catheter stenting (preferred in most adults) or surgery [S].
 - Treat hypertension even after successful repair; beta-blockers, ACE inhibitors or ARBs are common first choices with attention to the associated aortopathy [S].

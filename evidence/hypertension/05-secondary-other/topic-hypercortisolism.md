@@ -13,7 +13,8 @@
 ## 3. How common
 - In unselected hypertensive outpatients (Japan, prospective): Cushing syndrome 1.1% and preclinical Cushing 1.0% [V, Omura 2004].
 - In difficult-to-control T2D, post-DST cortisol above 1.8 ug/dL in 23.8%, rising to 36.6% in those on 3 or more BP drugs [V, CATALYST part 1]. Corcept-sponsored; single DST definition.
-- In resistant hypertension: 27.3% by the same DST definition in MOMENTUM [S, Cavender 2026 review; Corcept-linked].
+- In resistant hypertension, 423 patients: 1 mg DST positive 26.5% (22.0 to 31.9); confirmed on two late-night salivary cortisols 8.0% (5.7 to 11.2); none overt [V, abstract, Martins 2012, J Hypertens 30:967, PMID 22406465]. This is the primary figure; MOMENTUM's 27.3% by the same DST definition stays [S, Cavender 2026 review; Corcept-linked].
+- In referred hypertension: Cushing syndrome 0.5% of 4429 [V, abstract, Anderson 1994, PMID 7930562].
 - Confirmed endogenous hypercortisolism after stepwise testing in broader T2D cohorts: 0.6% to 3.4% [V, Frias 2026 review PMID 42533758].
 - MACS is associated with about 2.5-fold higher cardiovascular death [S, Khan Eur Heart J 2026 review PMID 42946534; underlying cohort not opened].
 

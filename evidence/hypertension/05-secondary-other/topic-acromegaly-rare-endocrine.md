@@ -2,6 +2,7 @@
 
 ## 1. Acromegaly
 - Hypertension in about 20% to 30% of patients [S, Kamenicky 2021 review, PMID 33168155].
+- Hypertension in 46% of 200 acromegalic patients against 25% of matched controls; diastolic higher and systolic lower than in hypertensive controls [V, abstract, Vitale 2005, Clin Endocrinol 63:470, PMID 16181242]. The two figures are a divergence between sources and are recorded as one. Diastolic predominance is a difference in means from one retrospective series, not isolated diastolic hypertension as a presenting pattern.
 - Mechanism: GH and IGF-1 promote renal sodium retention (distal ENaC activation) and plasma volume expansion; altered vascular structure and reactivity; OSA from macroglossia and soft tissue growth; insulin resistance [V for the volume mechanism as stated in the review abstract; details S].
 - Cardiac: LVH and diastolic dysfunction on echo are mostly mild; cardiac MRI finds less hypertrophy than echo; heart failure now rare; cardiovascular disease is no longer the leading cause of death with modern treatment [V, Kamenicky 2021].
 - Clues: coarse features, enlarged hands and feet (ring and shoe size changes), macroglossia, sweating, carpal tunnel, headache, visual field loss, diabetes, OSA [S].

@@ -9,6 +9,8 @@
 - Population prevalence in adults over 65 (Cardiovascular Health Study, Forsyth County duplex): 6.8% had 60% or greater stenosis or occlusion; 88% unilateral; men 9.1%, women 5.5%; no racial difference; associated with age, HDL below 40 mg/dL and higher SBP [V, Hansen 2002, PMID 12218965].
 - In unselected hypertensive outpatients, renovascular hypertension proven by angiography was 0.5% (5 of 1020) [V, Omura 2004, PMID 15080378].
 - In resistant hypertension: renal artery stenosis 2.4% (3 of 125) [V, Pedrosa 2011, PMID 21968750].
+- Resistant hypertension sent for renal angiography, 285 consecutive, mean age 72.5: stenosis 24.2%; peripheral vascular disease OR 5.15 [V, abstract, Benjamin 2014, Am J Cardiol 113:687, PMID 24342757]. Selected by referral; anatomy, not cause.
+- In referred hypertension: renovascular hypertension 3.1% of 4429 [V, abstract, Anderson 1994, PMID 7930562].
 
 ## 3. Clinical clues
 - Onset or abrupt worsening of hypertension after age 55; previously controlled BP that becomes resistant.

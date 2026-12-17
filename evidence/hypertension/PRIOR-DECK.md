@@ -52,7 +52,7 @@ Row and column headings match. Nicknames in quotes are the deck's.
 | IDH | Endocrine | Cushing IDH, "The Cortisol Excess" | REPLACED by Hypothyroid diastolic hypertension |
 | IDH | Renal | Early CKD IDH, "The Silent Nephron" | RESTORED 17 Dec 2026 as Early CKD IDH, grade C, with the reversed arrow stated |
 | IDH | Metabolic | Obesity IDH, "The BMI Driver" | kept |
-| Resistant | all six | True Volume, Neurogenic, Atherosclerotic, Endocrine, CKD, Cardiometabolic | all six kept |
+| Resistant | all six | True Volume, Neurogenic, Atherosclerotic, Endocrine, CKD, Cardiometabolic | all six kept. The CKD cell was retitled Renal resistant hypertension on 17 Dec 2026 and made a secondary cause on the panel's ruling: it keeps CKD as its first culprit and adds renal artery disease, which the deck taught in the Combined row only |
 | Crisis | Volume | Flash Pulmonary Edema | kept |
 | Crisis | Neurogenic | Autonomic Crisis, "The Sympathetic Surge": clonidine withdrawal, cocaine, amphetamines | PARTLY RESTORED 17 Dec 2026 on the panel's ruling: the cell is Autonomic crisis again, holding baroreflex failure and abrupt withdrawal of a central alpha-2 agonist, with "give the missed dose back" as its first step. Cocaine and amphetamines stay in the toxic cell |
 | Crisis | Vascular | Aortic Dissection | kept as Acute aortic syndrome |

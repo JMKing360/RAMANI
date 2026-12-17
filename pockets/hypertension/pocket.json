@@ -159,7 +159,32 @@
      "hypertension/08-history/1991-SHEP",
      "hypertension/02-targets-outcomes/synthesis"
     ],
-    "note": "The Stiff Pipe"
+    "note": "The Stiff Pipe",
+    "causes": [
+     {
+      "id": "aging",
+      "label": "Aging of the aorta",
+      "suspectedBy": [
+       "stiffness"
+      ],
+      "cards": [
+       "hypertension/06-physiology/06-vessels-and-stiffness"
+      ]
+     },
+     {
+      "id": "coarctation",
+      "label": "Coarctation of the aorta, repaired or native",
+      "overlay": "coarctation",
+      "suspectedBy": [
+       "exam.arm.leg"
+      ],
+      "note": "After repair the gradient may be gone and the hypertension is systolic",
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-coarctation"
+      ]
+     }
+    ]
    },
    {
     "id": "ish.endocrine",
@@ -307,7 +332,32 @@
     "cards": [
      "hypertension/07-matrix-audit/cell-audit"
     ],
-    "note": "The Tight Arterioles"
+    "note": "The Tight Arterioles",
+    "causes": [
+     {
+      "id": "remodeling",
+      "label": "Small-artery remodeling",
+      "suspectedBy": [
+       "resistance.sdh",
+       "resistance.sdh.older"
+      ],
+      "cards": [
+       "hypertension/06-physiology/06-vessels-and-stiffness"
+      ]
+     },
+     {
+      "id": "coarctation",
+      "label": "Coarctation of the aorta, native or recurrent",
+      "overlay": "coarctation",
+      "suspectedBy": [
+       "exam.arm.leg"
+      ],
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-coarctation"
+      ]
+     }
+    ]
    },
    {
     "id": "sdh.endocrine",
@@ -381,8 +431,10 @@
       "label": "Acromegaly",
       "src": "S",
       "cards": [
-       "hypertension/05-secondary-other/screening-grid"
-      ]
+       "hypertension/05-secondary-other/screening-grid",
+       "hypertension/05-secondary-other/topic-acromegaly-rare-endocrine"
+      ],
+      "note": "Diastolic-predominant in one controlled series of 200; IGF-1 is the first test"
      },
      {
       "id": "hyperpara",
@@ -419,7 +471,11 @@
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
-      ]
+      ],
+      "suspectedBy": [
+       "autoimmune.glomerular"
+      ],
+      "note": "Polycystic and glomerular disease raise pressure before the eGFR falls"
      },
      {
       "id": "ras",
@@ -427,7 +483,8 @@
       "overlay": "renovascular",
       "suspectedBy": [
        "secondary.aldosteronism",
-       "exam.bruit"
+       "exam.bruit",
+       "crisis.pe"
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
@@ -574,14 +631,57 @@
     "name": "OSA and sympathetic drive",
     "entity": "B",
     "kind": "secondary",
-    "teach": "Sleep apnea is the commonest companion of resistant hypertension. CPAP lowers pressure only modestly; renal denervation adds a few mm Hg with no validated selection marker.",
+    "teach": "Sleep apnea is the commonest companion of resistant hypertension. CPAP lowers pressure only modestly; renal denervation adds a few mm Hg with no validated selection marker. After apnea is treated, look for a drug or alcohol driving the same pathway. What is left is the overactivity denervation is aimed at.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/topic-obstructive-sleep-apnea",
      "hypertension/05-secondary-other/2020-CPAP-BP-META",
      "hypertension/03-drugs-resistant/renal-denervation"
     ],
-    "note": "The Overdriven"
+    "note": "The Overdriven",
+    "causes": [
+     {
+      "id": "osa",
+      "label": "Obstructive sleep apnea",
+      "overlay": "osa",
+      "recordedBy": [
+       "osa"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-obstructive-sleep-apnea"
+      ]
+     },
+     {
+      "id": "sympathomimetic",
+      "label": "Sympathomimetic, stimulant or SNRI",
+      "suspectedBy": [
+       "substances"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ]
+     },
+     {
+      "id": "alcohol",
+      "label": "Alcohol above the guideline limit",
+      "recordedBy": [
+       "alcohol.excess"
+      ],
+      "cards": [
+       "hypertension/00-guidelines/2025-AHA-ACC"
+      ]
+     },
+     {
+      "id": "traffic",
+      "label": "Sympathetic overactivity without apnea",
+      "note": "Nerve traffic 89 against 75 bursts per 100 beats in apparent resistance; no bedside marker selects it",
+      "src": "V",
+      "cards": [
+       "hypertension/06-physiology/07-autonomic-and-airflow",
+       "hypertension/03-drugs-resistant/renal-denervation"
+      ]
+     }
+    ]
    },
    {
     "id": "resistant.vascular",
@@ -595,7 +695,32 @@
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/01-measurement/orthostatic-hypotension-treated"
     ],
-    "note": "The Calcified Pipe"
+    "note": "The Calcified Pipe",
+    "causes": [
+     {
+      "id": "aging",
+      "label": "Aging of the aorta",
+      "suspectedBy": [
+       "stiffness"
+      ],
+      "cards": [
+       "hypertension/06-physiology/06-vessels-and-stiffness"
+      ]
+     },
+     {
+      "id": "coarctation",
+      "label": "Coarctation of the aorta, repaired or native",
+      "overlay": "coarctation",
+      "suspectedBy": [
+       "exam.arm.leg"
+      ],
+      "note": "After repair the gradient may be gone and the hypertension is systolic",
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-coarctation"
+      ]
+     }
+    ]
    },
    {
     "id": "resistant.endocrine",
@@ -604,29 +729,152 @@
     "name": "Hidden endocrine cause",
     "entity": "B",
     "kind": "secondary",
-    "teach": "Screen in order: primary aldosteronism first, then cortisol excess, pheochromocytoma and thyroid disease.",
+    "teach": "Hormone excess behind resistance. Aldosterone and renin in every resistant patient; cortisol where the examination or an adrenal mass asks for it; metanephrines for paroxysms; TSH on the routine panel. One culprit found does not close the cell.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM",
      "hypertension/05-secondary-other/topic-hypercortisolism",
      "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
     ],
-    "note": "The Hidden Hormone"
+    "note": "The Hidden Hormone",
+    "causes": [
+     {
+      "id": "pa",
+      "label": "Primary aldosteronism",
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen",
+       "pa.in.resistant"
+      ],
+      "suspectedBy": [
+       "resistant.screen",
+       "hypok.alkalosis",
+       "complaint.weakness",
+       "af.unexplained"
+      ],
+      "cards": [
+       "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN",
+       "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM"
+      ]
+     },
+     {
+      "id": "nonaldo",
+      "label": "Non-aldosterone mineralocorticoid excess",
+      "overlay": "nonaldo",
+      "recordedBy": [
+       "nonaldo.mineralocorticoid"
+      ],
+      "note": "Licorice, Liddle, apparent mineralocorticoid excess, DOC excess",
+      "cards": [
+       "hypertension/06-physiology/04-raas-and-hormones"
+      ]
+     },
+     {
+      "id": "cortisol",
+      "label": "Hypercortisolism",
+      "suspectedBy": [
+       "cortisol.screen"
+      ],
+      "note": "Confirmed in 8.0% of 423 resistant patients; none had overt Cushing syndrome",
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-hypercortisolism"
+      ]
+     },
+     {
+      "id": "ppgl",
+      "label": "Pheochromocytoma or paraganglioma",
+      "overlay": "ppgl",
+      "suspectedBy": [
+       "pheo.screen"
+      ],
+      "note": "None among 125 resistant patients screened systematically",
+      "cards": [
+       "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma",
+       "hypertension/05-secondary-other/screening-grid"
+      ]
+     },
+     {
+      "id": "hypothyroid",
+      "label": "Hypothyroidism",
+      "recordedBy": [
+       "thyroid.hypo"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+      ]
+     },
+     {
+      "id": "hyperthyroid",
+      "label": "Hyperthyroidism",
+      "recordedBy": [
+       "thyroid.hyper"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+      ]
+     }
+    ]
    },
    {
     "id": "resistant.renal",
     "row": "resistant",
     "col": "renal",
-    "name": "CKD-related resistant hypertension",
+    "name": "Renal resistant hypertension",
     "entity": "A",
-    "kind": "primary",
+    "kind": "secondary",
     "note": "The Failing Filter",
-    "teach": "The kidney archetype: impaired sodium excretion drives most of it. Chlorthalidone still lowered 24-hour pressure at a mean eGFR near 23 (CLICK). An MRA works for refractory pressure but raises potassium and can lower eGFR, most at low eGFR. RAS blockade follows albuminuria, not the pressure pattern.",
+    "teach": "The kidney archetype: impaired sodium excretion drives most of it. Chlorthalidone still lowered 24-hour pressure at a mean eGFR near 23 (CLICK). An MRA works for refractory pressure but raises potassium and can lower eGFR, most at low eGFR. RAS blockade follows albuminuria, not the pressure pattern. Renal artery disease sits in the same cell: recognise it, treat medically, and intervene only for the red flags.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/03-drugs-resistant/2021-CLICK",
      "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
-     "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+     "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+     "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis"
+    ],
+    "causes": [
+     {
+      "id": "parenchymal",
+      "label": "Renal parenchymal disease",
+      "overlay": "ckd",
+      "recordedBy": [
+       "ckd"
+      ],
+      "suspectedBy": [
+       "autoimmune.glomerular"
+      ],
+      "note": "An eGFR under 60 in 52% of 60,327 resistant hypertensives in one health system, against 30% of the rest",
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+       "hypertension/03-drugs-resistant/2021-CLICK"
+      ]
+     },
+     {
+      "id": "ras",
+      "label": "Atherosclerotic renal artery stenosis",
+      "overlay": "renovascular",
+      "suspectedBy": [
+       "secondary.aldosteronism",
+       "exam.bruit",
+       "crisis.pe"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+       "hypertension/05-secondary-other/2014-CORAL"
+      ]
+     },
+     {
+      "id": "fmd",
+      "label": "Fibromuscular dysplasia",
+      "overlay": "renovascular",
+      "suspectedBy": [
+       "exam.bruit"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
+      ]
+     }
     ]
    },
    {
@@ -969,6 +1217,18 @@
    ]
   },
   {
+   "id": "coarctation",
+   "label": "Coarctation of the aorta",
+   "axes": [
+    "tone"
+   ],
+   "teach": "A fixed obstruction beyond the left subclavian with a proximal aorta that stays stiff after repair. Right arm and leg pressures in every young hypertensive; after repair the pressure is treated for life and the aorta is imaged for recoarctation and aneurysm.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-coarctation",
+    "hypertension/05-secondary-other/1989-COARCTATION-OUTCOMES"
+   ]
+  },
+  {
    "id": "thyroid",
    "label": "Thyroid disease",
    "axes": [
@@ -1229,8 +1489,7 @@
       ],
       "overlay": "ckd",
       "recordedBy": [
-       "ckd",
-       "albuminuria"
+       "ckd"
       ]
      },
      {
@@ -1313,13 +1572,21 @@
       ],
       "suspectedBy": [
        "exam.arm.leg"
-      ]
+      ],
+      "overlay": "coarctation"
      },
      {
       "label": "Small-artery remodeling",
       "grade": "P",
       "cards": [
        "hypertension/06-physiology/06-vessels-and-stiffness"
+      ]
+     },
+     {
+      "label": "Polycystic kidney disease",
+      "grade": "P",
+      "cards": [
+       "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
       ]
      }
     ],
@@ -1454,8 +1721,19 @@
       ],
       "overlay": "ckd",
       "recordedBy": [
-       "ckd",
-       "albuminuria"
+       "ckd"
+      ]
+     },
+     {
+      "label": "Coarctation of the aorta",
+      "grade": "E",
+      "src": "V",
+      "overlay": "coarctation",
+      "suspectedBy": [
+       "exam.arm.leg"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-coarctation"
       ]
      }
     ],
@@ -3143,6 +3421,11 @@
     {
      "overlay": "renovascular",
      "delta": 2
+    },
+    {
+     "node": "resistant.renal",
+     "delta": 1,
+     "cause": "renovascular"
     }
    ],
    "grade": "P",
@@ -3580,10 +3863,6 @@
    },
    "shift": [
     {
-     "delta": 1,
-     "node": "resistant.renal"
-    },
-    {
      "overlay": "ckd",
      "delta": 1
     }
@@ -3598,6 +3877,34 @@
    "station": 6,
    "alert": "Albuminuria is a RAS-blocker indication in its own right, at the highest tolerated dose, with potassium and creatinine checked first. A creatinine rise up to 30 percent within four weeks is expected and is not a reason to stop.",
    "cutoffs": "V"
+  },
+  {
+   "id": "albuminuria.severe",
+   "when": {
+    "all": [
+     {
+      "f": "uacr",
+      "op": ">",
+      "v": 300
+     },
+     {
+      "not": {
+       "f": "pregnant",
+       "is": true
+      }
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "S",
+   "station": 5,
+   "because": "Magnitude does not turn damage into a cause, so nothing moves on the map; it changes what is ordered next.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/00-guidelines/KDIGO-2021-BP-CKD"
+   ],
+   "alert": "Albuminuria above 300 mg/g is the severe category. Damage out of proportion to the duration or severity of the hypertension is a guideline reason to look for a secondary cause: urinalysis for blood, and kidney imaging."
   },
   {
    "id": "ckd.advanced",
@@ -3622,6 +3929,18 @@
     },
     {
      "overlay": "ckd",
+     "delta": 1
+    },
+    {
+     "node": "sdh.renal",
+     "delta": 1
+    },
+    {
+     "node": "ish.renal",
+     "delta": 1
+    },
+    {
+     "node": "idh.renal",
      "delta": 1
     }
    ],
@@ -3711,6 +4030,10 @@
     {
      "overlay": "thyroid",
      "delta": 3
+    },
+    {
+     "node": "resistant.endocrine",
+     "delta": 1
     }
    ],
    "grade": "E",
@@ -3735,6 +4058,10 @@
     {
      "overlay": "thyroid",
      "delta": 3
+    },
+    {
+     "node": "resistant.endocrine",
+     "delta": 1
     }
    ],
    "grade": "E",
@@ -6080,16 +6407,38 @@
     "f": "arm_leg",
     "eq": "arm systolic above leg"
    },
-   "shift": [],
-   "alert": "Arm systolic above leg systolic with radiofemoral delay is coarctation until imaging says otherwise. The 20 mmHg gradient used for intervention is conventional and secondary-sourced here. After repair, hypertension persists in 25 to 44 percent across the long-term series, so the diagnosis does not retire with the operation.",
+   "shift": [
+    {
+     "overlay": "coarctation",
+     "delta": 3
+    },
+    {
+     "node": "sdh.vascular",
+     "delta": 1.5,
+     "cause": "coarctation"
+    },
+    {
+     "node": "ish.vascular",
+     "delta": 1.5,
+     "cause": "coarctation"
+    },
+    {
+     "node": "resistant.vascular",
+     "delta": 1,
+     "cause": "coarctation"
+    }
+   ],
+   "alert": "Arm systolic above leg systolic with radiofemoral delay is coarctation until imaging says otherwise. Adults found late are usually raised in both phases, 149 over 89 on average before repair in a series of 172, and 108 of the 146 found by echocardiography were being investigated for hypertension that had not responded to treatment. After repair the hypertension that persists is systolic, a median of 32.5 percent across 26 reports, range 25 to 68.",
    "station": 3,
    "grade": "E",
-   "because": "Leg systolic normally runs above arm systolic, so the reversal is the finding, and a repaired coarctation stays a hypertension problem for life.",
+   "because": "Leg systolic normally runs above arm systolic, so the reversal is the finding. The pattern follows the state: combined before repair, systolic after it, because the proximal aorta stays stiff.",
    "cards": [
     "hypertension/05-secondary-other/topic-coarctation",
     "hypertension/05-secondary-other/1989-COARCTATION-OUTCOMES"
    ],
-   "cutoffs": "S"
+   "about": [
+    "coarctation"
+   ]
   },
   {
    "id": "exam.bruit",
@@ -6105,6 +6454,11 @@
     {
      "node": "sdh.renal",
      "delta": 1
+    },
+    {
+     "node": "resistant.renal",
+     "delta": 1,
+     "cause": "renovascular"
     }
    ],
    "alert": "An abdominal bruit, systolic-diastolic in the atherosclerotic form, raises renovascular disease. Fibromuscular dysplasia is the one worth finding: 91 percent women, mean age 52 in the US registry, and balloon angioplasty without a stent cured 36 percent strictly defined. Stenting the image helped nobody in ASTRAL, STAR or CORAL.",
@@ -8665,7 +9019,7 @@
    "population": "all hypertension",
    "low": 3.2,
    "high": 12.7,
-   "text": "Primary aldosteronism: 3.2 to 12.7% of hypertensives in primary care across series, and 6.0% of 1020 unselected outpatients. With suppression testing in everyone it was 15.7% in stage 1 and 21.6% in stage 2, so the method sets the figure.",
+   "text": "Primary aldosteronism: 3.2 to 12.7% of hypertensives in primary care across series, and 6.0% of 1020 unselected outpatients. With suppression testing in everyone it was 15.7% in stage 1 and 21.6% in stage 2, so the method sets the figure. Cushing syndrome in 0.5% of 4429 referred and 11 of 1020 unselected hypertensive outpatients, with preclinical Cushing in a further 10. Pheochromocytoma in 0.3% of 4429 referred and 6 of 1020 unselected hypertensive outpatients.",
    "src": "V",
    "cards": [
     "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN",
@@ -8674,17 +9028,21 @@
    ]
   },
   {
-   "id": "renovascular.all",
+   "id": "renal.all",
    "cells": [
-    "sdh.renal"
+    "sdh.renal",
+    "ish.renal",
+    "idh.renal"
    ],
-   "population": "all hypertension",
+   "population": "clinic and referred hypertension",
    "low": 0.5,
-   "high": 0.5,
-   "text": "Renovascular hypertension: 0.5% of 1020 unselected hypertensive outpatients, confirmed on angiography.",
+   "high": 5.6,
+   "shared": true,
+   "text": "Renal parenchymal disease in 5.6% of 3783 clinic hypertensives and a creatinine above 2.0 mg/dL in 1.8% of 4429 referred. Renovascular hypertension in 0.5% of 1020 unselected outpatients and 3.1% of the referred.",
    "src": "V",
    "cards": [
-    "hypertension/05-secondary-other/screening-grid"
+    "hypertension/05-secondary-other/screening-grid",
+    "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
    ]
   },
   {
@@ -8715,7 +9073,7 @@
    "population": "referred hypertension",
    "low": 1.2,
    "high": 3.6,
-   "text": "Hypothyroidism in 3.6% of 688 consecutive referred hypertensives. Replacement alone normalised the diastolic pressure in 1.2% of the cohort.",
+   "text": "Hypothyroidism in 3.6% of 688 consecutive referred hypertensives. Replacement alone normalised the diastolic pressure in 1.2% of the cohort. Primary hypothyroidism in 3.0% of 4429 referred in a second series.",
    "src": "V",
    "cards": [
     "hypertension/05-secondary-other/topic-thyroid-parathyroid"
@@ -8744,11 +9102,26 @@
    "population": "resistant hypertension",
    "low": 5.6,
    "high": 22,
-   "text": "Primary aldosteronism in resistant hypertension: 5.6 to 22% across series, 11.3% behind a ratio and aldosterone gate and 20 to 22% with suppression testing in everyone. No pheochromocytoma was found among 125 patients screened systematically.",
+   "text": "Primary aldosteronism in resistant hypertension: 5.6 to 22% across series, 11.3% behind a ratio and aldosterone gate and 20 to 22% with suppression testing in everyone. No pheochromocytoma was found among 125 patients screened systematically. Hypercortisolism was confirmed in 8.0% of 423 resistant patients after a positive dexamethasone test in 26.5%, with no overt Cushing syndrome.",
    "src": "V",
    "cards": [
     "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN",
     "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM",
+    "hypertension/05-secondary-other/screening-grid",
+    "hypertension/05-secondary-other/topic-hypercortisolism"
+   ]
+  },
+  {
+   "id": "renal.resistant",
+   "cells": [
+    "resistant.renal"
+   ],
+   "population": "resistant hypertension",
+   "low": 1.6,
+   "high": 2.4,
+   "text": "In 125 consecutive resistant patients worked up systematically, renal artery stenosis was the cause in 2.4% and renal parenchymal disease in 1.6%.",
+   "src": "V",
+   "cards": [
     "hypertension/05-secondary-other/screening-grid"
    ]
   }

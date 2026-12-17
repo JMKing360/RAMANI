@@ -6,7 +6,7 @@
 - Biochemical phenotypes: adrenergic (epinephrine, metanephrine; adrenal, MEN2, NF1), noradrenergic (normetanephrine; VHL, SDHx, extra-adrenal), dopaminergic (methoxytyramine; SDHx, head-neck, metastatic risk) [S].
 
 ## 2. How common
-- Pheochromocytoma in unselected hypertensive outpatients: 0.6% (6 of 1020) in a prospective Japanese screening study [V, Omura 2004, PMID 15080378]. Commonly quoted range 0.1% to 0.6% [S].
+- Pheochromocytoma in unselected hypertensive outpatients: 0.6% (6 of 1020) in a prospective Japanese screening study [V, Omura 2004, PMID 15080378]. Commonly quoted range 0.1% to 0.6% [S]. In referred hypertension: 0.3% of 4429 [V, abstract, Anderson 1994, PMID 7930562].
 - Screening is rarely done: of 71,088 at-risk hypertensives at one US academic centre, 2.83% were screened; 51.7% of those with adrenal masses, 3.9% with early-onset and 2.4% with resistant hypertension [V, Grigoryan 2023, PMID 36469797].
 - Germline: 24% of apparently sporadic, nonsyndromic pheochromocytomas carried RET, VHL, SDHD or SDHB mutations (Neumann 2002) [V]; current estimate up to 40% across more than 20 genes, SDHx about 20% of all cases [V, PMIDs 39271377, 42820462].
 

@@ -143,6 +143,10 @@ export const BREAKS: Record<string, string> = {
   neurological: "neuro|log|i|cal",
   maintenance: "main|te|nance",
   intracerebral: "intra|cer|e|bral",
+  predominant: "pre|dom|i|nant",
+  overactivity: "over|ac|tiv|ity",
+  systematically: "sys|tem|at|i|cally",
+  hypertensives: "hyper|ten|sives",
 };
 
 /** The break offsets a marked entry asks for, as character counts from the start. */

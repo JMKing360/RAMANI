@@ -1247,21 +1247,38 @@ describe("the open cells follow the prevalence table", () => {
     expect(new Set(open.map((c) => c.weight.toFixed(4))).size).toBeGreaterThan(1);
   });
 
-  it("orders the untouched patient as a clinician would: the primary archetype, then aldosteronism, then renovascular disease", () => {
+  // Rewritten for the causes seat's ruling 6 (17 Dec 2026). The renal cell was weighted on
+  // renovascular hypertension alone, 0.5 percent, which made the kidney a rare cause while the
+  // cell's own teaching called parenchymal disease the commoner one. The row now covers both
+  // kidney causes and all three renal cells, so the tier is uncommon and level with the
+  // endocrine cell: the order between two uncommon causes is not something a tier can say.
+  it("orders the untouched patient as a clinician would: the primary archetype above the endocrine and renal causes", () => {
     const r = at({});
     expect(cell(r, "sdh.vascular").step).toBe("leading");
     expect(cell(r, "sdh.volume").prevalence?.tier).toBe("common");
     expect(cell(r, "sdh.endocrine").prevalence?.tier).toBe("uncommon");
-    expect(cell(r, "sdh.renal").prevalence?.tier).toBe("rare");
+    expect(cell(r, "sdh.renal").prevalence?.tier).toBe("uncommon");
+    expect(cell(r, "sdh.renal").prevalence?.id).toBe("renal.all");
     expect(cell(r, "sdh.volume").weight).toBeGreaterThan(cell(r, "sdh.endocrine").weight);
-    expect(cell(r, "sdh.endocrine").weight).toBeGreaterThan(cell(r, "sdh.renal").weight);
+    expect(cell(r, "sdh.endocrine").weight).toBeGreaterThanOrEqual(cell(r, "sdh.renal").weight);
   });
 
   it("reads renovascular disease against the older population once the patient is in it", () => {
-    expect(cell(at({ age: 50 }), "sdh.renal").prevalence?.population).toBe("all hypertension");
+    expect(cell(at({ age: 50 }), "sdh.renal").prevalence?.population).toBe("clinic and referred hypertension");
     const old = cell(at({ age: 70, sbp: 162, dbp: 94 }), "sdh.renal");
     expect(old.prevalence?.population).toBe("adults of 65 and over");
     expect(old.prevalence?.tier).toBe("uncommon");
+  });
+
+  it("gives the kidney a row in every pattern and in the resistant state", () => {
+    expect(cell(at({ age: 70, sbp: 162, dbp: 70 }), "ish.renal").prevalence?.id).toBe("renal.all");
+    expect(cell(at({ age: 30, sbp: 124, dbp: 92 }), "idh.renal").prevalence?.id).toBe("renal.all");
+    const res = cell(at({}, ["resistant"]), "resistant.renal");
+    expect(res.prevalence?.id).toBe("renal.resistant");
+    expect(res.prevalence?.tier).toBe("uncommon");
+    // Held as an uncommon possibility: open, or counted below the seventh cell, and never lit without a clue.
+    expect(res.open === true || res.capped === true).toBe(true);
+    expect(res.step).toBeUndefined();
   });
 
   it("holds sleep apnea open as a common cause in a resistant patient, above every rare one", () => {
@@ -1288,6 +1305,25 @@ describe("the open cells follow the prevalence table", () => {
       for (const n of r.text.match(/\d+(\.\d+)?(?=%| to \d)/g) ?? [])
         if (!(r.id === "primary.share" && (n === "65" || n === "90")))
           expect(cards.includes(n), `${r.id}: ${n} is not in its cards`).toBe(true);
+    }
+  });
+
+  it("quotes no count or denominator its cards do not hold either", () => {
+    /*
+     * The check above reads shares and ranges. The causes seat's rows (17 Dec
+     * 2026) quote counts where an abstract gives a count and no percent, 11 of
+     * 1020, and a count is as easy to carry wrong as a share. Every number of
+     * two digits or more is read as a whole token, so 11 is not satisfied by
+     * the 11 inside 211.
+     */
+    for (const r of pocket.prevalence ?? []) {
+      const cards = r.cards.map((id) => readFileSync(cardPath(id), "utf8")).join("\n").replace(/(\d),(?=\d{3})/g, "$1");
+      const held = new Set(cards.match(/\d+(?:\.\d+)?/g) ?? []);
+      for (const n of r.text.replace(/(\d),(?=\d{3})/g, "$1").match(/\d+(?:\.\d+)?/g) ?? []) {
+        if (n.length < 2) continue;
+        if (r.id === "primary.share" && (n === "65" || n === "90")) continue;
+        expect(held.has(n), `${r.id}: ${n} is not in its cards`).toBe(true);
+      }
     }
   });
 });
@@ -1481,5 +1517,110 @@ describe("the crisis row: the organ names the pace and the cell names the driver
       expect(live.has(id), id).toBe(true);
     const items = new Set(presentable(pocket).cantMiss.map((c) => c.id));
     for (const id of ["ich", "ais", "malignant", "acs", "tma"]) expect(items.has(id), id).toBe(true);
+  });
+});
+
+/*
+ * Identifiable causes, as the causes seat ruled them on 17 Dec 2026: the
+ * arm-over-leg sign shifted nothing, two resistant cells named their culprits
+ * in prose and listed none, albuminuria lit a renal cell against the damage
+ * rule, and the mosaic marked kidney disease present on albuminuria alone.
+ */
+describe("identifiable causes: coarctation, the resistant row's culprits and the kidney", () => {
+  const at = (v: Record<string, unknown>, topics: string[] = []) =>
+    computeProfile(pocket, { ...initialValues(pocket), ...combineTopics(pocket, topics), ...v } as never);
+  const cell = (id: string) => pocket.map.cells.find((c) => c.id === id)!;
+  const got = (r: ReturnType<typeof at>, id: string) => r.cells.find((c) => c.id === id)!;
+  const here = (r: ReturnType<typeof at>, id: string, cause: string) => cellCauses(pocket, r, id).find((k) => k.id === cause)!.here;
+  const rule = (id: string) => pocket.rules.find((r) => r.id === id)!;
+
+  it("gives the arm-over-leg sign somewhere to land: an overlay over the map and a culprit in three vascular cells", () => {
+    const young = at({ age: 28, sbp: 152, dbp: 92, arm_leg: "arm systolic above leg" });
+    expect(young.overlays.map((o) => o.id)).toContain("coarctation");
+    expect(acrossMap(pocket, young).causes.map((c) => c.label)).toContain("Coarctation of the aorta");
+    expect(here(young, "sdh.vascular", "coarctation")).toBe("suspected");
+    expect(got(young, "sdh.vascular").contributions.map((c) => c.rule.id)).toContain("exam.arm.leg");
+    // After repair what persists is systolic, so the same sign reaches the systolic cell.
+    const repaired = at({ age: 34, sbp: 148, dbp: 74, arm_leg: "arm systolic above leg" });
+    expect(got(repaired, "ish.vascular").contributions.map((c) => c.rule.id)).toContain("exam.arm.leg");
+    expect(here(repaired, "ish.vascular", "coarctation")).toBe("suspected");
+    expect(cell("resistant.vascular").causes!.map((k) => k.id)).toEqual(["aging", "coarctation"]);
+  });
+
+  it("says nothing on a recorded absence of a gradient, which does not exclude a repaired coarctation", () => {
+    const r = at({ arm_leg: "no gradient" });
+    expect(r.overlays.map((o) => o.id)).not.toContain("coarctation");
+    expect(r.ruledOut.map((x) => x.id)).not.toContain("coarctation");
+    expect(pocket.overlays!.find((o) => o.id === "coarctation")!.impossibleWhen).toBeUndefined();
+  });
+
+  it("drops the uncarded gradient from the alert, and with no number compared carries no cut-off tag", () => {
+    expect(rule("exam.arm.leg").alert).not.toMatch(/20 mmHg/);
+    expect(rule("exam.arm.leg").cutoffs).toBeUndefined();
+    expect(rule("exam.arm.leg").about).toEqual(["coarctation"]);
+  });
+
+  it("lists the culprits the resistant endocrine cell's own teaching named", () => {
+    expect(cell("resistant.endocrine").causes!.map((k) => k.id).slice(0, 6)).toEqual(["pa", "nonaldo", "cortisol", "ppgl", "hypothyroid", "hyperthyroid"]);
+    const r = at({ tsh: "overt hypothyroidism" }, ["resistant"]);
+    expect(here(r, "resistant.endocrine", "hypothyroid")).toBe("recorded");
+    expect(got(r, "resistant.endocrine").contributions.map((c) => c.rule.id)).toContain("thyroid.hypo");
+    // The pattern cell is not carried off its row beside the resistant one.
+    expect(got(r, "idh.endocrine").offRow).toBeUndefined();
+    // Off the resistant row the result still reaches its own pattern cell, carried.
+    expect(got(at({ tsh: "overt hypothyroidism", sbp: 150, dbp: 92 }), "idh.endocrine").offRow).toBe(true);
+  });
+
+  it("makes the resistant renal cell a secondary cause with three culprits, renovascular disease among them", () => {
+    expect(cell("resistant.renal").name).toBe("Renal resistant hypertension");
+    expect(cell("resistant.renal").kind).toBe("secondary");
+    expect(cell("resistant.renal").causes!.map((k) => k.id)).toEqual(["parenchymal", "ras", "fmd"]);
+    const bruit = at({ bruit: true }, ["resistant"]);
+    expect(got(bruit, "resistant.renal").step).toBeDefined();
+    expect(here(bruit, "resistant.renal", "ras")).toBe("suspected");
+    expect(here(at({ egfr: 40 }, ["resistant"]), "resistant.renal", "parenchymal")).toBe("recorded");
+  });
+
+  it("never carries the resistant renal cell out of the resistant row", () => {
+    // The two rules that named only this cell each name a cell in the patient's own row now.
+    for (const v of [{ egfr: 25 }, { egfr: 25, sbp: 160, dbp: 70, age: 70 }, { egfr: 25, sbp: 124, dbp: 92 }, { bruit: true }, { uacr: 400 }, { renin: "high", aldo: "10 or more" }]) {
+      const r = at(v);
+      expect(r.activeRows).not.toContain("resistant");
+      expect(got(r, "resistant.renal").weight, JSON.stringify(v)).toBe(0);
+      expect(got(r, "resistant.renal").offRow, JSON.stringify(v)).toBeUndefined();
+    }
+  });
+
+  it("keeps albuminuria as damage: it lights no cell, at any magnitude", () => {
+    expect(rule("albuminuria").shift.some((s) => s.node)).toBe(false);
+    const r = at({ uacr: 420 }, ["resistant"]);
+    expect(got(r, "resistant.renal").contributions.map((c) => c.rule.id)).not.toContain("albuminuria");
+    expect(got(r, "resistant.renal").step).toBeUndefined();
+    expect(r.alerts.map((a) => a.id)).toContain("albuminuria.severe");
+    expect(rule("albuminuria.severe").shift).toEqual([]);
+    expect(at({ uacr: 420, pregnant: true, sex: "female" }).fired.map((x) => x.id)).not.toContain("albuminuria.severe");
+    expect(at({ uacr: 300 }).fired.map((x) => x.id)).not.toContain("albuminuria.severe");
+  });
+
+  it("no longer marks kidney disease present on the mosaic on albuminuria alone", () => {
+    const mark = (v: Record<string, unknown>, factor: string) =>
+      pullMosaic(pocket, [factor], at(v)).causes.find((c) => c.label === "Chronic kidney disease")?.here;
+    expect(mark({ uacr: 120 }, "volume")).toBe("suspected");
+    expect(mark({ uacr: 120 }, "elasticity")).toBe("suspected");
+    expect(mark({ egfr: 45 }, "volume")).toBe("recorded");
+  });
+
+  it("holds more than sleep apnea in Resistant by Neurogenic", () => {
+    expect(cell("resistant.neuro").causes!.map((k) => k.id)).toEqual(["osa", "sympathomimetic", "alcohol", "traffic"]);
+    const r = at({ alcohol: "above the guideline limit" }, ["resistant"]);
+    expect(here(r, "resistant.neuro", "alcohol")).toBe("recorded");
+    // A drinker who is not resistant does not have this cell carried off its row.
+    expect(got(at({ alcohol: "above the guideline limit" }), "resistant.neuro").weight).toBe(0);
+  });
+
+  it("leaves the two thyroid cells single, which is what the evidence supports", () => {
+    expect(cell("ish.endocrine").causes).toBeUndefined();
+    expect(cell("idh.endocrine").causes).toBeUndefined();
+    expect(cell("sdh.endocrine").causes!.find((k) => k.id === "acromegaly")!.note).toMatch(/one controlled series/);
   });
 });

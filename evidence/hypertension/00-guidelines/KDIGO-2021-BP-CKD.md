@@ -75,3 +75,6 @@ KDIGO deliberately avoids the word "hypertension" for treatment decisions and us
 - https://kdigo.org/wp-content/uploads/2026/04/KDIGO-2021-Blood-Pressure-in-CKD-Guideline.pdf (full text read)
 - https://kdigo.org/wp-content/uploads/2021/03/Top-10-Takeaways-Clinicians-KDIGO-BP-Guideline.pdf
 - PubMed 33637192, 33637203
+
+## CKD criteria (from the KDIGO 2024 CKD guideline, not this one)
+- CKD criteria (KDIGO 2024 CKD guideline, Table 1): GFR under 60, or one or more markers of damage for at least 3 months, among them ACR 30 mg/g or more, urine sediment abnormalities, persistent hematuria and structural abnormalities on imaging. A1 under 30, A2 30 to 300, A3 above 300 mg/g [S, read through a summary of the PDF by the panel's causes seat; open the table before promoting]. DOI 10.1016/j.kint.2023.10.018.
