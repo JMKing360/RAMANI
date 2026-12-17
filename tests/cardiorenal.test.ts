@@ -332,7 +332,10 @@ describe("shock needs the pressure its own definition needs", () => {
 
   it("does not pass a systolic of 60 in silence because the two signs it can see are clear", () => {
     expect(fired({ sbp: 85, dbp: 50 })).toContain("r-hypotension");
-    expect(said({ sbp: 85, dbp: 50 })).toMatch(/urine output and mental state/);
+    // Rewritten for the seat's ruling 2 (17 Dec 2026): the urine output is on the panel now, so the
+    // alert names the mental state as the one sign the pocket cannot see and asks for the rest.
+    expect(said({ sbp: 85, dbp: 50 })).toMatch(/look for the mental state, which this pocket cannot see/);
+    expect(said({ sbp: 85, dbp: 50 })).not.toMatch(/urine output and mental state/);
     expect(said({ sbp: 85, dbp: 50 })).not.toMatch(/37 percent/);
   });
 });
@@ -649,5 +652,129 @@ describe("the mosaic's couplings carry what human evidence carries, and no more"
 
   it("keeps the chloride and renin relation in the rules and out of the ring", () => {
     for (const c of couplings) expect(c.cards.join(" ")).not.toMatch(/hypochloremia/);
+  });
+});
+
+/*
+ * The seat's rulings 1 to 7 and 10 on chapters 101 and 49 (17 Dec 2026). The
+ * pocket's central lesson rested on one post hoc analysis and now has three
+ * more designs beside it; the shock definition's third sign is on the panel;
+ * the five types are history and the map says which two it draws; contrast
+ * says its route; three creatinine movements are not injury; the inotrope
+ * folder has its cards; and the door pearl opens the argument.
+ */
+describe("what the harvest of chapters 101 and 49 put in the pocket", () => {
+  const profile = (v: Record<string, unknown>) => computeProfile(pocket, at(v));
+  const fired = (v: Record<string, unknown>) => profile(v).fired.map((r) => r.id);
+  const rule = (id: string) => pocket.rules.find((r) => r.id === id)!;
+  const pearl = (id: string) => (pocket.pearls ?? []).find((x) => x.id === id)!;
+  const text = JSON.stringify(raw);
+  const PH = "cardiorenal/02-physiology-electrolytes/";
+
+  it("says the congested half of the creatinine lesson out loud, and quotes no figure nobody has attributed", () => {
+    const r = rule("r-congested-rising");
+    expect(r.alert).toMatch(/599 admissions/);
+    expect(r.alert).toMatch(/congestion still on examination/);
+    expect(r.priority).toBe(5);
+    expect(r.grade).toBe("E");
+    expect(r.cards).toContain(`${PH}2012-WRF-and-congestion-Metra`);
+    // Metra's hazard ratio is carded with its caveat and quoted nowhere until the full text says whose it is.
+    expect(text).not.toMatch(/5\.35|2\.44/);
+    expect(readFileSync(cardPath(`${PH}2012-WRF-and-congestion-Metra`), "utf8")).toMatch(/nobody may quote/);
+  });
+
+  it("names the KDIGO stage 1 rise in both creatinine rows and names no stage", () => {
+    for (const id of ["r-congested-rising", "r-dry-rising"]) {
+      expect(rule(id).because, id).toMatch(/KDIGO stage 1 rise when it happens within 48 hours/);
+      expect(rule(id).because, id).toMatch(/names no stage/);
+      expect(rule(id).cards, id).toContain("cardiorenal/04-kidney-modifiers/topic-KDIGO-AKI-definition");
+    }
+    expect(pocket.rules.some((r) => /stage [23]/.test(r.alert ?? ""))).toBe(false);
+  });
+
+  it("carries the tubular injury result where the creatinine lesson is taught, as an association", () => {
+    const cell = (pocket.map as GridMap).cells.find((c) => c.id === "dr-tub")!;
+    for (const t of [rule("r-hemoconcentration").because, cell.teach]) expect(t).toMatch(/283 patients diuresed hard/);
+    expect(rule("r-hemoconcentration").cards).toContain(`${PH}2018-WRF-tubular-injury-ROSE-AHF`);
+    expect(pearl("pl-not-injury").text).toMatch(/NGAL, NAG or KIM-1/);
+    expect(pearl("pl-not-injury").links).toEqual(["dr-tub", "r-hemoconcentration", "r-congested-rising"]);
+  });
+
+  it("puts oliguria on the panel as one row, at KDIGO's figure, and reads it in the definition", () => {
+    const f = pocket.findings.find((x) => x.id === "urine_output")!;
+    expect(f.kind).toBe("choice");
+    expect(f.group).toBe("Exam");
+    expect(f.initial).toBe("not measured");
+    expect(f.options).toEqual(["not measured", "0.5 mL/kg/h or more", "below 0.5 mL/kg/h for 6 hours"]);
+    const oliguric = { sbp: 85, dbp: 60, urine_output: "below 0.5 mL/kg/h for 6 hours" };
+    expect(fired(oliguric)).toContain("r-shock");
+    expect(fired(oliguric)).not.toContain("r-hypotension");
+    expect(fired({ sbp: 85, dbp: 60, urine_output: "0.5 mL/kg/h or more" })).toContain("r-hypotension");
+    expect(fired({ sbp: 110, dbp: 70, urine_output: "below 0.5 mL/kg/h for 6 hours" })).not.toContain("r-shock");
+    expect(rule("r-shock").because).toMatch(/cannot see the vasopressor, the mental state/);
+    expect(rule("r-shock").because).toMatch(/gives oliguria no figure/);
+    expect(rule("r-shock").cards).toContain("cardiorenal/04-kidney-modifiers/topic-KDIGO-AKI-definition");
+    expect(pocket.cantMiss.find((c) => c.id === "cm-shock")!.cue).toBe("Systolic below 90 with a cold periphery, oliguria or a lactate above 2");
+    expect(pocket.findings.some((x) => /mental|confusion/i.test(x.label))).toBe(false);
+  });
+
+  it("never makes not measured a step: no rule reads the urine output in the position nobody set", () => {
+    expect(pocket.rules.filter((r) => JSON.stringify(r.when).includes('"not measured"')).map((r) => r.id)).toEqual([]);
+  });
+
+  it("cards the five types as history and says which two the map draws", () => {
+    const h = (pocket.history ?? []).find((x) => x.id === "h-2008-types")!;
+    expect(h.date).toBe("2008-11");
+    expect(h.kind).toBe("idea");
+    expect(h.cards).toEqual(["cardiorenal/00-guidelines/2019-AHA-cardiorenal-statement"]);
+    expect(pocket.disclaimer).toMatch(/The map draws heart to kidney; a kidney that failed first, and sepsis, are not positions on it\./);
+    expect((pocket.overlays ?? []).find((o) => o.id === "ov-ckd")!.teach).toMatch(/type 4, kidney to heart, enters this map/);
+  });
+
+  it("takes no albuminuria input and no urea nitrogen input", () => {
+    expect(pocket.findings.some((x) => /albumin|urea|BUN/i.test(x.label))).toBe(false);
+  });
+
+  it("says the route of its contrast evidence, and speaks below an eGFR of 30 without moving anything", () => {
+    expect(pocket.findings.find((x) => x.id === "recent_contrast")!.label).toBe("Iodinated contrast within 72 hours");
+    expect(rule("r-contrast").because).toMatch(/^Intravenous contrast for CT carried/);
+    expect(rule("r-contrast").because).toMatch(/14,782 adults/);
+    const r = rule("r-contrast-low-egfr");
+    expect(r.shift).toEqual([]);
+    expect(r.grade).toBe("P");
+    expect(r.cutoffs).toBe("V");
+    expect(fired({ recent_contrast: true, egfr: 25 })).toContain("r-contrast-low-egfr");
+    expect(fired({ recent_contrast: true, egfr: 30 })).not.toContain("r-contrast-low-egfr");
+    expect(fired({ recent_contrast: true })).not.toContain("r-contrast-low-egfr");
+    expect(fired({ egfr: 25 })).not.toContain("r-contrast-low-egfr");
+    expect(pearl("pl-contrast-prophylaxis").text).toMatch(/4993 patients/);
+    expect(pocket.findings.filter((x) => /contrast/i.test(x.label))).toHaveLength(1);
+  });
+
+  it("records the SGLT2 floor as a practice change and two creatinine movements as pearls, with no input for either drug", () => {
+    const ch = (pocket.changes ?? []).find((c) => c.id === "ch-sglt2-egfr")!;
+    expect(ch.date).toBe("2024-04");
+    expect(ch.now).toMatch(/eGFR of 20/);
+    expect(ch.links).toEqual(["dr-nh", "r-uptitrate"]);
+    expect(pearl("pl-dip").text).toMatch(/4\.2 against 1\.1/);
+    expect(pearl("pl-ras-wrf").text).toMatch(/1\.19 against 1\.48/);
+    expect(pearl("pl-ras-wrf").text).toMatch(/1\.78 against 1\.25/);
+    expect(pocket.findings.some((x) => /SGLT2|RAS blocker/i.test(x.label))).toBe(false);
+    // The up-titration rule cites STRONG-HF and keeps STRONG-HF's holds.
+    expect(rule("r-uptitrate").because).not.toMatch(/SGLT2|dapagliflozin/);
+  });
+
+  it("wires the two inotrope cards and the door pearl", () => {
+    const lonh = (pocket.map as GridMap).cells.find((c) => c.id === "lo-nh")!;
+    expect(lonh.cards).toContain("cardiorenal/03-low-output-inotropes/2002-OPTIME-CHF");
+    expect(lonh.teach).toMatch(/951 patients who did not need an inotrope/);
+    expect(pearl("pl-inotrope").links).toEqual(["lo-nh"]);
+    expect(rule("r-cvp-high").cards).toContain("cardiorenal/01-decongestion-trials/2005-ESCAPE");
+    expect(pearl("pl-door").text).toMatch(/2\.1 to 21\.9 percent/);
+    expect(pearl("pl-door").links).toEqual(["ov-ckd"]);
+  });
+
+  it("builds nothing for vasodilators by systolic pressure", () => {
+    expect(text).not.toMatch(/GALACTIC|ELISABETH|ALARM/);
   });
 });

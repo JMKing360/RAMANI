@@ -3,7 +3,7 @@
  "title": "Congestion and the cardiorenal patient",
  "short": "Cardiorenal",
  "status": "review-pending",
- "disclaimer": "RAMANI teaches reasoning. It is not a validated calculator and it issues no patient-specific orders. Every patient here is a composite. The rows and columns of this map are a draft framework proposed by the engine, not the owner's ruling and not a guideline classification, and they are review-pending along with everything else.",
+ "disclaimer": "RAMANI teaches reasoning. It is not a validated calculator and it issues no patient-specific orders. Every patient here is a composite. The rows and columns of this map are a draft framework proposed by the engine, not the owner's ruling and not a guideline classification, and they are review-pending along with everything else. The map draws heart to kidney; a kidney that failed first, and sepsis, are not positions on it.",
  "map": {
   "kind": "grid",
   "rows": [
@@ -295,9 +295,10 @@
     "col": "tubular",
     "name": "Hemoconcentration, prognosis preserved",
     "kind": "primary",
-    "teach": "The central teaching cell. Hemoconcentration went with more than fivefold odds of worsening renal function and with a 180 day mortality hazard ratio of 0.31. The creatinine moved the wrong way in a patient doing well, which is an association from a post hoc analysis and says nothing yet about the next diuretic dose: that turns on whether congestion remains.",
+    "teach": "The central teaching cell. Hemoconcentration went with more than fivefold odds of worsening renal function and with a 180 day mortality hazard ratio of 0.31. The creatinine moved the wrong way in a patient doing well, which is an association from a post hoc analysis and says nothing yet about the next diuretic dose: that turns on whether congestion remains. In 283 patients diuresed hard, the same fall in filtration went with no rise in any tubular injury marker.",
     "cards": [
-     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
+     "cardiorenal/02-physiology-electrolytes/2018-WRF-tubular-injury-ROSE-AHF"
     ],
     "src": "V",
     "entity": "A",
@@ -461,9 +462,10 @@
     "col": "neurohormonal",
     "name": "Vacant: no vasoactive input",
     "kind": "secondary",
-    "teach": "Left vacant until the pocket has a vasoactive input. No finding records a catecholamine or an inotrope, so no rule can light a catecholamine-dependent circulation, and a cell nothing can light is not offered as a position on the map. What the base holds about it is kept here. A catecholamine-dependent circulation is not what low dose dopamine produces: ROSE-AHF tested 2 micrograms/kg/min against placebo and produced 229 mL of extra urine over 72 hours with a confidence interval crossing zero.",
+    "teach": "Left vacant until the pocket has a vasoactive input. No finding records a catecholamine or an inotrope, so no rule can light a catecholamine-dependent circulation, and a cell nothing can light is not offered as a position on the map. What the base holds about it is kept here. A catecholamine-dependent circulation is not what low dose dopamine produces: ROSE-AHF tested 2 micrograms/kg/min against placebo and produced 229 mL of extra urine over 72 hours with a confidence interval crossing zero, and 48 hours of milrinone in 951 patients who did not need an inotrope raised sustained hypotension from 3.2 to 10.7 percent and new atrial arrhythmia from 1.5 to 4.6 percent, and shortened the stay by nothing.",
     "cards": [
-     "cardiorenal/01-decongestion-trials/2013-ROSE-AHF"
+     "cardiorenal/01-decongestion-trials/2013-ROSE-AHF",
+     "cardiorenal/03-low-output-inotropes/2002-OPTIME-CHF"
     ],
     "src": "V",
     "note": "Not renal dose dopamine",
@@ -505,7 +507,7 @@
    "axes": [
     "kidney"
    ],
-   "teach": "A baseline that was never normal changes what a creatinine rise means and what a safe landing point looks like. Risk rose below an estimated glomerular filtration rate of 60, hazard ratio 1.54 from 45 to 60 and 1.86 below 45, whatever the ejection fraction. It is a modifier of every cell, not a cell of its own.",
+   "teach": "A baseline that was never normal changes what a creatinine rise means and what a safe landing point looks like. Risk rose below an estimated glomerular filtration rate of 60, hazard ratio 1.54 from 45 to 60 and 1.86 below 45, whatever the ejection fraction. It is a modifier of every cell, not a cell of its own. This is the one place type 4, kidney to heart, enters this map.",
    "cards": [
     "cardiorenal/04-kidney-modifiers/2006-baseline-renal-function-CHARM"
    ]
@@ -777,6 +779,19 @@
    ]
   },
   {
+   "id": "urine_output",
+   "label": "Urine output",
+   "group": "Exam",
+   "kind": "choice",
+   "initial": "not measured",
+   "merge": "max",
+   "options": [
+    "not measured",
+    "0.5 mL/kg/h or more",
+    "below 0.5 mL/kg/h for 6 hours"
+   ]
+  },
+  {
    "id": "tense_ascites",
    "label": "Tense ascites",
    "group": "Exam",
@@ -968,7 +983,7 @@
   },
   {
    "id": "recent_contrast",
-   "label": "Contrast within 72 hours",
+   "label": "Iodinated contrast within 72 hours",
    "group": "History",
    "kind": "toggle",
    "initial": false,
@@ -1085,9 +1100,10 @@
     }
    ],
    "grade": "P",
-   "because": "The only threshold the card states is that worsening renal function was less frequent in patients who reached a central venous pressure below 8, which is a decongestion target rather than an admission cut-off, and the 18 against 12 it also reports are the two group means, the lower of them belonging to the patients who kept their renal function. A measured venous pressure at or above that level opens the congested row as its bedside form, a raised JVP, does.",
+   "because": "The only threshold the card states is that worsening renal function was less frequent in patients who reached a central venous pressure below 8, which is a decongestion target rather than an admission cut-off, and the 18 against 12 it also reports are the two group means, the lower of them belonging to the patients who kept their renal function. A measured venous pressure at or above that level opens the congested row as its bedside form, a raised JVP, does. ESCAPE treated its catheter arm toward a right atrial pressure of 8, a second and independent source for that figure being a target and not a cut-off.",
    "cards": [
-    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF",
+    "cardiorenal/01-decongestion-trials/2005-ESCAPE"
    ],
    "station": 3,
    "cutoffs": "V"
@@ -1145,11 +1161,15 @@
     }
    ],
    "grade": "E",
-   "because": "A creatinine rise of 0.3 mg/dL or more is the definition of worsening renal function used in the venous congestion work, and in a patient who is still congested it points at back pressure before it points at volume depletion.",
+   "because": "A creatinine rise of 0.3 mg/dL or more is the definition of worsening renal function used in the venous congestion work, and in a patient who is still congested it points at back pressure before it points at volume depletion. 0.3 mg/dL is also the KDIGO stage 1 rise when it happens within 48 hours, and this pocket holds no window and no ratio, and of the urine output only whether it is below 0.5 mL/kg/h for 6 hours, so it names no stage.",
    "cards": [
-    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF",
+    "cardiorenal/02-physiology-electrolytes/2012-WRF-and-congestion-Metra",
+    "cardiorenal/04-kidney-modifiers/topic-KDIGO-AKI-definition"
    ],
    "station": 4,
+   "priority": 5,
+   "alert": "Creatinine up by 0.3 or more with congestion still on examination. In 599 admissions it was this pair, and not the creatinine alone, that carried the excess mortality. The creatinine by itself is not the reason to stop.",
    "cutoffs": "V"
   },
   {
@@ -1362,10 +1382,11 @@
     }
    ],
    "grade": "E",
-   "because": "The same creatinine rise means something different once the congestion has gone, and whether the congestion has gone, not the creatinine, is what tells hemoconcentration from over-diuresis. So the rule waits for a neck and legs that were examined and found clear, and a measured central venous pressure of 8 or more overrules both, 8 being the level below which worsening renal function was less frequent.",
+   "because": "The same creatinine rise means something different once the congestion has gone, and whether the congestion has gone, not the creatinine, is what tells hemoconcentration from over-diuresis. So the rule waits for a neck and legs that were examined and found clear, and a measured central venous pressure of 8 or more overrules both, 8 being the level below which worsening renal function was less frequent. 0.3 mg/dL is also the KDIGO stage 1 rise when it happens within 48 hours, and this pocket holds no window and no ratio, and of the urine output only whether it is below 0.5 mL/kg/h for 6 hours, so it names no stage.",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
-    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF",
+    "cardiorenal/04-kidney-modifiers/topic-KDIGO-AKI-definition"
    ],
    "station": 4,
    "cutoffs": "V"
@@ -1452,9 +1473,10 @@
     }
    ],
    "grade": "E",
-   "because": "Hemoconcentration went with more than fivefold odds of worsening renal function and with a 180 day mortality hazard ratio of 0.31 in a post hoc analysis, so a creatinine that rises while the blood concentrates is not by itself a sign of harm. It marks a patient who could be decongested and is no proof that pressing on is safe, and what happens to the diuretic next is settled by whether congestion remains, which is the examination and not this marker.",
+   "because": "Hemoconcentration went with more than fivefold odds of worsening renal function and with a 180 day mortality hazard ratio of 0.31 in a post hoc analysis, so a creatinine that rises while the blood concentrates is not by itself a sign of harm, and in 283 patients diuresed hard, the same fall in filtration went with no rise in any tubular injury marker. It marks a patient who could be decongested and is no proof that pressing on is safe, and what happens to the diuretic next is settled by whether congestion remains, which is the examination and not this marker.",
    "cards": [
-    "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+    "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
+    "cardiorenal/02-physiology-electrolytes/2018-WRF-tubular-injury-ROSE-AHF"
    ],
    "station": 7,
    "cutoffs": "V"
@@ -1564,6 +1586,10 @@
         "f": "lactate",
         "op": ">",
         "v": 2
+       },
+       {
+        "f": "urine_output",
+        "eq": "below 0.5 mL/kg/h for 6 hours"
        }
       ]
      }
@@ -1584,15 +1610,16 @@
     }
    ],
    "grade": "E",
-   "because": "CardShock enrolled on a systolic below 90 for at least 30 minutes after an adequate fluid challenge, or a vasopressor needed to hold the pressure, together with any one sign of hypoperfusion: confusion, a cold periphery, oliguria or a lactate above 2. In-hospital mortality was 37 percent. This pocket holds the systolic, the periphery and the lactate, so it reads those and cannot see the vasopressor, the urine output or how long the pressure has been down.",
+   "because": "CardShock enrolled on a systolic below 90 for at least 30 minutes after an adequate fluid challenge, or a vasopressor needed to hold the pressure, together with any one sign of hypoperfusion: confusion, a cold periphery, oliguria or a lactate above 2. In-hospital mortality was 37 percent. This pocket holds the systolic, the periphery, the urine output and the lactate, so it reads those and cannot see the vasopressor, the mental state or how long the pressure has been down. CardShock's own card gives oliguria no figure, so the option on the panel uses KDIGO's, urine below 0.5 mL/kg/h for 6 hours, and is said to.",
    "cards": [
     "cardiorenal/03-perfusion-and-shock/2015-CardShock",
     "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF",
-    "cardiorenal/03-perfusion-and-shock/2003-Nohria-profiles"
+    "cardiorenal/03-perfusion-and-shock/2003-Nohria-profiles",
+    "cardiorenal/04-kidney-modifiers/topic-KDIGO-AKI-definition"
    ],
    "station": 2,
    "priority": 1,
-   "alert": "Systolic below 90 with a cold periphery or a lactate above 2 meets the CardShock definition of cardiogenic shock once hypovolemia has been excluded, and in-hospital mortality in that cohort was 37 percent. This has stopped being a diuretic problem.",
+   "alert": "Systolic below 90 with a cold periphery, oliguria or a lactate above 2 meets the CardShock definition of cardiogenic shock once hypovolemia has been excluded, and in-hospital mortality in that cohort was 37 percent. This has stopped being a diuretic problem.",
    "cutoffs": "V"
   },
   {
@@ -1628,7 +1655,7 @@
     }
    ],
    "grade": "P",
-   "because": "A cold periphery and a raised lactate are two of the hypoperfusion signs CardShock enrolled on, and without a systolic below 90 or a vasopressor its definition is not met. That is no reassurance: in the SCAI staging hypoperfusion is what separates stage C from stage B, hospital mortality stepped from 7.1 to 12.4 percent across that line in 10,004 cardiac intensive care admissions, and a pressure held up by vasoconstriction is still a pressure. The lactate here is the 2 at which 43 percent of warm admissions already sat, so the pair is a reason to find the cause and not a diagnosis. Hypoperfusion at a held pressure is separately named and separately lethal: in the SHOCK registry, 49 patients with hypoperfusion and a systolic above 90 off vasopressors had an in-hospital mortality of 43 percent, against 66 percent in 943 with hypotension. Those were infarcts, so the figure is quoted as an infarct population's and not as the congested patient's risk, and it stays out of the alert.",
+   "because": "A cold periphery and a raised lactate are two of the hypoperfusion signs CardShock enrolled on, oliguria is the third and is on this panel, the mental state is the fourth and is not, and without a systolic below 90 or a vasopressor its definition is not met. That is no reassurance: in the SCAI staging hypoperfusion is what separates stage C from stage B, hospital mortality stepped from 7.1 to 12.4 percent across that line in 10,004 cardiac intensive care admissions, and a pressure held up by vasoconstriction is still a pressure. The lactate here is the 2 at which 43 percent of warm admissions already sat, so the pair is a reason to find the cause and not a diagnosis. Hypoperfusion at a held pressure is separately named and separately lethal: in the SHOCK registry, 49 patients with hypoperfusion and a systolic above 90 off vasopressors had an in-hospital mortality of 43 percent, against 66 percent in 943 with hypotension. Those were infarcts, so the figure is quoted as an infarct population's and not as the congested patient's risk, and it stays out of the alert.",
    "cards": [
     "cardiorenal/03-perfusion-and-shock/2015-CardShock",
     "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF",
@@ -1659,6 +1686,10 @@
          "f": "lactate",
          "op": ">",
          "v": 2
+        },
+        {
+         "f": "urine_output",
+         "eq": "below 0.5 mL/kg/h for 6 hours"
         }
        ]
       }
@@ -1667,7 +1698,7 @@
    },
    "shift": [],
    "grade": "P",
-   "because": "A systolic below 90 is the pressure half of the CardShock definition, and of its four hypoperfusion signs this pocket holds two and cannot see the urine output or the mental state, so neither sign on record is not the same as perfusing, and the alert fires in every setting. What it means then has three answers and the engine cannot see which. It may be the patient's baseline: advanced heart failure on full therapy, where a systolic below 95 was a reason to hold a dose and not a diagnosis in STRONG-HF, or chronic autonomic failure. It may have a cause to remove: over-diuresis, a vasodilator or an antihypertensive, bleeding, sepsis before the periphery cools, an arrhythmia, tamponade, adrenal insufficiency. Or it may not be the pressure: under a continuous-flow LVAD the pulse can be too narrow for a cuff, Doppler opening pressure is the standard, and it reads near the systolic with a palpable pulse and near the mean without one. The baseline and the removable causes are clinical inference and carry no card here; the device reading does.",
+   "because": "A systolic below 90 is the pressure half of the CardShock definition, and of its four hypoperfusion signs this pocket holds three and cannot see the mental state, so none of them on record is not the same as perfusing, least of all where one was never examined or measured, and the alert fires in every setting. What it means then has three answers and the engine cannot see which. It may be the patient's baseline: advanced heart failure on full therapy, where a systolic below 95 was a reason to hold a dose and not a diagnosis in STRONG-HF, or chronic autonomic failure. It may have a cause to remove: over-diuresis, a vasodilator or an antihypertensive, bleeding, sepsis before the periphery cools, an arrhythmia, tamponade, adrenal insufficiency. Or it may not be the pressure: under a continuous-flow LVAD the pulse can be too narrow for a cuff, Doppler opening pressure is the standard, and it reads near the systolic with a palpable pulse and near the mean without one. The baseline and the removable causes are clinical inference and carry no card here; the device reading does.",
    "cards": [
     "cardiorenal/03-perfusion-and-shock/2015-CardShock",
     "cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS",
@@ -1675,7 +1706,7 @@
    ],
    "station": 2,
    "priority": 2,
-   "alert": "Systolic below 90 without a cold periphery or a lactate above 2 on record. That is the pressure half of the CardShock definition, so look for urine output and mental state, which this pocket cannot see, before calling it tolerated. Then ask whose pressure it is: advanced heart failure and chronic autonomic failure can live here, and under a continuous-flow LVAD a cuff systolic is not the measurement.",
+   "alert": "Systolic below 90 without a cold periphery, oliguria or a lactate above 2 on record. That is the pressure half of the CardShock definition, so complete the three signs this pocket can record and look for the mental state, which this pocket cannot see, before calling it tolerated. Then ask whose pressure it is: advanced heart failure and chronic autonomic failure can live here, and under a continuous-flow LVAD a cuff systolic is not the measurement.",
    "cutoffs": "V"
   },
   {
@@ -1757,11 +1788,37 @@
     }
    ],
    "grade": "C",
-   "because": "Intravenous contrast carried an odds ratio of 1.00 for acute kidney injury across 17,934 visits and every subgroup, so it is recorded as an exposure and weighted small, and it stays contested because the patients with the worst kidneys were the ones least likely to be scanned.",
+   "because": "Intravenous contrast for CT carried an odds ratio of 1.00 for acute kidney injury across 17,934 visits and every subgroup, so it is recorded as an exposure and weighted small, and it stays contested because the patients with the worst kidneys were the ones least likely to be scanned; after coronary angiography a creatinine rise tracked later death and dialysis in 14,782 adults, which is an association in sicker patients and not a measure of what the contrast did.",
    "cards": [
     "cardiorenal/04-kidney-modifiers/topic-nephrotoxins"
    ],
    "station": 3
+  },
+  {
+   "id": "r-contrast-low-egfr",
+   "when": {
+    "all": [
+     {
+      "f": "recent_contrast",
+      "is": true
+     },
+     {
+      "f": "egfr",
+      "op": "<",
+      "v": 30
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "P",
+   "because": "Below an eGFR of 30 is the group the hydration trial excluded and the group the radiology and nephrology consensus still gives saline, so the evidence that prophylaxis can be dropped does not reach this patient.",
+   "cards": [
+    "cardiorenal/04-kidney-modifiers/topic-nephrotoxins"
+   ],
+   "station": 3,
+   "priority": 6,
+   "alert": "Contrast at an eGFR below 30. The trial that found saline unnecessary excluded this patient and the consensus still gives it, and in a congested patient saline is a cost: weigh it, do not default to it.",
+   "cutoffs": "V"
   },
   {
    "id": "r-nsaid",
@@ -2496,6 +2553,24 @@
    ]
   },
   {
+   "id": "ch-sglt2-egfr",
+   "date": "2024-04",
+   "title": "The eGFR floor for an SGLT2 inhibitor",
+   "was": "An SGLT2 inhibitor was started above an eGFR of 30 and stopped when the eGFR dipped.",
+   "now": "Started from an eGFR of 20, continued below it, and the first fall in eGFR is expected and is not a reason to stop.",
+   "grade": "E",
+   "cards": [
+    "cardiorenal/00-guidelines/2024-KDIGO-CKD",
+    "cardiorenal/02-physiology-electrolytes/2022-SGLT2-initiation-dip-DAPA-HF",
+    "cardiorenal/01-decongestion-trials/2022-EMPULSE"
+   ],
+   "verified": "2026-12-17",
+   "links": [
+    "dr-nh",
+    "r-uptitrate"
+   ]
+  },
+  {
    "id": "ch-contrast",
    "date": "2017",
    "title": "Contrast stops being the first suspect",
@@ -2747,9 +2822,105 @@
     "r-hypoperfusion",
     "mf-forward"
    ]
+  },
+  {
+   "id": "pl-not-injury",
+   "text": "A creatinine rise of 0.3 meets the acute kidney injury definition by number. In 283 patients on a median of 560 mg of loop diuretic, worsening renal function went with no rise in NGAL, NAG or KIM-1.",
+   "why": "Meeting a definition by number is not the same as an injured tubule, and the reflex treats them as one.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2018-WRF-tubular-injury-ROSE-AHF",
+    "cardiorenal/04-kidney-modifiers/topic-KDIGO-AKI-definition"
+   ],
+   "links": [
+    "dr-tub",
+    "r-hemoconcentration",
+    "r-congested-rising"
+   ]
+  },
+  {
+   "id": "pl-contrast-prophylaxis",
+   "text": "Bicarbonate and acetylcysteine did nothing in 4993 patients. At an eGFR of 30 to 59, no prophylaxis matched saline, 2.6 against 2.7 percent, and 5.5 percent of the hydrated had a complication of the hydration.",
+   "why": "Hydration before contrast is a volume load, and the congested patient is the one who pays for it.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/04-kidney-modifiers/topic-nephrotoxins"
+   ],
+   "links": [
+    "cr-intr",
+    "r-contrast"
+   ]
+  },
+  {
+   "id": "pl-dip",
+   "text": "Starting dapagliflozin dropped the eGFR by 4.2 against 1.1 in two weeks, and the patients who dipped more than 10 percent did better, not worse.",
+   "why": "The initiation dip is the commonest reason the drug is stopped in the fortnight it matters.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2022-SGLT2-initiation-dip-DAPA-HF"
+   ],
+   "links": [
+    "dr-tub",
+    "dr-nh"
+   ]
+  },
+  {
+   "id": "pl-ras-wrf",
+   "text": "A creatinine that rises on a RAS blocker carried less risk than the same rise on placebo in HFrEF, 1.19 against 1.48. In HFpEF it carried more, 1.78 against 1.25. The ejection fraction decides how to read it.",
+   "why": "The same number is read two ways, and which way depends on a fact already in the chart.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2017-RAS-inhibitor-WRF-meta-analysis"
+   ],
+   "links": [
+    "dr-nh",
+    "r-uptitrate"
+   ]
+  },
+  {
+   "id": "pl-inotrope",
+   "text": "Milrinone for 48 hours in 951 patients who did not need an inotrope raised sustained hypotension from 3.2 to 10.7 percent and new atrial arrhythmia from 1.5 to 4.6 percent, and did not shorten the stay. An inotrope without a low-output indication costs pressure and rhythm.",
+   "why": "An inotrope is still reached for when the creatinine rises in a patient who is congested and not underperfused.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/03-low-output-inotropes/2002-OPTIME-CHF"
+   ],
+   "links": [
+    "lo-nh"
+   ]
+  },
+  {
+   "id": "pl-door",
+   "text": "Of 39 admission variables in 33,046 hospitalizations, the three that split in-hospital mortality from 2.1 to 21.9 percent were urea nitrogen, systolic pressure and creatinine.",
+   "why": "At the door, the kidney and the pressure are the prognosis.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "cardiorenal/04-kidney-modifiers/2005-ADHERE-risk-tree"
+   ],
+   "links": [
+    "ov-ckd"
+   ]
   }
  ],
  "history": [
+  {
+   "id": "h-2008-types",
+   "date": "2008-11",
+   "kind": "idea",
+   "label": "Five types named",
+   "detail": "A classification by direction and tempo: acute or chronic, heart first or kidney first, or a systemic illness injuring both.",
+   "oddity": "It tells you which organ went first and nothing about which mechanism is limiting the kidney today.",
+   "src": "V",
+   "cards": [
+    "cardiorenal/00-guidelines/2019-AHA-cardiorenal-statement"
+   ]
+  },
   {
    "id": "h-2009-cvp",
    "date": "2009-02",
@@ -2880,14 +3051,15 @@
    "id": "cm-shock",
    "label": "Cardiogenic shock",
    "window": "Recognize within the hour and escalate; this is no longer a diuretic decision",
-   "cue": "Systolic below 90 with a cold periphery or a lactate above 2",
+   "cue": "Systolic below 90 with a cold periphery, oliguria or a lactate above 2",
    "detectedBy": [
     "r-shock"
    ],
    "src": "V",
    "cards": [
     "cardiorenal/03-perfusion-and-shock/2015-CardShock",
-    "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF"
+    "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF",
+    "cardiorenal/04-kidney-modifiers/topic-KDIGO-AKI-definition"
    ]
   },
   {
