@@ -1,6 +1,6 @@
 import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { AXES, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, pullMosaic, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type Rule, type Values } from "../core";
+import { AXES, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
@@ -747,6 +747,7 @@ export function App() {
                 pulled={pulled}
                 labelOf={(id) => pocket.mosaic!.factors.find((f) => f.id === id)!.label}
                 pull={pullMosaic(pocket, pulled, profile)}
+                couplings={pulledCouplings(pocket, pulled, mosaicActivity(pocket, profile))}
                 notes={pocket.mosaic.factors.filter((f) => pulled.includes(f.id) && f.note).map((f) => f.note!)}
                 cellName={(id) => cellById.get(id)!.name}
                 weightOf={(id) => resultById.get(id)?.weight ?? 0}
@@ -915,8 +916,8 @@ export function App() {
   );
 }
 
-function PullDetail({ pulled, labelOf, pull, notes, cellName, weightOf, onCell, onClear }: {
-  pulled: string[]; labelOf: (id: string) => string; pull: ReturnType<typeof pullMosaic>; notes: string[];
+function PullDetail({ pulled, labelOf, pull, couplings, notes, cellName, weightOf, onCell, onClear }: {
+  pulled: string[]; labelOf: (id: string) => string; pull: ReturnType<typeof pullMosaic>; couplings: PulledCoupling[]; notes: string[];
   cellName: (id: string) => string; weightOf: (id: string) => number;
   onCell: (id: string) => void; onClear: () => void;
 }) {
@@ -938,6 +939,26 @@ function PullDetail({ pulled, labelOf, pull, notes, cellName, weightOf, onCell, 
           </div>
         ))}
       </section>
+      {couplings.length > 0 && (
+        // What this factor moves and what moves it. Page drew every factor joined
+        // to every other; these are the joins the evidence base can give a reason for.
+        <section>
+          <h3>Coupled to</h3>
+          {couplings.map((c) => (
+            <div key={`${c.from}>${c.to}`} className={`cause coupling-row${c.share > 0 ? " live" : ""}`}>
+              <GradeChip g={c.grade} />
+              <span className="cause-text">
+                <span className="coupling-head">
+                  <span>{labelOf(c.from)} moves {labelOf(c.to).toLowerCase()}</span>
+                  {c.share > 0 && <span className="inplay">Active here</span>}
+                </span>
+                {c.tier === "conditional" && <span className="by">conditional</span>}
+                <span className="coupling-why">{c.because}</span>
+              </span>
+            </div>
+          ))}
+        </section>
+      )}
       {pull.profiles.length > 0 && (
         <section>
           <h3>{many ? "Profiles they produce" : "Profiles it produces"}</h3>

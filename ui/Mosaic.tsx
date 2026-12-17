@@ -1,5 +1,6 @@
+import { useId } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { pullMosaic, type Pocket, type Profile } from "../core";
+import { mosaicActivity, pullMosaic, type Pocket, type Profile } from "../core";
 import { noWidow } from "../core/breaks";
 import { axisColor, tokens, axisMark } from "./tokens";
 
@@ -30,6 +31,8 @@ const CITE_BAND = 46;   // the foot of the figure, where the citation sits
  * Leading is a function of the size it carries, not a number chosen once.
  */
 const LINE = 30;
+/** Advance per character of a factor name at its 24px bold face, rounded up: used only to choose a side. */
+const CHAR = 15;
 
 /** A long name over two lines, split as near the middle as a word boundary allows. */
 function wrapLabel(label: string): string[] {
@@ -49,11 +52,23 @@ const ease = tokens.motion.ease;
 
 export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; profile: Profile; pulled: string[]; onToggle: (id: string) => void }) {
   const m = pocket.mosaic!;
-  const weight = new Map(profile.cells.map((c) => [c.id, c.weight]));
   const cellName = new Map(pocket.map.cells.map((c) => [c.id, c.name]));
   const n = m.factors.length;
-  const share = m.factors.map((f) => f.profiles.reduce((t, id) => t + (weight.get(id) ?? 0), 0));
+  const activity = mosaicActivity(pocket, profile);
+  const share = activity.map((a) => a.direct);
   const maxShare = Math.max(...share, 0.0001);
+  const index = new Map(m.factors.map((f, i) => [f.id, i]));
+  const radius = (x: number) => 9 + 16 * (x / maxShare);
+  /*
+   * A factor a coupled neighbour moves further than the patient's own cells do
+   * gets a ring, drawn on the same scale as the discs and in the colour of the
+   * factor that moves it, so the eye reads volume's colour around cardiac
+   * output. The ring is hollow because the share is lent and not held. Where a
+   * factor already holds more than it is lent, nothing is added: the lent share
+   * is the larger of the two, never a sum.
+   */
+  const lent = activity.map((a) => (a.indirect > a.direct && a.via[0] ? a.via[0] : null));
+  const uid = useId().replace(/:/g, "");
   const at = (i: number, r: number) => {
     const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
     return { x: CX + r * Math.cos(a), y: CY + r * Math.sin(a), a };
@@ -61,7 +76,40 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
   const on = new Set(pulled);
   const any = on.size > 0;
   const isOn = (i: number) => on.has(m.factors[i].id);
-  const pos = m.factors.map((_, i) => at(i, isOn(i) ? R * 1.22 : R));
+  /*
+   * A pulled factor steps outward, and the one at the top stepped out of the
+   * picture: at 1.22 R its centre sat 42 units from the top edge, and its name
+   * is drawn above it, so pulling the dominant factor of a hormonal patient,
+   * which is the first thing a teacher does with one, printed "Chemical" with
+   * its upper half cut off. The step is as long as the frame allows in that
+   * direction and no longer: disc, ring, gap and a line of type have to fit
+   * above the centre.
+   */
+  const HEADROOM = 64;
+  /*
+   * The same below the centre, where the name is drawn under the node and the
+   * citation band is under that. The name used to be clamped above the band
+   * while the node went on down, so a heavy bottom factor had its name printed
+   * across its own disc: "Tubular handling" in every congested cardiorenal
+   * patient. The node now stops where its largest disc, the gap and the name
+   * still fit, so the figure gives way and the words do not. The room is sized
+   * for the largest disc the factor can ever hold, not the one it holds now, or
+   * the node would drift as the patient changed.
+   */
+  const into = new Set((m.couplings ?? []).map((c) => c.to));
+  const largest = (i: number) => (m.factors[i].profiles.length || into.has(m.factors[i].id) ? 27 : 9);
+  const linesOf = (i: number) => {
+    const dx = Math.cos(-Math.PI / 2 + (2 * Math.PI * i) / n);
+    // A name centred over or under its node has the width of the figure to use, so it is not wrapped.
+    return Math.abs(dx) < 0.3 ? [m.factors[i].label] : wrapLabel(m.factors[i].label);
+  };
+  const reach = (i: number, want: number) => {
+    const down = Math.sin(-Math.PI / 2 + (2 * Math.PI * i) / n);
+    if (down < -0.01) return Math.min(want, (CY - HEADROOM) / -down);
+    if (down > 0.01) return Math.min(want, (H - CITE_BAND - 32 - largest(i) - (linesOf(i).length - 1) * LINE - CY) / down);
+    return want;
+  };
+  const pos = m.factors.map((_, i) => at(i, reach(i, isOn(i) ? R * 1.22 : R)));
   const pull = pullMosaic(pocket, pulled, profile);
   // Each factor takes the colour of the axis it belongs to, so the mosaic and the map agree.
   const hue = (i: number) => {
@@ -77,6 +125,17 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
   const shown = (shared.length ? shared : pull.profiles).slice(0, 4);
   const labels = m.factors.filter((f) => on.has(f.id)).map((f) => f.label);
 
+  // The couplings drawn: the one lending each ringed factor its share, and every
+  // declared coupling of a pulled factor, thin where it carries nothing in this patient.
+  const edges = (m.couplings ?? []).flatMap((c) => {
+    const i = index.get(c.from)!, j = index.get(c.to)!;
+    const live = lent[j]?.from === c.from;
+    const carrying = activity[j].via.some((v) => v.from === c.from);
+    return live || on.has(c.from) || on.has(c.to) ? [{ i, j, tier: c.tier, live, carrying }] : [];
+  });
+  const ringed = lent.some(Boolean);
+  const conditional = edges.some((e) => e.tier === "conditional");
+
   return (
     <svg className="mosaic" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Page's mosaic of blood pressure regulation">
       {m.factors.flatMap((f, i) =>
@@ -88,7 +147,10 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
             <motion.line key={`${f.id}-${g.id}`} initial={false}
               animate={{ x1: pos[i].x, y1: pos[i].y, x2: pos[j].x, y2: pos[j].y, opacity: !any || hot ? 1 : 0.3 }}
               transition={{ duration: 0.5, ease }}
-              stroke={both ? tokens.color.ink : hot ? tokens.color.accent : tokens.color.line} strokeWidth={both ? 4 : hot ? 2 : 1.4} />
+              // A pulled factor used to light every line leaving it, which said it
+              // was joined to everything and drowned the couplings that carry a
+              // reason. Page's web stays as ground; only a pulled pair is drawn up.
+              stroke={both ? tokens.color.ink : tokens.color.line} strokeWidth={both ? 4 : 1.4} />
           );
         }),
       )}
@@ -98,6 +160,31 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
           x2={CX} y2={CY} transition={{ duration: 0.5, ease }}
           stroke={hue(i)} strokeWidth={isOn(i) ? 5 : 2.5} />
       ))}
+      <defs>
+        {m.factors.map((f, i) => (
+          <marker key={f.id} id={`cpl-${uid}-${i}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill={hue(i)} />
+          </marker>
+        ))}
+      </defs>
+      {edges.map((e) => {
+        const a = pos[e.i], b = pos[e.j];
+        const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+        const ux = (b.x - a.x) / len, uy = (b.y - a.y) / len;
+        const startGap = radius(share[e.i]) + 4;
+        const endGap = Math.max(radius(share[e.j]), lent[e.j] ? radius(lent[e.j]!.share) : 0) + 7;
+        const hot = isOn(e.i) || isOn(e.j);
+        return (
+          <motion.line key={`cpl-${e.i}-${e.j}`} className="coupling" initial={false}
+            animate={{
+              x1: a.x + ux * startGap, y1: a.y + uy * startGap, x2: b.x - ux * endGap, y2: b.y - uy * endGap,
+              opacity: !any || hot ? (e.carrying ? 1 : 0.35) : 0.3,
+            }}
+            transition={{ duration: 0.5, ease }}
+            stroke={hue(e.i)} strokeWidth={e.live ? 4 : e.carrying ? 3 : 2} strokeDasharray={e.tier === "conditional" ? "10 7" : undefined}
+            markerEnd={`url(#cpl-${uid}-${e.i})`} />
+        );
+      })}
       <motion.circle cx={CX} cy={CY} initial={false} animate={{ r: hubR }} transition={{ duration: 0.5, ease }}
         fill={tokens.color.panel} stroke={tokens.color.line} strokeWidth={2} />
       <foreignObject x={CX - hubR * 0.82} y={CY - hubR * 0.8} width={hubR * 1.64} height={hubR * 1.6}>
@@ -123,9 +210,24 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
       </foreignObject>
       {m.factors.map((f, i) => {
         const p = pos[i];
-        const r = 9 + 16 * (share[i] / maxShare);
+        const r = radius(share[i]);
+        const ring = lent[i] ? radius(lent[i]!.share) : 0;
+        const out = Math.max(r, ring ? ring + 2 : 0); // the label clears the ring as well as the disc
         const dx = Math.cos(p.a), dy = Math.sin(p.a);
-        const anchor = Math.abs(dx) < 0.3 ? "middle" : dx > 0 ? "start" : "end";
+        const lines = linesOf(i);
+        /*
+         * A name is drawn outward from its node, and beside a node there is only
+         * so much frame. "Neurohormonal" is one word, so wrapping cannot shorten
+         * it, and once its disc grew it began outside the left edge again, in
+         * every congested patient, which the gate missed because it measured the
+         * mosaic at rest. Where the name will not fit beside the node it is set
+         * above it, centred, where there is room. The width here is an estimate
+         * to choose a side with; the gate measures the drawn box.
+         */
+        const wide = Math.max(...lines.map((l) => l.length)) * CHAR;
+        const beside = dx > 0 ? p.x + out + 22 + wide <= W - 8 : p.x - out - 22 - wide >= 8;
+        const above = Math.abs(dx) >= 0.3 && !beside;
+        const anchor = above || Math.abs(dx) < 0.3 ? "middle" : dx > 0 ? "start" : "end";
         return (
           <motion.g key={f.id} className="factor" role="button" tabIndex={0}
             aria-pressed={isOn(i)} onClick={() => onToggle(f.id)}
@@ -133,15 +235,21 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
             initial={false} animate={{ opacity: !any || isOn(i) ? 1 : 0.45 }} transition={{ duration: 0.4, ease }}>
             <motion.circle initial={false} animate={{ cx: p.x, cy: p.y, r }} transition={{ duration: 0.5, ease }}
               fill={hue(i)} />
+            <motion.circle className="lent" initial={false}
+              animate={{ cx: p.x, cy: p.y, r: ring || r, opacity: ring ? 1 : 0 }} transition={{ duration: 0.5, ease }}
+              fill="none" stroke={lent[i] ? hue(index.get(lent[i]!.from)!) : hue(i)} strokeWidth={4}
+              strokeDasharray={lent[i]?.tier === "conditional" ? "7 5" : undefined} />
             <motion.text initial={false}
               animate={{
-                x: p.x + dx * (r + 22),
+                x: above ? p.x : p.x + dx * (out + 22),
                 // Below the centre the name is drawn downward, so it is held above
                 // the citation band whatever it says and however many lines it takes.
-                y: Math.min(p.y + dy * (r + 22) + 10, H - CITE_BAND - (wrapLabel(f.label).length - 1) * LINE),
+                y: above
+                  ? p.y - out - 16 - (lines.length - 1) * LINE
+                  : Math.min(p.y + dy * (out + 22) + 10, H - CITE_BAND - (lines.length - 1) * LINE),
               }}
               transition={{ duration: 0.5, ease }} textAnchor={anchor} className="factor-label">
-              {wrapLabel(f.label).map((line, li) => (
+              {lines.map((line, li) => (
                 // x is 0 because the motion values above are applied as a transform
                 // on this text, so a tspan's absolute x would be added to it twice.
                 <tspan key={line} x={0} dy={li === 0 ? 0 : LINE}>{line}</tspan>
@@ -150,6 +258,16 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
           </motion.g>
         );
       })}
+      {ringed && (
+        // The key is drawn only when there is a ring to read, and inside the
+        // drawing, so it reaches the stage and a recording with it.
+        <g className="mosaic-key">
+          <circle cx={26} cy={26} r={11} fill="none" stroke={tokens.color.grey} strokeWidth={4} />
+          <text x={48} y={33} className="mosaic-cite">moved by the factor of that colour</text>
+          {conditional && <line x1={15} y1={58} x2={37} y2={58} stroke={tokens.color.grey} strokeWidth={4} strokeDasharray="7 5" />}
+          {conditional && <text x={48} y={65} className="mosaic-cite">conditional</text>}
+        </g>
+      )}
       <text x={W / 2} y={H - 12} textAnchor="middle" className="mosaic-cite">{m.cite}</text>
     </svg>
   );

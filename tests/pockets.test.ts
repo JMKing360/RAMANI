@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { combineTopics, computeProfile, decisionItem, isGrid, presentable, type Pocket } from "../core";
+import { COUPLING_SCALE, combineTopics, computeProfile, decisionItem, isGrid, mosaicActivity, presentable, type Pocket } from "../core";
 import { POCKETS, initialValues } from "../ui/pockets";
 import CITATIONS from "../core/citations.json";
 
@@ -39,6 +39,7 @@ const citedCards = (p: Pocket): string[] => [
   ...p.cantMiss.flatMap((x) => x.cards),
   ...(p.mosaic?.cards ?? []),
   ...(p.mosaic?.factors ?? []).flatMap((f) => f.causes.flatMap((c) => c.cards ?? [])),
+  ...(p.mosaic?.couplings ?? []).flatMap((c) => c.cards),
 ];
 
 describe("the registry", () => {
@@ -496,4 +497,57 @@ describe("a mosaic cause is marked by a fact that names it", () => {
       expect(labels.size, key).toBeGreaterThan(1);
     }
   });
+});
+
+/*
+ * A coupling says one factor moves another. No card in this base carries a
+ * coefficient for any of them, so the engine draws two ordinal tiers and prints
+ * no number, and a coupling's reason may not quote one either. The scale is
+ * asserted here for every declared patient of every pocket, because a drawn
+ * quantity with no stated bound will be read as a measurement.
+ */
+/*
+ * A pocket whose mosaic declares no coupling says why here. Declaring one to
+ * have one is the thing this project is written against.
+ */
+const NO_COUPLINGS: Record<string, string> = {
+  cardiorenal:
+    "its one carded coupling, renin tracking chloride, is already written into the rules that move the neurohormonal cells, so a ring would say it twice; low output driving neurohormonal activation and neurohormonal drive holding congestion have no card in this base",
+};
+
+describe("mosaic couplings", () => {
+  for (const pocket of POCKETS) {
+    const couplings = pocket.mosaic?.couplings ?? [];
+    it(`${pocket.id}: declares couplings, each with a reason and no figure in it, or says why it has none`, () => {
+      if (NO_COUPLINGS[pocket.id]) return expect(couplings).toEqual([]);
+      expect(couplings.length).toBeGreaterThan(0);
+      for (const c of couplings) {
+        expect(c.because.length, `${c.from} to ${c.to}`).toBeGreaterThan(40);
+        expect(c.because, `${c.from} to ${c.to} quotes a figure`).not.toMatch(/\d/);
+      }
+    });
+    it(`${pocket.id}: an indirect share never exceeds half the largest direct share, in any declared patient`, () => {
+      const patients = [
+        {}, ...(pocket.presets ?? []).map((x) => x.values), ...(pocket.topics ?? []).map((t) => t.values),
+      ].map((v) => ({ ...initialValues(pocket), ...v }));
+      for (const v of patients) {
+        const a = mosaicActivity(pocket, computeProfile(pocket, v as never));
+        const top = Math.max(...a.map((x) => x.direct));
+        for (const f of a) {
+          expect(f.indirect).toBeLessThanOrEqual(top * COUPLING_SCALE.obligate + 1e-12);
+          expect(f.direct).toBeGreaterThanOrEqual(0);
+        }
+      }
+    });
+    it(`${pocket.id}: some declared patient makes a coupling visible, or the wiring is decoration`, () => {
+      if (NO_COUPLINGS[pocket.id]) return;
+      const patients = [...(pocket.presets ?? []).map((x) => x.values), ...(pocket.topics ?? []).map((t) => t.values)]
+        .map((v) => ({ ...initialValues(pocket), ...v }));
+      const seen = new Set<string>();
+      for (const v of patients)
+        for (const f of mosaicActivity(pocket, computeProfile(pocket, v as never)))
+          if (f.indirect > f.direct && f.via[0]) seen.add(`${f.via[0].from}>${f.id}`);
+      expect(seen.size).toBeGreaterThan(0);
+    });
+  }
 });

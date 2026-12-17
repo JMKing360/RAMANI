@@ -1,6 +1,6 @@
 // Topics, practice changes and decision items. Like the rest of the core, this file knows no disease:
 // everything it reasons about comes from the pocket.
-import type { Change, Divergence, HistoryPoint, Pocket, Rule, Values } from "./schema";
+import type { Change, Divergence, HistoryPoint, MosaicCoupling, Pocket, Rule, Values } from "./schema";
 import type { Profile } from "./profile";
 
 // Combine topic bundles into one composite patient. When two topics set the same finding,
@@ -182,6 +182,72 @@ export function pullMosaic(pocket: Pocket, factorIds: string[], profile?: Profil
     .map((c) => ({ ...c, by: c.by.sort((a, b) => order.indexOf(a) - order.indexOf(b)) }))
     .sort((a, b) => b.by.length - a.by.length);
   return { profiles, causes };
+}
+
+/*
+ * How far a coupling carries its source's share. These are a drawing
+ * convention and not physiology: no card in this base carries a coefficient
+ * for any coupling, so a number here cannot be a measurement and is never
+ * printed. What they encode is ordinal and nothing more: an indirect move is
+ * always drawn smaller than the direct one that causes it, and a conditional
+ * coupling smaller than an obligate one.
+ */
+export const COUPLING_SCALE = { obligate: 0.5, conditional: 0.25 } as const;
+
+export interface FactorActivity {
+  id: string;
+  /** The patient's own weight in the cells this factor drives. */
+  direct: number;
+  /** What the strongest coupling into this factor carries. The maximum, never the sum: two sources are not twice the evidence. */
+  indirect: number;
+  /** Every coupling into it that carries anything, strongest first. */
+  via: { from: string; tier: MosaicCoupling["tier"]; share: number }[];
+}
+
+/*
+ * Each factor's own share and what its neighbours lend it. One hop and no
+ * further: a lent share is read off the source's direct share only, so a
+ * coupling can never feed itself round a loop, and chemical driving volume
+ * driving output does not hand output a share that began as an inference about
+ * volume. Two hops would be an inference resting on an inference.
+ */
+export function mosaicActivity(pocket: Pocket, profile: Profile): FactorActivity[] {
+  const factors = pocket.mosaic?.factors ?? [];
+  const weight = new Map(profile.cells.map((c) => [c.id, c.weight]));
+  const sum = (ids: string[]) => ids.reduce((t, id) => t + (weight.get(id) ?? 0), 0);
+  const cellsOf = new Map(factors.map((f) => [f.id, f.profiles]));
+  // An overlay the patient cannot have is already out of profile.overlays, so a
+  // coupling that waits on a ruled-out entity is withdrawn with it.
+  const inPlay = new Set(profile.overlays.map((o) => o.id));
+  return factors.map((f) => {
+    const via = (pocket.mosaic?.couplings ?? [])
+      .filter((c) => c.to === f.id && (!c.ifOverlay || c.ifOverlay.some((o) => inPlay.has(o))))
+      .map((c) => ({ from: c.from, tier: c.tier, share: sum(c.through ?? cellsOf.get(c.from) ?? []) * COUPLING_SCALE[c.tier] }))
+      .filter((v) => v.share > 0)
+      .sort((a, b) => b.share - a.share);
+    return { id: f.id, direct: sum(f.profiles), indirect: via[0]?.share ?? 0, via };
+  });
+}
+
+export interface PulledCoupling {
+  from: string;
+  to: string;
+  tier: MosaicCoupling["tier"];
+  grade: Rule["grade"];
+  because: string;
+  cards: string[];
+  /** What it carries in this patient, zero when its source cells hold nothing or its entity is not in play. */
+  share: number;
+}
+
+/** The declared couplings into and out of the pulled factors, those carrying something first. */
+export function pulledCouplings(pocket: Pocket, factorIds: string[], activity: FactorActivity[]): PulledCoupling[] {
+  const on = new Set(factorIds);
+  const carried = new Map(activity.flatMap((f) => f.via.map((v) => [`${v.from}>${f.id}`, v.share] as const)));
+  return (pocket.mosaic?.couplings ?? [])
+    .filter((c) => on.has(c.from) || on.has(c.to))
+    .map((c) => ({ from: c.from, to: c.to, tier: c.tier, grade: c.grade, because: c.because, cards: c.cards, share: carried.get(`${c.from}>${c.to}`) ?? 0 }))
+    .sort((a, b) => b.share - a.share);
 }
 
 // Divergences that bear on the patient in front of you: linked to a leading node, an active lane,

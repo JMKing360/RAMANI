@@ -349,6 +349,11 @@ button { font-family: inherit; }
 .cause.shared .cause-text { font-weight: 700; }
 .cause-text { flex: 1; line-height: 1.4; }
 .by { display: block; font-size: 0.68rem; font-weight: 700; color: var(--grey); margin-top: 0.1rem; }
+/* A coupling's reason is body text under its heading, never bold with it: the
+   row goes bold when the coupling is carrying something, and a paragraph of
+   bold is a paragraph nobody reads. */
+.coupling-head { display: flex; gap: 0.5rem; align-items: baseline; }
+.coupling-why { display: block; font-weight: 400; font-size: 0.78rem; line-height: 1.45; color: var(--ink-soft); margin-top: 0.2rem; }
 .inplay { margin-left: auto; font-size: 0.68rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
 
 /* Test me */

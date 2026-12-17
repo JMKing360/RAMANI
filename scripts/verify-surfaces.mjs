@@ -1146,6 +1146,62 @@ for (const id of REGISTRY) {
 }
 
 /*
+ * A pulled factor steps outward and its name is drawn beyond it, and the one at
+ * the top stepped out of the picture: pulling the dominant factor of a hormonal
+ * patient printed its name with the upper half cut off, and a coupling ring
+ * pushed it further. The mosaic was only ever measured at rest. So every
+ * declared patient is opened and the top and bottom factors pulled, and one
+ * patient has every factor pulled in turn, and each time every word in the
+ * drawing has to be inside it and clear of every other word.
+ */
+for (const id of REGISTRY) {
+  const pocket = pocketFile(id);
+  if (!pocket.mosaic) continue;
+  const n = pocket.mosaic.factors.length;
+  const bad = [];
+  let pulls = 0;
+  const topics = (pocket.topics ?? []).map((t) => t.id);
+  for (const [k, t] of topics.entries()) {
+    const [page, errs] = await open(`${dist}#pocket=${id}&view=mosaic&topics=${t}`, 1440, 900);
+    const which = k === 0 ? [...Array(n).keys()] : [0, Math.floor(n / 2)];
+    for (const i of which) {
+      const press = () => page.evaluate((i) => document.querySelectorAll("svg.mosaic g.factor")[i].dispatchEvent(new MouseEvent("click", { bubbles: true })), i);
+      await press();
+      await settle(page);
+      pulls++;
+      const r = await page.evaluate(() => {
+        const svg = document.querySelector("svg.mosaic");
+        const box = svg.getBoundingClientRect();
+        const words = [...svg.querySelectorAll("text")].map((t) => ({ s: t.textContent, b: t.getBoundingClientRect() }));
+        const out = words.filter((w) => w.b.left < box.left - 1 || w.b.right > box.right + 1 || w.b.top < box.top - 1 || w.b.bottom > box.bottom + 1).map((w) => w.s);
+        const hits = [];
+        for (let a = 0; a < words.length; a++) for (let b = a + 1; b < words.length; b++) {
+          const p = words[a].b, q = words[b].b;
+          if (p.left < q.right - 1 && q.left < p.right - 1 && p.top < q.bottom - 1 && q.top < p.bottom - 1) hits.push(`${words[a].s} on ${words[b].s}`);
+        }
+        // A name printed across its own disc is not two texts meeting, so the
+        // collision test above cannot see it. It shipped at the foot of the figure.
+        const onDisc = [...svg.querySelectorAll("g.factor")].filter((g) => {
+          const d = g.querySelector("circle").getBoundingClientRect(), t = g.querySelector("text").getBoundingClientRect();
+          return d.left < t.right - 1 && t.left < d.right - 1 && d.top < t.bottom - 1 && t.top < d.bottom - 1;
+        }).map((g) => g.querySelector("text").textContent);
+        return { out, hits, onDisc, on: svg.querySelectorAll("g.factor[aria-pressed='true']").length };
+      });
+      if (r.on !== 1) bad.push(`${t}: pulling factor ${i} left ${r.on} pulled`);
+      if (r.out.length) bad.push(`${t}, ${pocket.mosaic.factors[i].label} pulled: "${r.out[0]}" runs out of the drawing`);
+      if (r.hits.length) bad.push(`${t}, ${pocket.mosaic.factors[i].label} pulled: ${r.hits[0]}`);
+      if (r.onDisc.length) bad.push(`${t}, ${pocket.mosaic.factors[i].label} pulled: "${r.onDisc[0]}" is printed across its own disc`);
+      await press();
+      await settle(page);
+    }
+    if (errs.length) bad.push(`console: ${errs[0].slice(0, 90)}`);
+    await page.close();
+  }
+  if (bad.length) fail(`${id.padEnd(13)} mosaic, pulled: ${bad.slice(0, 4).join(" | ")}`);
+  else ok(`${id.padEnd(13)} every pulled factor keeps its name in the drawing   ${pulls} pulls over ${topics.length} patients`);
+}
+
+/*
  * The stage and the teacher's window talk over BroadcastChannel, and an effect
  * there that takes anything but primitives turns into a message loop that
  * re-renders the surface continuously. This counts repaints at rest.

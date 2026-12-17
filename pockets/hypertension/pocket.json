@@ -1166,6 +1166,137 @@
      "autonomic"
     ]
    }
+  ],
+  "couplings": [
+   {
+    "from": "volume",
+    "to": "output",
+    "tier": "obligate",
+    "grade": "P",
+    "because": "A retained sodium load expands plasma volume and the heart puts out more, so volume hypertension begins as a high-output state, and the first days of a diuretic lower pressure by lowering output.",
+    "cards": [
+     "hypertension/06-physiology/05-volume-and-fluids"
+    ]
+   },
+   {
+    "from": "volume",
+    "to": "caliber",
+    "tier": "conditional",
+    "grade": "C",
+    "because": "Held over weeks, a volume-expanded high-output state becomes a high-resistance state at the same pressure. Hall reads that conversion as pressure-dependent and flow-dependent autoregulation, while Kurtz and Morris place salt sensitivity in the vascular and neural handling of a retained load, so the step is taught as contested.",
+    "cards": [
+     "hypertension/06-physiology/05-volume-and-fluids",
+     "hypertension/06-physiology/01-pressure-natriuresis"
+    ]
+   },
+   {
+    "from": "chemical",
+    "to": "volume",
+    "tier": "obligate",
+    "through": [
+     "sdh.endocrine",
+     "resistant.endocrine"
+    ],
+    "ifOverlay": [
+     "pa",
+     "nonaldo"
+    ],
+    "grade": "E",
+    "because": "A mineralocorticoid signal raises ENaC abundance and open probability in the principal cell, so the hormone holds sodium and the patient is volume-loaded. In resistant hypertension thoracic fluid content fell with spironolactone and not with bisoprolol or doxazosin.",
+    "cards": [
+     "hypertension/06-physiology/02-nephron-segment-by-segment",
+     "hypertension/06-physiology/05-volume-and-fluids"
+    ]
+   },
+   {
+    "from": "chemical",
+    "to": "caliber",
+    "tier": "obligate",
+    "through": [
+     "idh.endocrine",
+     "crisis.endocrine"
+    ],
+    "grade": "P",
+    "because": "Hypothyroidism raises systemic vascular resistance and with it the diastolic pressure, and catecholamine excess constricts resistance vessels through the alpha receptor, which is why a beta blocker is never given first.",
+    "cards": [
+     "hypertension/05-secondary-other/topic-thyroid-parathyroid",
+     "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma",
+     "hypertension/06-physiology/04-raas-and-hormones"
+    ]
+   },
+   {
+    "from": "neural",
+    "to": "output",
+    "tier": "obligate",
+    "through": [
+     "resistant.neuro",
+     "idh.neuro",
+     "crisis.neuro"
+    ],
+    "grade": "P",
+    "because": "Cardiac norepinephrine spillover is raised in established hypertension, and the young patient with a fast resting rate carries a raised output on sympathetic drive.",
+    "cards": [
+     "hypertension/06-physiology/07-autonomic-and-airflow",
+     "hypertension/06-physiology/09-clinical-reasoning-map"
+    ]
+   },
+   {
+    "from": "neural",
+    "to": "caliber",
+    "tier": "obligate",
+    "through": [
+     "resistant.neuro",
+     "idh.neuro",
+     "crisis.neuro"
+    ],
+    "grade": "P",
+    "because": "Muscle sympathetic nerve activity is vasoconstrictor traffic to resistance vessels, and it is raised in established hypertension on microneurography.",
+    "cards": [
+     "hypertension/06-physiology/07-autonomic-and-airflow"
+    ]
+   },
+   {
+    "from": "neural",
+    "to": "chemical",
+    "tier": "obligate",
+    "through": [
+     "resistant.neuro",
+     "idh.neuro",
+     "crisis.neuro"
+    ],
+    "grade": "P",
+    "because": "Adrenergic stimulation of the juxtaglomerular cell is one of the three inputs to renin release, so sympathetic drive raises renin and beta blockade lowers it.",
+    "cards": [
+     "hypertension/06-physiology/04-raas-and-hormones"
+    ]
+   },
+   {
+    "from": "caliber",
+    "to": "chemical",
+    "tier": "conditional",
+    "through": [
+     "sdh.renal"
+    ],
+    "grade": "P",
+    "because": "When the narrowed vessel is a renal artery, the fall in perfusion pressure beyond the stenosis releases renin and raises angiotensin II and aldosterone. In bilateral disease or a solitary kidney the state turns volume-dependent and renin may normalize.",
+    "cards": [
+     "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+     "hypertension/06-physiology/04-raas-and-hormones"
+    ]
+   },
+   {
+    "from": "caliber",
+    "to": "neural",
+    "tier": "conditional",
+    "through": [
+     "sdh.renal"
+    ],
+    "grade": "P",
+    "because": "Afferent renal sensory nerves carry signal from a diseased or ischemic kidney to the hypothalamus and brainstem and raise central sympathetic outflow. Denervating the kidney lowered sympathetic traffic to the leg, which only the afferent arm explains.",
+    "cards": [
+     "hypertension/06-physiology/07-autonomic-and-airflow"
+    ]
+   }
   ]
  },
  "findings": [

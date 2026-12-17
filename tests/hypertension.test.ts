@@ -729,3 +729,142 @@ describe("the accumulation beat accumulates on the map", () => {
     expect(p.top.filter((c) => c.weight > 0).length).toBeGreaterThanOrEqual(3);
   });
 });
+
+/*
+ * Page drew every factor joined to every other, and the engine drew that and
+ * stopped: a factor moved only when the patient's own cells sat in it, so a
+ * volume-loaded patient showed cardiac output at rest. The owner's instruction
+ * was that unselected elements are always indirectly moving. A coupling is
+ * declared in the pocket with its grade, its reason and its cards, and the
+ * engine carries a factor's own share one hop along it.
+ */
+import { COUPLING_SCALE, mosaicActivity } from "../core";
+
+describe("mosaic coupling", () => {
+  const clone = () => JSON.parse(JSON.stringify(raw)) as { mosaic: { couplings: Record<string, unknown>[] } };
+  const act = (values: Record<string, unknown>) => {
+    const a = mosaicActivity(pocket, computeProfile(pocket, { ...initialValues(pocket), ...values } as never));
+    return Object.fromEntries(a.map((x) => [x.id, x]));
+  };
+  const pa = () => act({ renin: "suppressed", aldo: "10 or more", k: 3.1, hco3: 30 });
+  const hypothyroid = pocket.topics!.find((t) => t.id === "thyroid")!.values;
+
+  it("a hormonal patient moves volume, though no volume finding was touched", () => {
+    const a = pa();
+    expect(a.chemical.direct).toBeGreaterThan(a.volume.direct);
+    expect(a.volume.indirect).toBeGreaterThan(0);
+    expect(a.volume.via[0].from).toBe("chemical");
+  });
+  it("carries a share one hop and no further", () => {
+    // Chemical lends volume a share and volume is coupled to output. Output gets
+    // nothing from it, because volume has no weight of its own in this patient
+    // and a lent share is not lent on: that would be an inference on an inference.
+    const a = pa();
+    expect(a.volume.direct).toBe(0);
+    expect(a.volume.indirect).toBeGreaterThan(0);
+    expect(a.output.via.filter((v) => v.from === "volume")).toEqual([]);
+  });
+  it("carries exactly the source's own weight in the cells the coupling names, at its tier", () => {
+    const profile = computeProfile(pocket, { ...initialValues(pocket), ...hypothyroid } as never);
+    const w = new Map(profile.cells.map((c) => [c.id, c.weight]));
+    const caliber = mosaicActivity(pocket, profile).find((f) => f.id === "caliber")!;
+    expect(caliber.via[0]).toEqual({ from: "chemical", tier: "obligate", share: w.get("idh.endocrine")! * COUPLING_SCALE.obligate });
+  });
+  it("takes the strongest incoming coupling, never the sum", () => {
+    const a = pa();
+    for (const f of Object.values(a)) {
+      expect(f.indirect).toBeCloseTo(Math.max(0, ...f.via.map((v) => v.share)), 10);
+      expect(f.via.map((v) => v.share)).toEqual([...f.via.map((v) => v.share)].sort((x, y) => y - x));
+    }
+  });
+  it("draws a conditional coupling at half an obligate one, and says it is a convention", () => {
+    expect(COUPLING_SCALE.conditional).toBe(COUPLING_SCALE.obligate / 2);
+    expect(COUPLING_SCALE.obligate).toBeLessThan(1);
+  });
+  it("leaves a factor nothing is coupled into without an indirect share", () => {
+    const into = new Set(pocket.mosaic!.couplings!.map((c) => c.to));
+    const a = pa();
+    for (const f of pocket.mosaic!.factors) if (!into.has(f.id)) expect(a[f.id].indirect, f.id).toBe(0);
+  });
+
+  /*
+   * A factor is a class. The first draft coupled chemical to volume whole, so a
+   * hypothyroid patient was lent a volume load on the strength of what
+   * aldosterone does, the defect the owner had found an hour earlier in the
+   * causes, one level up.
+   */
+  it("a hormone that does not hold sodium lends no volume", () => {
+    const a = act(hypothyroid);
+    expect(a.chemical.direct).toBeGreaterThan(0);
+    expect(a.volume.indirect).toBe(0);
+    expect(a.caliber.via[0].from).toBe("chemical");
+  });
+  it("a phaeochromocytoma screen in a resistant patient lends no volume either", () => {
+    const base = combineTopics(pocket, ["resistant", "paroxysms"]);
+    expect(act(base).volume.via.filter((v) => v.from === "chemical")).toEqual([]);
+    expect(act({ ...base, renin: "suppressed", aldo: "10 or more" }).volume.via.some((v) => v.from === "chemical")).toBe(true);
+  });
+  it("a renin that rules primary aldosteronism out withdraws the volume it lent", () => {
+    const suspected = { af: "AF, no other cause identified" };
+    expect(act(suspected).volume.via.some((v) => v.from === "chemical")).toBe(true);
+    expect(act({ ...suspected, renin: "high" }).volume.via.some((v) => v.from === "chemical")).toBe(false);
+  });
+  it("supine hypertension in autonomic failure is not sympathetic drive", () => {
+    const a = act({ supine_oh: true, sbp: 172, dbp: 84 });
+    expect(a.neural.direct).toBeGreaterThan(0);
+    for (const f of Object.values(a)) expect(f.via.filter((v) => v.from === "neural"), f.id).toEqual([]);
+  });
+
+  /*
+   * Every coupling is reached by a patient the engine can be set to, and is
+   * then the visible one: lent more than the factor holds itself. A coupling
+   * no patient can show is wiring nobody will ever see move.
+   */
+  const REACHED_BY: Record<string, Record<string, unknown>> = {
+    "volume>output": { egfr: 40 },
+    "volume>caliber": combineTopics(pocket, ["primary", "stiff"]),
+    "chemical>volume": { renin: "suppressed", aldo: "10 or more", k: 3.1, hco3: 30 },
+    "chemical>caliber": hypothyroid,
+    "neural>output": combineTopics(pocket, ["osa", "resistant"]),
+    "neural>caliber": (pocket.presets ?? []).find((x) => x.id === "young-fast")!.values,
+    "neural>chemical": (pocket.presets ?? []).find((x) => x.id === "young-fast")!.values,
+    "caliber>chemical": { bruit: true, renin: "high", aldo: "10 or more" },
+    "caliber>neural": { bruit: true, renin: "high", aldo: "10 or more" },
+  };
+  it("names a reaching patient for every coupling it declares, and for no other", () => {
+    expect(Object.keys(REACHED_BY).sort()).toEqual(pocket.mosaic!.couplings!.map((c) => `${c.from}>${c.to}`).sort());
+  });
+  for (const [key, values] of Object.entries(REACHED_BY)) {
+    it(`${key} is visible in a patient the engine can show`, () => {
+      const [from, to] = key.split(">");
+      const f = act(values)[to];
+      expect(f.via.some((v) => v.from === from), "carries nothing").toBe(true);
+      expect(f.via.find((v) => v.from === from)!.share, "lent less than the factor already holds").toBeGreaterThan(f.direct);
+    });
+  }
+
+  it("refuses a coupling to a factor that does not exist", () => {
+    const r = clone(); r.mosaic.couplings[0].to = "humours";
+    expect(() => loadPocket(r)).toThrow(/coupling .*unknown factor humours/);
+  });
+  it("refuses a factor coupled to itself", () => {
+    const r = clone(); r.mosaic.couplings[0].to = r.mosaic.couplings[0].from;
+    expect(() => loadPocket(r)).toThrow(/coupled to itself/);
+  });
+  it("refuses the same pair declared twice", () => {
+    const r = clone(); r.mosaic.couplings.push({ ...r.mosaic.couplings[0] });
+    expect(() => loadPocket(r)).toThrow(/declared twice/);
+  });
+  it("refuses a coupling through a cell its source does not drive", () => {
+    const r = clone(); r.mosaic.couplings[0].through = ["crisis.vascular"];
+    expect(() => loadPocket(r)).toThrow(/crisis.vascular is not a cell volume drives/);
+  });
+  it("refuses a coupling that waits on an overlay nobody declared", () => {
+    const r = clone(); r.mosaic.couplings[0].ifOverlay = ["humours"];
+    expect(() => loadPocket(r)).toThrow(/unknown overlay humours/);
+  });
+  it("refuses a coupling out of a factor no cell can fill, because it could never move anything", () => {
+    const r = clone(); r.mosaic.couplings[0].from = "viscosity";
+    expect(() => loadPocket(r)).toThrow(/viscosity drives no cell/);
+  });
+});

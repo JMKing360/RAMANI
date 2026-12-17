@@ -273,6 +273,38 @@ export const Change = z.object({
   links: z.array(z.string()).min(1), // node, lane, overlay or rule ids that make this change relevant
 });
 
+/*
+ * One factor of the mosaic moving another. Page joined every factor to every
+ * other and the engine drew that, which says they are related and not how, so a
+ * factor moved only when the patient's own cells sat in it. A coupling is
+ * declared with its grade, its reason and its cards, like a rule.
+ *
+ * The tier is ordinal, because that is all the evidence supports. No card in
+ * this base carries a coefficient for any coupling, so `obligate` says the
+ * physiology couples the two whenever the first is raised, and `conditional`
+ * says it does so in some states or over time, and nothing finer is claimed.
+ */
+export const MosaicCoupling = z.object({
+  from: z.string(),
+  to: z.string(),
+  tier: z.enum(["obligate", "conditional"]),
+  /*
+   * A factor is a class, and a coupling is usually true of some of its members
+   * and false of others: a hormonal drive holds sodium when the hormone is
+   * aldosterone, and a phaeochromocytoma is volume-contracted. Declared factor
+   * to factor, the first draft lent volume to a hypothyroid patient. `through`
+   * names the cells of the source whose weight this coupling carries, and
+   * `ifOverlay` holds it until one of the named entities is in play where a
+   * cell is itself a class, as the resistant row's hidden endocrine cause is.
+   */
+  through: z.array(z.string()).min(1).optional(),
+  ifOverlay: z.array(z.string()).min(1).optional(),
+  grade: Grade,
+  because: z.string(),
+  cards: z.array(z.string()).min(1),
+});
+export type MosaicCoupling = z.infer<typeof MosaicCoupling>;
+
 // Page's mosaic (1949): regulators around perfusion. Each factor names the nodes it drives
 // and the causes behind it.
 export const MosaicFactor = z.object({
@@ -495,6 +527,7 @@ export const Pocket = z.object({
     cite: z.string(),
     cards: z.array(z.string()).min(1),
     factors: z.array(MosaicFactor).min(3),
+    couplings: z.array(MosaicCoupling).optional(),
   }).optional(),
   findings: z.array(Finding),
   derived: z.array(Derived),
@@ -757,6 +790,25 @@ export function loadPocket(raw: unknown): Pocket {
     for (const c of f.causes)
       for (const id of [...(c.recordedBy ?? []), ...(c.suspectedBy ?? [])])
         if (!ruleIds.has(id)) problems.push(`mosaic ${f.id}, cause ${c.label}: unknown rule ${id}`);
+  }
+
+  {
+    const factors = new Map((p.mosaic?.factors ?? []).map((f) => [f.id, f]));
+    const pairs = new Set<string>();
+    for (const c of p.mosaic?.couplings ?? []) {
+      const name = `coupling ${c.from} to ${c.to}`;
+      for (const id of [c.from, c.to]) if (!factors.has(id)) problems.push(`${name}: unknown factor ${id}`);
+      if (c.from === c.to) problems.push(`${name}: a factor coupled to itself`);
+      if (pairs.has(`${c.from}>${c.to}`)) problems.push(`${name}: declared twice`);
+      pairs.add(`${c.from}>${c.to}`);
+      // A coupling carries its source's own share. A source no cell can fill
+      // never has one, so the coupling could never move anything: a bed nothing can raise.
+      if (factors.get(c.from)?.profiles.length === 0)
+        problems.push(`${name}: ${c.from} drives no cell, so this coupling could never move anything`);
+      for (const id of c.through ?? [])
+        if (!factors.get(c.from)?.profiles.includes(id)) problems.push(`${name}: ${id} is not a cell ${c.from} drives`);
+      for (const id of c.ifOverlay ?? []) if (!overlayIds.has(id)) problems.push(`${name}: unknown overlay ${id}`);
+    }
   }
 
   // A can't-miss item nothing can detect is a poster, not a safety net.
