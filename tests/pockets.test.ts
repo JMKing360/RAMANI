@@ -623,11 +623,10 @@ describe("nothing on the panel is there for show", () => {
     it(`${pocket.id}: a printed value carries its unit or is a share, and prints nothing while an input is unrecorded`, () => {
       for (const d of pocket.derived.filter((x) => x.readout)) expect(d.unit !== undefined || d.as === "percent", d.id).toBe(true);
       const rest = readouts(pocket, computeProfile(pocket, initialValues(pocket) as never).values);
-      const sentinel = new Set(pocket.findings.filter((f) => f.kind === "number" && f.min === 0 && f.initial === 0).map((f) => f.id));
-      for (const r of rest) {
-        const d = pocket.derived.find((x) => x.id === r.id)!;
-        expect(d.args.some((a) => typeof a === "string" && sentinel.has(a)), `${r.id} printed from an unrecorded input`).toBe(false);
-      }
+      // Not recorded has two forms: a number that starts with no value, and the sentinel under a declared floor.
+      const unrecorded = new Set(pocket.findings.filter((f) => f.kind === "number" && (f.initial === undefined || (f.floor !== undefined && f.initial === f.min))).map((f) => f.id));
+      const leans = (id: string): boolean => unrecorded.has(id) || (pocket.derived.find((d) => d.id === id)?.args ?? []).some((a) => typeof a === "string" && leans(a));
+      for (const r of rest) expect(leans(r.id), `${r.id} printed from an unrecorded input`).toBe(false);
     });
   }
   it("the interface names no value and quotes no figure of its own in the readout", () => {
@@ -636,6 +635,57 @@ describe("nothing on the panel is there for show", () => {
     expect(fn.length).toBeGreaterThan(50);
     expect(fn).not.toMatch(/\d/);
     expect(fn).not.toMatch(/night_|pp_prop|"pp"|"map"/);
+  });
+});
+
+/*
+ * A number nobody measured is not a normal number (renal and cardiorenal seat,
+ * P8, 17 Dec 2026). A default is a control position, and a rule that compares
+ * it reads a result nobody obtained: the untouched cardiorenal patient fired
+ * its urine sodium rule on a default of 60 and lit six cells, and the
+ * up-titration rule read four defaults as four of STRONG-HF's indicators met.
+ * So in the untouched patient of a pocket no rule fires, no cell is lit and
+ * nothing is printed, or the pocket is named here as one that declares a
+ * starting patient, with the reason, and is then held to the half that still
+ * applies: no fired rule reads a number that has no value, and nothing is
+ * printed from one.
+ */
+const STARTING_PATIENT: Record<string, string> = {
+  hypertension:
+    "its numbers keep their declared starting values, 140 over 90 at 52, as the pocket's stated starting patient; P8 is the cardiorenal seat's ruling and this pocket was to behave exactly as before",
+};
+
+describe("a number nobody measured is not a normal number, in every pocket", () => {
+  const leaves = (c: unknown): { f: string; op?: string }[] => {
+    if (Array.isArray(c)) return c.flatMap(leaves);
+    if (c === null || typeof c !== "object") return [];
+    const o = c as Record<string, unknown>;
+    return typeof o.f === "string" ? [o as { f: string; op?: string }] : Object.values(o).flatMap(leaves);
+  };
+  for (const pocket of POCKETS) {
+    const rest = computeProfile(pocket, initialValues(pocket) as never);
+    const starts = new Set(pocket.findings.filter((f) => f.kind === "number" && f.initial === undefined).map((f) => f.id));
+    it(`${pocket.id}: in the untouched patient no rule fires on a default and no cell is lit, or the pocket says why it starts with a patient`, () => {
+      if (STARTING_PATIENT[pocket.id]) return;
+      expect(rest.fired.map((r) => r.id)).toEqual([]);
+      expect(rest.cells.filter((c) => c.weight > 0).map((c) => c.id)).toEqual([]);
+      expect(rest.alerts).toEqual([]);
+      expect(readouts(pocket, rest.values)).toEqual([]);
+    });
+    it(`${pocket.id}: a number that starts not measured holds no value at rest, and no rule compares one without a card for the comparison`, () => {
+      for (const id of starts) expect(rest.values[id], id).toBeUndefined();
+      // Every rule that compares such a number is silent at rest: a comparison of nothing is false in either direction.
+      const reading = pocket.rules.filter((r) => leaves(r.when).some((l) => starts.has(l.f) && l.op !== undefined));
+      for (const r of reading) expect(rest.fired.includes(r), r.id).toBe(false);
+    });
+  }
+  it("keeps the exception honest: a pocket named as starting with a patient still fires on a declared number at rest", () => {
+    for (const id of Object.keys(STARTING_PATIENT)) {
+      const pocket = POCKETS.find((p) => p.id === id)!;
+      const rest = computeProfile(pocket, initialValues(pocket) as never);
+      const declared = new Set(pocket.findings.filter((f) => f.kind === "number" && f.initial !== undefined).map((f) => f.id));
+      expect(rest.fired.some((r) => leaves(r.when).some((l) => declared.has(l.f))), id).toBe(true);
+    }
   });
 });
 
@@ -950,6 +1000,7 @@ describe("a footprint is a lent share, in every pocket", () => {
     else if ("eq" in c) v[c.f] = c.eq;
     else if ("in" in c) v[c.f] = c.in[0];
     else if ("has" in c) v[c.f] = c.has;
+    else if ("recorded" in c) { if (c.recorded) v[c.f] = f.start ?? f.min; else delete v[c.f]; }
     else {
       const step = f.step ?? 1;
       v[c.f] = c.op === ">=" || c.op === "<=" ? c.v : c.op === ">" ? c.v + step : c.v - step;

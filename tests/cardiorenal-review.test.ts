@@ -95,6 +95,8 @@ describe("hypoperfusion is reachable without the cold toggle", () => {
       "r-hypoperfusion-signs": { card: "cardiorenal/03-perfusion-and-shock/2015-CardShock", says: /below 90 mmHg/ },
       "r-hypotension": { card: "cardiorenal/03-perfusion-and-shock/2015-CardShock", says: /below 90 mmHg/ },
       "r-uptitrate": { card: "cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS", says: /below 95 mmHg/ },
+      // P8: reads only whether a systolic was recorded, and quotes the trial's 95 in asking for it.
+      "r-uptitrate-ask": { card: "cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS", says: /below 95 mmHg/ },
     };
     const pressureRules = pocket.rules.filter((r) => reads(r).some((f) => f === "sbp" || f === "dbp" || f === "map"));
     expect(pressureRules.map((r) => r.id).sort(), "a new rule reads the pressure directly: card the threshold and list it").toEqual(Object.keys(carded).sort());
@@ -217,10 +219,13 @@ describe("the central venous pressure threshold is the one the card states", () 
     expect(r().because).toMatch(/below 8/);
   });
 
+  // P8, 17 Dec 2026: the venous pressure has no default at all now. It starts not measured,
+  // which keeps it off its own threshold more surely than a default of 6 did.
   it("keeps the default off its own threshold", () => {
     const cvp = pocket.findings.find((f) => f.id === "cvp")!;
-    expect(Number(cvp.initial)).toBeLessThan(8);
+    expect(cvp.initial).toBeUndefined();
     expect(fired({})).not.toContain("r-cvp-high");
+    expect(fired({ cvp: 7 })).not.toContain("r-cvp-high");
     expect(fired({ cvp: 10 })).toContain("r-cvp-high");
   });
 
@@ -290,7 +295,9 @@ describe("the pulse pressure reading is withdrawn where its card withdraws it", 
  * fired at 6.0 and its threshold was uncarded anyway.
  */
 describe("the up-titration window carries the holds that came with it", () => {
-  const decongested = { creat_delta: 0.1, jvp: "not elevated", edema: "absent" };
+  // The potassium, the eGFR and the pressure are written out since P8: the rule used to read
+  // their defaults as three of the trial's indicators met, and now cannot fire without them.
+  const decongested = { creat_delta: 0.1, jvp: "not elevated", edema: "absent", potassium: 4.0, egfr: 75, sbp: 110, dbp: 70 };
 
   it("offers up-titration when nothing holds it", () => {
     expect(fired(decongested)).toContain("r-uptitrate");
@@ -376,7 +383,8 @@ describe("every overlay a rule can raise", () => {
   });
 
   it("lights them for the patient the review ran", () => {
-    const p = run({ recent_contrast: true, nsaid: true, tense_ascites: true, egfr: 38, jvp: "elevated", edema: "present", urine_na: 90 });
+    // The weight is written out since P8: no weight lost is a measurement, and it used to be read from a default of zero.
+    const p = run({ recent_contrast: true, nsaid: true, tense_ascites: true, egfr: 38, jvp: "elevated", edema: "present", urine_na: 90, weight_delta: 0 });
     expect(p.overlays.map((o) => o.id).sort())
       .toEqual(["ov-abdominal", "ov-ckd", "ov-nephrotoxin", "ov-nonadherence"]);
   });

@@ -696,7 +696,7 @@
    "min": 85,
    "max": 200,
    "step": 5,
-   "initial": 110,
+   "start": 110,
    "merge": "max",
    "atFloor": "The slider stops at 85. A lower systolic is not a position on this map: it is shock to be evaluated at the bedside."
   },
@@ -709,7 +709,7 @@
    "min": 50,
    "max": 120,
    "step": 5,
-   "initial": 70,
+   "start": 70,
    "merge": "max",
    "atFloor": "The slider stops at 50. A lower diastolic needs its own evaluation."
   },
@@ -722,7 +722,6 @@
    "min": 0,
    "max": 30,
    "step": 1,
-   "initial": 6,
    "merge": "max"
   },
   {
@@ -734,7 +733,6 @@
    "min": -12,
    "max": 5,
    "step": 0.1,
-   "initial": 0,
    "merge": "max"
   },
   {
@@ -746,7 +744,6 @@
    "min": -1,
    "max": 2,
    "step": 0.1,
-   "initial": 0,
    "merge": "max"
   },
   {
@@ -758,7 +755,6 @@
    "min": 0,
    "max": 120,
    "step": 5,
-   "initial": 60,
    "merge": "max"
   },
   {
@@ -770,7 +766,6 @@
    "min": 80,
    "max": 115,
    "step": 1,
-   "initial": 100,
    "merge": "max"
   },
   {
@@ -782,7 +777,6 @@
    "min": 15,
    "max": 45,
    "step": 1,
-   "initial": 26,
    "merge": "max"
   },
   {
@@ -794,7 +788,6 @@
    "min": 115,
    "max": 150,
    "step": 1,
-   "initial": 138,
    "merge": "max"
   },
   {
@@ -806,7 +799,6 @@
    "min": 2.5,
    "max": 7.5,
    "step": 0.1,
-   "initial": 4.0,
    "merge": "max"
   },
   {
@@ -818,7 +810,6 @@
    "min": 0.5,
    "max": 10,
    "step": 0.1,
-   "initial": 1.2,
    "merge": "max"
   },
   {
@@ -830,7 +821,6 @@
    "min": 100,
    "max": 900,
    "step": 25,
-   "initial": 400,
    "merge": "max"
   },
   {
@@ -841,8 +831,7 @@
    "unit": "mL/min/1.73 m2",
    "min": 10,
    "max": 120,
-   "step": 5,
-   "initial": 75
+   "step": 5
   },
   {
    "id": "hct_rise",
@@ -1208,9 +1197,11 @@
       "eq": "absent"
      },
      {
-      "f": "cvp",
-      "op": "<",
-      "v": 8
+      "not": {
+       "f": "cvp",
+       "op": ">=",
+       "v": 8
+      }
      }
     ]
    },
@@ -1247,9 +1238,11 @@
       "eq": "absent"
      },
      {
-      "f": "cvp",
-      "op": "<",
-      "v": 8
+      "not": {
+       "f": "cvp",
+       "op": ">=",
+       "v": 8
+      }
      }
     ]
    },
@@ -1304,9 +1297,11 @@
       }
      },
      {
-      "f": "cvp",
-      "op": "<",
-      "v": 8
+      "not": {
+       "f": "cvp",
+       "op": ">=",
+       "v": 8
+      }
      }
     ]
    },
@@ -1509,9 +1504,11 @@
       "v": 2
      },
      {
-      "f": "sbp",
-      "op": ">=",
-      "v": 90
+      "not": {
+       "f": "sbp",
+       "op": "<",
+       "v": 90
+      }
      }
     ]
    },
@@ -1524,7 +1521,7 @@
    ],
    "station": 2,
    "priority": 1,
-   "alert": "Cold periphery and a lactate at or above 2 with the systolic still 90 or more. The CardShock definition is not met, and hypoperfusion is what separates SCAI stage C from stage B whatever the pressure reads. Find the cause before the pressure settles the question.",
+   "alert": "Cold periphery and a lactate at or above 2 with no systolic below 90 on record. On that record the CardShock definition is not met, and hypoperfusion is what separates SCAI stage C from stage B whatever the pressure reads. If no pressure has been taken, take one, and find the cause before the pressure settles the question.",
    "cutoffs": "V"
   },
   {
@@ -1802,9 +1799,11 @@
       "v": 30
      },
      {
-      "f": "cvp",
-      "op": "<",
-      "v": 8
+      "not": {
+       "f": "cvp",
+       "op": ">=",
+       "v": 8
+      }
      },
      {
       "f": "sbp",
@@ -1949,6 +1948,144 @@
     "cardiorenal/01-decongestion-trials/2023-PUSH-AHF"
    ],
    "cutoffs": "V"
+  },
+  {
+   "id": "r-urine-na-ask",
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "f": "jvp",
+        "eq": "elevated"
+       },
+       {
+        "f": "edema",
+        "eq": "present"
+       }
+      ]
+     },
+     {
+      "f": "loop_dose",
+      "op": ">",
+      "v": 0
+     },
+     {
+      "f": "urine_na",
+      "recorded": false
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "P",
+   "because": "A spot urine sodium nobody measured is not an adequate one. PUSH-AHF escalated treatment when it fell below 70 mmol/L, and a second study built a protocol on the same reading in two phases that were not randomized, so in a congested patient on a loop diuretic the engine asks for the number where it used to assume one. The zero in the condition is not a threshold but the definition of being on a loop diuretic.",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2023-PUSH-AHF",
+    "cardiorenal/01-decongestion-trials/2024-ENACT-HF"
+   ],
+   "station": 5,
+   "priority": 6,
+   "alert": "Congested on a loop diuretic with no spot urine sodium. It is the one reading that says within hours whether this dose is working; PUSH-AHF escalated below 70 mmol/L.",
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-labs-ask",
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "f": "jvp",
+        "eq": "elevated"
+       },
+       {
+        "f": "edema",
+        "eq": "present"
+       }
+      ]
+     },
+     {
+      "f": "loop_dose",
+      "op": ">",
+      "v": 0
+     },
+     {
+      "any": [
+       {
+        "f": "creat_delta",
+        "recorded": false
+       },
+       {
+        "f": "potassium",
+        "recorded": false
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "P",
+   "because": "Every creatinine and potassium rule on this map reads a measured value and is silent without one, so a congested patient on a loop diuretic with either missing is a patient the map cannot read, and a number nobody measured is not a normal number. The alert quotes no guideline class, because the daily laboratory recommendation has not been opened for this base. The zero in the condition is the definition of being on a loop diuretic and not a threshold.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF",
+    "cardiorenal/02-physiology-electrolytes/topic-potassium-in-heart-failure"
+   ],
+   "station": 7,
+   "priority": 6,
+   "alert": "On a loop diuretic with no creatinine or potassium recorded today. Every reading on this map starts from them.",
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-uptitrate-ask",
+   "when": {
+    "all": [
+     {
+      "f": "jvp",
+      "eq": "not elevated"
+     },
+     {
+      "f": "edema",
+      "eq": "absent"
+     },
+     {
+      "not": {
+       "f": "cvp",
+       "op": ">=",
+       "v": 8
+      }
+     },
+     {
+      "any": [
+       {
+        "f": "creat_delta",
+        "recorded": false
+       },
+       {
+        "f": "potassium",
+        "recorded": false
+       },
+       {
+        "f": "egfr",
+        "recorded": false
+       },
+       {
+        "f": "sbp",
+        "recorded": false
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "P",
+   "because": "STRONG-HF checked its holds on measured values, so a decongested patient with one of them missing is neither offered up-titration nor refused it. The up-titration rule cannot fire without a recorded creatinine change, potassium, estimated glomerular filtration rate and systolic pressure, and this rule says which kind of number is missing where that one used to read four defaults as four indicators met.",
+   "cards": [
+    "cardiorenal/01-decongestion-trials/2022-STRONG-HF",
+    "cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS"
+   ],
+   "station": 6,
+   "alert": "Decongested on examination. STRONG-HF held up-titration on an eGFR below 30, a potassium above 5.0 or a systolic below 95, and one of those, or the creatinine change, has not been recorded.",
+   "cutoffs": "V"
   }
  ],
  "presets": [
@@ -1961,7 +2098,9 @@
     "cvp": 16,
     "creat_delta": 0.3,
     "urine_na": 55,
-    "loop_dose": 80
+    "loop_dose": 80,
+    "sbp": 110,
+    "dbp": 70
    }
   },
   {
@@ -1974,7 +2113,9 @@
     "loop_dose": 240,
     "chloride": 93,
     "bicarb": 35,
-    "creat_delta": 0.5
+    "creat_delta": 0.5,
+    "sbp": 110,
+    "dbp": 70
    }
   },
   {
@@ -1987,7 +2128,9 @@
     "creat_delta": 0.6,
     "weight_delta": -5.5,
     "chloride": 94,
-    "bicarb": 34
+    "bicarb": 34,
+    "sbp": 110,
+    "dbp": 70
    }
   },
   {

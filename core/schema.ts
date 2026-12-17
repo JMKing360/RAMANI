@@ -44,7 +44,25 @@ export const Finding = z.object({
   max: z.number().optional(),
   step: z.number().optional(),
   options: z.array(z.string()).optional(),
-  initial: z.union([z.boolean(), z.number(), z.string()]),
+  /*
+   * A number may start with no value, which is the state "not measured"
+   * (renal and cardiorenal seat, P8, 17 Dec 2026). A number had to start
+   * somewhere, so it started at a plausible value and every rule that read it
+   * read a result: an untouched cardiorenal patient fired its urine sodium
+   * rule on a default of 60 and lit six cells, and the up-titration rule read
+   * four defaults as four of a trial's safety indicators met. The `floor`
+   * sentinel cannot do this for a slider that runs through zero, a weight or a
+   * creatinine change, so the state is real and not a slider position: the
+   * finding holds no value, every comparison of it is false, a leaf can ask
+   * whether it was recorded, and nothing is printed from it.
+   */
+  initial: z.union([z.boolean(), z.number(), z.string()]).optional(),
+  /*
+   * Where the control rests while a number is not measured, and where the
+   * other member of a couple lands when one gesture records the pair. It is a
+   * place on the slider, like `min` and `step`, and no rule ever reads it.
+   */
+  start: z.number().optional(),
   // How topic bundles combine when two topics set the same finding: the more abnormal value wins.
   merge: z.enum(["max", "min", "last"]).optional(),
   /*
@@ -64,6 +82,8 @@ export const Finding = z.object({
     text: z.string(),
     cards: z.array(z.string()).min(1),
   })).optional(),
+}).refine((f) => f.kind === "number" || f.initial !== undefined, {
+  message: "only a number may start with no value: a sign is a choice with its negative and its not assessed written out",
 }).refine((f) => (f.kind !== "choice" && f.kind !== "multi") || (f.options?.length ?? 0) > 1, {
   message: "a choice or multi finding needs at least two options",
 }).refine((f) => f.kind !== "multi" || (f.initial === "" && (f.options ?? []).every((o) => !o.includes(MULTI_SEP))), {
@@ -112,6 +132,12 @@ export type Condition =
   | { f: string; eq: string }
   | { f: string; in: string[] }
   | { f: string; has: string }
+  /*
+   * Whether a number has a value at all. Without it a `not` cannot tell a
+   * number nobody measured from one that fails the comparison, so a rule could
+   * not ask for the measurement where it used to assume one.
+   */
+  | { f: string; recorded: boolean }
   | { f: string; op: ">" | ">=" | "<" | "<="; v: number };
 
 export const Condition: z.ZodType<Condition> = z.lazy(() =>
@@ -123,6 +149,7 @@ export const Condition: z.ZodType<Condition> = z.lazy(() =>
     z.object({ f: z.string(), eq: z.string() }).strict(),
     z.object({ f: z.string(), in: z.array(z.string()).min(1) }).strict(),
     z.object({ f: z.string(), has: z.string() }).strict(),
+    z.object({ f: z.string(), recorded: z.boolean() }).strict(),
     z.object({ f: z.string(), op: z.enum([">", ">=", "<", "<="]), v: z.number() }).strict(),
   ]),
 );
@@ -858,6 +885,17 @@ export function loadPocket(raw: unknown): Pocket {
        * and goes quiet with a green suite.
        */
       const f = findingOf.get(c.f);
+      /*
+       * `recorded` is read from something that can be without a value: a
+       * number that starts not measured, or a value derived from one. On a
+       * finding that always holds a value the leaf could never be false, which
+       * is a check nothing can trip.
+       */
+      if ("recorded" in c) {
+        if (f && !(f.kind === "number" && f.initial === undefined))
+          problems.push(`rule ${ruleId}: ${c.f} always holds a value, so asking whether it was recorded can never say no`);
+        return;
+      }
       if (!f) return;
       const multi = f.kind === "multi";
       if ("has" in c) {
@@ -906,7 +944,13 @@ export function loadPocket(raw: unknown): Pocket {
   }
 
   for (const f of p.findings) {
+    if (f.kind === "number" && f.start !== undefined) {
+      if (f.min === undefined || f.max === undefined || f.start < f.min || f.start > f.max) problems.push(`finding ${f.id}: its start is outside its own range`);
+      else if (Math.abs((f.start - f.min) / (f.step ?? 1) - Math.round((f.start - f.min) / (f.step ?? 1))) > 1e-9) problems.push(`finding ${f.id}: its start is off the slider's own step grid`);
+    }
     if (f.floor === undefined) continue;
+    // Two ways of saying not recorded on one slider would be two states with one meaning.
+    if (f.initial === undefined) { problems.push(`finding ${f.id}: a number that starts not measured needs no floor sentinel`); continue; }
     if (f.kind !== "number" || f.min === undefined) problems.push(`finding ${f.id}: a floor belongs to a number with a minimum`);
     else {
       if (!(f.floor > f.min)) problems.push(`finding ${f.id}: the floor sits above the minimum, which is the not-recorded position`);
@@ -1102,6 +1146,17 @@ export function loadPocket(raw: unknown): Pocket {
       if (c.gap < step) problems.push(`couple ${c.id}: gap ${c.gap} is below the ${step} the sliders step in`);
       if (c.gap % step !== 0) problems.push(`couple ${c.id}: gap ${c.gap} is not a whole number of ${step} steps`);
       if ((hi.max ?? 0) - (lo.min ?? 0) < c.gap) problems.push(`couple ${c.id}: the ranges cannot hold a gap of ${c.gap}`);
+      /*
+       * A pressure is taken as a pair. Where its members start not measured,
+       * both do, one gesture records both, and each says where it lands when
+       * the gesture was on the other.
+       */
+      const open = [hi, lo].filter((f) => f.initial === undefined);
+      if (open.length === 1) problems.push(`couple ${c.id}: ${open[0].id} starts not measured and its partner does not; the two are recorded as a pair`);
+      if (open.length === 2) {
+        for (const f of open) if (f.start === undefined) problems.push(`couple ${c.id}: ${f.id} starts not measured and does not say where it lands when the pair is recorded`);
+        if (hi.start !== undefined && lo.start !== undefined && hi.start - lo.start < c.gap) problems.push(`couple ${c.id}: the two starts break apart by less than the gap of ${c.gap}`);
+      }
     }
   }
   /*
@@ -1116,6 +1171,17 @@ export function loadPocket(raw: unknown): Pocket {
     ...p.presets.map((pr): [string, Values] => [`preset ${pr.id}`, pr.values]),
     ...(p.topics ?? []).map((t): [string, Values] => [`topic ${t.id}`, t.values]),
   ];
+  // A stop's patch lands on whoever is on screen, so it is held to the same rule as it stands: both or neither.
+  const patches: [string, Values][] = [
+    ...patients,
+    ...(p.runs ?? []).flatMap((r) => r.stops.filter((s) => s.values).map((s): [string, Values] => [`run ${r.id}, stop ${s.id}`, s.values!])),
+  ];
+  for (const [name, patch] of patches)
+    for (const c of p.couples ?? []) {
+      if (initial.get(c.upper) !== undefined || initial.get(c.lower) !== undefined) continue;
+      const hi = patch[c.upper] !== undefined, lo = patch[c.lower] !== undefined;
+      if (hi !== lo) problems.push(`${name}: records ${hi ? c.upper : c.lower} without ${hi ? c.lower : c.upper}; a pair that starts not measured is recorded whole`);
+    }
   for (const [name, patch] of patients) {
     for (const c of p.couples ?? []) {
       const hi = laid(patch, c.upper), lo = laid(patch, c.lower);

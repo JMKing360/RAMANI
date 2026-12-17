@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MULTI_SEP, REACH_SCALE, STEP_FLOOR, cellCauses, chosen, combineTopics, computeProfile, evaluate, loadPocket, mosaicActivity, presentable, toggled } from "../core";
+import { MULTI_SEP, REACH_SCALE, STEP_FLOOR, applyCouples, cellCauses, chosen, combineTopics, computeProfile, evaluate, loadPocket, mosaicActivity, presentable, readouts, toggled } from "../core";
 
 const tiny = {
   id: "tiny",
@@ -459,5 +459,100 @@ describe("a footprint is a lent share", () => {
     // A reach nothing can record is a bed nothing can raise, so it goes with the rule.
     expect(shown.map.cells[1].causes!.map((k) => k.id)).toEqual(["a1"]);
     expect(cell(computeProfile(shown, { in1: true, etiology: true, n: 1 }), "r1.reached").reached).toBeUndefined();
+  });
+});
+
+/*
+ * A number nobody measured is not a normal number (renal and cardiorenal seat,
+ * P8, 17 Dec 2026). A number finding had to start somewhere, so it started at a
+ * plausible value, and every rule that read it read a result: an untouched
+ * cardiorenal patient fired its urine sodium rule on a default of 60 and lit
+ * six cells, and the up-titration rule read four defaults as four of
+ * STRONG-HF's indicators met. A slider that runs through zero cannot use its
+ * minimum as a sentinel, so the state has to be real: a number may start with
+ * no value, a leaf can ask whether it was recorded, nothing is printed from it,
+ * and a pressure is recorded as a pair by one gesture.
+ */
+describe("a number nobody measured", () => {
+  const make = (edit?: (p: any) => void) => {
+    const p: any = structuredClone(tiny);
+    p.findings = [
+      { id: "hi", label: "hi", group: "g", kind: "number", min: 80, max: 200, step: 5, start: 110 },
+      { id: "lo", label: "lo", group: "g", kind: "number", min: 50, max: 120, step: 5, start: 70 },
+      { id: "lab", label: "lab", group: "g", kind: "number", min: -2, max: 2, step: 0.1 },
+      { id: "flag", label: "flag", group: "g", kind: "toggle", initial: false },
+    ];
+    p.derived = [{ id: "gap", label: "hi minus lo", unit: "u", op: "sub", args: ["hi", "lo"], readout: true }];
+    p.couples = [{ id: "apart", upper: "hi", lower: "lo", gap: 5, label: "apart", because: "two readings and not one", src: "V", cards: ["c"] }];
+    p.rules = [
+      { id: "low", when: { f: "lab", op: "<", v: 1 }, shift: [{ row: "r1", delta: 1 }, { col: "c1", delta: 1 }], grade: "E", because: "reads the lab below one", cards: ["c"], cutoffs: "V" },
+      { id: "ask", when: { all: [{ f: "flag", is: true }, { f: "lab", recorded: false }] }, shift: [], alert: "measure the lab", grade: "P", because: "asks for the lab where it used to assume one", cards: ["c"] },
+      { id: "has", when: { f: "lab", recorded: true }, shift: [{ col: "c2", delta: 1 }], grade: "P", because: "fires once the lab is on record", cards: ["c"] },
+    ];
+    edit?.(p);
+    return p;
+  };
+  const fired = (v: Record<string, unknown>) => computeProfile(loadPocket(make()), v as never).fired.map((r) => r.id);
+
+  it("may start with no value, and only a number may", () => {
+    expect(() => loadPocket(make())).not.toThrow();
+    expect(() => loadPocket(make((p) => { delete p.findings[3].initial; }))).toThrow();
+  });
+
+  it("fires no rule that compares it, in either direction, and does once it is recorded", () => {
+    expect(fired({ flag: false })).toEqual([]);
+    expect(fired({ flag: false, lab: 0 })).toEqual(["low", "has"]);
+    expect(fired({ flag: false, lab: 1.5 })).toEqual(["has"]);
+  });
+
+  it("can be asked for by a leaf that reads whether it was recorded", () => {
+    expect(evaluate({ f: "lab", recorded: false }, {})).toBe(true);
+    expect(evaluate({ f: "lab", recorded: true }, {})).toBe(false);
+    expect(evaluate({ f: "lab", recorded: true }, { lab: 0 })).toBe(true);
+    expect(fired({ flag: true })).toEqual(["ask"]);
+    expect(fired({ flag: true, lab: 0 })).toEqual(["low", "has"]);
+  });
+
+  it("refuses the leaf on a finding that always holds a value, which nothing could make false", () => {
+    expect(() => loadPocket(make((p) => { p.rules[1].when = { f: "flag", recorded: false }; }))).toThrow(/always holds a value/);
+  });
+
+  it("prints nothing from it", () => {
+    const p = loadPocket(make());
+    expect(readouts(p, computeProfile(p, { flag: false } as never).values)).toEqual([]);
+    expect(readouts(p, computeProfile(p, { flag: false, hi: 120, lo: 80 } as never).values).map((r) => r.text)).toEqual(["40 u"]);
+  });
+
+  it("records a coupled pair by one gesture on either member, and clears it by one", () => {
+    const p = loadPocket(make());
+    expect(applyCouples(p, { hi: 150 }, "hi")).toEqual({ hi: 150, lo: 70 });
+    expect(applyCouples(p, { lo: 90 }, "lo")).toEqual({ hi: 110, lo: 90 });
+    // The partner lands at its start and then gives way, as it does under a hand.
+    expect(applyCouples(p, { hi: 80 }, "hi")).toEqual({ hi: 80, lo: 70 });
+    expect(applyCouples(p, { lo: 120 }, "lo")).toEqual({ hi: 125, lo: 120 });
+    const cleared = applyCouples(p, { hi: undefined, lo: 90 }, "hi");
+    expect(cleared.hi).toBeUndefined();
+    expect(cleared.lo).toBeUndefined();
+  });
+
+  it("leaves a pair with neither member recorded alone, and rewrites nothing that arrives whole", () => {
+    const p = loadPocket(make());
+    expect(applyCouples(p, {})).toEqual({});
+    expect(applyCouples(p, { hi: 130, lo: 80 })).toEqual({ hi: 130, lo: 80 });
+  });
+
+  it("refuses a couple one of whose members can be unrecorded and the other cannot, or that has nowhere to land", () => {
+    expect(() => loadPocket(make((p) => { p.findings[1].initial = 70; }))).toThrow(/recorded as a pair/);
+    expect(() => loadPocket(make((p) => { delete p.findings[1].start; }))).toThrow(/where it lands/);
+    expect(() => loadPocket(make((p) => { p.findings[1].start = 110; }))).toThrow(/starts break apart/);
+  });
+
+  it("refuses a declared patient that records one member of the pair without the other", () => {
+    expect(() => loadPocket(make((p) => { p.presets = [{ id: "half", label: "half", values: { hi: 150 } }]; }))).toThrow(/preset half: records hi without lo/);
+    expect(() => loadPocket(make((p) => { p.presets = [{ id: "whole", label: "whole", values: { hi: 150, lo: 90 } }]; }))).not.toThrow();
+  });
+
+  it("does not let a floor and no initial value say not recorded twice", () => {
+    expect(() => loadPocket(make((p) => { p.findings[2].floor = 0; }))).toThrow(/floor/);
   });
 });

@@ -120,7 +120,8 @@ describe("the talk", () => {
  * citing the trial that would have held them twice.
  */
 describe("up-titration holds on STRONG-HF's own indicators", () => {
-  const settled = { creat_delta: 0.1, jvp: "not elevated", edema: "absent", potassium: 4.0, egfr: 75 };
+  // The pressure is written out since P8: a systolic nobody took is not the trial's indicator met.
+  const settled = { creat_delta: 0.1, jvp: "not elevated", edema: "absent", potassium: 4.0, egfr: 75, sbp: 110, dbp: 70 };
   const fires = (v: Record<string, unknown>) => computeProfile(pocket, at(v)).fired.map((r) => r.id);
 
   it("up-titrates the patient the trial would have up-titrated", () => {
@@ -212,8 +213,8 @@ describe("an examination nobody performed is not a normal examination", () => {
   });
 
   it("does not up-titrate a patient nobody examined", () => {
-    expect(fired({ creat_delta: 0.1, potassium: 4.0, egfr: 75 })).not.toContain("r-uptitrate");
-    expect(fired({ creat_delta: 0.1, potassium: 4.0, egfr: 75, ...dry })).toContain("r-uptitrate");
+    expect(fired({ creat_delta: 0.1, potassium: 4.0, egfr: 75, sbp: 110, dbp: 70 })).not.toContain("r-uptitrate");
+    expect(fired({ creat_delta: 0.1, potassium: 4.0, egfr: 75, sbp: 110, dbp: 70, ...dry })).toContain("r-uptitrate");
   });
 
   /*
@@ -348,5 +349,114 @@ describe("the readout is the pocket's, figures included", () => {
   it("prints the renal perfusion pressure, which was computed and shown nowhere", () => {
     const r = readouts(pocket, computeProfile(pocket, at({ sbp: 100, dbp: 70, cvp: 18 })).values).find((x) => x.id === "rpp")!;
     expect(r.text).toBe("62 mmHg");
+  });
+});
+
+/*
+ * A number nobody measured is not a normal number (renal and cardiorenal seat,
+ * P8, 17 Dec 2026). The untouched patient fired `r-low-urine-na` on a default
+ * urine sodium of 60 and lit six cells, three of them at the leading step; the
+ * up-titration rule read a default creatinine change, potassium, eGFR and
+ * systolic as four of STRONG-HF's indicators met; a weight change of zero read
+ * as no weight lost; and a renal perfusion pressure of 77 was printed from a
+ * blood pressure and a central venous pressure nobody had taken. Thirteen of
+ * the fourteen numbers start not measured now. A rule reads nothing from one,
+ * in either direction, and where the missing number is the lesson the engine
+ * asks for it.
+ */
+describe("a number nobody measured is not a normal number", () => {
+  const profile = (v: Record<string, unknown>) => computeProfile(pocket, at(v));
+  const fired = (v: Record<string, unknown>) => profile(v).fired.map((r) => r.id);
+  const said = (v: Record<string, unknown>) => profile(v).alerts.map((a) => a.alert ?? "").join(" | ");
+  const wet = { jvp: "elevated", edema: "present" };
+  const dry = { jvp: "not elevated", edema: "absent" };
+
+  it("starts thirteen of the fourteen numbers not measured, and keeps the drug list whole", () => {
+    const numbers = pocket.findings.filter((f) => f.kind === "number");
+    expect(numbers).toHaveLength(14);
+    expect(numbers.filter((f) => f.initial !== undefined).map((f) => f.id)).toEqual(["loop_dose"]);
+  });
+
+  it("fires nothing, lights nothing and prints nothing in the untouched patient", () => {
+    const p = profile({});
+    expect(p.fired.map((r) => r.id)).toEqual([]);
+    expect(p.cells.filter((c) => c.weight > 0)).toEqual([]);
+    expect(readouts(pocket, p.values)).toEqual([]);
+  });
+
+  it("reads a urine sodium only once one is measured", () => {
+    expect(fired(wet)).not.toContain("r-low-urine-na");
+    expect(fired({ ...wet, urine_na: 60 })).toContain("r-low-urine-na");
+  });
+
+  it("does not read no weight lost from a weight nobody took", () => {
+    expect(fired({ ...wet, urine_na: 90 })).not.toContain("r-intake");
+    expect(fired({ ...wet, urine_na: 90, weight_delta: 0 })).toContain("r-intake");
+  });
+
+  it("neither supports nor blocks on an unmeasured venous pressure, and a measured 8 still overrules a clear neck", () => {
+    expect(fired({ creat_delta: 0.5, ...dry })).toContain("r-dry-rising");
+    expect(fired({ creat_delta: 0.5, ...dry, cvp: 7 })).toContain("r-dry-rising");
+    expect(fired({ creat_delta: 0.5, ...dry, cvp: 8 })).not.toContain("r-dry-rising");
+    expect(fired({})).not.toContain("r-cvp-high");
+  });
+
+  it("cannot up-titrate with any one of STRONG-HF's four numbers missing, and asks for it", () => {
+    const whole = { creat_delta: 0.1, potassium: 4.0, egfr: 75, sbp: 110, dbp: 70, ...dry };
+    expect(fired(whole)).toContain("r-uptitrate");
+    expect(fired(whole)).not.toContain("r-uptitrate-ask");
+    for (const missing of ["creat_delta", "potassium", "egfr", "sbp"]) {
+      const v: Record<string, unknown> = { ...whole };
+      delete v[missing];
+      if (missing === "sbp") delete v.dbp;
+      expect(fired(v), missing).not.toContain("r-uptitrate");
+      expect(fired(v), missing).toContain("r-uptitrate-ask");
+    }
+    expect(said(dry)).toMatch(/has not been recorded/);
+    // A measured venous pressure of 8 or more is congestion, so there is nothing to ask about up-titration.
+    expect(fired({ ...dry, cvp: 12 })).not.toContain("r-uptitrate-ask");
+  });
+
+  it("says of a pressure nobody took only what is true of it, and tells the reader to take one", () => {
+    const v = { cold: "cool", lactate: 2.6 };
+    expect(fired(v)).toContain("r-hypoperfusion-signs");
+    expect(said(v)).toMatch(/no systolic below 90 on record/);
+    expect(said(v)).toMatch(/take one/);
+    expect(said(v)).not.toMatch(/still 90 or more/);
+    expect(fired(v)).not.toContain("r-shock");
+    expect(fired(v)).not.toContain("r-hypotension");
+    expect(fired({ ...v, sbp: 85, dbp: 60 })).not.toContain("r-hypoperfusion-signs");
+  });
+
+  it("asks for the urine sodium in a congested patient on a loop diuretic, and stops once it is measured", () => {
+    expect(fired(wet)).toContain("r-urine-na-ask");
+    expect(said(wet)).toMatch(/no spot urine sodium/);
+    expect(fired({ ...wet, urine_na: 90 })).not.toContain("r-urine-na-ask");
+    expect(fired({ ...wet, loop_dose: 0 })).not.toContain("r-urine-na-ask");
+    expect(fired({})).not.toContain("r-urine-na-ask");
+  });
+
+  it("asks for the creatinine and the potassium on the same patient, quoting no guideline class", () => {
+    expect(fired(wet)).toContain("r-labs-ask");
+    expect(fired({ ...wet, creat_delta: 0.1 })).toContain("r-labs-ask");
+    expect(fired({ ...wet, creat_delta: 0.1, potassium: 4.2 })).not.toContain("r-labs-ask");
+    const rule = pocket.rules.find((r) => r.id === "r-labs-ask")!;
+    expect(rule.alert).not.toMatch(/\bclass\b|\bCOR\b|recommend/);
+  });
+
+  it("makes each ask rule a question and nothing else: grade P, no shift, a card behind the number it quotes", () => {
+    for (const id of ["r-urine-na-ask", "r-labs-ask", "r-uptitrate-ask"]) {
+      const r = pocket.rules.find((x) => x.id === id)!;
+      expect(r.grade, id).toBe("P");
+      expect(r.shift, id).toEqual([]);
+      expect(r.alert, id).toBeTruthy();
+      for (const c of r.cards) expect(existsSync(cardPath(c)), `${id} ${c}`).toBe(true);
+    }
+    expect(pocket.rules.find((r) => r.id === "r-urine-na-ask")!.cards).toContain("cardiorenal/01-decongestion-trials/2024-ENACT-HF");
+  });
+
+  it("records the pressure as a pair in every declared patient, or not at all", () => {
+    const patches = [...pocket.presets.map((x) => x.values), ...(pocket.topics ?? []).map((t) => t.values), ...(pocket.runs ?? []).flatMap((r) => r.stops.map((s) => s.values ?? {}))];
+    for (const v of patches) expect("sbp" in v, JSON.stringify(v)).toBe("dbp" in v);
   });
 });

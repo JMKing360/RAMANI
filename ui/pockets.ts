@@ -16,9 +16,9 @@ export const DEFAULT_POCKET = POCKETS[0].id;
 export const pocketById = (id: string | null): Pocket =>
   POCKETS.find((p) => p.id === id) ?? POCKETS[0];
 
-/** Every finding at its starting value, for the pocket in hand. */
+/** Every finding at its starting value, for the pocket in hand. A number that starts not measured has none, and holds no key. */
 export function initialValues(p: Pocket): Record<string, boolean | number | string> {
   const v: Record<string, boolean | number | string> = {};
-  for (const f of p.findings) v[f.id] = f.initial;
+  for (const f of p.findings) if (f.initial !== undefined) v[f.id] = f.initial;
   return v;
 }

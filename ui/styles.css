@@ -176,6 +176,17 @@ button { font-family: inherit; }
 .finding.unrecorded input[type="range"] { accent-color: var(--grey-light); opacity: 0.45; }
 .finding.unrecorded .label { color: var(--grey); }
 .unset { font-style: normal; font-size: 0.74rem; font-weight: 600; color: var(--grey-light); }
+/* Not measured is a state, not a place on the slider: no thumb, because a thumb anywhere is a reading. */
+.finding.unmeasured input[type="range"]::-webkit-slider-thumb { opacity: 0; }
+.finding.unmeasured input[type="range"]::-moz-range-thumb { opacity: 0; }
+.finding.unmeasured .unset { color: var(--grey); }
+/* The mark that takes a recorded number back to not measured. Drawn, not worded, and big enough for a thumb on a phone. */
+.unmeasure {
+  display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; margin-left: 0.35rem; padding: 0; vertical-align: middle;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--grey); cursor: pointer;
+}
+.unmeasure:hover, .unmeasure:focus-visible { border-color: var(--accent); color: var(--ink); }
+.unmeasure svg { width: 0.6rem; height: 0.6rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
 /* Options share a line when they fit and take their own when they do not. As a
    one-column grid every choice cost a row per option, which was tolerable while
    choices were rare and stopped being once a bedside sign needed three states:

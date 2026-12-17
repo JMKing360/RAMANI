@@ -732,6 +732,125 @@ for (const id of REGISTRY) {
 }
 
 /*
+ * A number nobody measured is not a normal number, on the surfaces a hand and a
+ * room meet it (renal and cardiorenal seat, P8, 17 Dec 2026). The control has
+ * to be able to say "not measured", take a first gesture as the record, and
+ * take the number back; a coupled pair is recorded and cleared by one gesture;
+ * and nothing is lit or printed from a number with no value, in the teacher's
+ * window, on a phone, and on the stage. A slider that starts at a plausible
+ * value is a reading the moment it is drawn, which is how an untouched patient
+ * came to fire a rule on a urine sodium of 60 and print a perfusion pressure
+ * from a blood pressure nobody had taken.
+ *
+ * Read from each pocket's own file: a number finding with no `initial` starts
+ * not measured. A pocket that declares none is skipped, and said to be.
+ */
+for (const id of REGISTRY) {
+  const pocket = pocketFile(id);
+  const open0 = pocket.findings.filter((f) => f.kind === "number" && f.initial === undefined);
+  if (!open0.length) { ok(`${id.padEnd(13)} declares no number that starts not measured`); continue; }
+  const coupled = (pocket.couples ?? []).find((c) => open0.some((f) => f.id === c.upper) && open0.some((f) => f.id === c.lower));
+  const single = open0.find((f) => !(pocket.couples ?? []).some((c) => c.upper === f.id || c.lower === f.id));
+  const bad = [];
+  for (const [surface, w, h] of [["phone", 390, 844], ["laptop", 1440, 900]]) {
+    const [page, errs] = await open(`${dist}#pocket=${id}`, w, h);
+    await openEveryFold(page);
+    await page.waitForTimeout(200);
+    const row = (fid) => page.evaluate((fid) => {
+      const d = document.querySelector(`.finding.number[data-finding="${fid}"]`);
+      if (!d) return null;
+      const b = d.querySelector(".unmeasure");
+      const r = b?.getBoundingClientRect();
+      return {
+        unmeasured: d.classList.contains("unmeasured"),
+        text: d.querySelector(".num")?.textContent?.trim() ?? "",
+        // A pseudo-element's computed style cannot be read back, so the rule that hides the thumb is read from the sheet the page loaded.
+        thumb: [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => /\.unmeasured[^,{]*slider-thumb/.test(r.selectorText ?? "") && r.style.opacity === "0") ? "hidden" : "drawn",
+        clear: r ? { w: r.width, h: r.height, left: r.left, right: r.right } : null,
+      };
+    }, fid);
+    const rest = await page.evaluate(() => ({
+      lit: document.querySelectorAll(".cell[data-standing]").length,
+      printed: [...document.querySelectorAll(".readout strong")].map((s) => s.textContent).join(" "),
+      overflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    }));
+    for (const f of open0) {
+      const r = await row(f.id);
+      if (!r) { bad.push(`${surface}: no control drawn for ${f.id}`); continue; }
+      if (!r.unmeasured || !/not measured/.test(r.text)) bad.push(`${surface}: ${f.id} starts at "${r.text}" and not at not measured`);
+      if (/\d/.test(r.text)) bad.push(`${surface}: ${f.id} shows a figure before anything was recorded`);
+      if (r.thumb !== "hidden") bad.push(`${surface}: ${f.id} draws a thumb while not measured, and a thumb anywhere is a reading`);
+      if (r.clear) bad.push(`${surface}: ${f.id} offers to clear a number nobody recorded`);
+    }
+    if (rest.lit) bad.push(`${surface}: ${rest.lit} cells lit with nothing recorded`);
+    if (rest.printed) bad.push(`${surface}: prints "${rest.printed}" with nothing recorded`);
+    if (rest.overflow > 1) bad.push(`${surface}: the page overflows by ${rest.overflow}px at rest`);
+    // One gesture on the track is the record, and the mark beside the value takes it back.
+    const press = async (fid) => {
+      const box = await page.locator(`.finding.number[data-finding="${fid}"] input[type=range]`).boundingBox();
+      await page.locator(`.finding.number[data-finding="${fid}"] input[type=range]`).scrollIntoViewIfNeeded();
+      const b = await page.locator(`.finding.number[data-finding="${fid}"] input[type=range]`).boundingBox();
+      await page.mouse.click(b.x + b.width * 0.62, b.y + b.height / 2);
+      await page.waitForTimeout(150);
+      return box;
+    };
+    const clear = async (fid) => {
+      await page.locator(`.finding.number[data-finding="${fid}"] .unmeasure`).click();
+      await page.waitForTimeout(150);
+    };
+    if (single) {
+      await press(single.id);
+      const on = await row(single.id);
+      if (on.unmeasured || !/\d/.test(on.text)) bad.push(`${surface}: a press on ${single.id} did not record it ("${on.text}")`);
+      if (!on.clear) bad.push(`${surface}: ${single.id} is recorded and cannot be taken back to not measured`);
+      else {
+        if (on.clear.w < 24 || on.clear.h < 24) bad.push(`${surface}: the clear mark on ${single.id} is ${Math.round(on.clear.w)}x${Math.round(on.clear.h)}, too small for a thumb`);
+        if (on.clear.left < 0 || on.clear.right > w) bad.push(`${surface}: the clear mark on ${single.id} is off the screen`);
+        await clear(single.id);
+        const off = await row(single.id);
+        if (!off.unmeasured || !/not measured/.test(off.text)) bad.push(`${surface}: clearing ${single.id} left "${off.text}"`);
+      }
+    }
+    if (coupled) {
+      for (const [hand, other] of [[coupled.upper, coupled.lower], [coupled.lower, coupled.upper]]) {
+        await press(hand);
+        const a = await row(hand), b = await row(other);
+        if (a.unmeasured || b.unmeasured) bad.push(`${surface}: a press on ${hand} did not record the pair (${a.text} and ${b.text})`);
+        const printed = await page.evaluate(() => document.querySelectorAll(".readout strong").length);
+        if (!printed) bad.push(`${surface}: the pair is recorded and nothing derived from it is printed`);
+        await clear(other);
+        const a2 = await row(hand), b2 = await row(other);
+        if (!a2.unmeasured || !b2.unmeasured) bad.push(`${surface}: clearing ${other} did not clear the pair (${a2.text} and ${b2.text})`);
+        const left = await page.evaluate(() => [...document.querySelectorAll(".readout strong")].map((s) => s.textContent).join(" "));
+        if (left) bad.push(`${surface}: prints "${left}" after the pair was cleared`);
+      }
+    }
+    const after = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    if (after > 1) bad.push(`${surface}: the page overflows by ${after}px once a number is recorded`);
+    if (errs.length) bad.push(`${surface} console: ${errs[0].slice(0, 90)}`);
+    await page.close();
+  }
+  // The stage carries no control, so what it owes the room is silence: no cell lit, no band, no figure, at rest.
+  {
+    const [page, errs] = await open(`${dist}#pocket=${id}&stage=1`, 1280, 720);
+    const stage = await page.evaluate(() => ({
+      controls: document.querySelectorAll(".stage-body .finding, .stage-body input").length,
+      lit: document.querySelectorAll(".stage-body .cell[data-standing]").length,
+      band: !!document.querySelector(".stage-body .across, .across"),
+      readout: document.querySelectorAll(".readout strong").length,
+    }));
+    if (stage.controls) bad.push(`stage: ${stage.controls} controls drawn on the surface the room sees`);
+    if (stage.lit) bad.push(`stage: ${stage.lit} cells lit with nothing recorded`);
+    if (stage.band) bad.push("stage: a band over the map with nothing recorded");
+    if (stage.readout) bad.push("stage: a derived figure printed with nothing recorded");
+    if (errs.length) bad.push(`stage console: ${errs[0].slice(0, 90)}`);
+    await page.close();
+  }
+  if (bad.length) fail(`${id.padEnd(13)} not measured: ${bad.slice(0, 5).join(" | ")}`);
+  else ok(`${id.padEnd(13)} a number starts not measured, records on one gesture and clears  ${open0.length} numbers, phone, laptop and stage`);
+}
+
+/*
  * Present mode, rendered. Everything tagged U is stripped from the pocket
  * before it reaches a room, and until now that was only ever checked against
  * the filtered object, never against the screen. So: take the words that only

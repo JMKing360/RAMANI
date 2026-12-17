@@ -293,20 +293,22 @@ export function acrossMap(pocket: Pocket, profile: Profile): AcrossMap {
 export interface ReadoutLine { id: string; label: string; text: string; flag?: string }
 
 /*
- * The derived values a pocket prints, for the patient in hand. A number slider
- * that starts at its own floor of zero means not recorded, so a value derived
- * from one is not printed until it is: the engine printed a night fall of 140
- * from a night mean nobody had entered, held back only by a check in the
- * interface that named that one finding. A difference that comes out below
- * zero means its two ends were entered the wrong way round, and nothing is
- * printed for that either.
+ * The derived values a pocket prints, for the patient in hand. Nothing is
+ * printed from an input nobody recorded, and a number has two ways of saying
+ * so: it holds no value at all, which is where a number that starts not
+ * measured begins, or it sits at the minimum of a slider that declares a
+ * `floor`, the sentinel under a pressure. The engine printed a night fall of
+ * 140 from a night mean nobody had entered, and a renal perfusion pressure of
+ * 77 from a blood pressure and a central venous pressure nobody had taken. A
+ * difference that comes out below zero means its two ends were entered the
+ * wrong way round, and nothing is printed for that either.
  */
 export function readouts(pocket: Pocket, values: Values): ReadoutLine[] {
   const finding = new Map(pocket.findings.map((f) => [f.id, f]));
   const derived = new Map(pocket.derived.map((d) => [d.id, d]));
   const recorded = (id: string): boolean => {
     const f = finding.get(id);
-    if (f) return !(f.kind === "number" && f.min === 0 && f.initial === 0 && values[id] === 0);
+    if (f) return f.kind !== "number" || (typeof values[id] === "number" && !(f.floor !== undefined && values[id] === f.min));
     const d = derived.get(id);
     return d ? d.args.every((a) => typeof a !== "string" || recorded(a)) : false;
   };

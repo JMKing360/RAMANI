@@ -96,6 +96,8 @@ function Fold({ title, count, startOpen = true, children }: {
 }
 
 function Readout({ lines }: { lines: ReadoutLine[] }) {
+  // Nothing is printed from an input nobody recorded, and a rule with nothing under it is a line across nothing.
+  if (!lines.length) return null;
   return (
     <div className="readout">
       {lines.map((l) => (
@@ -1471,19 +1473,39 @@ function FindingInput({ f, value, onChange }: { f: Finding; value: Values[string
         </div>
       </div>
     );
-  const unset = Number(value) === 0 && f.min === 0;
+  /*
+   * Not measured is a state and not a place on the slider. A number that
+   * starts with no value shows no thumb, because a thumb at any position is a
+   * reading; the first gesture on the track records it, and the mark beside
+   * the value clears it again. The thumb rests, unseen, at the finding's own
+   * `start`, so a keyboard step begins from somewhere sensible.
+   */
+  const unmeasured = value === undefined;
+  const unset = unmeasured || (Number(value) === 0 && f.min === 0 && f.initial !== undefined);
+  const at = unmeasured ? f.start ?? f.min! : Number(value);
+  const clearable = f.initial === undefined && !unmeasured;
   return (
-    <div className={`finding number${unset ? " unrecorded" : ""}`}>
+    <div className={`finding number${unset ? " unrecorded" : ""}${unmeasured ? " unmeasured" : ""}`} data-finding={f.id}>
       <span className="label">{f.label}</span>
       {/* The filled share is handed to CSS as a number, because the browser's
           own track colour is derived from accent-color and ignores the ground:
           on paper it stayed dark. A projected instrument should not leave that
           to the user agent. */}
-      <input type="range" min={f.min} max={f.max} step={f.step} value={Number(value ?? f.min)}
-        style={{ ["--fill" as string]: `${((Number(value ?? f.min) - f.min!) / Math.max(1e-9, f.max! - f.min!)) * 100}%` }}
-        onChange={(e) => onChange(Number(e.target.value))} />
+      <input type="range" min={f.min} max={f.max} step={f.step} value={at}
+        aria-valuetext={unmeasured ? "not measured" : undefined}
+        style={{ ["--fill" as string]: unmeasured ? "0%" : `${((at - f.min!) / Math.max(1e-9, f.max! - f.min!)) * 100}%` }}
+        onChange={(e) => onChange(Number(e.target.value))}
+        // A press where the unseen thumb rests changes no value, so the browser reports nothing. The press is the record.
+        onClick={(e) => { if (unmeasured) onChange(Number(e.currentTarget.value)); }} />
       <span className="num">
-        {Number(value) === 0 && f.min === 0 ? <em className="unset">not recorded</em> : <>{String(value ?? "")}<small>{f.unit ? ` ${f.unit}` : ""}</small></>}
+        {unmeasured ? <em className="unset">not measured</em>
+          : Number(value) === 0 && f.min === 0 && f.initial !== undefined ? <em className="unset">not recorded</em>
+          : <>{String(value ?? "")}<small>{f.unit ? ` ${f.unit}` : ""}</small></>}
+        {clearable && (
+          <button type="button" className="unmeasure" aria-label={`${f.label}: mark as not measured`} title="Not measured" onClick={() => onChange(undefined)}>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" /></svg>
+          </button>
+        )}
       </span>
       {f.atFloor && Number(value) <= f.min! && <span className="at-floor">{f.atFloor}</span>}
     </div>

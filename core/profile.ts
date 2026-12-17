@@ -32,9 +32,24 @@ export function applyCouples(pocket: Pocket, values: Values, moved?: string): Va
   }
 
   for (const c of pocket.couples ?? []) {
+    /*
+     * A pressure is taken as a pair, so a pair that starts not measured is
+     * recorded whole. When a hand records one member, the other lands at its
+     * own `start` in the same gesture and then gives way like any partner; when
+     * a hand clears one, the other goes with it. A patient that arrives with
+     * one member only, from a preset, a topic, a stop or a link, is refused at
+     * load, so there is nothing here to rewrite on the way in.
+     */
+    const has = (id: string) => typeof out[id] === "number" && Number.isFinite(out[id] as number);
+    if (has(c.upper) !== has(c.lower) && (moved === c.upper || moved === c.lower)) {
+      const other = moved === c.upper ? c.lower : c.upper;
+      const lands = byId.get(other)?.start;
+      if (!has(moved)) delete out[other];
+      else if (lands !== undefined) out[other] = lands;
+    }
     const hi = Number(out[c.upper]);
     const lo = Number(out[c.lower]);
-    if (!Number.isFinite(hi) || !Number.isFinite(lo) || hi - lo >= c.gap) continue;
+    if (!has(c.upper) || !has(c.lower) || hi - lo >= c.gap) continue;
 
     if (moved === c.lower) {
       // The diastolic is being raised, so the systolic moves up out of its way.
@@ -85,6 +100,8 @@ export function evaluate(c: Condition, v: Values): boolean {
   if ("eq" in c) return x === c.eq;
   if ("in" in c) return typeof x === "string" && c.in.includes(x);
   if ("has" in c) return chosen(x).includes(c.has);
+  // A number nobody measured holds no value, and that is the only thing this leaf reads.
+  if ("recorded" in c) return (x !== undefined && !(typeof x === "number" && Number.isNaN(x))) === c.recorded;
   if (typeof x !== "number" || Number.isNaN(x)) return false; // missing numbers never fire a rule
   switch (c.op) {
     case ">": return x > c.v;
