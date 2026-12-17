@@ -860,6 +860,19 @@ export function App() {
                   })}
                 </section>
               )}
+              {/*
+                * A result a recorded drug can explain. Said once, by the test,
+                * above the steps it qualifies: the engine has already declined
+                * to rule anything out on it and counted it for less.
+                */}
+              {profile.caveats.length > 0 && (
+                <section className="caveats">
+                  <h2>Read with the drug list</h2>
+                  {profile.caveats.map((c) => (
+                    <p key={c.id} className="caveat">{c.text}</p>
+                  ))}
+                </section>
+              )}
               {profile.alerts.length > 0 && (
                 <section className="alerts">
                   <h2>Next steps the findings call for</h2>

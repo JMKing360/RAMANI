@@ -27,6 +27,23 @@ export const Finding = z.object({
   initial: z.union([z.boolean(), z.number(), z.string()]),
   // How topic bundles combine when two topics set the same finding: the more abnormal value wins.
   merge: z.enum(["max", "min", "last"]).optional(),
+  /*
+   * What can explain a result of this test other than the patient. A drug that
+   * moves a test used to be remembered rule by rule, and most rules forgot: a
+   * renin drawn on an MRA ruled primary aldosteronism out, and a high renin on
+   * an ACE inhibitor read as renovascular disease. It is declared once, here,
+   * and every rule and every closure that leans on an explained value inherits
+   * it: a closure does not close, and a rule's shifts count for `weight`, which
+   * is an authoring weight and not a likelihood ratio.
+   */
+  confoundedBy: z.array(z.object({
+    id: z.string(),
+    when: z.lazy((): z.ZodType<Condition> => Condition),
+    values: z.array(z.string()).min(1),
+    weight: z.number().min(0).max(1),
+    text: z.string(),
+    cards: z.array(z.string()).min(1),
+  })).optional(),
 }).refine((f) => f.kind !== "choice" || (f.options?.length ?? 0) > 1, {
   message: "a choice finding needs at least two options",
 });
@@ -708,6 +725,14 @@ export function loadPocket(raw: unknown): Pocket {
     else if ("not" in c) walk(c.not, ruleId);
     else if (!inputIds.has(c.f)) problems.push(`rule ${ruleId}: unknown finding ${c.f}`);
   };
+
+  for (const f of p.findings)
+    for (const c of f.confoundedBy ?? []) {
+      walk(c.when, `finding ${f.id}, confounder ${c.id}`);
+      for (const v of c.values)
+        if (!(f.options ?? []).includes(v)) problems.push(`finding ${f.id}, confounder ${c.id}: ${v} is not a value this test has`);
+      if (/"op":/.test(JSON.stringify(c.when))) problems.push(`finding ${f.id}, confounder ${c.id}: a confounder is a recorded fact, not a number`);
+    }
 
   for (const r of p.rules) {
     walk(r.when, r.id);

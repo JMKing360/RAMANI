@@ -86,8 +86,8 @@ Found by the clinical panel on 15 December, not yet fixed. Numbered as that revi
 |---|---|---|
 | E5 | Hypertensive encephalopathy and the fundus-defined emergency activate the crisis row but can light no cell, because the crisis row has no brain cell | PARTIAL 17 Dec 2026: a detected encephalopathy is now drawn over the map as a can't-miss item, so the room sees it. The crisis row still has no brain cell, by design: the emergency is defined by the organ, not by a mechanism. The fundus-defined emergency has no can't-miss item of its own yet |
 | E13 | `night_fall` subtracts the night mean from the office systolic; dipping is a share of the daytime mean, which the pocket cannot compute | DONE 17 Dec 2026: the derived value is removed, because the pocket holds no daytime mean; the dipping category is the finding |
-| E14 | `secondary.aldosteronism` excludes diuretics but not ACE inhibitors or ARBs, so an ARB gives 55 percent renovascular | OPEN |
-| E15 | `hypok.alkalosis` requires an alkalosis the guideline does not require, so hypokalemia off diuretics with a bicarbonate of 28 raises nothing | OPEN |
+| E14 | `secondary.aldosteronism` excludes diuretics but not ACE inhibitors or ARBs, so an ARB gives 55 percent renovascular | DONE 17 Dec 2026: a drug that moves a test is declared once on the test (`confoundedBy`), and the rule also excludes an ACE inhibitor, ARB and MRA |
+| E15 | `hypok.alkalosis` requires an alkalosis the guideline does not require, so hypokalemia off diuretics with a bicarbonate of 28 raises nothing | DONE 17 Dec 2026: hypokalemia needs no alkalosis; the alkalosis only strengthens |
 | E22 | The isolated diastolic row is written for young adults and gated only on the pressure pattern, so a 74-year-old reads as a salt-sensitive young adult | OPEN |
 | E23 | A lecture line calls flash pulmonary edema renovascular until shown otherwise, which the cell itself does not claim | OPEN |
 | E26 | Present mode strips the hypertensive-heart-disease-without-hypertrophy route, because both its rules are tagged U | DONE 17 Dec 2026, see B8; review-pending |
@@ -113,5 +113,38 @@ Found by the clinical panel on 15 December, not yet fixed. Numbered as that revi
 | G4 | The verification report and deck corrections both still forbid putting a 2025 numeric PA cut-off on a slide, which the guideline card now carries as verified and the engine says aloud | OPEN. The rule about correcting a number everywhere, in reverse |
 | G5 | Colour defects measured in a commit message and never acted on: the accent hex is byte-identical to the volume axis, the stiff-aorta cell retains 2 percent of its chroma, and eight axis pairs separate by chroma alone, which a 4:2:0 encoder discards | OPEN |
 | G6 | README promises six tools and three modes; one tool exists and Study mode does not | OPEN |
-| G7 | E15 is broader than recorded: both hypokalemia routes to primary aldosteronism require an alkalosis the guideline does not require | OPEN |
+| G7 | E15 is broader than recorded: both hypokalemia routes to primary aldosteronism require an alkalosis the guideline does not require | DONE 17 Dec 2026 with E15 |
 | G8 | The readout labels the night figure "Night fall from day" while computing it from the office systolic, so the label asserts the very thing E13 says is wrong | DONE 17 Dec 2026 with E13; the readout is now declared by the pocket |
+
+## P. Found by the clinical panel on 17 December
+
+Five seats, each reading the engine and the evidence base independently and running the real engine on patients of their own: endocrine and metabolic, renal and cardiorenal, vascular and hemodynamics, therapeutics, diagnostic calibration. About 270 patients probed. SETTLED means the cards and the project rules decide it; OWNER means a genuine tie or a framework decision; NEEDS-CARD means plausible with no card in the base.
+
+| # | Finding | Status |
+|---|---|---|
+| P1 | A result read without the drug that explains it: renin on an MRA, diuretic, ACE inhibitor, ARB or dihydropyridine ruled primary aldosteronism out and read as renovascular disease; a suppressed renin on a beta blocker kept full weight | DONE 17 Dec. `confoundedBy` on the finding; closures and rule weights inherit it |
+| P2 | Hypokalemia needed an alkalosis; three alerts gave three orders for potassium and the screen | DONE 17 Dec. One sentence, from the ES 2025 line in the diagnosis-pathway card |
+| P3 | The sleep apnea alert said apnea does not earn an endocrine work-up, against a COR 1 indication. Written by the builder on 17 Dec | DONE 17 Dec |
+| P4 | A resistant patient got no instruction to screen for primary aldosteronism | DONE 17 Dec, `resistant.screen` |
+| P5 | The fourth-drug line was offered to a patient on an MRA, not taking the drugs, pregnant, or at an eGFR the trial excluded | DONE 17 Dec. Still open: it fires at a controlled office pressure on four drugs and with a controlled home mean |
+| P6 | Mosaic: resistance filed under elasticity and stiffness under caliber in two cells; three couplings called obligate against their own cards; obesity cells in no factor; coarctation and an aging aorta unmarkable | DONE 17 Dec |
+| P7 | An indication to screen was weighed like a result (hypokalemia alone 49 percent against 53 for a positive screen) | PARTIAL 17 Dec: hypokalemia lowered, indications no longer put an entity in play. Catecholamine crisis at 52 percent on symptoms and a pressure is OWNER |
+| P8 | Cardiorenal defaults are read as results: urine sodium 60 fires at rest and lights six cells, weight change 0 fires, CVP 6 prints a perfusion pressure | OPEN, SETTLED. Needs a not-measured state for a number, which is an engine and interface change |
+| P9 | Cardiorenal: cold periphery and lactate at 170 over 100 leads with Cardiogenic shock while its alert says the definition is not met; single rules give 100 percent; cells contradict the examination on record; a column lights entities nobody recorded | OPEN, SETTLED |
+| P10 | One eGFR fires two rules; CKD is offered as a cause with acute kidney injury on record; albuminuria alone lists hypertensive heart disease as a cause | OPEN, SETTLED |
+| P11 | Renovascular: a bruit with flash pulmonary edema leaves the cell at 3 percent; nothing can close it; missing findings are a creatinine rise on RAS blockade, kidney asymmetry, onset after 55, an imaging result | OPEN, SETTLED for the bruit and the imaging finding |
+| P12 | `r-hyperkalemia` attaches a hazard ratio to the wrong threshold; `transplant.cni` is graded E on mouse data and prefers a thiazide against KDIGO; `r-resistant` tags 160 mg verified with no card | OPEN, SETTLED |
+| P13 | Therapy text beyond its card: pregnancy agents unattributed and a RAS blocker suggested for edema in pregnancy; no lowering rate on three crisis alerts; the CKD target; gout, RALES, AMBER and AB/CD wording; sequential blockade; contrast and NSAID generalised | OPEN, SETTLED. About 150 statements read, about 125 sound |
+| P14 | Test me: technique is offered and marked wrong in nearly every patient; two fired can't-miss items are split by file order | OPEN, SETTLED |
+| P15 | Calibration: per-cell open weights by carded prevalence tier in place of one flat weight; an entity takes no lane weight; one entity one cell; a ceiling near 90 percent with the remainder unassigned; every open cell names the test that closes it | OPEN. Closing tests SETTLED; the weights and rank changes OWNER |
+| P16 | A controlled patient with a positive screen reads Primary aldosteronism 100 percent, alone, because no row is active | OPEN, SETTLED |
+| P17 | Two topics that each set a pressure merge by taking the higher of each, so Older stiff arteries vanishes beside six other topics | OPEN, known as G2. OWNER on how topics should combine |
+| P18 | Isolated systolic hypertension before 60 and isolated diastolic after 60 hold age-named cells open | OPEN. Closing them by age is SETTLED at 30 and 60; a cell for young ISH and the cell names are OWNER |
+| P19 | The hyperkinetic state is unreachable off the isolated diastolic row, and stripped in Present mode | OPEN, NEEDS-CARD (heart rate threshold) |
+| P20 | Mosaic under the owner's ruling: output, elasticity and neural read zero in the untouched patient. Proposed: a standing share for the factors every pressure is made of, and pattern-and-age couplings | OPEN, OWNER, with a carded proposal |
+| P21 | Crisis cells and factors: flash pulmonary edema to reactivity or caliber, malignant hypertension to chemical or caliber. Two seats differ | OWNER |
+| P22 | Cardiorenal couplings: forward flow to neurohormonal, neurohormonal to tubular, venous pressure to tubular | NEEDS-CARD, PMIDs 7909822, 1840232, 28711449 |
+| P23 | Unreachable entities: Cushing and MACS, adrenal incidentaloma, family history, acromegaly, hyperparathyroidism, Gordon, familial hyperaldosteronism. Unrecordable drugs: glucocorticoids, VEGF inhibitors, ESAs, testosterone, MAO inhibitors, SNRIs, estrogen | OWNER, with the medication panel |
+| P24 | Percent display: a share is attribution between cells that are not exclusive and will be read as a probability | OWNER |
+| P25 | One card contradicts another: 06-physiology/04-raas-and-hormones line 107 against the diagnosis-pathway table on what an unsuppressed renin on a drug means | OPEN, SETTLED |
+

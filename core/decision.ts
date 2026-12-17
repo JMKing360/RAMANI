@@ -98,7 +98,10 @@ export function decisionItem(pocket: Pocket, profile: Profile, size = 4): Decisi
   // outranks confirming resistance. That preference stays inside the leading
   // band, so safety is never passed over for something that happens to shift.
   const lead = fired.filter((r) => band(r) === band(fired[0]));
-  const answer = lead.find((r) => r.shift.length > 0) ?? lead[0];
+  // A reading a recorded drug can explain is never the answer to "what comes
+  // first": the fellow who chose to deal with the drug would be marked wrong.
+  const sound = (r: Rule) => profile.discounted[r.id] === undefined;
+  const answer = lead.find((r) => r.shift.length > 0 && sound(r)) ?? lead.find(sound) ?? lead[0];
   const firedIds = new Set(profile.fired.map((r) => r.id));
   // Without removing the answer first, the distractors were drawn from the same
   // list and it appeared twice whenever it was not the very first of them: both

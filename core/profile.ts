@@ -135,6 +135,10 @@ export interface Profile {
   cantMiss: CantMiss[];
   /** Entities ruled out for this patient, for the line that says what was dropped and why. */
   ruledOut: { id: string; label: string }[];
+  /** Results on record that a recorded drug or state can explain, with what that does to the reading. */
+  caveats: { id: string; finding: string; label: string; text: string; cards: string[] }[];
+  /** Fired rules that lean on such a result, and what their shifts were counted for. */
+  discounted: Record<string, number>;
 }
 
 /** The most cells one patient's profile may carry (owner ruling, 17 Dec 2026). */
@@ -145,10 +149,38 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
   // Impossibility has to reach the alerts, or the engine withdraws an entity and
   // recommends looking for it in the same breath. A rule is withheld when every
   // entity it concerns is impossible, and never when only some are.
+  /*
+   * A result read without the drug that explains it. A confounder is declared
+   * once on the test, and is active when its condition holds and the recorded
+   * value is one it explains. A condition "leans" on a finding when a leaf that
+   * reads it is true and not negated. Leaning on an explained value has two
+   * consequences and both are general: nothing is ruled out on it, and a rule's
+   * shifts count for the confounder's weight.
+   */
+  const explained = new Map<string, { id: string; weight: number; text: string; cards: string[] }[]>();
+  for (const f of pocket.findings) {
+    const live = (f.confoundedBy ?? []).filter((c) => c.values.includes(String(values[f.id])) && evaluate(c.when, values));
+    if (live.length) explained.set(f.id, live);
+  }
+  const leans = (c: Condition): string[] => {
+    if ("all" in c) return evaluate(c, values) ? c.all.flatMap(leans) : [];
+    if ("any" in c) return c.any.flatMap(leans);
+    if ("not" in c) return [];
+    return evaluate(c, values) ? [c.f] : [];
+  };
+  const leanedOn = new Set<string>();
+  const weightOf = (c: Condition): number => {
+    let w = 1;
+    for (const f of leans(c)) for (const x of explained.get(f) ?? []) { w = Math.min(w, x.weight); leanedOn.add(f); }
+    return w;
+  };
+  /** True when the record rules the entity out, and not on a result a recorded drug explains. */
+  const closes = (c: Condition | undefined): boolean => c !== undefined && evaluate(c, values) && weightOf(c) === 1;
+
   const cannot = new Map<string, boolean>();
-  for (const c of pocket.map.cells) cannot.set(c.id, c.impossibleWhen !== undefined && evaluate(c.impossibleWhen, values));
-  for (const o of pocket.overlays ?? []) cannot.set(o.id, o.impossibleWhen !== undefined && evaluate(o.impossibleWhen, values));
-  for (const c of pocket.cantMiss) cannot.set(c.id, c.impossibleWhen !== undefined && evaluate(c.impossibleWhen, values));
+  for (const c of pocket.map.cells) cannot.set(c.id, closes(c.impossibleWhen));
+  for (const o of pocket.overlays ?? []) cannot.set(o.id, closes(o.impossibleWhen));
+  for (const c of pocket.cantMiss) cannot.set(c.id, closes(c.impossibleWhen));
   const moot = (r: Rule) => {
     const targets = [
       ...(r.about ?? []),
@@ -172,9 +204,12 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
    * live list is settled before the rules are, which it can be: it depends on
    * the values and on nothing that fires.
    */
-  const liveCantMiss = pocket.cantMiss.filter((cm) => cm.impossibleWhen === undefined || !evaluate(cm.impossibleWhen, values));
+  const liveCantMiss = pocket.cantMiss.filter((cm) => cannot.get(cm.id) !== true);
   const guarding = new Set(liveCantMiss.flatMap((cm) => cm.detectedBy));
   const fired = pocket.rules.filter((r) => evaluate(r.when, values) && (guarding.has(r.id) || !moot(r)));
+  const discounted: Record<string, number> = {};
+  for (const r of fired) { const w = weightOf(r.when); if (w < 1) discounted[r.id] = w; }
+  const counted = (rule: Rule, delta: number) => delta * (discounted[rule.id] ?? 1);
   const map = pocket.map;
   const grid = isGrid(map);
   const rows: Lane[] = grid ? map.rows : [];
@@ -218,7 +253,7 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
   };
   const open = (id: string) => {
     const c = cellById.get(id);
-    return c !== undefined && c.vacant !== true && !(c.impossibleWhen !== undefined && evaluate(c.impossibleWhen, values));
+    return c !== undefined && c.vacant !== true && cannot.get(id) !== true;
   };
   const carried = new Set<string>();
   for (const rule of fired) {
@@ -231,9 +266,9 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     const contributions: Contribution[] = [];
     for (const rule of fired)
       for (const s of rule.shift) {
-        if (s.node === cell.id) contributions.push({ rule, delta: s.delta, via: "node" });
-        else if (s.row && s.row === cell.row) contributions.push({ rule, delta: s.delta, via: "row" });
-        else if (s.col && s.col === cell.col) contributions.push({ rule, delta: s.delta, via: "col" });
+        if (s.node === cell.id) contributions.push({ rule, delta: counted(rule, s.delta), via: "node" });
+        else if (s.row && s.row === cell.row) contributions.push({ rule, delta: counted(rule, s.delta), via: "row" });
+        else if (s.col && s.col === cell.col) contributions.push({ rule, delta: counted(rule, s.delta), via: "col" });
       }
     // A vacant slot carries no weight; a gated lane stays dark until a rule switches it on;
     // a node that needs a clue carries weight only when a rule shifts that node or its column,
@@ -242,10 +277,10 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     const needsClue = pocket.map.requireClue === true || cell.kind === "secondary";
     const off =
       cell.vacant === true ||
-      (cell.impossibleWhen !== undefined && evaluate(cell.impossibleWhen, values)) ||
+      cannot.get(cell.id) === true ||
       (cell.row !== undefined && gated.has(cell.row) && !activeRows.has(cell.row)) ||
       (needsClue && !clue);
-    const impossible = cell.impossibleWhen !== undefined && evaluate(cell.impossibleWhen, values);
+    const impossible = cannot.get(cell.id) === true;
     if (carried.has(cell.id)) {
       const said = contributions.filter((c) => c.via === "node");
       return { id: cell.id, raw: Math.max(0, said.reduce((t, c) => t + c.delta, 0)), weight: 0, contributions: said, impossible, offRow: true };
@@ -351,7 +386,7 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
   const overlays: OverlayResult[] = (pocket.overlays ?? [])
     .map((o) => {
       const contributions: Contribution[] = [];
-      for (const rule of fired) for (const s of rule.shift) if (s.overlay === o.id) contributions.push({ rule, delta: s.delta, via: "overlay" });
+      for (const rule of fired) for (const s of rule.shift) if (s.overlay === o.id) contributions.push({ rule, delta: counted(rule, s.delta), via: "overlay" });
       return { id: o.id, score: contributions.reduce((t, c) => t + c.delta, 0), contributions };
     })
     .filter((o) => o.score > 0)
@@ -404,17 +439,16 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
   // removed is named, so the room sees the engine reason rather than quietly
   // shortening a list.
   const ruledOut: { id: string; label: string }[] = [];
-  const impossible = (c: Condition | undefined) => c !== undefined && evaluate(c, values);
-  for (const c of pocket.map.cells)
-    if (impossible(c.impossibleWhen)) ruledOut.push({ id: c.id, label: c.name });
-  for (const o of pocket.overlays ?? [])
-    if (impossible(o.impossibleWhen)) ruledOut.push({ id: o.id, label: o.label });
-  const liveOverlays = overlays.filter((o) => {
-    const decl = (pocket.overlays ?? []).find((d) => d.id === o.id);
-    return !impossible(decl?.impossibleWhen);
-  });
-  for (const cm of pocket.cantMiss)
-    if (impossible(cm.impossibleWhen)) ruledOut.push({ id: cm.id, label: cm.label });
+  for (const c of pocket.map.cells) if (cannot.get(c.id) === true) ruledOut.push({ id: c.id, label: c.name });
+  for (const o of pocket.overlays ?? []) if (cannot.get(o.id) === true) ruledOut.push({ id: o.id, label: o.label });
+  const liveOverlays = overlays.filter((o) => cannot.get(o.id) !== true);
+  for (const cm of pocket.cantMiss) if (cannot.get(cm.id) === true) ruledOut.push({ id: cm.id, label: cm.label });
 
-  return { values, fired, alerts, cells, top, rowWeight, colWeight, axisWeight, activeRows: [...activeRows], overlays: liveOverlays, damage, bedsHit, bedsTotal, cantMiss: liveCantMiss, ruledOut };
+  // Said once per result, and only for a result something actually leaned on.
+  const label = new Map(pocket.findings.map((f) => [f.id, f.label]));
+  const caveats = [...explained.entries()]
+    .filter(([f]) => leanedOn.has(f))
+    .flatMap(([f, xs]) => xs.map((x) => ({ id: x.id, finding: f, label: label.get(f) ?? f, text: x.text, cards: x.cards })));
+
+  return { values, fired, alerts, cells, top, rowWeight, colWeight, axisWeight, activeRows: [...activeRows], overlays: liveOverlays, damage, bedsHit, bedsTotal, cantMiss: liveCantMiss, ruledOut, caveats, discounted };
 }

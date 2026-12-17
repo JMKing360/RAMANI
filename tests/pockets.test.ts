@@ -40,6 +40,7 @@ const citedCards = (p: Pocket): string[] => [
   ...(p.mosaic?.cards ?? []),
   ...(p.mosaic?.factors ?? []).flatMap((f) => f.causes.flatMap((c) => c.cards ?? [])),
   ...(p.mosaic?.couplings ?? []).flatMap((c) => c.cards),
+  ...p.findings.flatMap((f) => (f.confoundedBy ?? []).flatMap((c) => c.cards)),
 ];
 
 describe("the registry", () => {
@@ -563,9 +564,6 @@ describe("mosaic couplings", () => {
  * to rule is a debt and is written as one.
  */
 const UNDRIVEN: Record<string, string> = {
-  "hypertension/sdh.metabolic": "owner to rule: the base reads obesity as renal, neural and hormonal at once, and which of Page's factors carries it is the framework's call",
-  "hypertension/idh.metabolic": "owner to rule, with sdh.metabolic",
-  "hypertension/resistant.metabolic": "owner to rule, with sdh.metabolic",
   "hypertension/crisis.volume": "owner to rule: the cell sits in the volume column and its own teaching says redistribution more often than retention",
   "hypertension/crisis.renal": "owner to rule: no card in the base says which regulator a malignant phase belongs to",
   "hypertension/crisis.vascular": "an acute aortic syndrome is a consequence of the pressure and not a regulator of it",

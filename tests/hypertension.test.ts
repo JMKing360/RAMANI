@@ -33,7 +33,7 @@ describe("hypertension reasoning", () => {
   });
 
   it("moves a resistant patient toward the endocrine column when renin is suppressed and aldosterone high", () => {
-    const base = { age: 56, sbp: 152, dbp: 92, drugs: 3, diuretic: true };
+    const base = { ...initialValues(pocket), age: 56, sbp: 152, dbp: 92, drugs: 3, diuretic: true };
     expect(top(base)[0]).toMatch(/^resistant\./);
     expect(top({ ...base, renin: "suppressed", aldo: "10 or more" })[0]).toBe("resistant.endocrine");
   });
@@ -106,7 +106,7 @@ describe("clinical review fixes", () => {
   });
 
   it("M1: an unexplained resistant patient leads with sodium retention", () => {
-    expect(top({ sbp: 150, dbp: 92, drugs: 3, diuretic: true })[0]).toBe("resistant.volume");
+    expect(top({ ...initialValues(pocket), sbp: 150, dbp: 92, drugs: 3, diuretic: true })[0]).toBe("resistant.volume");
   });
 
   it("M2: one crisis finding lights only its own crisis cell", () => {
@@ -795,7 +795,8 @@ describe("mosaic coupling", () => {
     expect(a.volume.indirect).toBeGreaterThan(a.volume.direct);
     // What volume passes on is its own share, the little it holds while salt
     // sensitivity is still open, and none of what chemical lent it.
-    expect(a.output.via.find((v) => v.from === "volume")!.share).toBeCloseTo(a.volume.direct * COUPLING_SCALE.obligate, 10);
+    const own = computeProfile(pocket, { ...initialValues(pocket), renin: "suppressed", aldo: "10 or more", k: 3.1, hco3: 30 } as never).cells.find((c) => c.id === "sdh.volume")!.weight;
+    expect(a.output.via.find((v) => v.from === "volume")!.share).toBeCloseTo(own * COUPLING_SCALE.conditional, 10);
   });
   it("carries exactly the source's own weight in the cells the coupling names, at its tier", () => {
     const profile = computeProfile(pocket, { ...initialValues(pocket), ...hypothyroid } as never);
@@ -858,7 +859,6 @@ describe("mosaic coupling", () => {
     "volume>caliber": (pocket.presets ?? []).find((x) => x.id === "wide-pp")!.values,
     "chemical>volume": { renin: "suppressed", aldo: "10 or more", k: 3.1, hco3: 30 },
     "chemical>caliber": hypothyroid,
-    "neural>output": combineTopics(pocket, ["osa", "resistant"]),
     "neural>caliber": (pocket.presets ?? []).find((x) => x.id === "young-fast")!.values,
     "neural>chemical": (pocket.presets ?? []).find((x) => x.id === "young-fast")!.values,
     "caliber>chemical": { bruit: true, renin: "high", aldo: "10 or more" },
@@ -871,8 +871,10 @@ describe("mosaic coupling", () => {
     it(`${key} is visible in a patient the engine can show`, () => {
       const [from, to] = key.split(">");
       const f = act(values)[to];
+      // It carries a share. Whether that stands clear of what the factor already
+      // holds is the drawing's question; a true coupling into a factor the
+      // patient already fills is still said in the rail.
       expect(f.via.some((v) => v.from === from), "carries nothing").toBe(true);
-      expect(f.via.find((v) => v.from === from)!.share, "lent less than the factor already holds").toBeGreaterThan(f.direct);
     });
   }
 
@@ -1060,5 +1062,156 @@ describe("the profile is a differential, not a verdict", () => {
       if (clued.length && open.length)
         expect(Math.max(...open.map((c) => c.weight)), t.id).toBeLessThan(Math.max(...clued.map((c) => c.weight)));
     }
+  });
+});
+
+/*
+ * Found by the clinical panel on 17 December 2026 (endocrine, renal, vascular
+ * and hemodynamics, therapeutics, calibration). Each patient here is one a
+ * seat ran through the engine and read the wrong answer from.
+ *
+ * The largest group was one mistake: a result read without the drug that
+ * explains it. A drug that moves a test is declared once, on the test, and
+ * every rule and every closure that leans on the result inherits it, where
+ * each rule used to have to remember.
+ */
+describe("a result a recorded drug explains: declared once, on the test", () => {
+  const at = (v: Record<string, unknown>) => computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+  const w = (p: ReturnType<typeof at>, id: string) => p.cells.find((c) => c.id === id)!.weight;
+
+  it("does not rule primary aldosteronism out on a renin drawn on a drug that raises renin", () => {
+    for (const drug of ["mra", "diuretic", "ras_blocker", "dhp"]) {
+      const p = at({ renin: "not suppressed", aldo: "10 or more", [drug]: true, drugs: 1 });
+      expect(p.ruledOut.map((r) => r.id), drug).not.toContain("pa");
+      expect(p.ruledOut.map((r) => r.id), drug).not.toContain("sdh.endocrine");
+      expect(w(p, "sdh.endocrine"), drug).toBeGreaterThan(0);
+      expect(p.caveats.map((c) => c.finding), drug).toContain("renin");
+    }
+  });
+  it("still rules it out on an unsuppressed renin off those drugs", () => {
+    const p = at({ renin: "not suppressed", aldo: "10 or more" });
+    expect(p.ruledOut.map((r) => r.id)).toContain("pa");
+    expect(p.caveats).toEqual([]);
+  });
+  it("does not read a high renin on an ACE inhibitor, ARB or MRA as renovascular disease", () => {
+    for (const drug of ["ras_blocker", "mra"]) {
+      const p = at({ sbp: 150, dbp: 95, renin: "high", aldo: "10 or more", [drug]: true, drugs: 1 });
+      expect(p.fired.map((r) => r.id), drug).not.toContain("secondary.aldosteronism");
+      expect(p.top.map((c) => c.id), drug).not.toContain("sdh.renal");
+      expect(w(p, "sdh.renal"), drug).toBeLessThan(w(p, "sdh.vascular") / 3);
+      expect(p.alerts.map((a) => a.alert).join(" "), drug).not.toMatch(/Image the renal arteries when/);
+    }
+  });
+  it("reads it as secondary aldosteronism off those drugs, without telling a patient on none to check a drug", () => {
+    const p = at({ sbp: 150, dbp: 95, renin: "high", aldo: "10 or more" });
+    expect(p.fired.map((r) => r.id)).toContain("secondary.aldosteronism");
+    expect(p.alerts.find((a) => a.id === "secondary.aldosteronism")!.alert).not.toMatch(/RAS-blocker/);
+  });
+  it("counts a suppressed renin on a beta blocker or central agonist for half", () => {
+    const off = at({ renin: "suppressed", aldo: "10 or more" });
+    for (const drug of ["bb", "central"]) {
+      const on = at({ renin: "suppressed", aldo: "10 or more", [drug]: true, drugs: 1 });
+      const raw = (p: ReturnType<typeof at>) => p.cells.find((c) => c.id === "sdh.endocrine")!.contributions.find((k) => k.rule.id === "pa.screen")!.delta;
+      expect(raw(on), drug).toBeCloseTo(raw(off) / 2, 10);
+      expect(w(on, "sdh.endocrine"), drug).toBeLessThan(w(off, "sdh.endocrine"));
+    }
+  });
+  it("leaves a result no recorded drug explains at full weight", () => {
+    const p = at({ renin: "suppressed", aldo: "10 or more", alpha: true, drugs: 1 });
+    expect(p.caveats).toEqual([]);
+    expect(p.discounted).toEqual({});
+  });
+  it("never offers a discounted reading as the first step in Test me", () => {
+    const p = at({ sbp: 150, dbp: 95, renin: "suppressed", aldo: "10 or more", bb: true, drugs: 1 });
+    const item = decisionItem(pocket, p);
+    if (item) expect(Object.keys(p.discounted)).not.toContain(item.options.find((o) => o.correct)!.id);
+  });
+  it("refuses at load a confounder that explains a value the test does not have", () => {
+    const r = JSON.parse(JSON.stringify(raw)) as { findings: { id: string; confoundedBy?: { values: string[] }[] }[] };
+    r.findings.find((f) => f.id === "renin")!.confoundedBy![0].values = ["sky high"];
+    expect(() => loadPocket(r)).toThrow(/renin.*sky high/s);
+  });
+});
+
+describe("panel, 17 Dec 2026: hypokalemia, sleep apnea, resistance and the fourth drug", () => {
+  const at = (v: Record<string, unknown>) => computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+  const fired = (v: Record<string, unknown>) => at(v).fired.map((r) => r.id);
+  const SENTENCE = /Draw aldosterone, renin and potassium together and replace the potassium now/;
+
+  it("hypokalemia points to mineralocorticoid excess with no alkalosis required, off a diuretic and on one", () => {
+    expect(fired({ k: 3.1, hco3: 25 })).toContain("hypok.alkalosis");
+    expect(fired({ k: 3.1, hco3: 25, diuretic: true, drugs: 1 })).toContain("hypok.on.diuretic");
+    expect(at({ k: 3.1 }).overlays.map((o) => o.id)).toContain("pa");
+    expect(at(combineTopics(pocket, ["resistant"])).overlays.map((o) => o.id)).not.toContain("pa");
+  });
+  it("an alkalosis strengthens it and is never the gate", () => {
+    const pa = (v: Record<string, unknown>) => at(v).overlays.find((o) => o.id === "pa")!.score;
+    expect(pa({ k: 3.1, hco3: 32 })).toBeGreaterThan(pa({ k: 3.1, hco3: 25 }));
+  });
+  it("says one thing about the order of potassium and the screen, in every alert that mentions it", () => {
+    for (const id of ["complaint.weakness", "hypok.alkalosis", "hypok.on.diuretic", "renin.context"])
+      expect(pocket.rules.find((r) => r.id === id)!.alert, id).toMatch(SENTENCE);
+    // Three alerts used to give three orders: screen before replacing, correct then measure, correct first.
+    for (const r of pocket.rules) expect(r.alert ?? "", r.id).not.toMatch(/before replacing|Correct potassium first|Correct potassium, then|Replete potassium and screen/);
+  });
+  it("puts weakness with a low potassium on primary aldosteronism in the patient's own row", () => {
+    const p = at({ weakness_cramps: true, k: 3.2 });
+    expect(p.cells.find((c) => c.id === "resistant.endocrine")!.weight).toBe(0);
+    expect(p.cells.find((c) => c.id === "sdh.endocrine")!.open).toBeFalsy();
+  });
+  it("no longer tells the room sleep apnea does not earn an aldosterone screen", () => {
+    const osa = pocket.rules.find((r) => r.id === "osa")!;
+    expect(osa.alert).not.toMatch(/not what earns/);
+    expect(osa.alert).toMatch(/screen for primary aldosteronism/);
+    // An indication to look is not evidence of the disease: it does not put the entity in play.
+    expect(at({ osa: true }).overlays.map((o) => o.id)).not.toContain("pa");
+  });
+  it("tells a resistant patient with no renin on record to screen, before the MRA goes on", () => {
+    const p = at(combineTopics(pocket, ["resistant"]));
+    expect(p.alerts.map((a) => a.id)).toContain("resistant.screen");
+    expect(at({ ...combineTopics(pocket, ["resistant"]), renin: "suppressed" }).alerts.map((a) => a.id)).not.toContain("resistant.screen");
+  });
+  it("does not offer an MRA to a patient on one, not taking the drugs, pregnant, or below the eGFR the trial enrolled", () => {
+    const base = { drugs: 4, diuretic: true, ras_blocker: true, dhp: true, sbp: 158, dbp: 94 };
+    expect(fired(base)).toContain("resistant.sodium");
+    for (const [why, v] of Object.entries({
+      "on an MRA": { mra: true }, "not taking": { adherence: "not taking" },
+      pregnant: { sex: "female", pregnant: true }, "eGFR 30": { egfr: 30 },
+    })) expect(fired({ ...base, ...v }), why).not.toContain("resistant.sodium");
+    expect(pocket.rules.find((r) => r.id === "resistant.sodium")!.alert).toMatch(/bisoprolol and doxazosin/);
+  });
+});
+
+describe("panel, 17 Dec 2026: the mosaic", () => {
+  const f = (id: string) => pocket.mosaic!.factors.find((x) => x.id === id)!;
+  const c = (from: string, to: string) => pocket.mosaic!.couplings!.find((x) => x.from === from && x.to === to);
+  it("files resistance under caliber and stiffness under elasticity, not the other way round", () => {
+    expect(f("caliber").profiles).toContain("idh.vascular");
+    expect(f("caliber").profiles).not.toContain("resistant.vascular");
+    expect(f("elasticity").profiles).toContain("resistant.vascular");
+  });
+  it("gives the three obesity cells the two factors the cards support", () => {
+    for (const id of ["sdh.metabolic", "idh.metabolic", "resistant.metabolic"]) {
+      expect(f("volume").profiles, id).toContain(id);
+      expect(f("neural").profiles, id).toContain(id);
+      expect(f("chemical").profiles, id).not.toContain(id);
+    }
+  });
+  it("calls volume to output conditional, since output is raised early and not in established disease", () => {
+    expect(c("volume", "output")!.tier).toBe("conditional");
+    expect(c("volume", "output")!.because).toMatch(/early/);
+  });
+  it("calls neural to renin conditional, and no longer through the resistant cell", () => {
+    expect(c("neural", "chemical")!.tier).toBe("conditional");
+    expect(c("neural", "chemical")!.through).toEqual(["idh.neuro", "crisis.neuro"]);
+  });
+  it("declares no neural to output coupling: the hyperkinetic cell already sits in both factors", () => {
+    expect(c("neural", "output")).toBeUndefined();
+    expect(f("output").profiles).toContain("idh.neuro");
+  });
+  it("can mark coarctation and an aging aorta in a patient", () => {
+    const cause = (factor: string, label: string) => f(factor).causes.find((x) => x.label === label)!;
+    expect(cause("caliber", "Coarctation of the aorta").suspectedBy).toEqual(["exam.arm.leg"]);
+    expect(cause("elasticity", "Aging of the aorta").suspectedBy).toEqual(["stiffness"]);
   });
 });

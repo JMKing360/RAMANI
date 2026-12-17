@@ -159,7 +159,7 @@ describe("no alert orders a screen for what is ruled out", () => {
 
   it("does not silence an alert that is about more than the withdrawn entity", () => {
     const k = { ...base, renin: "high", aldo: "10 or more", k: 3.1, hco3: 32, sbp: 160, dbp: 100 };
-    expect(said(k)).toMatch(/Correct potassium/i);
+    expect(said(k)).toMatch(/replace the potassium now/i);
   });
 });
 

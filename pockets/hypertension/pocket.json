@@ -873,7 +873,10 @@
      "ish.volume",
      "idh.volume",
      "resistant.volume",
-     "resistant.renal"
+     "resistant.renal",
+     "sdh.metabolic",
+     "idh.metabolic",
+     "resistant.metabolic"
     ],
     "causes": [
      {
@@ -944,7 +947,7 @@
     "profiles": [
      "sdh.renal",
      "sdh.vascular",
-     "resistant.vascular"
+     "idh.vascular"
     ],
     "causes": [
      {
@@ -969,6 +972,9 @@
       "grade": "E",
       "cards": [
        "hypertension/05-secondary-other/topic-coarctation"
+      ],
+      "suspectedBy": [
+       "exam.arm.leg"
       ]
      },
      {
@@ -1086,6 +1092,9 @@
       "grade": "E",
       "cards": [
        "hypertension/06-physiology/06-vessels-and-stiffness"
+      ],
+      "suspectedBy": [
+       "stiffness"
       ]
      },
      {
@@ -1122,7 +1131,10 @@
      "resistant.neuro",
      "idh.neuro",
      "ish.neuro",
-     "crisis.neuro"
+     "crisis.neuro",
+     "sdh.metabolic",
+     "idh.metabolic",
+     "resistant.metabolic"
     ],
     "causes": [
      {
@@ -1187,9 +1199,16 @@
    {
     "from": "volume",
     "to": "output",
-    "tier": "obligate",
+    "tier": "conditional",
+    "through": [
+     "sdh.volume",
+     "ish.volume",
+     "idh.volume",
+     "resistant.volume",
+     "resistant.renal"
+    ],
     "grade": "P",
-    "because": "A retained sodium load expands plasma volume and the heart puts out more, so volume hypertension begins as a high-output state, and the first days of a diuretic lower pressure by lowering output.",
+    "because": "Early in a volume load the heart puts out more, and the first days of a diuretic lower pressure by lowering output. In established disease the output is normal or low and the resistance is high, so this holds early and not throughout.",
     "cards": [
      "hypertension/06-physiology/05-volume-and-fluids"
     ]
@@ -1198,6 +1217,13 @@
     "from": "volume",
     "to": "caliber",
     "tier": "conditional",
+    "through": [
+     "sdh.volume",
+     "ish.volume",
+     "idh.volume",
+     "resistant.volume",
+     "resistant.renal"
+    ],
     "grade": "C",
     "because": "Held over weeks, a volume-expanded high-output state becomes a high-resistance state at the same pressure. Hall reads that conversion as pressure-dependent and flow-dependent autoregulation, while Kurtz and Morris place salt sensitivity in the vascular and neural handling of a retained load, so the step is taught as contested.",
     "cards": [
@@ -1242,22 +1268,6 @@
    },
    {
     "from": "neural",
-    "to": "output",
-    "tier": "obligate",
-    "through": [
-     "resistant.neuro",
-     "idh.neuro",
-     "crisis.neuro"
-    ],
-    "grade": "P",
-    "because": "Cardiac norepinephrine spillover is raised in established hypertension, and the young patient with a fast resting rate carries a raised output on sympathetic drive.",
-    "cards": [
-     "hypertension/06-physiology/07-autonomic-and-airflow",
-     "hypertension/06-physiology/09-clinical-reasoning-map"
-    ]
-   },
-   {
-    "from": "neural",
     "to": "caliber",
     "tier": "obligate",
     "through": [
@@ -1274,14 +1284,13 @@
    {
     "from": "neural",
     "to": "chemical",
-    "tier": "obligate",
+    "tier": "conditional",
     "through": [
-     "resistant.neuro",
      "idh.neuro",
      "crisis.neuro"
     ],
     "grade": "P",
-    "because": "Adrenergic stimulation of the juxtaglomerular cell is one of the three inputs to renin release, so sympathetic drive raises renin and beta blockade lowers it.",
+    "because": "Adrenergic stimulation of the juxtaglomerular cell is one of the three inputs to renin release. In established and resistant hypertension renin did not follow sympathetic indices, so the coupling is drawn for the hyperkinetic and the crisis states only.",
     "cards": [
      "hypertension/06-physiology/04-raas-and-hormones"
     ]
@@ -1308,7 +1317,7 @@
      "sdh.renal"
     ],
     "grade": "P",
-    "because": "Afferent renal sensory nerves carry signal from a diseased or ischemic kidney to the hypothalamus and brainstem and raise central sympathetic outflow. Denervating the kidney lowered sympathetic traffic to the leg, which only the afferent arm explains.",
+    "because": "Afferent renal sensory nerves carry signal from the kidney to the hypothalamus and brainstem and raise central sympathetic outflow. The human evidence is from denervation in resistant hypertension, where sympathetic traffic to the leg fell, and not from ischemic kidneys.",
     "cards": [
      "hypertension/06-physiology/07-autonomic-and-airflow"
     ]
@@ -1948,7 +1957,67 @@
     "not suppressed",
     "high"
    ],
-   "initial": "not measured"
+   "initial": "not measured",
+   "confoundedBy": [
+    {
+     "id": "renin.raised.by.drug",
+     "when": {
+      "any": [
+       {
+        "f": "diuretic",
+        "is": true
+       },
+       {
+        "f": "mra",
+        "is": true
+       },
+       {
+        "f": "ras_blocker",
+        "is": true
+       },
+       {
+        "f": "dhp",
+        "is": true
+       }
+      ]
+     },
+     "values": [
+      "not suppressed",
+      "high"
+     ],
+     "weight": 0.25,
+     "text": "Renin drawn on a diuretic, an MRA, an ACE inhibitor, an ARB or a dihydropyridine runs high. An unsuppressed renin on one of them is not a negative screen for primary aldosteronism, and a high one is not renovascular disease. If suspicion stays high, repeat 4 weeks off an MRA or diuretic and 2 weeks off the others. On an MRA a risen renin is the target.",
+     "cards": [
+      "hypertension/04-primary-aldosteronism/diagnosis-pathway",
+      "hypertension/06-physiology/04-raas-and-hormones",
+      "hypertension/00-guidelines/2025-EndoSoc-PA"
+     ]
+    },
+    {
+     "id": "renin.lowered.by.drug",
+     "when": {
+      "any": [
+       {
+        "f": "bb",
+        "is": true
+       },
+       {
+        "f": "central",
+        "is": true
+       }
+      ]
+     },
+     "values": [
+      "suppressed"
+     ],
+     "weight": 0.5,
+     "text": "Renin drawn on a beta blocker or a central alpha-2 agonist runs low. A suppressed renin on one of them may be a false positive when aldosterone is 10 to 15 ng/dL by immunoassay; above that, aldosteronism is likely despite the drug.",
+     "cards": [
+      "hypertension/04-primary-aldosteronism/diagnosis-pathway",
+      "hypertension/00-guidelines/2025-EndoSoc-PA"
+     ]
+    }
+   ]
   },
   {
    "id": "aldo",
@@ -2436,11 +2505,6 @@
       "v": 3.5
      },
      {
-      "f": "hco3",
-      "op": ">",
-      "v": 28
-     },
-     {
       "not": {
        "f": "diuretic",
        "is": true
@@ -2456,42 +2520,41 @@
    },
    "shift": [
     {
-     "delta": 2,
+     "delta": 1,
      "node": "sdh.endocrine"
     },
     {
-     "delta": 1,
+     "delta": 0.5,
      "node": "resistant.endocrine"
     },
     {
      "overlay": "pa",
-     "delta": 2
+     "delta": 1
     }
    ],
    "grade": "E",
-   "because": "Unprovoked low potassium with metabolic alkalosis signals mineralocorticoid excess. The 3.5 and 28 mmol/L cut-offs are teaching conveniences.",
+   "because": "Unprovoked hypokalemia in a hypertensive patient is an indication to screen for primary aldosteronism, and it needs no alkalosis to be one. Most primary aldosteronism is normokalemic, so the reverse does not hold. An indication to screen weighs less than a screening result, so the cell moves and does not lead.",
    "cards": [
-    "hypertension/06-physiology/09-clinical-reasoning-map",
-    "hypertension/04-primary-aldosteronism/physiology"
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/04-primary-aldosteronism/diagnosis-pathway",
+    "hypertension/04-primary-aldosteronism/physiology",
+    "hypertension/06-physiology/09-clinical-reasoning-map"
    ],
-   "alert": "Correct potassium, then measure aldosterone and renin.",
+   "alert": "Draw aldosterone, renin and potassium together and replace the potassium now. A positive screen stands; a negative one drawn hypokalemic is repeated after correction.",
    "station": 5,
-   "cutoffs": "S"
+   "cutoffs": "V"
   },
   {
    "id": "hypok.on.diuretic",
-   "about": ["pa"],
+   "about": [
+    "pa"
+   ],
    "when": {
     "all": [
      {
       "f": "k",
       "op": "<",
       "v": 3.5
-     },
-     {
-      "f": "hco3",
-      "op": ">",
-      "v": 28
      },
      {
       "f": "diuretic",
@@ -2505,14 +2568,53 @@
      "delta": 1
     }
    ],
-   "grade": "P",
-   "because": "Low potassium with alkalosis is expected on a thiazide, but a thiazide can unmask primary aldosteronism.",
+   "grade": "E",
+   "because": "Hypokalemia on a diuretic is expected, and diuretic-induced hypokalemia is still an indication to screen, because a thiazide can unmask primary aldosteronism.",
    "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/04-primary-aldosteronism/diagnosis-pathway",
     "hypertension/06-physiology/09-clinical-reasoning-map"
    ],
-   "alert": "Replete potassium and screen for primary aldosteronism.",
+   "alert": "Draw aldosterone, renin and potassium together and replace the potassium now. A positive screen stands; a negative one drawn hypokalemic is repeated after correction.",
    "station": 5,
-   "cutoffs": "S"
+   "cutoffs": "V"
+  },
+  {
+   "id": "alkalosis.mineralocorticoid",
+   "when": {
+    "all": [
+     {
+      "f": "k",
+      "op": "<",
+      "v": 3.5
+     },
+     {
+      "f": "hco3",
+      "op": ">",
+      "v": 28
+     },
+     {
+      "not": {
+       "f": "aldo",
+       "eq": "below 10"
+      }
+     }
+    ]
+   },
+   "shift": [
+    {
+     "overlay": "pa",
+     "delta": 0.5
+    }
+   ],
+   "grade": "P",
+   "cutoffs": "S",
+   "station": 5,
+   "because": "A metabolic alkalosis beside the hypokalemia is what a mineralocorticoid signal at the collecting duct produces, so it strengthens the suspicion. It is never required for it, and the bicarbonate cut-off is a teaching convenience.",
+   "cards": [
+    "hypertension/06-physiology/03-potassium-and-acid-base",
+    "hypertension/06-physiology/09-clinical-reasoning-map"
+   ]
   },
   {
    "id": "nonaldo.mineralocorticoid",
@@ -2550,7 +2652,7 @@
     "hypertension/05-secondary-other/topic-monogenic-hypertension",
     "hypertension/04-primary-aldosteronism/physiology"
    ],
-   "alert": "Correct potassium and repeat aldosterone. Then think licorice, Liddle, apparent mineralocorticoid excess, cortisol or DOC excess, or fludrocortisone; amiloride works in Liddle, spironolactone does not.",
+   "alert": "A low aldosterone drawn hypokalemic can be falsely low: replace the potassium and repeat it. If it stays low, think licorice, Liddle, apparent mineralocorticoid excess, cortisol or DOC excess, or fludrocortisone; amiloride works in Liddle, spironolactone does not.",
    "station": 5,
    "cutoffs": "S"
   },
@@ -2619,12 +2721,24 @@
        "f": "diuretic",
        "is": true
       }
+     },
+     {
+      "not": {
+       "f": "ras_blocker",
+       "is": true
+      }
+     },
+     {
+      "not": {
+       "f": "mra",
+       "is": true
+      }
      }
     ]
    },
    "shift": [
     {
-     "delta": 2,
+     "delta": 1,
      "node": "sdh.renal"
     },
     {
@@ -2633,12 +2747,12 @@
     }
    ],
    "grade": "P",
-   "because": "High renin with high aldosterone off diuretics is secondary aldosteronism: renovascular disease, volume depletion or a renin-secreting tumor.",
+   "because": "High renin with high aldosterone off a diuretic, an MRA and a RAS blocker is secondary aldosteronism: renovascular disease, volume depletion or a renin-secreting tumor. Renin alone has little value for finding a stenosis, so the cell moves a little and the red flags decide.",
    "cards": [
     "hypertension/06-physiology/09-clinical-reasoning-map",
     "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis"
    ],
-   "alert": "Check RAS-blocker effects first. Image the renal arteries when a red flag is present.",
+   "alert": "High renin with a raised aldosterone, off the drugs that raise renin, is secondary aldosteronism. Image the renal arteries when a red flag is present: a bruit, flash pulmonary edema, or a creatinine that rises on RAS blockade.",
    "station": 5
   },
   {
@@ -2654,8 +2768,20 @@
       "eq": "10 or more"
      },
      {
-      "f": "diuretic",
-      "is": true
+      "any": [
+       {
+        "f": "diuretic",
+        "is": true
+       },
+       {
+        "f": "mra",
+        "is": true
+       },
+       {
+        "f": "ras_blocker",
+        "is": true
+       }
+      ]
      }
     ]
    },
@@ -2666,12 +2792,13 @@
     }
    ],
    "grade": "P",
-   "because": "On a diuretic, high renin and aldosterone are expected and rarely mean renal artery disease.",
+   "because": "A diuretic, an MRA, an ACE inhibitor and an ARB each raise renin, so a high renin on any of them is expected pharmacology and rarely means renal artery disease.",
    "cards": [
-    "hypertension/06-physiology/09-clinical-reasoning-map",
-    "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis"
+    "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+    "hypertension/06-physiology/04-raas-and-hormones",
+    "hypertension/06-physiology/09-clinical-reasoning-map"
    ],
-   "alert": "Check diuretic and RAS-blocker effects first. Image the renal arteries only when a red flag is present.",
+   "alert": "High renin and aldosterone on a diuretic, an MRA, an ACE inhibitor or an ARB are the drug until shown otherwise. Image the renal arteries only when a red flag is present.",
    "station": 5
   },
   {
@@ -2696,9 +2823,10 @@
    "because": "Antihypertensive drugs and potassium distort renin and aldosterone.",
    "cards": [
     "hypertension/00-guidelines/2025-EndoSoc-PA",
+    "hypertension/04-primary-aldosteronism/diagnosis-pathway",
     "hypertension/06-physiology/09-clinical-reasoning-map"
    ],
-   "alert": "Beta-blockers and central agonists lower renin; diuretics, ACE inhibitors, ARBs, MRAs and SGLT2 inhibitors raise it; hypokalemia lowers aldosterone. Correct potassium first.",
+   "alert": "Beta blockers, central agonists and NSAIDs lower renin; diuretics, MRAs, ACE inhibitors, ARBs and dihydropyridines raise it; hypokalemia lowers aldosterone. Draw aldosterone, renin and potassium together and replace the potassium now. A positive screen stands; a negative one drawn hypokalemic is repeated after correction.",
    "station": 5,
    "priority": 20,
    "cutoffs": "V"
@@ -2770,40 +2898,140 @@
    "cutoffs": "V"
   },
   {
-   "id": "resistant.sodium",
+   "id": "resistant.screen",
    "when": {
-    "any": [
+    "all": [
      {
       "all": [
        {
-        "f": "drugs",
-        "op": ">=",
-        "v": 3
-       },
-       {
-        "f": "diuretic",
-        "is": true
-       },
-       {
         "any": [
          {
-          "f": "sbp",
-          "op": ">=",
-          "v": 130
+          "all": [
+           {
+            "f": "drugs",
+            "op": ">=",
+            "v": 3
+           },
+           {
+            "f": "diuretic",
+            "is": true
+           },
+           {
+            "any": [
+             {
+              "f": "sbp",
+              "op": ">=",
+              "v": 130
+             },
+             {
+              "f": "dbp",
+              "op": ">=",
+              "v": 80
+             }
+            ]
+           }
+          ]
          },
          {
-          "f": "dbp",
+          "f": "drugs",
           "op": ">=",
-          "v": 80
+          "v": 4
          }
         ]
+       },
+       {
+        "not": {
+         "f": "adherence",
+         "eq": "not taking"
+        }
        }
       ]
      },
      {
-      "f": "drugs",
+      "f": "renin",
+      "eq": "not measured"
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "resistant.endocrine",
+     "delta": 1
+    }
+   ],
+   "alert": "Resistant hypertension is an indication to screen for primary aldosteronism whatever the potassium. Draw aldosterone and renin before an MRA goes on.",
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 5,
+   "because": "Primary aldosteronism is found in roughly one in ten to one in five resistant patients, and fewer than half of them are hypokalemic, so the potassium cannot be used to decide who is screened.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN",
+    "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM"
+   ]
+  },
+  {
+   "id": "resistant.sodium",
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "all": [
+         {
+          "f": "drugs",
+          "op": ">=",
+          "v": 3
+         },
+         {
+          "f": "diuretic",
+          "is": true
+         },
+         {
+          "any": [
+           {
+            "f": "sbp",
+            "op": ">=",
+            "v": 130
+           },
+           {
+            "f": "dbp",
+            "op": ">=",
+            "v": 80
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "f": "drugs",
+        "op": ">=",
+        "v": 4
+       }
+      ]
+     },
+     {
+      "not": {
+       "f": "mra",
+       "is": true
+      }
+     },
+     {
+      "not": {
+       "f": "adherence",
+       "eq": "not taking"
+      }
+     },
+     {
+      "not": {
+       "f": "pregnant",
+       "is": true
+      }
+     },
+     {
+      "f": "egfr",
       "op": ">=",
-      "v": 4
+      "v": 45
      }
     ]
    },
@@ -2814,14 +3042,15 @@
     }
    ],
    "grade": "E",
-   "because": "Sodium retention is the commonest driver of resistant hypertension; spironolactone beat other add-ons in PATHWAY-2.",
+   "because": "Sodium retention is the commonest driver of resistant hypertension. PATHWAY-2 excluded an eGFR below 45, so the recommendation is made only above it, and it is not made to a patient already on an MRA, not taking the drugs, or pregnant.",
    "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
     "hypertension/03-drugs-resistant/2015-PATHWAY-2",
     "hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"
    ],
    "station": 6,
    "cutoffs": "S",
-   "alert": "Spironolactone beat the alternatives as the fourth drug, but check potassium and eGFR first and again after starting."
+   "alert": "Uncontrolled on an ACE inhibitor or ARB, a calcium channel blocker and a thiazide-like diuretic with an eGFR of 45 or more: an MRA is the fourth drug. Spironolactone beat bisoprolol and doxazosin, and amiloride was noninferior. Potassium and creatinine before, and again after."
   },
   {
    "id": "osa",
@@ -2842,11 +3071,12 @@
    "grade": "E",
    "because": "Sleep apnea is common in resistant hypertension and drives nocturnal sympathetic surges.",
    "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/04-primary-aldosteronism/2019-BUFFOLO-OSA",
     "hypertension/05-secondary-other/topic-obstructive-sleep-apnea",
-    "hypertension/07-matrix-audit/cell-audit",
-    "hypertension/04-primary-aldosteronism/2019-BUFFOLO-OSA"
+    "hypertension/07-matrix-audit/cell-audit"
    ],
-   "alert": "Treat sleep apnea for sleep and symptoms; CPAP lowers pressure only modestly. Sleep apnea on its own is not what earns an endocrine work-up.",
+   "alert": "Treat sleep apnea for sleep and symptoms; CPAP lowers pressure only modestly. Hypertension with sleep apnea is a COR 1 indication to screen for primary aldosteronism: 8.9 percent had it in one cohort, and 1.5 percent where apnea was the only reason to look.",
    "station": 6
   },
   {
@@ -3776,15 +4006,16 @@
      "delta": 0.8
     },
     {
-     "node": "resistant.endocrine",
+     "node": "sdh.endocrine",
      "delta": 0.4
     }
    ],
    "cards": [
-    "hypertension/00-guidelines/2025-AHA-ACC"
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/04-primary-aldosteronism/diagnosis-pathway"
    ],
    "because": "Weakness, cramps and polyuria with a low potassium are the symptoms of the kaliuresis, not of the pressure, and they point at mineralocorticoid excess.",
-   "alert": "These symptoms are the potassium, not the pressure. Measure aldosterone and renin before replacing and moving on."
+   "alert": "These symptoms are the potassium, not the pressure. Draw aldosterone, renin and potassium together and replace the potassium now. A positive screen stands; a negative one drawn hypokalemic is repeated after correction."
   },
   {
    "id": "complaint.headache",
@@ -4922,13 +5153,14 @@
     ]
    },
    "shift": [],
-   "alert": "Beta blockers and central alpha-2 agonists suppress renin and aldosterone, so a suppressed renin on either is not evidence of mineralocorticoid excess. Substitute a noninterfering agent for at least 2 to 4 weeks and retest, with potassium in range and salt unrestricted.",
+   "alert": "On a beta blocker or central alpha-2 agonist a suppressed renin may be a false positive when aldosterone is 10 to 15 ng/dL by immunoassay; above that, aldosteronism is likely despite the drug. Where it matters, substitute a noninterfering agent and retest with potassium in range and salt unrestricted.",
    "station": 5,
    "grade": "E",
-   "because": "Renin is the denominator of the aldosterone to renin ratio, so a drug that suppresses renin manufactures a positive screen, and that is the commonest reason a screen has to be repeated.",
+   "because": "Renin is the denominator of the aldosterone to renin ratio, so a drug that lowers renin can manufacture a positive screen. The engine counts the result for half while either drug is on record.",
    "cards": [
     "hypertension/00-guidelines/2025-AHA-ACC",
-    "hypertension/00-guidelines/2025-EndoSoc-PA"
+    "hypertension/00-guidelines/2025-EndoSoc-PA",
+    "hypertension/04-primary-aldosteronism/diagnosis-pathway"
    ],
    "cutoffs": "V"
   },
