@@ -1771,3 +1771,503 @@ Figure 26.8, which the owner sent separately, is what the mosaic draws: nine of 
 - Figure 31.9, p. 570: Meta- analysis of SGLT2 inhibitor cardiovascular
 - Figure 31.12, p. 576: Meta- analysis of SGLT2 inhibitor cardiovascular
 - Figure 31.13, p. 576: Effect of antidiabetic drugs on heart failure
+
+---
+
+# Each etiology across the map (17 Dec 2026)
+
+Owner ruling: an etiology sits in as many cells as its physiology reaches. The mechanisms seat sourced each recordable etiology on human evidence and ruled how the map shows a reach without overstating it. Its report follows whole.
+
+## Mechanisms seat: footprints of the recordable etiologies
+
+Seat: mechanisms and hemodynamics, 17 Dec 2026. Owner ruling applied: an etiology sits in as many cells as its physiology reaches, each place with its mechanism stated and its card beside it, and biological reasoning is canonical. Nothing here goes back to the owner: no question below is a tie.
+
+Read first: `/home/claude/ramani/CLAUDE.md`, `pockets/hypertension/pocket.json` (30 cells, overlays, 134 rules, mosaic factors, causes and couplings), `core/profile.ts`, `core/decision.ts`, `core/schema.ts`, and the cards under `evidence/hypertension/`. The repository was not edited. Two simulations were run on a scratch copy at `/tmp/ramani-sim` (`tests/zz-footprint-sim.test.ts`, `tests/zz-reach-sim.test.ts`); their results are in section 0.
+
+Sources: every abstract and citation detail below was read through PubMed, and each DOI is given. "Abstract" means the PubMed abstract was opened in this sitting; "full text" means the PubMed Central article was opened; "carded" means the base already holds the paper and the card was read, not the paper. Two papers are named and not used because PubMed holds no abstract for them: Tarazi 1973 (PMID 4584836, DOI 10.1056/NEJM197312202892502) and Koomans 1982 (PMID 7040224, DOI 10.1161/01.hyp.4.2.190). PubMed Central returned no text for McMahon 2013 and Gaddam 2008, so both stay at abstract level.
+
+Vocabulary used throughout. Filed: the cell the matrix puts an etiology in. Reach: a cell its physiology gets to beyond that. Tier: obligate (true of essentially every patient with the etiology) or conditional (true of a subset, a phase or a pattern), the same two words the mosaic couplings use. Grade: E, P or C as everywhere in the pocket.
+
+---
+
+### 0. How the map shows a footprint
+
+#### 0.1 A footprint lights only on a recorded fact
+
+An indication to look is not evidence of the disease, so a footprint never rests on `suspectedBy`. What the engine can record today:
+
+| Etiology | Recorded by | Standing |
+|---|---|---|
+| Primary aldosteronism | `pa.screen` (suppressed renin with aldosterone 10 or more) | Recordable |
+| Sleep apnea | `osa`, a toggle labelled "confirmed or suspected" | **Not recordable as written.** One position holds a result and an indication. Split in place (BUILD 2) before any footprint is wired |
+| Chronic kidney disease | `ckd` (eGFR below 60) | Recordable |
+| Obesity | `obesity` (BMI 30 or more) | Recordable |
+| Hypercortisolism | `drug.glucocorticoid` only | Prescribed steroid is recordable. Endogenous excess is suspected only (`cortisol.screen`, `adrenal.mass`): no footprint until a result input exists |
+| PPGL | nothing | Suspected only (`pheo.screen`, `adrenal.mass`, `fh.ppgl`): no footprint |
+| Renovascular disease | nothing | Suspected only (`exam.bruit`, `ras.creatinine.rise`, `secondary.aldosteronism`): no footprint |
+| Thyroid | `thyroid.hyper`, `thyroid.hypo` (overt, by test) | Recordable |
+| Coarctation | `exam.arm.leg` | A bedside sign, marked suspected, already in three cells. The repaired patient has no input (section 9) |
+| Diabetes | `diabetes` | Recordable |
+
+#### 0.2 RULING: a footprint is a lent share, never an authored shift
+
+**Do not build a footprint as a `shift` on the recording rule.** I tried it on the scratch copy with small deltas (1.0 for an obligate link, 0.5 for a conditional one, 0.1 for diabetes) and every reached cell read **Leading**:
+
+| Patient | Reached cell, footprint as a shift | Filed cell |
+|---|---|---|
+| Aldosteronism, 152 over 94, age 50 | `sdh.volume` Leading (raw 4.15) | `sdh.endocrine` Leading (6.15) |
+| CKD, eGFR 45, 152 over 94 | `sdh.neuro` Leading (3.50) on a delta of 0.35 | `sdh.renal` Leading (5.15) |
+| Diabetes, 150 over 92 | `sdh.volume` Leading (3.25) on a delta of 0.1 | `sdh.metabolic` Leading (4.15) |
+
+The reason is in `computeProfile`: the first clue a cell receives also admits the row's lane weight of 3, so a cell goes from held open at 0.6 to above 3 on any clue at all, and the Leading floor is 0.6 of the strongest cell. Under that arithmetic a recorded aldosteronism would light three more cells at full strength, which is the overstatement this ruling was asked to prevent. The engine already does this today for one etiology: `ckd` shifts `sdh.volume` by 1.5 and `ckd.volume` adds 1, so in a patient with an eGFR of 45 and 152 over 94 the volume cell (5.65) outranks the renal cell the kidney is filed in (5.15).
+
+**RULING.** On the map a footprint is what a coupling is on the mosaic: a share lent by the cell the etiology is filed in, at an ordinal tier, one hop, never summed.
+
+- The reached cell is lent `REACH_SCALE[tier]` of the raw weight of the strongest cell the etiology is filed in (a cell carried off its row counts): **obligate 0.4, conditional 0.2**. These are a drawing convention chosen against the engine's own floors, and no number is printed from them: 0.4 sits between the Supported floor (0.25) and the Leading floor (0.6), and 0.2 sits under the Supported floor.
+- **Relative strength.** The filed cell leads. An obligate reach reads **Supported at most**. A conditional reach reads **Weak**. A footprint cell can never read Leading on the etiology alone, and can never outweigh the cell the etiology is filed in.
+- The cell takes the larger of its own weight and the lent one, never the sum: three recorded etiologies reaching one cell are not three times the evidence. If its own evidence is larger, the cell keeps its own step and still names the etiology.
+- A clue never lowers a cell. A reached cell that would have been held open is lit and named at no less than its open weight.
+- A footprint cell is lit only in a row the patient is in and is **never carried off its row**. The carry is for an entity; a reach is a mechanism of one.
+- One hop: the loan is read off the filed cell's own weight, never off a lent one.
+
+Verified on the scratch copy with that arithmetic:
+
+| Patient | Result |
+|---|---|
+| Aldosteronism, combined, age 50 | `sdh.endocrine` Leading 6.15; `sdh.volume` Supported 2.46, via aldosteronism; `sdh.vascular` Leading on its own evidence (the pattern rule), named via aldosteronism |
+| Aldosteronism, ISH, age 45 | `sdh.endocrine` Leading, off its row, 3.00; `ish.volume` Supported 1.20; `ish.vascular` Weak 0.60 |
+| Aldosteronism, resistant | `resistant.endocrine` Leading 6.65; `sdh.volume` Supported 2.66; `resistant.vascular` Weak 1.33; `resistant.volume` Leading on its own rule |
+| CKD, combined | `sdh.renal` Leading 5.15; `sdh.volume` Supported 2.06; `sdh.neuro` Weak 1.03 |
+| Obesity, combined | `sdh.metabolic` Leading 5.15; `sdh.volume` Supported 2.06; `sdh.neuro` Weak 1.03 |
+| Sleep apnea, combined, age 50 and 66 | `sdh.neuro` Weak 0.50 at 50; held open, unlit, at 66 |
+| Diabetes, combined | `sdh.volume` Weak 0.83 |
+| Aldosteronism with CKD and obesity | `sdh.volume` Supported 2.46, once, via all three |
+
+#### 0.3 RULING: a footprint cell is marked as reached through the etiology
+
+Yes, always, and differently from a cell the etiology is filed in.
+
+- On the cell: the cause chip reads "via Primary aldosteronism" where a filed culprit reads "Primary aldosteronism".
+- On the slide: "Reached through" in the place of "In this patient", followed by the mechanism sentence and the grade, so a C link is seen to be contested.
+- An unrecordable etiology (endogenous cortisol excess, PPGL, renovascular disease) gets no reach entry at all. Its reach is carded and waits in the ledger for a result input. A footprint for an entity nobody has recorded would be an inference resting on an indication.
+
+#### 0.4 RULING: the mosaic agrees by test, and no new coupling is declared
+
+- A lent share is not the patient's own, so it stays out of a factor's disc. `mosaicActivity` reads a cell's own weight. Otherwise the aldosteronism patient's Volume disc overtakes the ring Chemical lends it, the ring disappears, and the assertion in `tests/hypertension.test.ts` (around line 815) that the ring stands clear fails. The loan is said once on each surface: as a lent step on the map, as a ring or a named cause on the mosaic.
+- Agreement is a gate: for every reach, the mosaic holds either a coupling live for that etiology from a factor that owns a filed cell to a factor that owns the reached cell, or the etiology named, with the same recording rule, among the causes of a factor that owns the reached cell.
+- No coupling is added. The schema allows one coupling per pair of factors, and the pair Chemical to Vascular caliber is taken by the hypothyroid and catecholamine coupling. Widening its `through` to `sdh.endocrine` would lend caliber a share for an estrogen and a steroid, and neither cortisol nor hypothyroidism has an overlay of its own to gate on (the thyroid overlay is raised by either thyroid state). So those reaches agree by a named cause, and the reason is stated here.
+- A reach is refused where the cell would move a factor the evidence says the etiology does not move. Two refusals below rest on this: cortisol into a metabolic cell would move Neural, and sleep apnea into `idh.neuro` would move Cardiac output.
+
+#### 0.5 Engine build for 0.2 to 0.4 (must land before any reach entry)
+
+1. `core/schema.ts`, cell `causes` object: add
+   `reach: z.object({ from: z.array(z.string()).min(1), tier: z.enum(["obligate","conditional"]), grade: Grade, because: z.string().min(10) }).optional()`.
+   Load checks: a cause with `reach` has `recordedBy` and no `suspectedBy`; every `from` id is a cell other than this one; the cell is not an emergency (an emergency is defined by what it has injured).
+2. `core/profile.ts`: `REACH_SCALE = { obligate: 0.4, conditional: 0.2 }`. After the cells are computed and before the cap of seven, for each cell in a row the patient is in, and each of its causes with `reach` whose `recordedBy` rule fired and whose overlay is not ruled out: `lent = max(own raw of reach.from) * REACH_SCALE[tier]`; `raw = max(raw, lent)`; clear `open`; record `reached: [{ by, tier, grade }]` and `ownRaw`. A reached cell is excluded from `carried`.
+3. `core/decision.ts`: `mosaicActivity` sums own weight (`ownRaw / total`), and `cellCauses` returns `here: "reached"` for a recorded cause with `reach`.
+4. `ui/App.tsx`: chip "via {label}"; slide "Reached through", the `because`, the grade.
+5. Gates, every pocket: (a) with only one etiology recorded, no cell it reaches reads Leading unless a rule that is not that etiology's lit it, and none outweighs the filed cell; (b) the mosaic agreement of 0.4; (c) a reach on a cause with no `recordedBy` fails the load; (d) the surface gate's overlap sweep at the state with the most chips in one cell (aldosteronism with CKD and obesity, `sdh.volume`).
+
+---
+
+### 1. Primary aldosteronism
+
+Filed in `sdh.endocrine` and `resistant.endocrine`. Recorded by `pa.screen`. All three cells the owner named were tested: two stand, the third stands as contested.
+
+| Reached cell | Mechanism | Evidence | Grade | Condition | Mosaic |
+|---|---|---|---|---|---|
+| `sdh.volume`, `ish.volume`, `resistant.volume` | Aldosterone holds sodium at the collecting duct, so the patient is sodium-loaded in the extracellular space even after escape returns plasma volume toward normal | Wenting 1982, PMID 6754151, DOI 10.3109/10641968209061637: 10 adenoma patients followed weekly for 6 weeks after spironolactone was stopped; at 2 weeks mean pressure up 20%, output up 22%, blood volume up 11%, sodium space up 29%; sodium space stayed expanded in all. Abstract. Choudhary 2021, PMID 32463949, DOI 10.1111/joim.13115: impedance cardiography, 130 per group; extracellular water about 4% higher than in essential hypertension or controls. Abstract. Taurio 2023, PMID 36708156, DOI 10.1080/08037051.2023.2170869: 28 patients against 510; 6.0% excess extracellular water. Abstract. Williams 2018, PMID 29655877, DOI 10.1016/S2213-8587(18)30071-8 (carded): resistant hypertension, haemodynamic substudy n 226; spironolactone lowered thoracic fluid index by about 6.8% (4.0 to 8.8). Full text. Not a cohort of proven aldosteronism | E | Recorded by `pa.screen`; withdrawn when a renin rules it out. The resistant cell only in the resistant row | Existing: Chemical to Volume, obligate, `ifOverlay` pa |
+| `sdh.vascular` | In the established state the pressure is carried by raised resistance: the volume-loaded high-flow phase gives way to a high-resistance one, and the resistance arteries are remodeled and more fibrotic than in essential hypertension at the same pressure | Wenting 1982 (above): from week 2 to 6, five patients aged 50 to 60 returned output and blood volume to baseline with resistance 36% above control, and five aged 33 to 49 held the pressure by output; surgery lowered resistance in the first group. Choudhary 2021: resistance raised to the same degree as in essential hypertension. Rizzoni 2006, PMID 16608890, DOI 10.1210/jc.2006-0101: gluteal resistance arteries, 13 against 7 pressure-matched essential and 10 controls; media to lumen ratio raised, total collagen 8.17% against 6.84% (P below 0.05). Abstract. Rizzoni 1996, PMID 8901824, DOI 10.1161/01.hyp.28.5.785: 13 patients, marked rise in media to lumen ratio. Abstract | E | Recorded by `pa.screen`. Conditional: half of one series of ten, the older half. No age gate is built from ten patients | None to add. Add aldosteronism to the causes of Vascular caliber. Wenting is also the human evidence for the existing Volume to caliber coupling and for keeping it C: the authors read the rise in resistance as not a direct consequence of flow |
+| `ish.vascular`, `resistant.vascular` | The aorta is stiffer than in essential hypertension in case-control series and less stiff after adrenalectomy, but how much of that is the pressure it is measured under is not settled | For: Ambrosino 2016, PMID 26826789, DOI 10.1016/j.ijcard.2016.01.200: 12 case-control studies; aortic pulse wave velocity 1.39 m/s higher than in essential hypertension (0.90 to 1.87; 272 cases, 240 controls). Abstract. Rosa 2012, PMID 22881232, DOI 10.33549/physiolres.932344: 49 against 49 matched for pressure; central and peripheral velocity both higher. Abstract. Strauch 2008, PMID 18654122, DOI 10.1038/ajh.2008.243: 15 after adrenalectomy, 9.5 to 7.6 m/s (P = 0.001). Abstract. Against: the same Strauch series, 14 on spironolactone, no significant fall in pressure and none in velocity. Choudhary 2021: velocity in aldosteronism equal to never-medicated essential hypertension at the same pressure. Liao 2016, PMID 26883298, DOI 10.1038/srep20862: 102 adenoma patients; the fall in velocity tracked the fall in diastolic pressure. Abstract. Chen 2024, PMID 38088428, DOI 10.1097/HJH.0000000000003631: after matching on pressure, surgery beat an MRA (change of minus 53 against minus 10 cm/s, P = 0.028), with the change in diastolic pressure still an independent correlate. Abstract | C | Recorded by `pa.screen`, and only in the systolic row or the resistant row | None to add. The load-dependent part is already the Caliber to Elasticity coupling. Add aldosteronism to the causes of Elasticity at grade C |
+
+One qualification belongs in the reason for the volume cells: Bravo 1983 (PMID 6340491, DOI 10.1016/0002-9343(83)91022-7; 80 patients; abstract) reported hypovolemia and a hyperkinetic circulation as frequent. The load is extracellular sodium, not plasma volume, which is what Wenting's persistent sodium space with a normalized blood volume shows.
+
+Refused:
+- **`resistant.neuro` on aldosteronism alone.** Apnea improving on spironolactone is one open-label series of 12 (carded), and it is a reason to ask about sleep, not a recorded apnea.
+- **Any renal cell.** Aldosterone excess hyperfilters, and treatment unmasks a lower eGFR (carded, PMID 29987110). That is the kidney as damage, and the eGFR in an untreated patient flatters it.
+- **Any metabolic cell.** The meta-analysis gives diabetes an odds ratio of 1.33 and metabolic syndrome 1.53 (carded): an association and not a pressure mechanism.
+- **The heart.** It is damage and not a cell, and recording aldosteronism records nothing about the heart. The engine asks for the echocardiogram (BUILD 1e).
+
+### 2. Obstructive sleep apnea
+
+Filed in `resistant.neuro`. The footprint waits on the input split of BUILD 2.
+
+| Reached cell | Mechanism | Evidence | Grade | Condition | Mosaic |
+|---|---|---|---|---|---|
+| `sdh.neuro` | Daytime sympathetic traffic is raised and falls on CPAP, and the hypertension that travels with apnea is the combined kind | Haas 2005, PMID 15699282, DOI 10.1161/01.CIR.0000154540.62381.CF: Sleep Heart Health Study, cross-sectional, 6120 (2477 aged 40 to 59); under 60, systolic and diastolic hypertension (140 and 90 or more) odds ratio 2.38 (1.30 to 4.38) at an index of 15 to 29.9 and 2.24 (1.10 to 4.54) at 30 or more; no association at 60 or over. Abstract. Narkiewicz 1999, PMID 10587337, DOI 10.1161/01.cir.100.23.2332: 11 treated and 9 untreated; nerve traffic fell at 6 months and 1 year of CPAP (P = 0.02 each), unchanged untreated. Abstract. Somers 1995 and Peppard 2000, carded | E | Confirmed apnea, age under 60, 140 over 90 or more: the cohort's own three numbers. Conditional | Existing: apnea is a cause under Neural |
+| `idh.vascular` | Early in the disease the diastolic pressure rises first, which is a resistance signature | Sharabi 2003, PMID 12620704, DOI 10.1016/s0895-7061(02)03250-8: case-control, 121 newly diagnosed young adults against 229 screened negative; diastolic 4 mm Hg higher with no rise in systolic. Abstract. Baguet 2005, PMID 15716692, DOI 10.1097/01.hjh.0000160207.58781.4e: 59 newly diagnosed patients not known to be hypertensive; diastolic and combined hypertension the prominent types; respiratory disturbance index 50.9 in isolated diastolic hypertension against 36.0 in normotensives (P = 0.02). Abstract | P | Confirmed apnea, in the diastolic row. Conditional: cross-sectional, and the cell is already lit by its pattern rule | Existing: Neural to Caliber, obligate, through `resistant.neuro` |
+
+Refused:
+- **Every isolated systolic cell.** Haas found no association between sleep-disordered breathing and isolated systolic hypertension in either age group. This is the clearest refusal in the file.
+- **`sdh.endocrine` and `resistant.endocrine`.** Apnea is a COR 1 indication to screen, and an indication lights nothing. Two randomized trials of CPAP in resistant hypertension did not show aldosterone falling by intention to treat: Lloberes 2014 (PMID 24879492, DOI 10.1097/HJH.0000000000000238; 102 randomized; plasma aldosterone 25 to 22.7 ng/dL, P 0.182, in true resistance) and de Souza 2017 (PMID 28129246, DOI 10.1097/HJH.0000000000001254; 117 randomized; minus 2.5 micrograms per 24 hours, minus 5.3 to 0.3, P = 0.07). Abstracts.
+- **Any volume cell.** The carded evidence runs from fluid to the airway (leg fluid displaced overnight against apnea severity, and apnea improving on spironolactone), not from apnea to a volume state.
+- **`idh.neuro`.** That cell belongs to Cardiac output on the mosaic, and nothing read here shows a high output in apnea.
+
+### 3. Chronic kidney disease
+
+Filed in the renal cell of every row. Recorded by `ckd`.
+
+| Reached cell | Mechanism | Evidence | Grade | Condition | Mosaic |
+|---|---|---|---|---|---|
+| `sdh.volume`, `ish.volume`, `resistant.volume` | Fewer nephrons excrete a sodium load only at a higher pressure, so the pressure is salt-sensitive and extracellular volume follows intake | McMahon 2013, PMID 24204003, DOI 10.1681/ASN.2013030285: double-blind randomized crossover, 20 adults with hypertensive stage 3 to 4 CKD; low against high sodium lowered ambulatory pressure by 10 over 4 mm Hg (5 to 15 over 1 to 6) and lowered extracellular fluid volume. Abstract. CLICK and KDIGO, carded | E | Recorded by `ckd`. Obligate | Existing: CKD is a cause under Volume, and the renal cells belong to Volume |
+| `sdh.neuro` | A diseased kidney raises central sympathetic outflow through its afferent nerves, out of proportion to volume and from the early stages | Klein 2003, PMID 14638922, DOI 10.1097/01.asn.0000098687.01005.a5: 57 patients, creatinine clearance 10 to 114; nerve traffic 31 against 18 bursts per minute in matched controls (P below 0.01) at the same extracellular volume; unchanged in 7 kidney donors after nephrectomy. Abstract. Grassi 2011, PMID 21300663, DOI 10.1161/HYPERTENSIONAHA.110.164780: 42 with a mean eGFR of 40.7 against 31 controls; 60.0 against 45.7 bursts per 100 beats (P below 0.001); r minus 0.59 with eGFR. Abstract. Converse 1992, carded | E | Recorded by `ckd`. Conditional: the activation is measured, its share of the pressure is not | Existing: CKD is a cause under Neural, and Caliber to Neural runs through `sdh.renal` |
+| `resistant.vascular` | A lower eGFR goes with a stiffer aorta independently of pressure, age and glucose | Townsend 2010, PMID 20019670, DOI 10.1038/ajh.2009.240 (carded): 2,564 in CRIC, cross-sectional. Abstract | P | Recorded by `ckd`, in the resistant row. Conditional. In the systolic row the same reach is the filed cell `ish.renal` | Existing: CKD is a cause under Elasticity. Its cards should name `06-vessels-and-stiffness`, where CRIC now sits |
+
+Not examined, so neither ruled in nor refused: `sdh.vascular` through an endothelial mechanism. No search was made in this sitting, and the absence of a card is not a finding.
+
+Refused: the endocrine cells. Secondary hyperparathyroidism and renin in CKD are not carded, and a reach needs a card.
+
+Change to an existing weight, ruled: the two volume shifts in `ckd` and the whole of `ckd.volume` are retired in favour of the reach. `ckd.volume` repeats the reason of `ckd` in one sentence, and together they put the volume cell above the cell the kidney is filed in. `dialysis` keeps its volume shifts: on dialysis volume is the pressure, and DRIP is a trial of exactly that.
+
+### 4. Obesity
+
+Filed in the metabolic cell of the combined, diastolic and resistant rows. Recorded by `obesity`.
+
+| Reached cell | Mechanism | Evidence | Grade | Condition | Mosaic |
+|---|---|---|---|---|---|
+| `sdh.volume` | Obesity expands blood volume and output and makes the pressure salt-sensitive, and weight loss removes the salt sensitivity | Rocchini 1989, PMID 2668763 (carded): 60 obese adolescents, mean pressure fell 12 mm Hg on low salt against a rise of 1 in 18 lean; gone in the 36 who lost weight. Messerli 1983, PMID 6340494, DOI 10.1016/0002-9343(83)91071-9: 28 obese matched for mean pressure with 28 lean; higher output, stroke volume, plasma and total blood volume, lower total peripheral resistance. Abstract | E | Recorded by `obesity`. Obligate | Existing: obesity is a cause under Volume, and the metabolic cells belong to Volume |
+| `resistant.volume` | The same sodium retention, in a patient already on three drugs | Same sources; no study of obese resistant patients was read | P | Recorded by `obesity`, in the resistant row. Conditional | Same |
+| `sdh.neuro` | Sympathetic traffic is more than doubled with normal plasma norepinephrine, and it falls with weight loss | Grassi 1995, PMID 7721398, DOI 10.1161/01.hyp.25.4.560, and Grassi 1998, PMID 9610534 (both carded) | E | Recorded by `obesity`. Conditional | Existing: obesity is a cause under Neural, and the metabolic cells belong to Neural |
+
+Refused:
+- **`sdh.vascular` and `idh.vascular`.** Messerli measured a lower total peripheral resistance in the obese at the same mean pressure. Obesity argues against a resistance cell and the engine should not light one for it.
+- **`idh.volume`.** No source read reports the pressure pattern, so the cell stays held open as it is for everyone.
+- **The endocrine cells and `resistant.neuro`.** A modestly raised aldosterone is not endocrine hypertension, and apnea is a separate fact that has its own input.
+
+### 5. Hypercortisolism
+
+Filed in `sdh.endocrine` and `resistant.endocrine`. Only a prescribed glucocorticoid is recordable (`drug.glucocorticoid`), so only that lights a footprint.
+
+| Reached cell | Mechanism | Evidence | Grade | Condition | Mosaic |
+|---|---|---|---|---|---|
+| `sdh.vascular` | A glucocorticoid raises pressure by raising the response of resistance vessels to norepinephrine and angiotensin II, with no rise in output, weight or sympathetic activity | Pirpiris 1992, PMID 1592452, DOI 10.1161/01.hyp.19.6.567: 12 normal men, 7 days; dexamethasone 3 mg raised mean pressure from 82 to 91 mm Hg with output unchanged (5.1 to 5.2 L/min) and no weight gain, and raised cold pressor responsiveness and the forearm response to intra-arterial norepinephrine and angiotensin II; fludrocortisone raised the same pressure with output up from 5.0 to 6.0 L/min and weight up. Abstract, truncated by PubMed at 250 words. Whitworth 1995, PMID 7473517 (review, no DOI in PubMed): no rise in sympathetic activity on norepinephrine spillover. Abstract | E | Recorded by `drug.glucocorticoid`. Conditional: experimental doses in healthy men | None to add: no overlay to gate a coupling on. Add glucocorticoid excess to the causes of Reactivity |
+
+Refused:
+- **Any volume cell.** The engine already declines to call cortisol a volume state and this confirms it. Cortisol does expand plasma and extracellular volume and exchangeable sodium, but the pressure rise is modulated by sodium and not dependent on it, and synthetic steroids raise pressure with no rise in plasma volume and no sodium retention (Whitworth 1992, PMID 1321309, review; Whitworth 1995). The Volume cause on the mosaic stays C.
+- **Any metabolic cell.** Insulin resistance on a steroid is real, but the metabolic cells belong to Neural and Volume on the mosaic, and the human studies found no sympathetic rise. Lighting one would make the mosaic say what the evidence denies.
+- **Any neurogenic cell**, for the same reason.
+
+Ledger: endogenous cortisol excess reaches the same vascular cell on the same evidence, and waits on a result input (a post-dexamethasone cortisol above 1.8 micrograms per dL is already the carded definition).
+
+### 6. Pheochromocytoma or paraganglioma
+
+Filed in `sdh.endocrine`, `resistant.endocrine` and `crisis.endocrine`. **Nothing is built**: the engine holds no result for it.
+
+Ruled in principle, for the ledger: `sdh.vascular`, grade P. Alpha-mediated constriction of resistance vessels is the reason no beta blocker goes first; the one human structural study found resistance-artery change in 11 patients no greater than in essential hypertension (Rizzoni 1996, above). The existing Chemical to Caliber coupling carries the crisis cell only.
+
+Refused:
+- **Any volume cell, in either direction.** Blood, red cell and plasma volume in untreated men did not differ from controls, and phenoxybenzamine raised total blood volume by 9.4% and plasma volume by 14.5% (Stenström 1985, PMID 4083080, DOI 10.1111/j.0954-6820.1985.tb08862.x; 15 patients, 17 controls; abstract). Not volume-loaded, and not reliably volume-contracted either.
+- **Any stiffness cell.** Pulse wave velocity was 7.2 against 5.8 m/s and fell from 7.0 to 6.0 after tumor removal in 27, but the 45 comparators were healthy controls (Petrák 2010, PMID 20186147, DOI 10.1038/hr.2010.12; full text). Nothing separates this from the stiffness of any raised pressure.
+- **Any metabolic cell.** Fasting glucose was 6.0 before and 4.7 mmol/L after surgery in the same series: a glycemic effect of catecholamines and not a pressure mechanism. It is a clue worth an alert once a result input exists.
+
+### 7. Renovascular disease
+
+Filed in `sdh.renal`, `resistant.renal` and `crisis.volume`. **Nothing is built**: no imaging result is recordable.
+
+Ruled in principle, for the ledger:
+- `sdh.neuro`, grade E: norepinephrine spillover doubled and nerve traffic up 60% in 65 patients (Johansson 1999, PMID 10330385, carded). Already drawn on the mosaic as Caliber to Neural through `sdh.renal`.
+- `sdh.vascular`, grade P: resistance arteries showed growth and a marked rise in media to lumen ratio in 17 patients (Rizzoni 1996). Atherosclerotic stenosis is already a cause under Vascular caliber.
+- A volume cell only with both kidneys or the only kidney behind a stenosis: 11 patients with recurrent pulmonary edema, 7 bilateral and 2 solitary, virtually abolished by revascularization, and in 55 consecutive azotemic patients edema in 13 (23%), predicted by bilateral disease (Pickering 1988, PMID 2900930, DOI 10.1016/s0140-6736(88)92668-2; abstract). The map already holds this as a cause in `crisis.volume` and the mosaic as Caliber to Volume. No chronic volume cell is lit, because laterality has no input.
+
+Refused: the endocrine cells (the raised aldosterone is the kidney's signal, drawn as Caliber to Chemical) and the systolic cells (atherosclerosis travelling with a stiff aorta is company, not reach).
+
+### 8. Thyroid
+
+Hyperthyroidism is filed in `ish.endocrine`, hypothyroidism in `idh.endocrine`, both in `resistant.endocrine`.
+
+| Reached cell | Mechanism | Evidence | Grade | Condition | Mosaic |
+|---|---|---|---|---|---|
+| `sdh.endocrine` (a filing, not a reach) | Overt hypothyroidism raises both pressures in a hypertensive, and thyroxine brings both down | Dernellis 2002, PMID 11923811, DOI 10.1067/mhj.2002.120766: 30 untreated hypertensive hypothyroid patients; thyroxine alone normalized pressure in 15 (118 over 83) and left 15 at 151 over 105. Abstract. Streeten 1988, PMID 3338842, carded | E | Recorded by `thyroid.hypo`. An ordinary shift and an ordinary cause: today a hypothyroid patient at 150 over 100 has the diastolic cell carried off its row while the combined endocrine class cell cannot name hypothyroidism | Existing: hypothyroidism is a cause under Chemical |
+| `sdh.vascular` | Hypothyroidism raises systemic vascular resistance | Mechanism secondary-sourced in the thyroid card; the pressure effect is Streeten and Dernellis | P | Recorded by `thyroid.hypo`. Conditional | Existing coupling covers the diastolic cell only. Add hypothyroidism to the causes of Vascular caliber |
+
+Refused:
+- **A stiffness cell for hypothyroidism.** Obuobie 2002 (PMID 12364455, DOI 10.1210/jc.2002-020493; 12 patients) measured augmentation index, which this base's own stiffness card says is not a measure of stiffness, and in Dernellis the echo stiffness index tracked the systolic change (r 0.65), so it reads as load.
+- **Any reach for hyperthyroidism.** Resistance is low, so `sdh.vascular` is refused. `idh.neuro` is refused because the `hyperkinetic` rule already excludes overt hyperthyroidism on purpose: it is the mimic of that cell and not a member of it. It keeps its filed cell and its place under Cardiac output.
+
+### 9. Coarctation
+
+**Confirmed** in `sdh.vascular`, `ish.vascular` and `resistant.vascular`, on the cards the causes seat wrote: combined before repair (149 over 89 in 172 adults), systolic after it (no diastolic hypertension on ambulatory monitoring), a stiffer aorta in repaired normotensive adults (6.8 against 5.4 m/s). The mosaic agrees: Vascular caliber and Elasticity both name it.
+
+One correction. `exam.arm.leg` is the only way in, and the cause note says the gradient may be gone after repair. So the repaired patient with systolic hypertension, the one the systolic cell describes, cannot be recorded: a cell reachable only by the patient it does not describe. Add an option to the existing `arm_leg` choice, "repaired coarctation, no gradient", and a rule on it that raises the overlay and the two systolic cells. That converts a control in place and adds no row.
+
+Mechanism lines worth a card and no cell: the baroreflex is reset upward with less than half the normal slope in 6 hypertensive children after repair (Beekman 1983, PMID 6858899, DOI 10.1016/0002-9149(83)90080-2; abstract), and renin, aldosterone and catecholamine responses to standing and exercise did not differ between hypertensive and normotensive children after repair (Simsolo 1988, PMID 3287872, DOI 10.1016/0002-8703(88)90020-8; abstract).
+
+Refused: a neurogenic cell (the reset baroreflex is how the systolic pattern is held, not a second location), an endocrine cell (Simsolo), and `crisis.vascular` (dissection is an injury of the aortopathy and never a cause inside a crisis cell).
+
+### 10. Diabetes
+
+Filed in `ish.metabolic`, and at lower weight in `sdh.metabolic` and `resistant.metabolic`. Recorded by `diabetes`.
+
+| Reached cell | Mechanism | Evidence | Grade | Condition | Mosaic |
+|---|---|---|---|---|---|
+| `sdh.volume` | Diabetes retains sodium: exchangeable sodium is raised while circulating volume is normal or low, and the hypertension is often salt-sensitive | Tuck 1990, PMID 2309737, DOI 10.1016/0002-9343(90)90144-3: metabolic balance at 20 and 250 mEq sodium, 19 with type 2 diabetes and 7 controls; 8 of 12 hypertensive diabetics salt-sensitive, no normotensive diabetic or control; more sodium retained on the high intake. Abstract. Weidmann 1985, PMID 3908320, DOI 10.1161/01.hyp.7.6_pt_2.ii33: review; exchangeable sodium up 10% on average. Abstract | P | Recorded by `diabetes`. Conditional: one experiment of 19 and a review | Add diabetes to the causes of Volume. `sdh.metabolic` already belongs to Volume |
+| `ish.neuro` (a culprit, no weight) | Diabetic autonomic neuropathy is a cause of the supine and nocturnal hypertension that comes with orthostatic hypotension | Costa 2016, PMID 27624333, DOI 10.1007/s10286-016-0381-7: 200 hypertensive type 2 diabetics aged 65 to 75; orthostatic hypotension in 9.3% of dippers, 30% of non-dippers and 79.4% of reverse dippers. Abstract. Supine pressure itself was not measured | P | Only with supine hypertension and neurogenic orthostatic hypotension on record, which already lights the cell. Diabetes names a culprit in it and lends it nothing | Existing: autonomic failure with supine hypertension is a cause under Neural |
+
+Refused:
+- **Any renal cell on diabetes alone.** The kidney is reached through an eGFR, and albuminuria is damage.
+- **`sdh.vascular`.** Pressor responses to infused angiotensin II and norepinephrine were exaggerated in Tuck and in Weidmann's review, but a response to an infusion is not a resting resistance, and one experiment of 19 does not carry a cell.
+- **`ish.vascular`.** Its stiffness already has a cell of its own.
+
+---
+
+## BUILD
+
+Order: cards first (a reach cites a card), then the engine change of 0.5, then the entries. Until 0.5 lands, the only entries that may go in are 1e, 2a, 8a and the mosaic causes: none of them is a reach. `tests/hypertension.test.ts` pins the cause list of `resistant.vascular` at line 1582 and must move with BUILD 1c and 3c.
+
+Each reach below is a cause entry on the reached cell. `from` names the cells the etiology is filed in. No `shift` is added for any reach.
+
+### 1. Primary aldosteronism
+
+**1a. `sdh.volume`, `ish.volume`, `resistant.volume`.** These three are single-entity cells, and the schema asks for at least two causes, so each gets its archetype first.
+
+```json
+{"id":"salt","label":"High sodium intake with salt sensitivity","suspectedBy":["sodium.high","lowrenin.volume","salt.aging"],"cards":["hypertension/06-physiology/01-pressure-natriuresis"]}
+```
+(`resistant.volume`: `{"id":"sodium","label":"Sodium retention on three drugs","suspectedBy":["resistant.sodium","sodium.high"],"cards":["hypertension/03-drugs-resistant/2015-PATHWAY-2","hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"]}`)
+
+Then, in all three:
+```json
+{"id":"pa","label":"Primary aldosteronism","overlay":"pa","recordedBy":["pa.screen"],"src":"V",
+ "reach":{"from":["sdh.endocrine","resistant.endocrine"],"tier":"obligate","grade":"E",
+  "because":"Aldosterone holds sodium at the collecting duct. Six weeks after spironolactone was stopped in ten adenoma patients the sodium space was still expanded in every one, and extracellular water runs a few percent above essential hypertension. The load is extracellular sodium and not plasma volume, which escape returns toward normal."},
+ "cards":["hypertension/04-primary-aldosteronism/physiology","hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms"]}
+```
+
+**1b. `sdh.vascular`**, appended to its causes:
+```json
+{"id":"pa","label":"Primary aldosteronism","overlay":"pa","recordedBy":["pa.screen"],"src":"V",
+ "reach":{"from":["sdh.endocrine","resistant.endocrine"],"tier":"conditional","grade":"E",
+  "because":"Established aldosteronism is carried by resistance as often as by flow: in ten adenoma patients the older five held the pressure with output back at baseline and resistance up by a third, and resistance arteries are remodeled and more fibrotic than in essential hypertension at the same pressure."},
+ "cards":["hypertension/04-primary-aldosteronism/physiology"]}
+```
+
+**1c. `ish.vascular` and `resistant.vascular`**, appended:
+```json
+{"id":"pa","label":"Primary aldosteronism","overlay":"pa","recordedBy":["pa.screen"],"src":"V",
+ "reach":{"from":["sdh.endocrine","resistant.endocrine"],"tier":"conditional","grade":"C",
+  "because":"Aortic pulse wave velocity is higher than in essential hypertension across twelve case-control studies and falls after adrenalectomy. It is taught as contested because the fall tracks the fall in pressure, and in the largest haemodynamic comparison the velocity matched untreated essential hypertension at the same pressure."},
+ "cards":["hypertension/04-primary-aldosteronism/physiology","hypertension/06-physiology/06-vessels-and-stiffness"]}
+```
+
+**1d. Mosaic causes.**
+- `caliber.causes`: `{"label":"Primary aldosteronism","grade":"E","src":"V","overlay":"pa","recordedBy":["pa.screen"],"cards":["hypertension/04-primary-aldosteronism/physiology"]}`
+- `elasticity.causes`: the same entry with `"grade":"C"`.
+
+**1e. The heart is asked for, not assumed** (lands today):
+```json
+{"id":"pa.heart.ask","about":["pa"],
+ "when":{"all":[{"f":"renin","eq":"suppressed"},{"f":"aldo","eq":"10 or more"},{"f":"lvh","eq":"not imaged"}]},
+ "shift":[],
+ "alert":"Image the heart. Against essential hypertension matched for pressure, aldosteronism carried hypertrophy at an odds ratio of 2.29 and atrial fibrillation at 3.52 across 31 studies, so the echocardiogram is part of this work-up and no damage is recorded until it is read.",
+ "grade":"E","station":6,
+ "because":"Aldosterone damages the heart beyond what the pressure explains, and recording the hormone records nothing about the ventricle. An unimaged heart is not a normal one, so the engine asks and moves no bed.",
+ "cards":["hypertension/04-primary-aldosteronism/2018-MONTICONE-META","hypertension/09-end-organ-damage/2018-aldosterone-GLS"]}
+```
+Both figures are in the Monticone card as written (LVH 2.29, 1.65 to 3.17; AF 3.52, 2.06 to 5.99).
+
+**1f. Card.** `evidence/hypertension/04-primary-aldosteronism/physiology.md`, new section 6, "Where the physiology reaches on the map":
+
+> - **Sodium space.** Ten patients with an aldosterone-producing adenoma, studied weekly for six weeks after spironolactone was stopped: arterial pressure 129/91 on treatment, 177/114 at six weeks, 136/94 two months after surgery. At week 2 mean pressure was up 20 plus or minus 3 percent, cardiac output 22 plus or minus 5, stroke volume 30 plus or minus 6, blood volume 11 plus or minus 2 and sodium space 29 plus or minus 4 percent. From week 2 to 6 five patients aged 33 to 49 held the pressure by output (34 plus or minus 7 percent above baseline at week 6), and five aged 50 to 60 returned output, stroke volume and blood volume to baseline with total peripheral resistance 36 plus or minus 13 percent above control. Sodium space stayed expanded in both groups, and surgery lowered output in the first group and resistance in the second [V, abstract; Wenting GJ et al., Clin Exp Hypertens A 1982;4:1727-1748. PMID 6754151. DOI 10.3109/10641968209061637]. Ten patients, so the age split describes a series and is no threshold. The authors read the rise in resistance as not a direct consequence of the rise in flow.
+> - **Against essential hypertension.** Whole-body impedance cardiography and radial pulse wave analysis, 130 per group (medicated aldosteronism, medicated and never-medicated essential hypertension, normotensive controls): extracellular water about 4 percent higher in aldosteronism than in every other group (P below 0.05), cardiac output about 8 percent higher than in medicated essential hypertension (P = 0.012), systemic vascular resistance and augmentation index raised alike in aldosteronism and both essential groups, and pulse wave velocity higher in aldosteronism and never-medicated essential hypertension than in medicated essential hypertension and controls [V, abstract; Choudhary MK et al., J Intern Med 2021;289:29-41. PMID 32463949. DOI 10.1111/joim.13115]. In 28 patients against 510 normotensive and never-treated subjects, extracellular water was 6.0 percent in excess (P = .003) [V, abstract; Taurio J et al., Blood Press 2023;32:2170869. PMID 36708156. DOI 10.1080/08037051.2023.2170869].
+> - **Plasma volume is not the load.** In 80 patients, 70 with an adenoma, refractory hypertension, a hyperkinetic circulation and hypovolemia were frequent [V, abstract; Bravo EL et al., Am J Med 1983;74:641-651. PMID 6340491. DOI 10.1016/0002-9343(83)91022-7]. Read with Wenting: the sodium space stays expanded while blood volume can return to normal.
+> - **Resistance arteries.** Gluteal subcutaneous arteries on a myograph, 13 with aldosteronism, 7 with essential hypertension at similar clinic pressure, 10 normotensive: media to lumen ratio raised in both hypertensive groups; total collagen 8.17 plus or minus 1.38 percent against 6.84 plus or minus 1.15 and type III collagen 6.06 plus or minus 0.74 against 5.25 plus or minus 0.80 percent, aldosteronism against essential (P below 0.05), with controls at 3.23 and 1.60 percent [V, abstract; Rizzoni D et al., J Clin Endocrinol Metab 2006;91:2638-2642. PMID 16608890. DOI 10.1210/jc.2006-0101]. An earlier series of 70 (11 pheochromocytoma, 13 aldosteronism, 17 renovascular, 16 essential, 13 normotensive) found a marked rise in media to lumen ratio in aldosteronism and renovascular hypertension, vascular growth in the renovascular group (remodeling index 70 percent, growth index 53 percent), and change in pheochromocytoma similar to essential hypertension [V, abstract; Rizzoni D et al., Hypertension 1996;28:785-790. PMID 8901824. DOI 10.1161/01.hyp.28.5.785].
+> - **The aorta, contested.** Twelve case-control studies, 445 cases and 472 controls: aortic pulse wave velocity 1.39 m/s higher than in essential hypertension (95 percent CI 0.90 to 1.87; 272 cases, 240 controls), carotid intima-media thickness 0.12 mm higher (0.09 to 0.16), augmentation index no different [V, abstract; Ambrosino P et al., Int J Cardiol 2016;208:46-55. PMID 26826789. DOI 10.1016/j.ijcard.2016.01.200]. After adrenalectomy in 15, office pressure fell from 167/96 to 136/80 and velocity from 9.5 plus or minus 2.7 to 7.6 plus or minus 2 m/s (P = 0.001); in 14 on spironolactone neither pressure (165/91 to 151/88) nor velocity (9.3 to 8.8 m/s) changed significantly [V, abstract; Strauch B et al., Am J Hypertens 2008;21:1086-1092. PMID 18654122. DOI 10.1038/ajh.2008.243]. In 102 adenoma patients the fall in velocity at six months was associated with the fall in diastolic pressure and with baseline velocity [V, abstract; Liao CW et al., Sci Rep 2016;6:20862. PMID 26883298. DOI 10.1038/srep20862]. After propensity matching on age, sex and pressure, 149 treated by adrenalectomy against 54 on an MRA: change in velocity minus 53 plus or minus 113 against minus 10 plus or minus 140 cm/s (P = 0.028), with the change in diastolic pressure an independent correlate [V, abstract; Chen UL et al., J Hypertens 2024;42:538-545. PMID 38088428. DOI 10.1097/HJH.0000000000003631]. Taken with Choudhary, the stiffness is real and its independence from the pressure it is measured under is not shown. Grade C.
+> - **Salt.** Forty-one patients on a stable regimen including an MRA, twelve weeks of salt restriction, uncontrolled: intake 9.1 to 5.2 g a day, pressure 130/84 to 121/81 mm Hg, weight down 1.4 kg [V, abstract; Schneider H et al., J Intern Med 2023;294:47-57. PMID 36945842. DOI 10.1111/joim.13618]. No control arm.
+> Read by the panel's mechanisms seat, 17 Dec 2026.
+
+And one line in `evidence/hypertension/03-drugs-resistant/2018-PATHWAY-2-mechanisms.md`, which records the full text as unopened: "Full text opened 17 Dec 2026 (PMC5966620): haemodynamic substudy n 226; spironolactone lowered thoracic fluid index by about 6.8 percent (95 percent CI 4.0 to 8.8), a change of minus 1.0 per kilohm per m2 (minus 1.3 to minus 0.6; p below 0.0001); doxazosin raised it by 0.57 against placebo (0.26 to 0.89; p = 0.00035). A correction to the article is published (Lancet Diabetes Endocrinol 2018;6(8):e16), and it was not read."
+
+### 2. Obstructive sleep apnea
+
+**2a. Split the input in place** (lands today; no new row). Finding `osa` becomes a choice: `"not assessed"`, `"suspected"`, `"confirmed on a sleep study"`.
+- `osa`: `"when":{"f":"osa","eq":"confirmed on a sleep study"}`, shifts unchanged.
+- `complaint.snoring`: `"when":{"f":"osa","in":["suspected","confirmed on a sleep study"]}`.
+- New `osa.suspected`: `"when":{"f":"osa","eq":"suspected"}`, `"shift":[]`, `"about":["osa"]`, grade E, alert "Suspected apnea is a reason for a sleep study and for an aldosterone and renin, and nothing on the map moves until the study is read.", cards as `osa`.
+- `resistant.neuro` cause `osa` and the Neural mosaic cause: `"recordedBy":["osa"],"suspectedBy":["osa.suspected"]`. The viscosity cause keeps `"suspectedBy":["osa"]`.
+- The Sleep apnea topic and any preset set `osa` to the confirmed option; the schema refuses a stale value at load.
+
+**2b. The recording rule for the combined reach**, carrying the cohort's own numbers:
+```json
+{"id":"osa.under60","about":["osa"],
+ "when":{"all":[{"f":"osa","eq":"confirmed on a sleep study"},{"f":"age","op":"<","v":60},{"f":"sbp","op":">=","v":140},{"f":"dbp","op":">=","v":90}]},
+ "shift":[],"cutoffs":"V","grade":"E","station":6,
+ "alert":"Under 60, an apnea-hypopnea index of 15 or more went with over twice the odds of a combined pressure of 140 over 90 or more. At 60 and over it did not, and isolated systolic hypertension showed no association at any age.",
+ "because":"The three numbers are the Sleep Heart Health Study's own: the association was found under 60, for systolic and diastolic hypertension defined at 140 and 90, and nowhere else, so the reach is held to that patient.",
+ "cards":["hypertension/05-secondary-other/topic-obstructive-sleep-apnea"]}
+```
+
+**2c. `sdh.neuro`**, appended to its causes:
+```json
+{"id":"osa","label":"Obstructive sleep apnea","overlay":"osa","recordedBy":["osa.under60"],"src":"V",
+ "reach":{"from":["resistant.neuro"],"tier":"conditional","grade":"E",
+  "because":"Daytime sympathetic traffic is raised in apnea and falls over months of CPAP, and under 60 the hypertension that travels with apnea is the combined kind. CPAP moves the pressure by a few mm Hg, so the cell is lent a little and no more."},
+ "cards":["hypertension/05-secondary-other/topic-obstructive-sleep-apnea","hypertension/06-physiology/07-autonomic-and-airflow"]}
+```
+
+**2d. `idh.vascular`** (single entity today):
+```json
+[{"id":"resistance","label":"Raised resistance with a compliant aorta","suspectedBy":["resistance.idh"],"cards":["hypertension/07-matrix-audit/cell-audit"]},
+ {"id":"osa","label":"Obstructive sleep apnea","overlay":"osa","recordedBy":["osa"],"src":"V",
+  "reach":{"from":["resistant.neuro"],"tier":"conditional","grade":"P",
+   "because":"In newly diagnosed apnea the diastolic pressure is the first to rise, which is what sympathetic constriction of resistance vessels produces. Both series are cross-sectional."},
+  "cards":["hypertension/05-secondary-other/topic-obstructive-sleep-apnea"]}]
+```
+
+**2e. Card.** `evidence/hypertension/05-secondary-other/topic-obstructive-sleep-apnea.md`, new section "Which pressure pattern":
+
+> - Sleep Heart Health Study, cross-sectional, 6120 participants, 2477 aged 40 to 59: with adjustment, isolated systolic hypertension (140 or more and below 90) was not associated with sleep-disordered breathing in either age group; under 60 the odds of systolic and diastolic hypertension (140 and 90 or more) were 2.38 (95 percent CI 1.30 to 4.38) at an apnea-hypopnea index of 15 to 29.9 and 2.24 (1.10 to 4.54) at 30 or more; at 60 and over no adjusted association was found [V, abstract; Haas DC et al., Circulation 2005;111:614-621. PMID 15699282. DOI 10.1161/01.CIR.0000154540.62381.CF].
+> - Diastolic first: 121 young adults newly diagnosed at a periodic examination against 229 screened negative had a diastolic pressure 4 mm Hg higher with no rise in systolic and a body mass index 3 kg/m2 higher [V, abstract; Sharabi Y et al., Am J Hypertens 2003;16:236-239. PMID 12620704. DOI 10.1016/s0895-7061(02)03250-8]. In 59 newly diagnosed patients not known to be hypertensive (age 48 plus or minus 12), 42 percent were hypertensive in the clinic, 58 percent by day and 76 percent by night on ambulatory monitoring; diastolic and combined hypertension were the prominent types, and the respiratory disturbance index was 50.9 plus or minus 26.5 per hour in isolated diastolic hypertension against 36.0 plus or minus 12.3 in normotensives (P = 0.02) [V, abstract; Baguet JP et al., J Hypertens 2005;23:521-527. PMID 15716692. DOI 10.1097/01.hjh.0000160207.58781.4e].
+> - CPAP and nerve traffic: 11 normotensive patients treated and 9 untreated, followed for a year; traffic fell at 6 months and at 1 year on CPAP (P = 0.02 for both) and did not change untreated, with pressure and heart rate unchanged in both [V, abstract; Narkiewicz K et al., Circulation 1999;100:2332-2335. PMID 10587337. DOI 10.1161/01.cir.100.23.2332].
+> - CPAP and aldosterone, two randomized trials in resistant hypertension: 102 randomized, 78 completed; in true resistant hypertension plasma aldosterone 25 plus or minus 8.7 against 22.7 plus or minus 9 ng/dL (P below 0.182), and a significant fall only in white-coat resistance (26.1 to 18.9 ng/dL) [V, abstract; Lloberes P et al., J Hypertens 2014;32:1650-1657. PMID 24879492. DOI 10.1097/HJH.0000000000000238]; 117 randomized, 24-hour urinary aldosterone minus 2.5 micrograms (95 percent CI minus 5.3 to 0.3; P = 0.07) by intention to treat and minus 3.3 (minus 6.1 to minus 0.4; P = 0.027) per protocol in 45 with optimal adherence [V, abstract; de Souza F et al., J Hypertens 2017;35:837-844. PMID 28129246. DOI 10.1097/HJH.0000000000001254]. Apnea is an indication to screen for aldosteronism and is not evidence of it.
+> Read by the panel's mechanisms seat, 17 Dec 2026.
+
+### 3. Chronic kidney disease
+
+**3a. Retire the shifts the reach replaces.** In `ckd`, remove `{"node":"sdh.volume","delta":1.5}` and `{"node":"ish.volume","delta":1.5}`. Delete the rule `ckd.volume` (referenced nowhere but its own declaration). Run `tests/hypertension.test.ts`: the assertions near lines 596, 775 and 1035 read these cells and should hold with the cells lit as reached; where one asks for a rank, the rank is now below the renal cell by ruling.
+
+**3b. `sdh.volume`, `ish.volume`, `resistant.volume`**, appended after BUILD 1a:
+```json
+{"id":"ckd","label":"Chronic kidney disease","overlay":"ckd","recordedBy":["ckd"],"src":"V",
+ "reach":{"from":["sdh.renal","ish.renal","idh.renal","resistant.renal"],"tier":"obligate","grade":"E",
+  "because":"Fewer nephrons excrete a sodium load only at a higher pressure. In a randomized crossover in stage 3 to 4 disease, salt restriction lowered ambulatory pressure and extracellular volume together, and a thiazide-like diuretic still lowers pressure in stage 4."},
+ "cards":["hypertension/05-secondary-other/topic-renal-parenchymal-disease","hypertension/03-drugs-resistant/2021-CLICK","hypertension/06-physiology/01-pressure-natriuresis"]}
+```
+
+**3c. `sdh.neuro`** and **`resistant.vascular`**, appended:
+```json
+{"id":"ckd","label":"Chronic kidney disease","overlay":"ckd","recordedBy":["ckd"],"src":"V",
+ "reach":{"from":["sdh.renal","resistant.renal"],"tier":"conditional","grade":"E",
+  "because":"Nerve traffic is raised in kidney disease at the same extracellular volume, rises as the eGFR falls, and is unchanged by losing a healthy kidney, so it is the diseased kidney and not the nephron count that drives it. Its share of the pressure has not been measured."},
+ "cards":["hypertension/05-secondary-other/topic-renal-parenchymal-disease","hypertension/06-physiology/07-autonomic-and-airflow"]}
+```
+```json
+{"id":"ckd","label":"Chronic kidney disease","overlay":"ckd","recordedBy":["ckd"],"src":"V",
+ "reach":{"from":["resistant.renal"],"tier":"conditional","grade":"P",
+  "because":"A lower eGFR went with a stiffer aorta independently of pressure, age and glucose in a cross-sectional cohort of 2,564. The direction is not shown."},
+ "cards":["hypertension/06-physiology/06-vessels-and-stiffness"]}
+```
+
+**3d. Mosaic.** `elasticity.causes`, the CKD entry: add `"hypertension/06-physiology/06-vessels-and-stiffness"` to its cards.
+
+**3e. Card.** `evidence/hypertension/05-secondary-other/topic-renal-parenchymal-disease.md`, new section "Mechanisms beyond the renal cell":
+
+> - Salt: double-blind placebo-controlled randomized crossover, 20 adults with hypertensive stage 3 to 4 CKD, low against high sodium intake: ambulatory pressure lower by 10/4 mm Hg (95 percent CI 5 to 15 over 1 to 6), with significant falls in extracellular fluid volume, albuminuria and proteinuria [V, abstract; McMahon EJ et al., J Am Soc Nephrol 2013;24:2096-2103. PMID 24204003. DOI 10.1681/ASN.2013030285].
+> - Nerve traffic: 57 patients with renal disease, creatinine clearance 10 to 114 mL/min per 1.73 m2, antihypertensives stopped and diuretics allowed: mean pressure 115 plus or minus 12 against 88 plus or minus 11 mm Hg and traffic 31 plus or minus 15 against 18 plus or minus 10 bursts per minute in matched controls (P below 0.01), extracellular volume no different; in 7 patients traffic fell from 34 plus or minus 18 to 19 plus or minus 18 after diuretics were stopped; in 7 kidney donors creatinine clearance fell 25 percent and traffic was identical before and after [V, abstract; Klein IH et al., J Am Soc Nephrol 2003;14:3239-3244. PMID 14638922. DOI 10.1097/01.asn.0000098687.01005.a5]. In 42 hypertensive patients with a mean eGFR of 40.7 against 31 with preserved function, traffic was 60.0 plus or minus 2.1 against 45.7 plus or minus 2.0 bursts per 100 heartbeats (P below 0.001), rising across quartiles of eGFR (41.0, 51.9, 59.8, 61.9) and correlating inversely with eGFR (r minus 0.59, P below 0.0001) [V, abstract; Grassi G et al., Hypertension 2011;57:846-851. PMID 21300663. DOI 10.1161/HYPERTENSIONAHA.110.164780].
+> Read by the panel's mechanisms seat, 17 Dec 2026.
+
+### 4. Obesity
+
+**4a. `sdh.volume`** (obligate, E), **`resistant.volume`** (conditional, P), appended:
+```json
+{"id":"obesity","label":"Obesity","recordedBy":["obesity"],"src":"V",
+ "reach":{"from":["sdh.metabolic","idh.metabolic","resistant.metabolic"],"tier":"obligate","grade":"E",
+  "because":"Obesity expands blood volume and output and makes the pressure salt-sensitive, and weight loss removed the salt sensitivity in the adolescents who lost weight. Resistance is lower than in a lean patient at the same pressure, so this is a volume state and not a resistance one."},
+ "cards":["hypertension/06-physiology/07-autonomic-and-airflow","hypertension/06-physiology/01-pressure-natriuresis"]}
+```
+For `resistant.volume` the same entry with `"tier":"conditional","grade":"P"` and the reason ending "No study of obese resistant patients was read, so in this row it is an inference."
+
+**4b. `sdh.neuro`**, appended:
+```json
+{"id":"obesity","label":"Obesity","recordedBy":["obesity"],"src":"V",
+ "reach":{"from":["sdh.metabolic","idh.metabolic","resistant.metabolic"],"tier":"conditional","grade":"E",
+  "because":"Muscle sympathetic nerve traffic is more than doubled in obesity with normal plasma norepinephrine, and a hypocaloric diet lowers it."},
+ "cards":["hypertension/06-physiology/07-autonomic-and-airflow"]}
+```
+
+**4c. Card.** `evidence/hypertension/06-physiology/07-autonomic-and-airflow.md`, section 5, after the paragraph on salt sensitivity:
+
+> **Flow, not resistance.** Twenty-eight obese patients, half normotensive and half with established hypertension, matched for mean arterial pressure with 28 lean subjects: the obese had higher cardiac output and stroke volume (P below 0.001), central blood volume (P below 0.02) and plasma and total blood volume (P below 0.01), and lower total peripheral resistance (P below 0.001); lean hypertensives had normal output with raised total peripheral and renal vascular resistance and a contracted intravascular volume [V, abstract; Messerli FH et al., Am J Med 1983;74:808-812. PMID 6340494. DOI 10.1016/0002-9343(83)91071-9]. This is why obesity reaches the volume and neurogenic cells on the map and is refused the resistance cell.
+
+### 5. Hypercortisolism
+
+**5a. `sdh.vascular`**, appended:
+```json
+{"id":"steroid","label":"Glucocorticoid, prescribed","recordedBy":["drug.glucocorticoid"],"src":"V",
+ "reach":{"from":["sdh.endocrine","resistant.endocrine"],"tier":"conditional","grade":"E",
+  "because":"A pure glucocorticoid raised mean pressure in healthy men with no rise in output or weight, by raising the response of resistance vessels to norepinephrine and angiotensin II. That is reactivity and not volume, which is why an MRA does not prevent it."},
+ "cards":["hypertension/05-secondary-other/topic-hypercortisolism"]}
+```
+
+**5b. Mosaic.** `reactivity.causes`: `{"label":"Glucocorticoid excess, endogenous or prescribed","grade":"E","src":"V","recordedBy":["drug.glucocorticoid"],"suspectedBy":["cortisol.screen","adrenal.mass"],"cards":["hypertension/05-secondary-other/topic-hypercortisolism"]}`. The Volume entry for glucocorticoids stays at C.
+
+**5c. Card.** `evidence/hypertension/05-secondary-other/topic-hypercortisolism.md`, section 2, replacing the two [S] mechanism lines' standing as the only source:
+
+> - Human experiment: 12 normal men, 7 days of fludrocortisone 0.3 mg (n 6) or dexamethasone 3 mg (n 6). Dexamethasone raised mean arterial pressure from 82 plus or minus 3 to 91 plus or minus 3 mm Hg (P below 0.001) with cardiac output 5.1 to 5.2 L/min and no weight gain, and raised cold pressor responsiveness (8.6 to 17.1 R units, P below 0.05) and the forearm vascular response to intra-arterial norepinephrine and angiotensin II (both P below 0.01). Fludrocortisone raised mean pressure from 82 to 91 with weight 69.3 to 71.1 kg, output 5.0 to 6.0 L/min and total peripheral resistance 22.0 to 20.1 mm Hg/L per minute [V, abstract, truncated by PubMed at 250 words; Pirpiris M et al., Hypertension 1992;19:567-574. PMID 1592452. DOI 10.1161/01.hyp.19.6.567].
+> - Reviews by the same group, not primary: cortisol 200 mg a day raises cardiac output, plasma and extracellular volume and exchangeable sodium, yet the pressure rise is modulated by and not dependent on sodium, the rise in output is not essential to it, and norepinephrine spillover and reflex studies show no rise in sympathetic activity [S, abstract; Whitworth JA et al., J Hum Hypertens 1995;9:395-399. PMID 7473517]; synthetic steroids raise pressure with no increase in plasma volume and no urinary sodium retention [S, abstract; Whitworth JA et al., Kidney Int Suppl 1992;37:S34-37. PMID 1321309]. So cortisol is a reactivity state on the map, and its volume entry on the mosaic stays contested.
+> Read by the panel's mechanisms seat, 17 Dec 2026.
+
+### 6 and 7. PPGL and renovascular disease: cards and ledger only
+
+No cell entry and no mosaic entry. Card lines:
+
+`evidence/hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma.md`, new section "Hemodynamics":
+> - Volume: total blood, red cell and plasma volume in 15 patients before and during phenoxybenzamine, 17 healthy men as controls: untreated male patients did not differ from controls; phenoxybenzamine (145.6 plus or minus 45.2 mg a day for 14.3 plus or minus 5.7 days) raised total blood volume 9.4 percent and plasma volume 14.5 percent [V, abstract; Stenström G, Kutti J, Acta Med Scand 1985;218:381-387. PMID 4083080. DOI 10.1111/j.0954-6820.1985.tb08862.x]. Profound hypovolemia is the exception.
+> - Stiffness: 45 patients against 45 healthy controls, pulse wave velocity 7.2 plus or minus 1.4 against 5.8 plus or minus 0.5 m/s (P below 0.001), still different after adjustment for pressure; in 27 restudied a year after tumor removal, 7.0 plus or minus 1.2 to 6.0 plus or minus 1.1 m/s (P below 0.001); fasting glucose 6.0 plus or minus 1.7 before and 4.7 plus or minus 0.6 mmol/L after [V, full text; Petrák O et al., Hypertens Res 2010;33:454-459. PMID 20186147. DOI 10.1038/hr.2010.12]. The comparison is with healthy people and not with essential hypertension, so it carries no stiffness cell.
+> - Resistance arteries: structural change in 11 patients similar to essential hypertension [V, abstract; PMID 8901824].
+
+`evidence/hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis.md`, one line:
+> - Flash pulmonary edema: 11 patients with atheromatous renovascular hypertension and repeated pulmonary edema, 7 with bilateral stenosis, 2 with stenosis to a solitary kidney and 2 unilateral; revascularization (angioplasty in 8, surgery in 3) virtually eliminated it. In a second series of 55 consecutive azotemic patients it occurred in 13 (23 percent), predicted by coronary disease and by bilateral stenosis and not by pressure or renal function [V, abstract; Pickering TG et al., Lancet 1988;2:551-552. PMID 2900930. DOI 10.1016/s0140-6736(88)92668-2].
+
+Ledger rows: "PPGL footprint: `sdh.vascular`, P; waits on a metanephrine result input." "Renovascular footprint: `sdh.neuro`, E, and `sdh.vascular`, P; waits on an imaging result input; a chronic volume cell also needs laterality." "Endogenous cortisol footprint: `sdh.vascular`, E; waits on a dexamethasone test result input."
+
+### 8. Thyroid
+
+**8a. The filing** (lands today). In `thyroid.hypo` add `{"node":"sdh.endocrine","delta":2}`. In `sdh.endocrine` causes add `{"id":"hypothyroid","label":"Hypothyroidism","recordedBy":["thyroid.hypo"],"src":"V","cards":["hypertension/05-secondary-other/topic-thyroid-parathyroid"]}`. Effect, checked on the scratch copy: at 150 over 100 with overt hypothyroidism the combined endocrine cell leads in its own row and the diastolic cell is no longer carried off its row.
+
+**8b. `sdh.vascular`**, appended:
+```json
+{"id":"hypothyroid","label":"Hypothyroidism","recordedBy":["thyroid.hypo"],"src":"S",
+ "reach":{"from":["sdh.endocrine","idh.endocrine"],"tier":"conditional","grade":"P",
+  "because":"Hypothyroidism raises systemic vascular resistance, and thyroxine alone normalized the pressure in half of thirty untreated hypertensive hypothyroid patients. The resistance itself is secondary-sourced in this base."},
+ "cards":["hypertension/05-secondary-other/topic-thyroid-parathyroid"]}
+```
+
+**8c. Mosaic.** `caliber.causes`: `{"label":"Hypothyroidism","grade":"P","recordedBy":["thyroid.hypo"],"cards":["hypertension/05-secondary-other/topic-thyroid-parathyroid"]}`.
+
+**8d. Card.** `evidence/hypertension/05-secondary-other/topic-thyroid-parathyroid.md`, section 2:
+> - Thirty patients never treated for hypertension or hypothyroidism: on levothyroxine 15 normalized (118/83 plus or minus 8/3 mm Hg) and 15 changed little (151/105 plus or minus 9/9), the second group normalizing on felodipine. An echo-derived aortic stiffness index was higher in the group that stayed hypertensive before and after treatment (24.0 plus or minus 4.1 against 13.7 plus or minus 3.2, and 22.3 plus or minus 4.2 against 11.1 plus or minus 2.9), and the percent change in systolic pressure correlated with the percent change in the index (r 0.65, P below .001) [V, abstract; Dernellis J, Panaretou M, Am Heart J 2002;143:718-724. PMID 11923811. DOI 10.1067/mhj.2002.120766]. An index computed from pressure and diameter moves with the pressure, so this does not show a stiff aorta as a mechanism.
+> - Twelve untreated hypothyroid patients against 12 matched controls with similar brachial and aortic pressures: augmentation index 32.0 plus or minus 3.4 against 17.0 plus or minus 2.4 percent (P below 0.0005), reversed after six months of thyroxine [V, abstract; Obuobie K et al., J Clin Endocrinol Metab 2002;87:4662-4666. PMID 12364455. DOI 10.1210/jc.2002-020493]. Augmentation index is not a measure of stiffness (see 06-vessels-and-stiffness).
+
+### 9. Coarctation
+
+No change to the three cells. Debt with a build spec, for the diagnosis seat, which holds the input count: `arm_leg` gains the option `"repaired coarctation, no gradient"`; a rule `coarctation.repaired` on it shifts the overlay by 3, `ish.vascular` by 1.5 and `resistant.vascular` by 1, each with `"cause":"coarctation"`, and the two systolic cause entries take it as `recordedBy`. Card line for `topic-coarctation.md`, section 1:
+> - After repair: in 6 children with arm systolic hypertension (143.8 plus or minus 2.9 mm Hg) against 7 controls, the baroreflex curve was reset about a higher mean pressure (108.8 plus or minus 6.6 against 90.3 plus or minus 8.6 mm Hg), with a lower slope (7.9 plus or minus 3.7 against 17.4 plus or minus 3.6 ms/mm Hg) and a smaller R-R range [V, abstract; Beekman RH et al., Am J Cardiol 1983;52:112-117. PMID 6858899. DOI 10.1016/0002-9149(83)90080-2]. Renin, aldosterone, epinephrine and norepinephrine responses to standing and exercise were comparable in 24 normal children, 16 normotensive and 8 hypertensive after repair, and 7 with essential hypertension [V, abstract; Simsolo R et al., Am Heart J 1988;115:1268-1273. PMID 3287872. DOI 10.1016/0002-8703(88)90020-8]. The persistent hypertension is the wall and the reflex, not renin.
+
+### 10. Diabetes
+
+**10a. `sdh.volume`**, appended:
+```json
+{"id":"diabetes","label":"Diabetes","recordedBy":["diabetes"],"src":"V",
+ "reach":{"from":["sdh.metabolic","ish.metabolic","resistant.metabolic"],"tier":"conditional","grade":"P",
+  "because":"Diabetes retains sodium: eight of twelve hypertensive patients with type 2 diabetes were salt-sensitive in a balance study and retained more sodium on a high intake. Exchangeable sodium is raised while circulating volume is normal or low, so this is a sodium state more than a volume one."},
+ "cards":["hypertension/07-matrix-audit/cell-audit"]}
+```
+
+**10b. `ish.neuro`** (single entity today) and the rule that marks the culprit:
+```json
+[{"id":"primary","label":"Primary autonomic failure","suspectedBy":["supine.oh"],"cards":["hypertension/07-matrix-audit/cell-audit"]},
+ {"id":"diabetic","label":"Diabetic autonomic neuropathy","suspectedBy":["supine.oh.diabetes"],"src":"V","cards":["hypertension/07-matrix-audit/cell-audit"]}]
+```
+```json
+{"id":"supine.oh.diabetes",
+ "when":{"all":[{"f":"supine_oh","is":true},{"f":"diabetes","is":true}]},
+ "shift":[],"grade":"P","station":5,
+ "alert":"Diabetes with supine hypertension and orthostatic hypotension: think of diabetic autonomic neuropathy before a primary autonomic failure. Among 200 older hypertensive type 2 diabetics, orthostatic hypotension was found in 79.4 percent of reverse dippers against 9.3 percent of dippers.",
+ "because":"The cohort tied orthostatic hypotension to a reversed night pattern in diabetes and did not measure supine pressure, so naming the neuropathy here is an inference and lends the cell nothing.",
+ "cards":["hypertension/07-matrix-audit/cell-audit"]}
+```
+This entry has no `reach`: the cell is lit by its own finding and diabetes only names a culprit in it.
+
+**10c. Mosaic.** `volume.causes`: `{"label":"Diabetes","grade":"P","src":"V","recordedBy":["diabetes"],"cards":["hypertension/07-matrix-audit/cell-audit"]}`.
+
+**10d. Card.** `evidence/hypertension/07-matrix-audit/cell-audit.md`, under the entry for Diabetes-related stiffness (line 134), a paragraph "Beyond stiffness":
+> - Sodium: 19 patients with non-insulin-dependent diabetes (7 normotensive, 12 hypertensive) and 7 controls under metabolic balance, 6 days at 20 mEq and 6 days at 250 mEq sodium: 8 of 12 hypertensive diabetics were salt-sensitive on integrated 24-hour pressure and no normotensive diabetic or control was; diabetics retained more sodium on the high intake and had larger pressor responses to infused angiotensin II on both diets [V, abstract; Tuck M et al., Am J Med 1990;88:210-216. PMID 2309737. DOI 10.1016/0002-9343(90)90144-3]. A review of the same field puts exchangeable sodium 10 percent above normal on average in metabolically stable nonazotemic diabetes, with circulatory volume normal or low and systolic pressure tending to follow exchangeable sodium (r 0.47) [S, abstract; Weidmann P et al., Hypertension 1985;7(6 Pt 2):II33-42. PMID 3908320. DOI 10.1161/01.hyp.7.6_pt_2.ii33].
+> - Autonomic neuropathy: 200 hypertensive type 2 diabetic outpatients aged 65 to 75 after a 2-week washout, 86 dippers, 80 non-dippers and 34 reverse dippers: orthostatic hypotension in 9.3, 30 and 79.4 percent [V, abstract; Costa A et al., Clin Auton Res 2016;26:433-439. PMID 27624333. DOI 10.1007/s10286-016-0381-7]. Supine pressure was not measured.
+
+---
+
+### What this leaves
+
+- **Debts, each written as one.** Result inputs for a dexamethasone test, a metanephrine and renal artery imaging, without which three etiologies have no footprint. An input for a repaired coarctation. A search for a resistance mechanism in CKD, which was not made.
+- **Read at abstract level only**, so tagged V at that level and no higher: every new source above except Petrák 2010 and Williams 2018. Pirpiris 1992 is a truncated abstract and its last sentences were not seen.
+- **Not for the owner.** The one place the owner's own example was not taken at face value is stiffness in aldosteronism: it is built, as he named it, and graded C because the human series disagree about whether the aorta is stiffer than the pressure explains.
