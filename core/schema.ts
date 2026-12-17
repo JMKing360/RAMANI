@@ -18,7 +18,16 @@ export const Finding = z.object({
   id: z.string().regex(/^[a-z0-9_.]+$/),
   label: z.string(),
   group: z.string(),
-  kind: z.enum(["toggle", "number", "choice"]),
+  /*
+   * `multi` is a set of facts recorded under one label, any number of them at
+   * once. It exists because the left panel is not allowed to sprawl (owner,
+   * twice) and a patient takes drugs of two classes at once: a choice can
+   * record one class, a row of toggles is six rows, and a seventh option that
+   * says "more than one" records that something is true and not what. Its
+   * value is the chosen options joined in the order they are declared, the
+   * empty string when none is, and a rule reads one with `has`.
+   */
+  kind: z.enum(["toggle", "number", "choice", "multi"]),
   /*
    * Where a slider stops, and why (owner ruling, 17 Dec 2026: a systolic that
    * slides to 20 is a black hole, not a patient; hold the systolic at 85 and
@@ -55,9 +64,22 @@ export const Finding = z.object({
     text: z.string(),
     cards: z.array(z.string()).min(1),
   })).optional(),
-}).refine((f) => f.kind !== "choice" || (f.options?.length ?? 0) > 1, {
-  message: "a choice finding needs at least two options",
+}).refine((f) => (f.kind !== "choice" && f.kind !== "multi") || (f.options?.length ?? 0) > 1, {
+  message: "a choice or multi finding needs at least two options",
+}).refine((f) => f.kind !== "multi" || (f.initial === "" && (f.options ?? []).every((o) => !o.includes(MULTI_SEP))), {
+  message: "a multi finding starts with nothing chosen, and no option may contain the separator",
 });
+
+/** What joins the chosen options of a `multi` finding into its one value. */
+export const MULTI_SEP = " | ";
+/** The options a `multi` value holds. */
+export const chosen = (value: unknown): string[] => (typeof value === "string" && value !== "" ? value.split(MULTI_SEP) : []);
+/** The value after one option is switched, kept in the order the finding declares, so one set has one spelling. */
+export const toggled = (options: string[], value: unknown, option: string): string => {
+  const now = new Set(chosen(value));
+  if (now.has(option)) now.delete(option); else now.add(option);
+  return options.filter((o) => now.has(o)).join(MULTI_SEP);
+};
 
 // A closed expression set, evaluated in declaration order. No strings as code.
 export const Derived = z.object({
@@ -89,6 +111,7 @@ export type Condition =
   | { f: string; is: boolean }
   | { f: string; eq: string }
   | { f: string; in: string[] }
+  | { f: string; has: string }
   | { f: string; op: ">" | ">=" | "<" | "<="; v: number };
 
 export const Condition: z.ZodType<Condition> = z.lazy(() =>
@@ -99,6 +122,7 @@ export const Condition: z.ZodType<Condition> = z.lazy(() =>
     z.object({ f: z.string(), is: z.boolean() }).strict(),
     z.object({ f: z.string(), eq: z.string() }).strict(),
     z.object({ f: z.string(), in: z.array(z.string()).min(1) }).strict(),
+    z.object({ f: z.string(), has: z.string() }).strict(),
     z.object({ f: z.string(), op: z.enum([">", ">=", "<", "<="]), v: z.number() }).strict(),
   ]),
 );
@@ -747,6 +771,9 @@ export function loadPocket(raw: unknown): Pocket {
           problems.push(`run ${r.id}: stop ${st.id} sets ${fid} to "${v}", which is not one of its options`);
         if (f.kind === "toggle" && typeof v !== "boolean")
           problems.push(`run ${r.id}: stop ${st.id} sets toggle ${fid} to a non-boolean`);
+        if (f.kind === "multi")
+          for (const o of chosen(v))
+            if (!f.options!.includes(o)) problems.push(`run ${r.id}: stop ${st.id} sets ${fid} to "${o}", which is not one of its options`);
       }
       if (st.section !== last) {
         if (seen.has(st.section)) problems.push(`run ${r.id}: section ${st.section} is split, so the talk doubles back`);
@@ -802,11 +829,32 @@ export function loadPocket(raw: unknown): Pocket {
     declared.add(d.id);
   }
 
+  const findingOf = new Map(p.findings.map((f) => [f.id, f]));
   const walk = (c: Condition, ruleId: string): void => {
     if ("all" in c) c.all.forEach((x) => walk(x, ruleId));
     else if ("any" in c) c.any.forEach((x) => walk(x, ruleId));
     else if ("not" in c) walk(c.not, ruleId);
     else if (!inputIds.has(c.f)) problems.push(`rule ${ruleId}: unknown finding ${c.f}`);
+    else {
+      /*
+       * A condition that names a value the control cannot produce is a rule
+       * nothing can fire, which is the defect this project is written against,
+       * and a renamed option is how it arrives: the rule keeps the old spelling
+       * and goes quiet with a green suite.
+       */
+      const f = findingOf.get(c.f);
+      if (!f) return;
+      const multi = f.kind === "multi";
+      if ("has" in c) {
+        if (!multi) problems.push(`rule ${ruleId}: ${c.f} is read with has, which belongs to a multi finding`);
+        else if (!f.options!.includes(c.has)) problems.push(`rule ${ruleId}: "${c.has}" is not an option of ${c.f}`);
+      } else if (multi && !("eq" in c && c.eq === "")) {
+        problems.push(`rule ${ruleId}: ${c.f} is a multi finding and is read with has`);
+      } else if (f.kind === "choice") {
+        for (const v of "eq" in c ? [c.eq] : "in" in c ? c.in : [])
+          if (!f.options!.includes(v)) problems.push(`rule ${ruleId}: "${v}" is not an option of ${c.f}`);
+      }
+    }
   };
 
   for (const c of map.cells) if (c.openWhen) walk(c.openWhen, `node ${c.id}, openWhen`);
@@ -841,7 +889,7 @@ export function loadPocket(raw: unknown): Pocket {
     for (const c of f.confoundedBy ?? []) {
       walk(c.when, `finding ${f.id}, confounder ${c.id}`);
       for (const v of c.values)
-        if (!(f.options ?? []).includes(v)) problems.push(`finding ${f.id}, confounder ${c.id}: ${v} is not a value this test has`);
+        if (!(f.kind === "toggle" ? ["true", "false"] : f.options ?? []).includes(v)) problems.push(`finding ${f.id}, confounder ${c.id}: ${v} is not a value this test has`);
       if (/"op":/.test(JSON.stringify(c.when))) problems.push(`finding ${f.id}, confounder ${c.id}: a confounder is a recorded fact, not a number`);
     }
 
@@ -942,6 +990,14 @@ export function loadPocket(raw: unknown): Pocket {
 
   for (const t of p.topics ?? [])
     for (const k of Object.keys(t.values)) if (!inputIds.has(k)) problems.push(`topic ${t.id}: unknown finding ${k}`);
+  // A declared patient sets a control to something the control can hold.
+  for (const [what, xs] of [["topic", p.topics ?? []], ["preset", p.presets]] as const)
+    for (const x of xs)
+      for (const [k, v] of Object.entries(x.values)) {
+        const f = findingOf.get(k);
+        if (f?.kind === "choice" && typeof v === "string" && !f.options!.includes(v)) problems.push(`${what} ${x.id}: "${v}" is not an option of ${k}`);
+        if (f?.kind === "multi") for (const o of chosen(v)) if (!f.options!.includes(o)) problems.push(`${what} ${x.id}: "${o}" is not an option of ${k}`);
+      }
 
   for (const c of p.changes ?? [])
     for (const l of c.links) if (!anyId(l)) problems.push(`change ${c.id}: unknown link ${l}`);

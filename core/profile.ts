@@ -1,6 +1,6 @@
 // Deterministic profile computation. No learning, no randomness: the same findings
 // always give the same profile, and every shift can be traced to the rule that made it.
-import { AXES, isGrid, type AxisId, type CantMiss, type Condition, type Lane, type Pocket, type Rule, type Values, type Value } from "./schema";
+import { AXES, chosen, isGrid, type AxisId, type CantMiss, type Condition, type Lane, type Pocket, type Rule, type Values, type Value } from "./schema";
 
 /**
  * Keep every coupled pair apart, pushing the one the hand is not on.
@@ -84,6 +84,7 @@ export function evaluate(c: Condition, v: Values): boolean {
   if ("is" in c) return x === c.is;
   if ("eq" in c) return x === c.eq;
   if ("in" in c) return typeof x === "string" && c.in.includes(x);
+  if ("has" in c) return chosen(x).includes(c.has);
   if (typeof x !== "number" || Number.isNaN(x)) return false; // missing numbers never fire a rule
   switch (c.op) {
     case ">": return x > c.v;

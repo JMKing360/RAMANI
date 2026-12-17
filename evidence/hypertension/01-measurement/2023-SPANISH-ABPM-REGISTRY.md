@@ -27,7 +27,8 @@ All-cause death; CV death (685 CHD, 503 stroke, 302 heart failure deaths among 2
 - Clinic vs ambulatory correlation only 0.43 (SBP) [V].
 - Associations J-shaped, log-linear when lowest fifth excluded [V].
 - Per 1 SD (top four fifths): 24-h SBP HR 1.41 (1.36 to 1.47) vs clinic SBP 1.18 (1.13 to 1.23) for all-cause death [V]. 24-h SBP adjusted for clinic 1.43 (1.37 to 1.49); clinic adjusted for 24-h 1.04 (1.00 to 1.09) [V]. 1 SD = 12.8 clinic, 9.5 24-h, 9.4 daytime, 11.5 nighttime SBP [V].
-- Informativeness vs clinic SBP (100%): daytime 381%, 24-h 479%, nighttime 591% for all-cause death; 389%, 465%, 604% for CV death [V].
+- Informativeness vs clinic SBP (100%): daytime 381%, 24-h 479%, nighttime 591% for all-cause death; 389%, 465%, 604% for CV death [V]. Night against clinic is therefore 5.9 times.
+- What the number is: informativeness = 100 x Wald chi-square of the measure / Wald chi-square of clinic SBP; all-cause death 361.7 night against 61.2 clinic; night SBP HR 1.42 (1.37 to 1.47) per 1 SD of 11.5 mmHg, top four fifths [S, read through an automated reader of the open-access PDF; open Tables 2 and 3 to promote to V]. It is a ratio of model-fit statistics that ranks measurements. It is not a hazard ratio and not a probability, and any sentence that quotes it has to say so.
 - Phenotypes vs normal range (confounder adjusted):
 
 | Phenotype | All-cause death HR (95% CI) | CV death HR (95% CI) | Tag |

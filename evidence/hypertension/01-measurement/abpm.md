@@ -58,7 +58,7 @@ Banegas JR et al. NEJM 2018;378:1509-20 (PMID 29669232), the most-cited "masked 
 Hygia (Hermida, Eur Heart J 2020) reported large benefits of bedtime dosing, but methodological transparency concerns were raised, and TIME (over 20,000 patients), BedMed (3357 adults, 4.6 years) and BedMed-Frail (776 residents) found no difference in MACE between morning and evening dosing [S: Parati 2025 review, PMID 40509714]. In TIME, nonadherence was 23% with morning vs 39% with evening dosing [S: same source]. Primary TIME/BedMed numbers belong to the 03-drugs folder; not re-verified here [U for those primary numbers].
 
 ## Teaching
-- Board pearl: nighttime SBP is the single most informative BP number (591% of clinic SBP's information in the Spanish registry; strongest index in IDACO and Dublin).
+- Board pearl: nighttime SBP is the single most informative BP number (relative informativeness 591 against 100 for clinic SBP in the Spanish registry, a ratio of model-fit statistics and not a hazard ratio; strongest index in IDACO and Dublin).
 - Board pearl: dipping categories by percent fall: 10 to 20% dipper, below 10% nondipper, 20% or more extreme, any rise = riser.
 - Misconception corrected: "Banegas NEJM 2018 proved masked HTN carries nearly 3 times the death risk and white-coat HTN 1.8 times." That paper is retracted; the corrected cohort shows HR about 1.24 for masked and no excess for white-coat.
 - Misconception corrected: "Dipping status is a fixed trait." It is poorly reproducible; confirm before acting.

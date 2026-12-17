@@ -385,7 +385,9 @@
       "suspectedBy": [
        "hypok.alkalosis",
        "complaint.weakness",
-       "af.unexplained"
+       "af.unexplained",
+       "adrenal.mass",
+       "fh.aldosteronism"
       ],
       "cards": [
        "hypertension/04-primary-aldosteronism/diagnosis-pathway"
@@ -401,13 +403,17 @@
       "note": "Licorice, Liddle, apparent mineralocorticoid excess, DOC excess",
       "cards": [
        "hypertension/06-physiology/04-raas-and-hormones"
+      ],
+      "suspectedBy": [
+       "fh.aldosteronism"
       ]
      },
      {
       "id": "cortisol",
       "label": "Hypercortisolism",
       "suspectedBy": [
-       "cortisol.screen"
+       "cortisol.screen",
+       "adrenal.mass"
       ],
       "note": "Cushing syndrome and mild autonomous cortisol secretion",
       "cards": [
@@ -420,7 +426,9 @@
       "label": "Pheochromocytoma or paraganglioma",
       "overlay": "ppgl",
       "suspectedBy": [
-       "pheo.screen"
+       "pheo.screen",
+       "adrenal.mass",
+       "fh.ppgl"
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
@@ -434,7 +442,10 @@
        "hypertension/05-secondary-other/screening-grid",
        "hypertension/05-secondary-other/topic-acromegaly-rare-endocrine"
       ],
-      "note": "Diastolic-predominant in one controlled series of 200; IGF-1 is the first test"
+      "note": "Diastolic-predominant in one controlled series of 200; IGF-1 is the first test",
+      "suspectedBy": [
+       "acromegaly.screen"
+      ]
      },
      {
       "id": "hyperpara",
@@ -442,6 +453,30 @@
       "note": "Parathyroidectomy is for its own indications, not for the pressure",
       "cards": [
        "hypertension/05-secondary-other/screening-grid"
+      ]
+     },
+     {
+      "id": "estrogen",
+      "label": "Estrogen-containing contraceptive",
+      "recordedBy": [
+       "drug.estrogen"
+      ],
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ]
+     },
+     {
+      "id": "steroid",
+      "label": "Exogenous glucocorticoid",
+      "recordedBy": [
+       "drug.glucocorticoid"
+      ],
+      "note": "Exclude before any cortisol test",
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-hypercortisolism",
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ]
      }
     ]
@@ -473,7 +508,8 @@
        "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
       ],
       "suspectedBy": [
-       "autoimmune.glomerular"
+       "autoimmune.glomerular",
+       "fh.pkd"
       ],
       "note": "Polycystic and glomerular disease raise pressure before the eGFR falls"
      },
@@ -484,7 +520,8 @@
       "suspectedBy": [
        "secondary.aldosteronism",
        "exam.bruit",
-       "crisis.pe"
+       "crisis.pe",
+       "ras.creatinine.rise"
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
@@ -496,7 +533,8 @@
       "label": "Fibromuscular dysplasia",
       "overlay": "renovascular",
       "suspectedBy": [
-       "exam.bruit"
+       "exam.bruit",
+       "ras.creatinine.rise"
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
@@ -655,7 +693,7 @@
       "id": "sympathomimetic",
       "label": "Sympathomimetic, stimulant or SNRI",
       "suspectedBy": [
-       "substances"
+       "substances.sympathetic"
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
@@ -750,7 +788,9 @@
        "resistant.screen",
        "hypok.alkalosis",
        "complaint.weakness",
-       "af.unexplained"
+       "af.unexplained",
+       "adrenal.mass",
+       "fh.aldosteronism"
       ],
       "cards": [
        "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN",
@@ -767,13 +807,17 @@
       "note": "Licorice, Liddle, apparent mineralocorticoid excess, DOC excess",
       "cards": [
        "hypertension/06-physiology/04-raas-and-hormones"
+      ],
+      "suspectedBy": [
+       "fh.aldosteronism"
       ]
      },
      {
       "id": "cortisol",
       "label": "Hypercortisolism",
       "suspectedBy": [
-       "cortisol.screen"
+       "cortisol.screen",
+       "adrenal.mass"
       ],
       "note": "Confirmed in 8.0% of 423 resistant patients; none had overt Cushing syndrome",
       "src": "V",
@@ -786,7 +830,9 @@
       "label": "Pheochromocytoma or paraganglioma",
       "overlay": "ppgl",
       "suspectedBy": [
-       "pheo.screen"
+       "pheo.screen",
+       "adrenal.mass",
+       "fh.ppgl"
       ],
       "note": "None among 125 resistant patients screened systematically",
       "cards": [
@@ -812,6 +858,30 @@
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+      ]
+     },
+     {
+      "id": "estrogen",
+      "label": "Estrogen-containing contraceptive",
+      "recordedBy": [
+       "drug.estrogen"
+      ],
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ]
+     },
+     {
+      "id": "steroid",
+      "label": "Exogenous glucocorticoid",
+      "recordedBy": [
+       "drug.glucocorticoid"
+      ],
+      "note": "Exclude before any cortisol test",
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-hypercortisolism",
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ]
      }
     ]
@@ -841,7 +911,8 @@
        "ckd"
       ],
       "suspectedBy": [
-       "autoimmune.glomerular"
+       "autoimmune.glomerular",
+       "fh.pkd"
       ],
       "note": "An eGFR under 60 in 52% of 60,327 resistant hypertensives in one health system, against 30% of the rest",
       "src": "V",
@@ -857,7 +928,8 @@
       "suspectedBy": [
        "secondary.aldosteronism",
        "exam.bruit",
-       "crisis.pe"
+       "crisis.pe",
+       "ras.creatinine.rise"
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
@@ -869,7 +941,8 @@
       "label": "Fibromuscular dysplasia",
       "overlay": "renovascular",
       "suspectedBy": [
-       "exam.bruit"
+       "exam.bruit",
+       "ras.creatinine.rise"
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
@@ -1340,10 +1413,17 @@
       "overlay": "ppgl"
      },
      {
-      "label": "Cortisol excess",
+      "label": "Glucocorticoid excess, endogenous or prescribed",
       "grade": "E",
       "cards": [
        "hypertension/05-secondary-other/topic-hypercortisolism"
+      ],
+      "recordedBy": [
+       "drug.glucocorticoid"
+      ],
+      "suspectedBy": [
+       "cortisol.screen",
+       "adrenal.mass"
       ]
      },
      {
@@ -1378,11 +1458,25 @@
       "grade": "P",
       "cards": [
        "hypertension/05-secondary-other/topic-acromegaly-rare-endocrine"
+      ],
+      "suspectedBy": [
+       "acromegaly.screen"
       ]
      },
      {
       "label": "MAO inhibitor with tyramine",
       "grade": "E",
+      "cards": [
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ]
+     },
+     {
+      "label": "Estrogen-containing contraceptive",
+      "grade": "E",
+      "src": "V",
+      "recordedBy": [
+       "drug.estrogen"
+      ],
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ]
@@ -1408,7 +1502,9 @@
        "hypertension/05-secondary-other/2011-CNI-HTN"
       ],
       "suspectedBy": [
-       "transplant.cni"
+       "transplant.cni",
+       "substances.vasoconstrictor",
+       "hyperk.acidosis"
       ]
      },
      {
@@ -1417,6 +1513,9 @@
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
        "hypertension/05-secondary-other/2010-VEGF-INHIBITOR-HTN"
+      ],
+      "suspectedBy": [
+       "substances.vasoconstrictor"
       ]
      },
      {
@@ -1424,6 +1523,9 @@
       "grade": "E",
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ],
+      "suspectedBy": [
+       "substances.vasoconstrictor"
       ]
      },
      {
@@ -1433,7 +1535,7 @@
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ],
       "suspectedBy": [
-       "substances"
+       "substances.sympathetic"
       ]
      },
      {
@@ -1500,7 +1602,7 @@
        "hypertension/05-secondary-other/1994-NSAID-BP-META"
       ],
       "suspectedBy": [
-       "substances"
+       "substances.sodium"
       ]
      },
      {
@@ -1512,12 +1614,12 @@
       ],
       "overlay": "nonaldo",
       "suspectedBy": [
-       "substances"
+       "substances.sodium"
       ]
      },
      {
-      "label": "Glucocorticoids",
-      "grade": "E",
+      "label": "Glucocorticoids, where sodium is retained but MR blockade did not prevent the rise",
+      "grade": "C",
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ]
@@ -1531,6 +1633,16 @@
       ],
       "recordedBy": [
        "dialysis"
+      ]
+     },
+     {
+      "label": "Gordon syndrome (NCC overactivity)",
+      "grade": "E",
+      "suspectedBy": [
+       "hyperk.acidosis"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-monogenic-hypertension"
       ]
      }
     ],
@@ -1587,6 +1699,9 @@
       "grade": "P",
       "cards": [
        "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+      ],
+      "suspectedBy": [
+       "fh.pkd"
       ]
      }
     ],
@@ -1606,6 +1721,9 @@
       "src": "V",
       "cards": [
        "hypertension/05-secondary-other/topic-erythrocytosis-viscosity"
+      ],
+      "recordedBy": [
+       "substances.androgen"
       ]
      },
      {
@@ -1774,7 +1892,7 @@
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ],
       "suspectedBy": [
-       "substances"
+       "substances.sympathetic"
       ]
      },
      {
@@ -1974,6 +2092,20 @@
    "group": "Patient",
    "kind": "toggle",
    "initial": false
+  },
+  {
+   "id": "family_hx",
+   "label": "Family history",
+   "group": "Patient",
+   "kind": "choice",
+   "options": [
+    "not taken",
+    "none relevant",
+    "early hypertension, stroke before 40 or aldosteronism",
+    "PPGL, MEN2, VHL, NF1 or SDHx",
+    "polycystic kidney disease"
+   ],
+   "initial": "not taken"
   },
   {
    "id": "headache",
@@ -2383,10 +2515,18 @@
   },
   {
    "id": "substances",
-   "label": "Pressor substances: NSAID, decongestant, stimulant, licorice",
+   "label": "Pressor substances, by mechanism",
    "group": "Drugs and substances",
-   "kind": "toggle",
-   "initial": false
+   "kind": "multi",
+   "options": [
+    "sodium-retaining: NSAID, licorice",
+    "estrogen contraceptive",
+    "glucocorticoid",
+    "sympathomimetic: decongestant, stimulant, SNRI",
+    "vasoconstrictor: calcineurin inhibitor, VEGF inhibitor, ESA",
+    "androgen"
+   ],
+   "initial": ""
   },
   {
    "id": "alcohol",
@@ -2459,11 +2599,18 @@
    "initial": false
   },
   {
-   "id": "cushingoid",
-   "label": "Cushingoid features: violaceous striae, proximal myopathy, bruising",
+   "id": "endocrine_habitus",
+   "label": "Endocrine habitus",
    "group": "Examination",
-   "kind": "toggle",
-   "initial": false
+   "kind": "choice",
+   "options": [
+    "not examined",
+    "none",
+    "cushingoid",
+    "acromegalic"
+   ],
+   "initial": "not examined",
+   "merge": "max"
   },
   {
    "id": "edema",
@@ -2474,12 +2621,13 @@
   },
   {
    "id": "standing_drop",
-   "label": "Standing pressure fall",
+   "label": "Standing BP fall at 1 and 3 min",
    "group": "Examination",
    "kind": "choice",
    "options": [
     "not measured",
-    "under 20/10",
+    "under 20/10, supine baseline",
+    "under 20/10, seated baseline",
     "20/10 or more"
    ],
    "initial": "not measured"
@@ -2533,6 +2681,45 @@
    "step": 1,
    "initial": 85,
    "merge": "min"
+  },
+  {
+   "id": "cr_rise_rasi",
+   "label": "Creatinine rise over 30% on an ACEi or ARB",
+   "group": "Routine labs",
+   "kind": "toggle",
+   "initial": false,
+   "confoundedBy": [
+    {
+     "id": "cr.rise.other.cause",
+     "when": {
+      "any": [
+       {
+        "f": "diuretic",
+        "is": true
+       },
+       {
+        "f": "substances",
+        "has": "sodium-retaining: NSAID, licorice"
+       },
+       {
+        "f": "hf",
+        "in": [
+         "HFrEF",
+         "HFmrEF"
+        ]
+       }
+      ]
+     },
+     "values": [
+      "true"
+     ],
+     "weight": 0.5,
+     "text": "A diuretic, an NSAID or a low-output state explains a creatinine rise on a RAS blocker without any stenosis. Among 122,363 patients starting one, the 1.7 percent who rose 30 percent or more were more often on a loop or potassium-sparing diuretic or an NSAID. Correct the volume, stop the NSAID and repeat before imaging.",
+     "cards": [
+      "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis"
+     ]
+    }
+   ]
   },
   {
    "id": "uacr",
@@ -2682,6 +2869,24 @@
       "hypertension/04-primary-aldosteronism/diagnosis-pathway",
       "hypertension/00-guidelines/2025-EndoSoc-PA"
      ]
+    },
+    {
+     "id": "renin.estrogen",
+     "when": {
+      "f": "substances",
+      "has": "estrogen contraceptive"
+     },
+     "values": [
+      "suppressed",
+      "not suppressed",
+      "high"
+     ],
+     "weight": 0.5,
+     "text": "An estrogen-progestin preparation lowers a direct renin concentration and raises renin activity. A suppressed concentration may be a false positive and an unsuppressed activity a false negative: repeat with the other assay or off the preparation.",
+     "cards": [
+      "hypertension/00-guidelines/2025-EndoSoc-PA",
+      "hypertension/04-primary-aldosteronism/diagnosis-pathway"
+     ]
     }
    ]
   },
@@ -2696,6 +2901,13 @@
     "below 10"
    ],
    "initial": "not measured"
+  },
+  {
+   "id": "adrenal_mass",
+   "label": "Adrenal mass on imaging",
+   "group": "Targeted tests",
+   "kind": "toggle",
+   "initial": false
   }
  ],
  "derived": [
@@ -2868,6 +3080,42 @@
    "station": 2,
    "priority": 5,
    "cutoffs": "V"
+  },
+  {
+   "id": "fundus.ask",
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "f": "sbp",
+        "op": ">",
+        "v": 180
+       },
+       {
+        "f": "dbp",
+        "op": ">",
+        "v": 120
+       }
+      ]
+     },
+     {
+      "f": "retinopathy",
+      "eq": "not examined"
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 2,
+   "priority": 6,
+   "because": "The emergency call can rest on the retina alone, and it is the examination most often skipped: emergency physicians looked in 14 percent of 350 patients who warranted it, and recorded a normal fundus in all 5 they examined among those with a relevant finding. A fundus called normal by direct ophthalmoscopy in untrained hands is weak evidence of a normal retina.",
+   "cards": [
+    "hypertension/09-end-organ-damage/2007-eye-in-hypertension",
+    "hypertension/00-guidelines/2024-ESC"
+   ],
+   "alert": "Severe pressure with the fundus not examined: look, or photograph it. Hemorrhages, exudates or papilledema make this an emergency with no symptom at all, and 7 of 21 emergency department patients with a diastolic of 120 or more had them."
   },
   {
    "id": "stiffness",
@@ -4101,8 +4349,32 @@
   {
    "id": "substances",
    "when": {
-    "f": "substances",
-    "is": true
+    "any": [
+     {
+      "f": "substances",
+      "has": "sodium-retaining: NSAID, licorice"
+     },
+     {
+      "f": "substances",
+      "has": "estrogen contraceptive"
+     },
+     {
+      "f": "substances",
+      "has": "glucocorticoid"
+     },
+     {
+      "f": "substances",
+      "has": "sympathomimetic: decongestant, stimulant, SNRI"
+     },
+     {
+      "f": "substances",
+      "has": "vasoconstrictor: calcineurin inhibitor, VEGF inhibitor, ESA"
+     },
+     {
+      "f": "substances",
+      "has": "androgen"
+     }
+    ]
    },
    "shift": [
     {
@@ -4111,12 +4383,145 @@
     }
    ],
    "grade": "P",
-   "because": "Many drugs and substances raise pressure; removing them is the cheapest treatment.",
+   "because": "Many drugs and substances raise pressure, and removing one that can be removed is the cheapest treatment. Where the drug has to continue, the pressure is treated so that it can.",
    "cards": [
     "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
    ],
-   "alert": "Remove the interfering agent before calling the patient resistant.",
+   "alert": "Deal with the interfering agent before calling the patient resistant: withdraw it where it can be withdrawn.",
    "station": 8
+  },
+  {
+   "id": "substances.sodium",
+   "when": {
+    "f": "substances",
+    "has": "sodium-retaining: NSAID, licorice"
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 8,
+   "because": "NSAIDs and licorice hold sodium by two routes, loss of renal prostaglandins and cortisol reaching the mineralocorticoid receptor, so the class is filed under volume and each member is suspected until it is named.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+    "hypertension/05-secondary-other/1994-NSAID-BP-META"
+   ],
+   "alert": "Sodium-retaining agent: it blunts diuretics and RAS blockers, NSAIDs raising mean pressure about 5 mmHg in pooled trials, and licorice mimics mineralocorticoid excess with renin and aldosterone both low."
+  },
+  {
+   "id": "substances.sympathetic",
+   "when": {
+    "f": "substances",
+    "has": "sympathomimetic: decongestant, stimulant, SNRI"
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "S",
+   "station": 8,
+   "because": "Decongestants, stimulants and SNRIs act through noradrenergic drive, which is also what the metanephrine screen measures, so the drug is dealt with before the test is read.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+    "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+   ],
+   "alert": "Sympathomimetic or SNRI on board: it can produce the paroxysms and raise normetanephrine, so remove it before screening for pheochromocytoma."
+  },
+  {
+   "id": "substances.vasoconstrictor",
+   "when": {
+    "f": "substances",
+    "has": "vasoconstrictor: calcineurin inhibitor, VEGF inhibitor, ESA"
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "S",
+   "station": 8,
+   "because": "These agents raise pressure through the vessel wall and each is usually indispensable, so the class is a reason to treat the pressure and not a reason to stop the drug.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+    "hypertension/05-secondary-other/2011-CNI-HTN",
+    "hypertension/05-secondary-other/2010-VEGF-INHIBITOR-HTN"
+   ],
+   "alert": "Calcineurin inhibitor, VEGF pathway inhibitor or ESA: the pressure is treated so the drug can continue."
+  },
+  {
+   "id": "substances.androgen",
+   "when": {
+    "f": "substances",
+    "has": "androgen"
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 8,
+   "because": "The trial evidence that ties hematocrit to pressure is testosterone, where the recordable fact is the androgen and the hematocrit is how its effect is followed. No hematocrit input is kept: no guideline attaches a decision to the number and no study gives its yield for a cause of hypertension.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-erythrocytosis-viscosity"
+   ],
+   "alert": "Testosterone raised 24-hour systolic by about 4 mmHg in trials and the rise tracked the hematocrit: check a hematocrit before and after."
+  },
+  {
+   "id": "drug.estrogen",
+   "when": {
+    "all": [
+     {
+      "f": "substances",
+      "has": "estrogen contraceptive"
+     },
+     {
+      "not": {
+       "f": "sex",
+       "in": [
+        "male",
+        "female, postmenopausal"
+       ]
+      }
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "sdh.endocrine",
+     "delta": 1.5
+    },
+    {
+     "node": "resistant.endocrine",
+     "delta": 1
+    }
+   ],
+   "about": [],
+   "grade": "E",
+   "station": 8,
+   "because": "Estrogen raises hepatic angiotensinogen, so the cause sits with the hormonal ones, and it is the commonest reversible cause a clinic series found.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+    "hypertension/00-guidelines/2024-ESC"
+   ],
+   "alert": "An estrogen-containing contraceptive raises pressure in a minority and the effect reverses on stopping: relative risk 1.8 for incident hypertension in current users, 1.2 in past users. Offer a progestin-only or non-hormonal method. Read a renin and a dexamethasone test with the pill in mind."
+  },
+  {
+   "id": "drug.glucocorticoid",
+   "when": {
+    "f": "substances",
+    "has": "glucocorticoid"
+   },
+   "shift": [
+    {
+     "node": "sdh.endocrine",
+     "delta": 1.5
+    },
+    {
+     "node": "resistant.endocrine",
+     "delta": 1
+    }
+   ],
+   "about": [],
+   "grade": "E",
+   "station": 8,
+   "because": "Exogenous cortisol excess is hormonal hypertension. Sodium is retained, but mineralocorticoid receptor blockade did not prevent the rise in the human studies, so the engine does not call it a volume state.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+    "hypertension/05-secondary-other/topic-hypercortisolism"
+   ],
+   "alert": "A prescribed glucocorticoid is the commonest cause of Cushing features: exclude it before any cortisol test. Incident hypertension rose with cumulative dose across 71,642 patients with inflammatory disease, hazard ratio 1.14 to 1.30 by dose band. Lowest dose, shortest course, and treat the pressure on its merits."
   },
   {
    "id": "supine.oh",
@@ -4240,6 +4645,120 @@
    "station": 5,
    "priority": 40,
    "cutoffs": "V"
+  },
+  {
+   "id": "fh.ask",
+   "when": {
+    "all": [
+     {
+      "f": "family_hx",
+      "eq": "not taken"
+     },
+     {
+      "any": [
+       {
+        "f": "age",
+        "op": "<",
+        "v": 30
+       },
+       {
+        "all": [
+         {
+          "f": "renin",
+          "eq": "suppressed"
+         },
+         {
+          "f": "aldo",
+          "eq": "10 or more"
+         }
+        ]
+       },
+       {
+        "f": "paroxysms",
+        "is": true
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 3,
+   "because": "Onset before 30, a positive aldosterone screen and paroxysms each have a heritable cause whose only bedside clue is the family.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/04-primary-aldosteronism/familial-and-variants",
+    "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+   ],
+   "alert": "Take the family history: early hypertension, stroke before 40, aldosteronism, PPGL and its syndromes, polycystic kidneys."
+  },
+  {
+   "id": "fh.aldosteronism",
+   "when": {
+    "f": "family_hx",
+    "eq": "early hypertension, stroke before 40 or aldosteronism"
+   },
+   "shift": [],
+   "about": [
+    "pa"
+   ],
+   "grade": "E",
+   "station": 5,
+   "because": "The 2025 guideline lists it on expert opinion. Among 300 patients with primary aldosteronism 0.66 percent had type I familial disease and 6 percent of families type II, which is yield after the diagnosis and not before it, so the history raises the question and moves nothing on the map.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/04-primary-aldosteronism/familial-and-variants"
+   ],
+   "alert": "Family history of early hypertension, stroke before 40 or aldosteronism is a COR 1 indication to screen: aldosterone and renin on current drugs. If aldosteronism is confirmed, test for a germline cause."
+  },
+  {
+   "id": "fh.ppgl",
+   "when": {
+    "f": "family_hx",
+    "eq": "PPGL, MEN2, VHL, NF1 or SDHx"
+   },
+   "shift": [
+    {
+     "overlay": "ppgl",
+     "delta": 1
+    },
+    {
+     "node": "sdh.endocrine",
+     "delta": 1,
+     "cause": "ppgl"
+    }
+   ],
+   "about": [
+    "ppgl"
+   ],
+   "grade": "P",
+   "station": 5,
+   "because": "Up to four in ten of these tumours carry a germline variant, so a relative with one, or with a syndrome that carries it, raises the probability whatever the symptoms. The weight is a Mendelian inference and not a measured yield.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+   ],
+   "alert": "Family history of PPGL or a syndrome that carries it: plasma free metanephrines whatever the symptoms. Up to 40 percent of PPGL carry a germline variant."
+  },
+  {
+   "id": "fh.pkd",
+   "when": {
+    "f": "family_hx",
+    "eq": "polycystic kidney disease"
+   },
+   "shift": [
+    {
+     "node": "sdh.renal",
+     "delta": 1
+    }
+   ],
+   "grade": "P",
+   "station": 5,
+   "because": "Polycystic kidney disease is dominant, and cyst expansion activates renin while filtration is still preserved, so the family is the clue the eGFR and the albumin ratio cannot give. The weight is an inference from inheritance.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+   ],
+   "alert": "Family history of polycystic kidney disease: renal ultrasound. Most adults with ADPKD are hypertensive before any loss of kidney function, so a normal eGFR does not clear the kidney."
   },
   {
    "id": "crisis.pe",
@@ -4386,8 +4905,18 @@
   {
    "id": "cortisol.screen",
    "when": {
-    "f": "cushingoid",
-    "is": true
+    "all": [
+     {
+      "f": "endocrine_habitus",
+      "eq": "cushingoid"
+     },
+     {
+      "not": {
+       "f": "substances",
+       "has": "glucocorticoid"
+      }
+     }
+    ]
    },
    "shift": [
     {
@@ -4400,12 +4929,65 @@
     }
    ],
    "grade": "E",
-   "because": "Wide violaceous striae, proximal myopathy and easy bruising are the bedside signs of cortisol excess, and they are a reason to test and not a diagnosis.",
+   "because": "Wide violaceous striae, proximal myopathy and easy bruising are the bedside signs of cortisol excess, and they are a reason to test and not a diagnosis. A prescribed glucocorticoid explains the features, so no dexamethasone test is ordered while one is on record.",
    "alert": "Screen for hypercortisolism with a 1 mg overnight dexamethasone suppression test.",
    "cards": [
-    "hypertension/05-secondary-other/screening-grid"
+    "hypertension/05-secondary-other/screening-grid",
+    "hypertension/05-secondary-other/topic-hypercortisolism"
    ],
    "station": 5
+  },
+  {
+   "id": "acromegaly.screen",
+   "when": {
+    "f": "endocrine_habitus",
+    "eq": "acromegalic"
+   },
+   "shift": [
+    {
+     "node": "sdh.endocrine",
+     "delta": 1
+    },
+    {
+     "node": "resistant.endocrine",
+     "delta": 1
+    }
+   ],
+   "about": [],
+   "grade": "E",
+   "station": 5,
+   "because": "The habitus is a reason to test and not a diagnosis. Hypertension accompanies acromegaly in about a quarter, through sodium retention and sleep apnea.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-acromegaly-rare-endocrine"
+   ],
+   "alert": "Acral enlargement, frontal bossing, macroglossia or a widening jaw: measure IGF-1, and look for sleep apnea."
+  },
+  {
+   "id": "adrenal.mass",
+   "when": {
+    "f": "adrenal_mass",
+    "is": true
+   },
+   "shift": [
+    {
+     "node": "sdh.endocrine",
+     "delta": 1
+    },
+    {
+     "node": "resistant.endocrine",
+     "delta": 1
+    }
+   ],
+   "about": [],
+   "grade": "E",
+   "station": 5,
+   "because": "An incidental adrenal mass is a COR 1 indication to screen for aldosteronism, and the European incidentaloma guideline asks for metanephrines and a dexamethasone test in every patient. Cortisol autonomy is common enough in these tumours to move the cell a little; aldosteronism and pheochromocytoma are marked suspected and move nothing until a result is recorded.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/05-secondary-other/topic-hypercortisolism",
+    "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+   ],
+   "alert": "Adrenal mass with hypertension: aldosterone and renin, plasma free metanephrines and a 1 mg dexamethasone suppression test, whatever its size. About half of benign adrenal tumours fail to suppress cortisol, and normal adrenal imaging excludes none of the three."
   },
   {
    "id": "sympathetic.driver",
@@ -4592,7 +5174,7 @@
         },
         {
          "f": "substances",
-         "is": true
+         "has": "sympathomimetic: decongestant, stimulant, SNRI"
         }
        ]
       }
@@ -4614,7 +5196,7 @@
     }
    ],
    "grade": "E",
-   "because": "Paroxysms of headache, sweating and palpitations are an indication to screen for pheochromocytoma. The pressure numbers here are not the indication: they only hold this rule apart from the catecholamine crisis above it, and they are the severe-range threshold carded in the 2025 AHA/ACC document.",
+   "because": "Paroxysms of headache, sweating and palpitations are an indication to screen for pheochromocytoma. The pressure numbers here are not the indication: they only hold this rule apart from the catecholamine crisis above it, and they are the severe-range threshold carded in the 2025 AHA/ACC document. A sympathomimetic or an SNRI can produce the paroxysms and the raised normetanephrine both, so it withholds the screen until it is dealt with; an NSAID does not.",
    "cards": [
     "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma",
     "hypertension/05-secondary-other/2002-PLASMA-METANEPHRINES"
@@ -4768,6 +5350,65 @@
     "hypertension/00-guidelines/KDIGO-2021-BP-CKD"
    ],
    "alert": "Potassium 5.5 or above: treat the potassium before adding an MRA or increasing an ACE inhibitor or ARB. A potassium binder kept more patients on spironolactone in AMBER."
+  },
+  {
+   "id": "hyperk.acidosis",
+   "when": {
+    "all": [
+     {
+      "f": "k",
+      "op": ">",
+      "v": 5.0
+     },
+     {
+      "f": "hco3",
+      "op": "<",
+      "v": 22
+     },
+     {
+      "f": "egfr",
+      "op": ">=",
+      "v": 60
+     },
+     {
+      "not": {
+       "f": "ras_blocker",
+       "is": true
+      }
+     },
+     {
+      "not": {
+       "f": "mra",
+       "is": true
+      }
+     },
+     {
+      "not": {
+       "f": "substances",
+       "has": "sodium-retaining: NSAID, licorice"
+      }
+     }
+    ]
+   },
+   "shift": [
+    {
+     "node": "sdh.volume",
+     "delta": 0.5
+    },
+    {
+     "node": "resistant.volume",
+     "delta": 0.5
+    }
+   ],
+   "grade": "P",
+   "cutoffs": "V",
+   "station": 5,
+   "because": "Hyperkalemia with otherwise normal renal function defined the syndrome in 126 affected members of 52 kindreds; acidosis was present in 82 percent and mean bicarbonate ran from 15.5 to 22.4 by genotype, so a normal bicarbonate does not exclude it. Both cut-offs are that cohort's reference limits and not treatment thresholds: the 5.5 in the hyperkalemia rule answers when to hold an MRA, which is a different question.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-monogenic-hypertension",
+    "hypertension/05-secondary-other/2011-CNI-HTN"
+   ],
+   "alert": "Potassium above 5.0 with a bicarbonate below 22 at a preserved eGFR, off a RAS blocker, an MRA and an NSAID: think sodium chloride cotransporter overactivity, Gordon syndrome or a calcineurin inhibitor, where a thiazide is the matched drug. In diabetes hyporeninemic hypoaldosteronism is the commoner explanation, and the pocket cannot see trimethoprim, heparin, amiloride or a hemolysed sample."
   },
   {
    "id": "crisis.enceph",
@@ -5733,6 +6374,76 @@
    "cutoffs": "V"
   },
   {
+   "id": "masked.suspect",
+   "when": {
+    "all": [
+     {
+      "f": "sbp",
+      "op": "<",
+      "v": 130
+     },
+     {
+      "f": "dbp",
+      "op": "<",
+      "v": 80
+     },
+     {
+      "not": {
+       "f": "home_sbp",
+       "op": ">",
+       "v": 0
+      }
+     },
+     {
+      "not": {
+       "f": "abpm_sbp",
+       "op": ">",
+       "v": 0
+      }
+     },
+     {
+      "any": [
+       {
+        "f": "lvh",
+        "in": [
+         "concentric remodelling",
+         "eccentric hypertrophy",
+         "concentric hypertrophy"
+        ]
+       },
+       {
+        "f": "uacr",
+        "op": ">=",
+        "v": 30
+       },
+       {
+        "f": "retinopathy",
+        "in": [
+         "arteriolar narrowing or AV nicking",
+         "hemorrhages or exudates",
+         "papilloedema"
+        ]
+       },
+       {
+        "f": "wmh",
+        "eq": "present"
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "P",
+   "cutoffs": "V",
+   "station": 3,
+   "because": "Left ventricular mass in masked hypertension sat between true normotension and sustained hypertension across 4884 untreated people, so damage beside a normal office reading makes it more likely that the office reading is not the patient's pressure. That reads an association backwards and is an inference: the damage may have another cause, and the out-of-office reading is what tells them apart.",
+   "cards": [
+    "hypertension/01-measurement/white-coat-masked",
+    "hypertension/00-guidelines/2023-ESH"
+   ],
+   "alert": "Organ damage at an office pressure below 130 over 80 with no out-of-office reading: measure at home or over 24 hours before reassuring. The office cuff cannot see masked hypertension, and it carries the risk of the sustained kind."
+  },
+  {
    "id": "whitecoat",
    "when": {
     "all": [
@@ -5772,10 +6483,10 @@
     "v": 125
    },
    "shift": [],
-   "alert": "A 24-hour mean at or above 125 systolic is high out-of-office pressure by the 2025 AHA/ACC definition; ESC 2024 sets it at 130. Read the night before the daytime average, because night pressure outpredicted the clinic reading for all-cause death in the Spanish registry.",
+   "alert": "A 24-hour mean at or above 125 systolic is high out-of-office pressure by the 2025 AHA/ACC definition; ESC 2024 sets it at 130. Read the night first: in the Spanish registry of 59,124 adults the model-fit statistic for night systolic was 5.9 times that for clinic systolic (relative informativeness 591 against 100). That ranks the measurements; it is not a hazard ratio or a probability. Per standard deviation the hazard ratios for death were 1.41 for the 24-hour mean and 1.18 for clinic.",
    "station": 3,
    "grade": "E",
-   "because": "The 2025 guideline defines high out-of-office pressure as awake 130/80 or higher or 24-hour 125/75 or higher, and it is the newest statement addressing the question, so it leads. The figure previously quoted here, that night systolic carried 591 percent of clinic systolic's information, appears in no card in this base and is not a quantity that can exist.",
+   "because": "The 2025 guideline defines high out-of-office pressure as awake 130/80 or higher or 24-hour 125/75 or higher, and it is the newest statement addressing the question, so it leads. Informativeness is the Wald chi-square of each measure's model relative to clinic systolic. It says which reading sorts patients by risk best and says nothing about how much risk a given night pressure carries.",
    "cards": [
     "hypertension/01-measurement/abpm",
     "hypertension/00-guidelines/2025-AHA-ACC",
@@ -5848,6 +6559,33 @@
     "hypertension/01-measurement/orthostatic-hypotension-treated"
    ],
    "cutoffs": "V"
+  },
+  {
+   "id": "orthostasis.seated.negative",
+   "when": {
+    "all": [
+     {
+      "f": "standing_drop",
+      "eq": "under 20/10, seated baseline"
+     },
+     {
+      "f": "orthostasis",
+      "in": [
+       "light-headedness on standing",
+       "syncope or near-syncope on standing"
+      ]
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "S",
+   "station": 6,
+   "because": "The 20 over 10 definition was built on a supine baseline. A seated negative in a symptomatic patient is a less sensitive test read as a negative one.",
+   "cards": [
+    "hypertension/01-measurement/orthostatic-hypotension-treated"
+   ],
+   "alert": "A seated baseline under-detects: repeat after 5 minutes supine before calling these symptoms something else. From seated, a fall of 15 over 7 found supine-defined orthostatic hypotension with a sensitivity near 80 percent in one autonomic clinic cohort, a threshold not replicated in older or frailer patients."
   },
   {
    "id": "drug.alpha.orthostasis",
@@ -6470,6 +7208,36 @@
     "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
    ],
    "cutoffs": "V"
+  },
+  {
+   "id": "ras.creatinine.rise",
+   "when": {
+    "f": "cr_rise_rasi",
+    "is": true
+   },
+   "shift": [
+    {
+     "overlay": "renovascular",
+     "delta": 1
+    },
+    {
+     "node": "sdh.renal",
+     "delta": 0.5,
+     "cause": "renovascular"
+    }
+   ],
+   "about": [
+    "renovascular"
+   ],
+   "grade": "E",
+   "station": 5,
+   "because": "Filtration beyond a tight stenosis is held by efferent tone, which the drug removes, and with both kidneys or the only kidney behind a stenosis there is no reserve. The 30 percent is the guidelines' ceiling for an expected rise; the diagnostic study used 20 percent, in patients already suspected.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+    "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
+    "hypertension/00-guidelines/2025-AHA-ACC"
+   ],
+   "alert": "A creatinine rise beyond the expected 30 percent on a RAS blocker is a renovascular clue once volume depletion, an NSAID and low output are excluded: bilateral stenosis or a stenosed solitary kidney. In a high-risk cohort a 20 percent rise on a controlled ACE inhibitor challenge found every case of severe bilateral disease, at a specificity of 70 percent."
   },
   {
    "id": "crisis.retina",

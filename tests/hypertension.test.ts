@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { cellCauses, combineTopics, computeProfile, decisionItem, inventory, loadPocket, presentable, type GridMap } from "../core";
+import { MULTI_SEP, cellCauses, combineTopics, computeProfile, decisionItem, inventory, loadPocket, presentable, type GridMap } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 import { initialValues } from "../ui/pockets";
 
@@ -376,12 +376,22 @@ describe("a pulled cause is marked on a fact that names it, never on its class",
     expect(here({ tsh: "overt hyperthyroidism" }, "output")).toEqual({ Hyperthyroidism: "recorded" });
     expect(here({ tsh: "overt hyperthyroidism" }, "chemical")).toEqual({ Hyperthyroidism: "recorded" });
   });
-  it("a pressor substance on record suspects the classes its label names and no other drug", () => {
-    const volume = here({ substances: true }, "volume");
+  // Rewritten for the diagnosis seat's ruling 2c (17 Dec 2026). One toggle stood for an NSAID,
+  // a decongestant, a stimulant and licorice, so it lit three factors at once and could only ever
+  // suspect. The control records by mechanism class now, several at once, and each class marks
+  // the factor it acts through and no other.
+  it("a pressor substance marks the factor its mechanism class acts through, and no other", () => {
+    const SOD = "sodium-retaining: NSAID, licorice";
+    const SYM = "sympathomimetic: decongestant, stimulant, SNRI";
+    const volume = here({ substances: SOD }, "volume");
     expect(volume.NSAIDs).toBe("suspected");
-    expect(volume.Glucocorticoids).toBeUndefined();
-    expect(here({ substances: true }, "viscosity")).toEqual({});
-    expect(Object.keys(here({ substances: true }, "chemical"))).toEqual([]);
+    expect(Object.keys(volume).some((k) => /^Glucocorticoids/.test(k))).toBe(false);
+    expect(here({ substances: SOD }, "viscosity")).toEqual({});
+    expect(here({ substances: SOD }, "neural")).toEqual({});
+    expect(Object.keys(here({ substances: SOD }, "chemical"))).toEqual([]);
+    expect(here({ substances: SYM }, "neural")).toEqual({ "Stimulants, decongestants, SNRIs": "suspected" });
+    expect(here({ substances: SYM }, "volume")).toEqual({});
+    expect(here({ substances: "androgen" }, "viscosity")).toEqual({ "Testosterone and androgenic steroids": "recorded" });
   });
   it("a transplant suspects the calcineurin inhibitor and nothing else in the drug list", () => {
     expect(here({ transplant: true }, "reactivity")).toEqual({ "Calcineurin inhibitors": "suspected" });
@@ -1339,13 +1349,13 @@ describe("cells hold several named causes", () => {
 
   it("lets every endocrine culprit reach the combined endocrine cell", () => {
     expect(here(at({ renin: "suppressed", aldo: "10 or more" }), "sdh.endocrine", "pa")).toBe("recorded");
-    expect(here(at({ cushingoid: true }), "sdh.endocrine", "cortisol")).toBe("suspected");
+    expect(here(at({ endocrine_habitus: "cushingoid" }), "sdh.endocrine", "cortisol")).toBe("suspected");
     expect(here(at({ paroxysms: true }), "sdh.endocrine", "ppgl")).toBe("suspected");
     expect(here(at({ renin: "suppressed", aldo: "below 10", k: 3.1 }), "sdh.endocrine", "nonaldo")).toBe("recorded");
   });
 
   it("withdraws the evidence a ruled-out culprit brought, and leaves the cell to the others", () => {
-    const r = at({ k: 3.1, renin: "high", cushingoid: true });
+    const r = at({ k: 3.1, renin: "high", endocrine_habitus: "cushingoid" });
     expect(here(r, "sdh.endocrine", "pa")).toBe("ruled out");
     expect(here(r, "sdh.endocrine", "cortisol")).toBe("suspected");
     expect(r.cells.find((c) => c.id === "sdh.endocrine")!.contributions.map((c) => c.rule.id)).not.toContain("hypok.alkalosis");
@@ -1622,5 +1632,202 @@ describe("identifiable causes: coarctation, the resistant row's culprits and the
     expect(cell("ish.endocrine").causes).toBeUndefined();
     expect(cell("idh.endocrine").causes).toBeUndefined();
     expect(cell("sdh.endocrine").causes!.find((k) => k.id === "acromegaly")!.note).toMatch(/one controlled series/);
+  });
+});
+
+/*
+ * The left panel, as the diagnosis seat ruled it on 17 Dec 2026, under the
+ * owner's standing complaint that it sprawls. An input earns a row only if a
+ * guideline names it as an indication or a primary study gives its yield, and
+ * it opens a cause nothing already on the panel can reach. Three rows came in
+ * on that test and a fourth, dialysis, from the therapeutics seat. Where two
+ * seats asked for different inputs the fewest won, and five existing controls
+ * were converted in place of adding one.
+ */
+describe("the left panel: four rows added, five controls converted, none for show", () => {
+  const at = (v: Record<string, unknown>, topics: string[] = []) =>
+    computeProfile(pocket, { ...initialValues(pocket), ...combineTopics(pocket, topics), ...v } as never);
+  const ids = (r: ReturnType<typeof at>) => r.alerts.map((a) => a.id);
+  const fired = (r: ReturnType<typeof at>) => r.fired.map((x) => x.id);
+  const here = (r: ReturnType<typeof at>, cell: string, cause: string) => cellCauses(pocket, r, cell).find((k) => k.id === cause)!.here;
+  const mark = (r: ReturnType<typeof at>, factor: string, label: string) => pullMosaic(pocket, [factor], r).causes.find((c) => c.label === label)?.here;
+  const got = (r: ReturnType<typeof at>, id: string) => r.cells.find((c) => c.id === id)!;
+  const finding = (id: string) => pocket.findings.find((f) => f.id === id)!;
+  const SOD = "sodium-retaining: NSAID, licorice";
+  const EST = "estrogen contraceptive";
+  const GLU = "glucocorticoid";
+  const SYM = "sympathomimetic: decongestant, stimulant, SNRI";
+  const VAS = "vasoconstrictor: calcineurin inhibitor, VEGF inhibitor, ESA";
+  const both = (...xs: string[]) => finding("substances").options!.filter((o) => xs.includes(o)).join(MULTI_SEP);
+
+  it("holds 71 rows, and adding one fails here until somebody decides it earns the row", () => {
+    expect(pocket.findings).toHaveLength(71);
+    for (const id of ["dialysis", "family_hx", "cr_rise_rasi", "adrenal_mass"]) expect(finding(id), id).toBeTruthy();
+    // Ruled out, or folded into a control that was already there.
+    for (const id of ["ischemia", "estrogen", "glucocorticoid", "urinalysis", "kidney_imaging", "hematocrit", "onset", "cushingoid", "aortic_pain"])
+      expect(pocket.findings.some((x) => x.id === id), id).toBe(false);
+  });
+
+  it("records two classes of pressor substance at once, in one row", () => {
+    expect(finding("substances").kind).toBe("multi");
+    const r = at({ substances: both(SOD, VAS) });
+    expect(fired(r)).toEqual(expect.arrayContaining(["substances", "substances.sodium", "substances.vasoconstrictor"]));
+    expect(fired(r)).not.toContain("substances.sympathetic");
+    expect(mark(r, "volume", "NSAIDs")).toBe("suspected");
+    expect(mark(r, "reactivity", "Calcineurin inhibitors")).toBe("suspected");
+    expect(at({}).fired.some((x) => x.id.startsWith("substances"))).toBe(false);
+  });
+
+  it("gives no two orders for one substance: the generic alert no longer says remove where a class says continue", () => {
+    const said = at({ substances: VAS }).alerts.map((a) => a.alert!).join(" | ");
+    expect(said).toMatch(/the pressure is treated so the drug can continue/);
+    expect(said).not.toMatch(/Remove the interfering agent/);
+  });
+
+  it("names the estrogen contraceptive inside that control, and reads a renin with it in mind", () => {
+    const woman = at({ sex: "female", substances: EST });
+    expect(ids(woman)).toContain("drug.estrogen");
+    expect(here(woman, "sdh.endocrine", "estrogen")).toBe("recorded");
+    expect(mark(woman, "chemical", "Estrogen-containing contraceptive")).toBe("recorded");
+    // Not offered to a man or after the menopause; the control can still be set, and says only what is true of anyone.
+    expect(fired(at({ sex: "male", substances: EST }))).not.toContain("drug.estrogen");
+    // A renin drawn on the pill closes nothing and counts for half.
+    const onPill = at({ sex: "female", substances: EST, renin: "not suppressed", aldo: "10 or more", k: 3.2 });
+    expect(onPill.ruledOut.map((x) => x.id)).not.toContain("pa");
+    expect(onPill.caveats.map((c) => c.id)).toContain("renin.estrogen");
+    const off = at({ sex: "female", renin: "not suppressed", aldo: "10 or more", k: 3.2 });
+    expect(off.ruledOut.map((x) => x.id)).toContain("pa");
+  });
+
+  it("excludes a prescribed glucocorticoid before any cortisol test, and does not call it a volume state", () => {
+    const r = at({ substances: GLU, endocrine_habitus: "cushingoid" });
+    expect(fired(r)).not.toContain("cortisol.screen");
+    expect(ids(r)).toContain("drug.glucocorticoid");
+    expect(here(r, "sdh.endocrine", "steroid")).toBe("recorded");
+    expect(mark(r, "chemical", "Glucocorticoid excess, endogenous or prescribed")).toBe("recorded");
+    const vol = pocket.mosaic!.factors.find((x) => x.id === "volume")!.causes.find((c) => /^Glucocorticoids/.test(c.label))!;
+    expect(vol.grade).toBe("C");
+    expect(vol.recordedBy ?? vol.suspectedBy).toBeUndefined();
+    // Without the prescription the habitus still earns the test.
+    expect(ids(at({ endocrine_habitus: "cushingoid" }))).toContain("cortisol.screen");
+  });
+
+  it("no longer lets an NSAID silence the metanephrine screen in a patient with paroxysms", () => {
+    expect(ids(at({ paroxysms: true, substances: SOD }))).toContain("pheo.screen");
+    const sym = at({ paroxysms: true, substances: SYM });
+    expect(ids(sym)).not.toContain("pheo.screen");
+    expect(ids(sym)).toContain("substances.sympathetic");
+  });
+
+  it("adrenal mass: three tests asked for, the cell moved a little, and nothing put in play", () => {
+    const r = at({ adrenal_mass: true });
+    expect(ids(r)).toContain("adrenal.mass");
+    expect(got(r, "sdh.endocrine").contributions.map((c) => c.rule.id)).toContain("adrenal.mass");
+    for (const k of ["pa", "cortisol", "ppgl"]) expect(here(r, "sdh.endocrine", k), k).toBe("suspected");
+    expect(r.overlays.map((o) => o.id)).toEqual([]);
+    // The alert outlives the exclusion of any one of the three.
+    expect(ids(at({ adrenal_mass: true, renin: "high" }))).toContain("adrenal.mass");
+    // A toggle on purpose: normal adrenal imaging excludes none of the three, so nothing reads the off position.
+    expect(JSON.stringify(pocket.rules.map((x) => x.when))).not.toMatch(/"f":"adrenal_mass","is":false/);
+  });
+
+  it("family history: asked for where it matters, and each answer opens the cause only the family can", () => {
+    expect(finding("family_hx").initial).toBe("not taken");
+    expect(ids(at({ age: 26 }))).toContain("fh.ask");
+    expect(ids(at({ paroxysms: true }))).toContain("fh.ask");
+    expect(ids(at({ age: 52 }))).not.toContain("fh.ask");
+    expect(ids(at({ age: 26, family_hx: "none relevant" }))).not.toContain("fh.ask");
+
+    const pa = at({ family_hx: "early hypertension, stroke before 40 or aldosteronism" });
+    expect(ids(pa)).toContain("fh.aldosteronism");
+    // An indication to look is not evidence of the disease: it moves nothing and puts nothing in play.
+    expect(pocket.rules.find((x) => x.id === "fh.aldosteronism")!.shift).toEqual([]);
+    expect(pa.overlays.map((o) => o.id)).toEqual([]);
+    expect(here(pa, "sdh.endocrine", "pa")).toBe("suspected");
+    expect(ids(at({ family_hx: "early hypertension, stroke before 40 or aldosteronism", renin: "high" }))).not.toContain("fh.aldosteronism");
+
+    const ppgl = at({ family_hx: "PPGL, MEN2, VHL, NF1 or SDHx" });
+    expect(ppgl.overlays.map((o) => o.id)).toContain("ppgl");
+    expect(here(ppgl, "sdh.endocrine", "ppgl")).toBe("suspected");
+
+    const pkd = at({ family_hx: "polycystic kidney disease", egfr: 92 });
+    expect(got(pkd, "sdh.renal").step).toBeDefined();
+    expect(here(pkd, "sdh.renal", "parenchymal")).toBe("suspected");
+    expect(mark(pkd, "caliber", "Polycystic kidney disease")).toBe("suspected");
+  });
+
+  it("creatinine rise on a RAS blocker: a renovascular clue, read with what else explains it", () => {
+    const r = at({ cr_rise_rasi: true, ras_blocker: true });
+    expect(ids(r)).toContain("ras.creatinine.rise");
+    expect(r.overlays.map((o) => o.id)).toContain("renovascular");
+    expect(here(r, "sdh.renal", "ras")).toBe("suspected");
+    expect(r.discounted["ras.creatinine.rise"]).toBeUndefined();
+    for (const v of [{ diuretic: true }, { substances: SOD }, { hf: "HFrEF" }]) {
+      const c = at({ cr_rise_rasi: true, ras_blocker: true, ...v });
+      expect(c.discounted["ras.creatinine.rise"], JSON.stringify(v)).toBe(0.5);
+      expect(c.caveats.map((x) => x.id)).toContain("cr.rise.other.cause");
+    }
+    // The bruit stays the more specific sign.
+    const w = (id: string, node: string) => pocket.rules.find((x) => x.id === id)!.shift.find((sh) => sh.node === node)!.delta;
+    expect(w("ras.creatinine.rise", "sdh.renal")).toBeLessThan(w("exam.bruit", "sdh.renal"));
+  });
+
+  it("endocrine habitus: one choice from not examined, with acromegaly beside Cushing", () => {
+    expect(finding("endocrine_habitus").initial).toBe("not examined");
+    const acro = at({ endocrine_habitus: "acromegalic" });
+    expect(ids(acro)).toContain("acromegaly.screen");
+    expect(here(acro, "sdh.endocrine", "acromegaly")).toBe("suspected");
+    expect(mark(acro, "chemical", "Acromegaly")).toBe("suspected");
+    for (const v of ["not examined", "none"]) expect(at({ endocrine_habitus: v }).fired.some((x) => JSON.stringify(x.when).includes("endocrine_habitus"))).toBe(false);
+  });
+
+  it("hyperkalemia with acidosis at a preserved eGFR, off the drugs that cause it, points at the cotransporter", () => {
+    const base = { k: 5.2, hco3: 20, egfr: 82 };
+    expect(ids(at(base))).toContain("hyperk.acidosis");
+    expect(mark(at(base), "volume", "Gordon syndrome (NCC overactivity)")).toBe("suspected");
+    for (const v of [{ ras_blocker: true }, { mra: true }, { substances: SOD }, { egfr: 48 }, { hco3: 24 }, { k: 5.0 }])
+      expect(ids(at({ ...base, ...v })), JSON.stringify(v)).not.toContain("hyperk.acidosis");
+    // Two numbers, two questions: 5.0 is the cohort's reference limit, 5.5 is when to hold an MRA.
+    expect(ids(at(base))).not.toContain("hyperkalemia");
+    expect(ids(at({ ...base, k: 5.6 }))).toEqual(expect.arrayContaining(["hyperkalemia", "hyperk.acidosis"]));
+  });
+
+  it("asks for the fundus at a severe pressure, because the retina alone can make the emergency", () => {
+    expect(ids(at({ sbp: 196, dbp: 112 }))).toContain("fundus.ask");
+    expect(ids(at({ sbp: 196, dbp: 112, retinopathy: "normal" }))).not.toContain("fundus.ask");
+    expect(ids(at({ sbp: 160, dbp: 100 }))).not.toContain("fundus.ask");
+    const order = ids(at({ sbp: 196, dbp: 112, neuro_sx: "focal deficit" }));
+    expect(order.indexOf("crisis.stroke")).toBeLessThan(order.indexOf("fundus.ask"));
+  });
+
+  it("suspects masked hypertension from organ damage at a normal office pressure, and says it is an inference", () => {
+    const normal = { sbp: 124, dbp: 76 };
+    expect(ids(at({ ...normal, lvh: "concentric hypertrophy" }))).toContain("masked.suspect");
+    expect(ids(at({ ...normal, uacr: 80 }))).toContain("masked.suspect");
+    expect(ids(at({ ...normal, lvh: "concentric hypertrophy", home_sbp: 122 }))).not.toContain("masked.suspect");
+    expect(ids(at({ ...normal }))).not.toContain("masked.suspect");
+    expect(ids(at({ sbp: 142, dbp: 88, lvh: "concentric hypertrophy" }))).not.toContain("masked.suspect");
+    // A reduced eGFR is the kidney as a cause here, so it is not in the damage list.
+    expect(ids(at({ ...normal, egfr: 40 }))).not.toContain("masked.suspect");
+    const rule = pocket.rules.find((x) => x.id === "masked.suspect")!;
+    expect(rule.shift).toEqual([]);
+    expect(rule.grade).toBe("P");
+  });
+
+  it("names the baseline of a negative standing test, because only the negative differs by it", () => {
+    expect(finding("standing_drop").options).toEqual(["not measured", "under 20/10, supine baseline", "under 20/10, seated baseline", "20/10 or more"]);
+    const dizzy = { orthostasis: "light-headedness on standing" };
+    expect(ids(at({ ...dizzy, standing_drop: "under 20/10, seated baseline" }))).toContain("orthostasis.seated.negative");
+    expect(ids(at({ ...dizzy, standing_drop: "under 20/10, supine baseline" }))).not.toContain("orthostasis.seated.negative");
+    expect(ids(at({ standing_drop: "under 20/10, seated baseline" }))).not.toContain("orthostasis.seated.negative");
+    expect(ids(at({ standing_drop: "20/10 or more", orthostasis: "none" }))).toContain("orthostasis.asymptomatic");
+    // The engine's threshold stays 20 over 10: the seated criterion is one study and a sentence.
+    expect(JSON.stringify(pocket.findings)).not.toMatch(/15\/7|15 over 7/);
+  });
+
+  it("keeps every new rule in the room", () => {
+    const live = new Set(presentable(pocket).rules.map((x) => x.id));
+    for (const id of ["adrenal.mass", "fh.ask", "fh.aldosteronism", "fh.ppgl", "fh.pkd", "ras.creatinine.rise", "substances.sodium", "substances.sympathetic", "substances.vasoconstrictor", "substances.androgen", "drug.estrogen", "drug.glucocorticoid", "acromegaly.screen", "hyperk.acidosis", "fundus.ask", "masked.suspect", "orthostasis.seated.negative"])
+      expect(live.has(id), id).toBe(true);
   });
 });

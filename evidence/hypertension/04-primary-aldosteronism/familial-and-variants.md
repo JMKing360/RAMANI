@@ -26,6 +26,8 @@ Gain-of-function mutations in ion channels or pumps depolarize the glomerulosa c
 - ES 2016: test for FH-I if PA confirmed before age 20 or family history of PA or of stroke before age 40; in very young PA consider germline KCNJ5 testing [V].
 - Practical [inference]: a multigene panel (CYP11B1/CYP11B2 chimera by long-range PCR, CLCN2, KCNJ5, CACNA1H, CACNA1D) is now standard in specialist centres; the chimera is not detected by standard exome sequencing and needs a specific assay.
 - AVS is usually unnecessary in FH I to IV because disease is bilateral [V, ES 2025].
+- PATOGEN (Mulatero 2011, Hypertension 58:797, PMID 21876069): 300 consecutive PA patients; FH-I 2 (0.66%); FH-II in 12 of 199 informative families (6%) [V abstract]. This is yield among patients who already have aldosteronism; no study read gives the yield of screening on family history alone, so in the engine the history raises the question and moves nothing.
+- AHA/ACC 2025 3.2.3.1: family history of early-onset hypertension, or of stroke before 40, is a COR 1, LOE C-EO indication to screen for aldosteronism; the guideline gives a number for the stroke and none for early onset [V, see 00-guidelines].
 
 ## Teaching
 - Pearl: Every genetic form of PA converges on one switch: glomerulosa depolarization and calcium entry.

@@ -1,6 +1,6 @@
 import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { AXES, acrossMap, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, cellCauses, closingTests, standing, stillOpen, STEP_WORD, TIER_WORD, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type CellCause, type CellResult, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
+import { AXES, acrossMap, chosen, toggled, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, cellCauses, closingTests, standing, stillOpen, STEP_WORD, TIER_WORD, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type CellCause, type CellResult, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
@@ -1399,6 +1399,19 @@ function FindingInput({ f, value, onChange }: { f: Finding; value: Values[string
           {f.options!.map((o) => (
             <button key={o} className={value === o ? "on" : ""} onClick={() => onChange(o)}>{o}</button>
           ))}
+        </div>
+      </div>
+    );
+  // Several facts under one label: each option is pressed or not, and the row count stays at one.
+  if (f.kind === "multi")
+    return (
+      <div className="finding">
+        <span className="label">{f.label}</span>
+        <div className="segmented" role="group" aria-label={f.label}>
+          {f.options!.map((o) => {
+            const on = chosen(value).includes(o);
+            return <button key={o} className={on ? "on" : ""} aria-pressed={on} onClick={() => onChange(toggled(f.options!, value, o))}>{o}</button>;
+          })}
         </div>
       </div>
     );

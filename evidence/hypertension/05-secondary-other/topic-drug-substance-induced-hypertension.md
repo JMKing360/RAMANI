@@ -1,5 +1,9 @@
 # Topic: Drug- and Substance-Induced Hypertension
 
+Mechanism classes follow Grossman and Messerli, Am J Med 2012;125:14, PMID 22195528 [S, review abstract]: sodium retention or volume expansion, sympathetic activation, direct action on arteriolar smooth muscle, and a remainder of undefined mechanism. The engine's one substances control records by class, several at once, and names the estrogen contraceptive and the glucocorticoid apart, because each explains a test the engine reads.
+
+Adapted from Bakris and Sorrentino, Braunwald's Heart Disease, 12th edition, chapter 26, Table 26.5 (drug-induced hypertension by mechanism: mineralocorticoid or RAAS activation; direct vasopressor; sympathetic activation; diverse). The owner marked the plate canonical. Its content is absorbed into that control and into the cause lists of the cells and the mosaic; no figure here is taken from the plate, each is from the primary source cited beside it, and the plate itself is not in the repository.
+
 Each row: mechanism, size of effect with tag, and what to do. Mechanisms are pharmacology [S] unless a verified source is cited.
 
 ## 1. NSAIDs
@@ -36,6 +40,8 @@ Each row: mechanism, size of effect with tag, and what to do. Mechanisms are pha
 ## 7. Oral contraceptives (estrogen-containing)
 - Mechanism: estrogen increases hepatic angiotensinogen; progestin component may contribute [S].
 - Size: current users had multivariate RR 1.8 (1.5 to 2.3) for incident hypertension versus never users; 41.5 attributable cases per 10,000 person-years; risk reversed quickly after stopping (past users RR 1.2) [V, Chasan-Taber 1996, PMID 8759093]. Found in 1.6% of resistant hypertensives [V, Pedrosa 2011].
+- Assay effect: ethinylestradiol with drospirenone for three weeks in 17 women lowered direct renin concentration (22 to 14 mU/L) and raised aldosterone and renin activity, so the ratio rose only by concentration (6.6 to 29.8); a subdermal progestin had no effect [V, abstract, Ahmed 2011, J Clin Endocrinol Metab 96:1797, PMID 21411552].
+- The pill was the reversible cause in 38 of 3783 clinic hypertensives, the largest reversible group [V, abstract, Sinclair 1987, PMID 3606286].
 - Action: progestin-only or non-hormonal contraception in hypertensive women [S]. Note: postmenopausal oral HRT has smaller effects; transdermal estrogen preferred [S].
 
 ## 8. Calcineurin inhibitors (ciclosporin, tacrolimus)
@@ -58,7 +64,7 @@ Each row: mechanism, size of effect with tag, and what to do. Mechanisms are pha
 
 ## 12. Glucocorticoids
 - Mechanism: at high doses overwhelm 11-beta-HSD2 and activate MR; increase angiotensinogen and vascular sensitivity to pressors [S]. Fludrocortisone is a direct MR agonist [S].
-- Size: dose-dependent; magnitude [U].
+- Size: incident hypertension by cumulative prednisolone-equivalent dose in 71,642 patients with chronic inflammatory disease: HR 1.14 (1.09 to 1.19), 1.20 (1.14 to 1.27), 1.30 (1.25 to 1.35); no gradient with daily dose [V, abstract, Mebrahtu 2020, CMAJ 192:E295, PMID 32392512]. Oral cortisol 80 to 200 mg a day raised systolic pressure about 15 mmHg within a day; sodium was retained, spironolactone did not prevent the rise, and sympathetic activity was unchanged or lower [V as a review claim, Kelly 1998, Clin Exp Pharmacol Physiol 25 Suppl:S51, PMID 9809193]. So the engine files a glucocorticoid with the hormonal causes and not under volume.
 - Action: lowest dose, shortest course; MR antagonist or thiazide if needed [S].
 
 ## 13. Venlafaxine and other SNRIs

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, it, expect } from "vitest";
 import { computeProfile } from "../core/profile";
 import { POCKETS } from "../ui/pockets";
@@ -16,7 +18,7 @@ const says = (v: object) => run(v).alerts.map((a) => a.alert ?? "").join(" | ");
 describe("the engine does not over-call an emergency", () => {
   it("does not call a catecholamine crisis at a normal pressure", () => {
     // Episodic headache and sweating, ibuprofen on the list, 120 over 70.
-    const p = run({ sbp: 120, dbp: 70, paroxysms: true, substances: true });
+    const p = run({ sbp: 120, dbp: 70, paroxysms: true, substances: "sodium-retaining: NSAID, licorice" });
     expect(p.fired.map((r) => r.id)).not.toContain("crisis.pheo");
     expect(says(p.values)).not.toMatch(/catecholamine crisis/i);
   });
@@ -98,9 +100,21 @@ describe("the newest guidance that addresses the question leads", () => {
     expect(alerts({ sbp: 134, dbp: 84, abpm_sbp: 122 })).not.toContain("abpm.htn");
   });
 
-  it("quotes no figure that exists in no card", () => {
-    const said = run({ sbp: 134, dbp: 84, abpm_sbp: 127 }).alerts.map((a) => a.alert ?? "").join(" ");
-    expect(said).not.toMatch(/591/);
+  // Reversed by the diagnosis seat's ruling 4 (17 Dec 2026). This held the figure out of the
+  // alert as "in no card", and it is in two cards tagged V: the claim that it was missing was the
+  // thing nobody had checked. It returns in one sentence that says what the number is, because a
+  // figure followed by "percent" is heard as a hazard ratio or a probability unless it is stopped.
+  it("quotes the night figure once, named for what it is, with every figure from a card", () => {
+    const rule = run({ sbp: 134, dbp: 84, abpm_sbp: 127 }).alerts.find((a) => a.id === "abpm.htn")!;
+    expect(rule.alert).toMatch(/relative informativeness 591 against 100/);
+    expect(rule.alert).toMatch(/not a hazard ratio or a probability/);
+    expect(rule.alert).not.toMatch(/591 percent|591%/);
+    expect(rule.because).not.toMatch(/no card|cannot exist/);
+    const card = readFileSync(join(__dirname, "..", "evidence", "hypertension", "01-measurement", "2023-SPANISH-ABPM-REGISTRY.md"), "utf8");
+    for (const n of ["59,124", "591", "5.9", "1.41", "1.18"]) expect(card.includes(n), n).toBe(true);
+    // One statement, one sentence: the figure lives in this alert and no other.
+    const others = htn.rules.filter((r) => r.id !== "abpm.htn").map((r) => r.alert ?? "").join(" ");
+    expect(others).not.toMatch(/591/);
   });
 });
 

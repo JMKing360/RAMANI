@@ -16,6 +16,7 @@
 - Urinalysis (protein, blood), urine albumin-creatinine ratio, creatinine with eGFR, kidney ultrasound (size, cysts, asymmetry) [S]. These are part of the baseline work-up for every hypertensive [S, guidelines].
 - Hematuria with proteinuria suggests glomerular disease; family history and enlarged cystic kidneys suggest ADPKD [S].
 - Persistent isolated microscopic hematuria at 16 to 25, found in 0.3% of 1,203,626: adjusted HR 18.5 (12.4 to 27.6) for treated ESRD and 32.4 (18.9 to 55.7) for ESRD from primary glomerular disease over about 22 years [V, abstract, Vivante 2011, JAMA 306:729, PMID 21846854].
+- ADPKD: most adults are hypertensive before any loss of kidney function (Chapman 2010 review, Adv Chronic Kidney Dis 17:153, PMID 20219618) [S].
 - The kidney as a cause at a preserved eGFR (panel's causes seat, 17 Dec 2026): hypertension produces albuminuria and does not produce cysts or glomerular hematuria, so each of those is the kidney as a cause whatever the eGFR, and albuminuria alone stays damage at any magnitude. No source in this base gives a level of albuminuria that turns damage into cause.
 
 ## 4. Treatment principles (detail in 02-targets-outcomes and 03-drugs-resistant)

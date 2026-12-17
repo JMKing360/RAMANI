@@ -4,6 +4,8 @@
 - Fall of 20 mm Hg or more systolic or 10 mm Hg or more diastolic on standing [V: SPRINT and IPD definitions, PMIDs 31983312, 37847274].
 - 2024 ESC: drop of 20/10 or more at 1 and/or 3 minutes after standing following 5 minutes seated or lying; assess at the initial visit and if symptoms arise [V: ESC 2024 web text].
 - Trial measurement caveat: most trials measured seated to standing and missed the first minute, so they under-detect initial OH [V: Juraschek 2021 limitations, PMID 32909814].
+- Seated baseline: Shaw 2017 (J Hypertens 35:1019, PMID 28129252), 831 people at one autonomic centre; sit-to-stand SBP fall 15 or more, sensitivity 80.2%, specificity 88.9%; DBP fall 7 or more, 87.2% and 87.2%, against supine 20/10 [V abstract]. One derivation study and not a guideline criterion, so it is a sentence and never the engine's threshold.
+- AHA 2024 scientific statement (Juraschek 2024, Hypertension 81:e16, PMID 38205630): supine 5 to 10 min then within 3 min standing is recommended; seated is an alternative with lower sensitivity; 15/7 noted as unreplicated in older or frailer patients [V full text, read by the panel's diagnosis seat].
 
 ## 1. Intensive treatment does not cause more OH
 Juraschek 2021, Ann Intern Med 174:58-68, PMID 32909814 [V]:

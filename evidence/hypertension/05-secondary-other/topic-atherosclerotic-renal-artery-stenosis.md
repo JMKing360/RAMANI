@@ -14,7 +14,10 @@
 
 ## 3. Clinical clues
 - Onset or abrupt worsening of hypertension after age 55; previously controlled BP that becomes resistant.
-- Rise in creatinine of 30% or more after starting an ACE inhibitor or ARB [S, guideline clue; threshold commonly quoted].
+- Creatinine rise on a RAS blocker: expected ceiling 30% (KDIGO 2021 PP 3.2.5; Bakris and Weir 2000, Arch Intern Med 160:685, PMID 10724055: 12 randomized trials, 1102 patients on an ACE inhibitor, a rise of up to 30 percent that stabilizes within 2 months went with long-term preservation of renal function, and withdrawal is advised only beyond 30 percent or with a potassium of 5.6 or more) [V].
+- van de Ven 1998 (Kidney Int 53:986, PMID 9551408): 108 at-risk patients, controlled ACE inhibitor challenge, angiography in all; a rise of 20% or more was 100% sensitive and 70% specific for severe bilateral disease or a stenosed solitary kidney, n 52, with no acute renal failure [V abstract]. The study's threshold is 20 and the guideline's ceiling is 30.
+- Schmidt 2017 (BMJ 356:j791, PMID 28279964): 122,363 starters of an ACE inhibitor or ARB; 2078 (1.7%) rose 30% or more, more often women, older, with cardiorenal disease, and on NSAIDs, loop or potassium-sparing diuretics; incidence rate ratios 3.43 for end-stage renal disease and 1.84 for death [V abstract].
+- Recent onset of hypertension is one of nine predictors of renal artery stenosis in 477 patients referred for angiography, area under the curve 0.84 (Krijnen 1998, Ann Intern Med 129:705, PMID 9841602) [V abstract]. The engine keeps no onset input: the other predictors are already recorded.
 - Flash pulmonary edema with preserved ejection fraction (Pickering syndrome).
 - Unexplained small kidney or kidney size asymmetry over 1.5 cm [S].
 - Abdominal bruit (systolic-diastolic), diffuse atherosclerosis, hypokalemia from secondary aldosteronism.

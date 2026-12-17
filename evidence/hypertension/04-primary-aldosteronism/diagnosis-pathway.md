@@ -68,7 +68,7 @@ Direction of the false result is from ES 2016 Table 3 [V]. The hormone arrows ar
 | NSAIDs | down | down more | up | False positive [V] |
 | Sodium loading | down | down more | up | False positive [V] |
 | Advancing age, renal impairment | variable | down | up | False positive [V] |
-| Luteal phase (premenopausal women), oestrogen with DRC assays | variable | DRC down | up | False positive [V for luteal phase; U for oestrogen detail] |
+| Luteal phase (premenopausal women), oestrogen with DRC assays | variable | DRC down | up | False positive by concentration; renin activity rises, so the ratio by activity may be a false negative [V for luteal phase; V for oestrogen, Ahmed 2011, PMID 21411552, abstract] |
 | PHA type 2 (Gordon) | up | down | up | False positive [V] |
 | K-wasting diuretics (thiazide, loop) | up | up more | down | False negative [V] |
 | K-sparing diuretics (amiloride, triamterene, MRAs) | up | up more | down | False negative [V] |

@@ -47,6 +47,9 @@ Synthesis (inference): untreated WCH in older or high-risk people probably carri
 | Staplin 2023 | MH all-cause death 1.24 (1.12 to 1.37), CV death 1.37 (1.15 to 1.63); equal to sustained (1.24 and 1.38) [V] |
 | Banegas 2018 (RETRACTED) | MH 2.83 (do not use) |
 
+### Organ damage in masked hypertension
+- Cuspidi 2015 (Am J Hypertens 28:806, PMID 25468808): 12 studies, 4884 untreated; LVMI 79.2 normotensive, 91.6 masked, 102.9 sustained, each step significant [V abstract]. The engine reads this backwards, damage at a normal office pressure as a reason to measure out of office, and grades that P.
+
 ## 3. Who to screen (guideline opinion)
 - 2025 AHA/ACC: out-of-office confirmation recommended; a secondary summary lists screening for WCH at office 130 to 159/80 to 99 (class 2a) and MH in high-risk patients (class 2b), but these appear to come from the 2017 guideline text [S, low trust; U for 2025].
 - 2024 ESC promotes out-of-office measurement for diagnosis and ongoing management [S: ESC web text]; class not captured [U].

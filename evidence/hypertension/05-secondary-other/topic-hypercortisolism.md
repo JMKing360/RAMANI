@@ -17,6 +17,10 @@
 - In referred hypertension: Cushing syndrome 0.5% of 4429 [V, abstract, Anderson 1994, PMID 7930562].
 - Confirmed endogenous hypercortisolism after stepwise testing in broader T2D cohorts: 0.6% to 3.4% [V, Frias 2026 review PMID 42533758].
 - MACS is associated with about 2.5-fold higher cardiovascular death [S, Khan Eur Heart J 2026 review PMID 42946534; underlying cohort not opened].
+- Adrenal incidentaloma, Prete 2022 (Ann Intern Med 175:325, PMID 34978855): 1305 benign adrenal tumours, 14 centres; nonfunctioning 49.7%, possible MACS 34.6%, definite MACS 10.7%, Cushing syndrome 5.0%; hypertension aPR 1.15 (1.04 to 1.27) in definite MACS, 1.37 (1.16 to 1.62) in Cushing; three or more antihypertensives aPR 1.31 (1.02 to 1.68) and 2.22 (1.62 to 3.05) [V abstract].
+- Mantero 2000 (JCEM 85:637, PMID 10690869): 1004 incidentalomas; 85% nonsecretory, 9.2% subclinical Cushing, 4.2% pheochromocytoma, 1.6% aldosteronoma; 43% of the pheochromocytomas hypertensive [V abstract].
+- MACS against nonfunctioning tumours: relative risk of hypertension 1.24 (1.16 to 1.32), adjusted mortality hazard ratio 1.54 (1.27 to 1.81), with the authors' own caution about heterogeneity [V abstract, Pelsma 2023, Eur J Endocrinol 189:S88, PMID 37801655].
+- The incidentaloma work-up, whatever the size: plasma or urinary metanephrines and a 1 mg dexamethasone test in every patient (ESE/ENSAT 2023, PMID 37318239) [V abstract], and aldosterone with renin when hypertensive (AHA/ACC 2025, COR 1, C-EO). Normal adrenal imaging excludes none of the three. Read by the panel's diagnosis seat, 17 Dec 2026.
 
 ## 4. Screening tests (Endocrine Society 2008, still current) [V, PMID 18334580]
 Use one high-accuracy test first; if abnormal, a second different test and endocrinology referral:

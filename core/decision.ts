@@ -1,6 +1,6 @@
 // Topics, practice changes and decision items. Like the rest of the core, this file knows no disease:
 // everything it reasons about comes from the pocket.
-import { isGrid, type AxisId, type Change, type Divergence, type HistoryPoint, type MosaicCoupling, type Pocket, type Rule, type Values } from "./schema";
+import { MULTI_SEP, chosen, isGrid, type AxisId, type Change, type Divergence, type HistoryPoint, type MosaicCoupling, type Pocket, type Rule, type Values } from "./schema";
 import type { CellResult, Profile, Step, Tier } from "./profile";
 
 // Combine topic bundles into one composite patient. When two topics set the same finding,
@@ -14,13 +14,18 @@ export function combineTopics(pocket: Pocket, topicIds: string[]): Values {
   // normal neck erase the raised one another topic brought, in whichever order
   // the teacher happened to click them.
   const rank = new Map(pocket.findings.map((f) => [f.id, f.options ?? []]));
+  // Two topics that each record something under one multi finding record both.
+  const multi = new Set(pocket.findings.filter((f) => f.kind === "multi").map((f) => f.id));
   for (const id of topicIds) {
     const t = (pocket.topics ?? []).find((x) => x.id === id);
     if (!t) throw new Error(`unknown topic ${id}`);
     for (const [k, v] of Object.entries(t.values)) {
       const prev = out[k];
       const m = mode.get(k);
-      if (typeof prev === "number" && typeof v === "number" && m === "max") out[k] = Math.max(prev, v);
+      if (multi.has(k)) {
+        const both = new Set([...chosen(prev), ...chosen(v)]);
+        out[k] = (rank.get(k) ?? []).filter((o) => both.has(o)).join(MULTI_SEP);
+      } else if (typeof prev === "number" && typeof v === "number" && m === "max") out[k] = Math.max(prev, v);
       else if (typeof prev === "number" && typeof v === "number" && m === "min") out[k] = Math.min(prev, v);
       else if (typeof prev === "boolean" && typeof v === "boolean") out[k] = prev || v;
       else if (typeof prev === "string" && typeof v === "string" && (m === "max" || m === "min")) {

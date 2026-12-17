@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeProfile, evaluate, loadPocket } from "../core";
+import { MULTI_SEP, chosen, combineTopics, computeProfile, evaluate, loadPocket, toggled } from "../core";
 
 const tiny = {
   id: "tiny",
@@ -178,5 +178,84 @@ describe("a detector is not withheld by a node it happens to move", () => {
     const profile = computeProfile(p as never, { y: 2, flag: true });
     expect(profile.fired.map((r) => r.id)).not.toContain("guard");
     expect(profile.alerts.map((a) => a.alert ?? "")).not.toContain("Can't miss: the emergency.");
+  });
+});
+
+/*
+ * A multi finding: several facts under one label. It exists because a patient
+ * takes drugs of two classes at once and the left panel may not grow a row per
+ * class. One set has one spelling, so two orders of clicking cannot make two
+ * values a rule would read differently.
+ */
+describe("a multi finding records several facts in one row", () => {
+  const withMulti = () => {
+    const p = structuredClone(tiny) as Record<string, any>;
+    p.findings.push({ id: "m", label: "m", group: "g", kind: "multi", options: ["a", "b: one, two", "c"], initial: "" });
+    p.rules.push({ id: "has.b", when: { f: "m", has: "b: one, two" }, shift: [{ col: "c2", delta: 1 }], grade: "P", because: "fires on the second option", cards: ["c"] });
+    p.topics = [
+      { id: "t1", label: "t1", values: { m: "a" }, boards: { blueprint: "b", task: "Diagnosis", card: "c" } },
+      { id: "t2", label: "t2", values: { m: "c" }, boards: { blueprint: "b", task: "Diagnosis", card: "c" } },
+    ];
+    return p;
+  };
+  const opts = ["a", "b: one, two", "c"];
+
+  it("reads one option with has, whatever else is chosen beside it", () => {
+    expect(evaluate({ f: "m", has: "b: one, two" }, { m: "" })).toBe(false);
+    expect(evaluate({ f: "m", has: "b: one, two" }, { m: "b: one, two" })).toBe(true);
+    expect(evaluate({ f: "m", has: "b: one, two" }, { m: ["a", "b: one, two"].join(MULTI_SEP) })).toBe(true);
+    expect(evaluate({ f: "m", has: "a" }, { m: "b: one, two" })).toBe(false);
+    // A finding nobody set holds nothing.
+    expect(evaluate({ f: "m", has: "a" }, {})).toBe(false);
+  });
+
+  it("gives one set one spelling, in the order the finding declares", () => {
+    const ac = toggled(opts, toggled(opts, "", "c"), "a");
+    expect(ac).toBe(toggled(opts, toggled(opts, "", "a"), "c"));
+    expect(chosen(ac)).toEqual(["a", "c"]);
+    expect(toggled(opts, ac, "a")).toBe("c");
+    expect(toggled(opts, "c", "c")).toBe("");
+  });
+
+  it("fires its rule in a profile and stays quiet at rest", () => {
+    const p = loadPocket(withMulti());
+    expect(computeProfile(p, { m: "" }).fired.map((r) => r.id)).not.toContain("has.b");
+    expect(computeProfile(p, { m: `a${MULTI_SEP}b: one, two` }).fired.map((r) => r.id)).toContain("has.b");
+  });
+
+  it("unions two topics that each record something under it", () => {
+    const p = loadPocket(withMulti());
+    expect(combineTopics(p, ["t2", "t1"]).m).toBe(`a${MULTI_SEP}c`);
+  });
+
+  it("refuses a rule that reads an option the control cannot produce, in a multi or a choice", () => {
+    const bad = withMulti();
+    bad.rules[bad.rules.length - 1].when = { f: "m", has: "b" };
+    expect(() => loadPocket(bad)).toThrow(/"b" is not an option of m/);
+    const eq = withMulti();
+    eq.rules[eq.rules.length - 1].when = { f: "m", eq: "a" };
+    expect(() => loadPocket(eq)).toThrow(/multi finding and is read with has/);
+    const choice = withMulti();
+    choice.findings.push({ id: "ch", label: "ch", group: "g", kind: "choice", options: ["x", "y"], initial: "x" });
+    choice.rules.push({ id: "stale", when: { f: "ch", in: ["y", "renamed"] }, shift: [{ col: "c2", delta: 1 }], grade: "P", because: "reads a spelling the control lost", cards: ["c"] });
+    expect(() => loadPocket(choice)).toThrow(/"renamed" is not an option of ch/);
+  });
+
+  it("refuses a multi that does not start empty, and a declared patient who sets an option it lacks", () => {
+    const started = withMulti();
+    started.findings[started.findings.length - 1].initial = "a";
+    expect(() => loadPocket(started)).toThrow();
+    const topic = withMulti();
+    topic.topics[0].values.m = "z";
+    expect(() => loadPocket(topic)).toThrow(/"z" is not an option of m/);
+  });
+
+  it("lets a confounder name the on position of a toggle", () => {
+    const p = withMulti();
+    p.findings[2].confoundedBy = [{ id: "flag.explained", when: { f: "m", has: "a" }, values: ["true"], weight: 0.5, text: "explained by a", cards: ["c"] }];
+    expect(() => loadPocket(p)).not.toThrow();
+    const r = computeProfile(loadPocket(p), { flag: true, m: "a" });
+    expect(r.discounted.col).toBe(0.5);
+    expect(computeProfile(loadPocket(p), { flag: true, m: "" }).discounted.col).toBeUndefined();
   });
 });

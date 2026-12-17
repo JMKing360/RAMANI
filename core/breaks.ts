@@ -147,6 +147,8 @@ export const BREAKS: Record<string, string> = {
   overactivity: "over|ac|tiv|ity",
   systematically: "sys|tem|at|i|cally",
   hypertensives: "hyper|ten|sives",
+  contraceptive: "con|tra|cep|tive",
+  glucocorticoid: "gluco|corti|coid",
 };
 
 /** The break offsets a marked entry asks for, as character counts from the start. */
