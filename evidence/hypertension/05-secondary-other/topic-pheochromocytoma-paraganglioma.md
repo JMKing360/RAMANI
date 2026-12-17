@@ -67,6 +67,12 @@ Guidance: do not stop all drugs reflexively; repeat supine, review the list, sto
 ## 9. Pregnancy
 See topic-pregnancy-secondary.md (Bancos 2021: unrecognized PPGL OR 27 for adverse outcome; alpha blockade protective) [V].
 
+## 10. Hemodynamics
+- Volume: total blood, red cell and plasma volume in 15 patients before and during phenoxybenzamine, 17 healthy men as controls: untreated male patients did not differ from controls; phenoxybenzamine (145.6 plus or minus 45.2 mg a day for 14.3 plus or minus 5.7 days) raised total blood volume 9.4 percent and plasma volume 14.5 percent [V, abstract; Stenström G, Kutti J, Acta Med Scand 1985;218:381-387. PMID 4083080. DOI 10.1111/j.0954-6820.1985.tb08862.x]. Profound hypovolemia is the exception.
+- Stiffness: 45 patients against 45 healthy controls, pulse wave velocity 7.2 plus or minus 1.4 against 5.8 plus or minus 0.5 m/s (P below 0.001), still different after adjustment for pressure; in 27 restudied a year after tumor removal, 7.0 plus or minus 1.2 to 6.0 plus or minus 1.1 m/s (P below 0.001); fasting glucose 6.0 plus or minus 1.7 before and 4.7 plus or minus 0.6 mmol/L after [V, full text; Petrák O et al., Hypertens Res 2010;33:454-459. PMID 20186147. DOI 10.1038/hr.2010.12]. The comparison is with healthy people and not with essential hypertension, so it carries no stiffness cell.
+- Resistance arteries: structural change in 11 patients similar to essential hypertension [V, abstract; PMID 8901824].
+- Read by the panel's mechanisms seat, 17 Dec 2026.
+
 ## Teaching
 - Pearl: draw plasma metanephrines supine; a negative seated test rules out, a positive seated test rules nothing in.
 - Pearl: a TCA or SNRI is the commonest reason for a mildly raised normetanephrine.

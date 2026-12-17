@@ -135,6 +135,9 @@ Tally (my count from the table, counting cell 3 as A and cell 13 as D as named):
 - Treatment: no trial shows a diabetes-specific antihypertensive strategy beats generic therapy for ISH. [U] for SGLT2 inhibitor or GLP-1 RA BP effects (check 03-drugs-resistant).
 - Grade C. Specific beats generic: Unknown.
 - Fix: keep as a mechanism-teaching cell, labeled C. Good nickname.
+- Beyond stiffness, read by the panel's mechanisms seat on 17 Dec 2026:
+  - Sodium: 19 patients with non-insulin-dependent diabetes (7 normotensive, 12 hypertensive) and 7 controls under metabolic balance, 6 days at 20 mEq and 6 days at 250 mEq sodium: 8 of 12 hypertensive diabetics were salt-sensitive on integrated 24-hour pressure and no normotensive diabetic or control was; diabetics retained more sodium on the high intake and had larger pressor responses to infused angiotensin II on both diets [V, abstract; Tuck M et al., Am J Med 1990;88:210-216. PMID 2309737. DOI 10.1016/0002-9343(90)90144-3]. A review of the same field puts exchangeable sodium 10 percent above normal on average in metabolically stable nonazotemic diabetes, with circulatory volume normal or low and systolic pressure tending to follow exchangeable sodium (r 0.47) [S, abstract; Weidmann P et al., Hypertension 1985;7(6 Pt 2):II33-42. PMID 3908320. DOI 10.1161/01.hyp.7.6_pt_2.ii33].
+  - Autonomic neuropathy: 200 hypertensive type 2 diabetic outpatients aged 65 to 75 after a 2-week washout, 86 dippers, 80 non-dippers and 34 reverse dippers: orthostatic hypotension in 9.3, 30 and 79.4 percent [V, abstract; Costa A et al., Clin Auton Res 2016;26:433-439. PMID 27624333. DOI 10.1007/s10286-016-0381-7]. Supine pressure was not measured.
 
 ### Row 2. Classic Combined (systolic-diastolic)
 

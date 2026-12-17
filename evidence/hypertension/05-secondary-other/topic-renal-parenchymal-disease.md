@@ -34,6 +34,11 @@
 - Not carded, because no source read supports a number: a dialysis pressure target, a beta blocker preference, a dialysability rule.
 - Read at the level stated by the panel's therapeutics seat on 17 Dec 2026.
 
+## 6. Mechanisms beyond the renal cell
+- Salt: double-blind placebo-controlled randomized crossover, 20 adults with hypertensive stage 3 to 4 CKD, low against high sodium intake: ambulatory pressure lower by 10/4 mm Hg (95 percent CI 5 to 15 over 1 to 6), with significant falls in extracellular fluid volume, albuminuria and proteinuria [V, abstract; McMahon EJ et al., J Am Soc Nephrol 2013;24:2096-2103. PMID 24204003. DOI 10.1681/ASN.2013030285].
+- Nerve traffic: 57 patients with renal disease, creatinine clearance 10 to 114 mL/min per 1.73 m2, antihypertensives stopped and diuretics allowed: mean pressure 115 plus or minus 12 against 88 plus or minus 11 mm Hg and traffic 31 plus or minus 15 against 18 plus or minus 10 bursts per minute in matched controls (P below 0.01), extracellular volume no different; in 7 patients traffic fell from 34 plus or minus 18 to 19 plus or minus 18 after diuretics were stopped; in 7 kidney donors creatinine clearance fell 25 percent and traffic was identical before and after [V, abstract; Klein IH et al., J Am Soc Nephrol 2003;14:3239-3244. PMID 14638922. DOI 10.1097/01.asn.0000098687.01005.a5]. In 42 hypertensive patients with a mean eGFR of 40.7 against 31 with preserved function, traffic was 60.0 plus or minus 2.1 against 45.7 plus or minus 2.0 bursts per 100 heartbeats (P below 0.001), rising across quartiles of eGFR (41.0, 51.9, 59.8, 61.9) and correlating inversely with eGFR (r minus 0.59, P below 0.0001) [V, abstract; Grassi G et al., Hypertension 2011;57:846-851. PMID 21300663. DOI 10.1161/HYPERTENSIONAHA.110.164780].
+- Read by the panel's mechanisms seat, 17 Dec 2026.
+
 ## Teaching
 - Pearl: in CKD, hypertension is mostly a sodium-excretion problem; diuretic dose and salt intake are the levers.
 - Misconception: "BP is uncontrolled in CKD because patients do not take pills." In CRIC nearly all were treated, a third on 4 or more drugs, and control below 130/80 was still under half.

@@ -50,4 +50,5 @@ Funding: BHF and NIHR [V].
 2. Pie or stacked bar for substudy 1: 126 patients; 42 low-renin tertile; 31 low renin plus aldosterone above 250 pmol/L (25%).
 
 ## Sources
-- PubMed PMID 29655877 (abstract). PMC5966620 available, not opened.
+- PubMed PMID 29655877 (abstract).
+- Full text opened 17 Dec 2026 (PMC5966620): haemodynamic substudy n 226; spironolactone lowered thoracic fluid index by about 6.8 percent (95 percent CI 4.0 to 8.8), a change of minus 1.0 per kilohm per m2 (minus 1.3 to minus 0.6; p below 0.0001); doxazosin raised it by 0.57 against placebo (0.26 to 0.89; p = 0.00035). A correction to the article is published (Lancet Diabetes Endocrinol 2018;6(8):e16), and it was not read.

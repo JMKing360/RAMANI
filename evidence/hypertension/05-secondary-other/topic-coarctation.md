@@ -4,6 +4,7 @@
 - Discrete narrowing of the thoracic aorta, usually juxtaductal just distal to the left subclavian artery [S].
 - Proximal hypertension results from mechanical obstruction plus renin activation due to reduced renal perfusion pressure, and from a stiff, abnormal proximal aorta (an intrinsic aortopathy that persists after repair) [S].
 - Collaterals through intercostal, internal mammary and scapular arteries develop over time [S].
+- After repair: in 6 children with arm systolic hypertension (143.8 plus or minus 2.9 mm Hg) against 7 controls, the baroreflex curve was reset about a higher mean pressure (108.8 plus or minus 6.6 against 90.3 plus or minus 8.6 mm Hg), with a lower slope (7.9 plus or minus 3.7 against 17.4 plus or minus 3.6 ms/mm Hg) and a smaller R-R range [V, abstract; Beekman RH et al., Am J Cardiol 1983;52:112-117. PMID 6858899. DOI 10.1016/0002-9149(83)90080-2]. Renin, aldosterone, epinephrine and norepinephrine responses to standing and exercise were comparable in 24 normal children, 16 normotensive and 8 hypertensive after repair, and 7 with essential hypertension [V, abstract; Simsolo R et al., Am Heart J 1988;115:1268-1273. PMID 3287872. DOI 10.1016/0002-8703(88)90020-8]. The persistent hypertension is the wall and the reflex, not renin. Read by the panel's mechanisms seat, 17 Dec 2026.
 
 ## 2. Associations
 - Bicuspid aortic valve: 66% of adults with coarctation in a Sydney cohort [V, Choudhary 2015, PMID 25810155]. Commonly quoted range 50% to 75% [S].

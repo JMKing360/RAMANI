@@ -39,7 +39,13 @@ for (const file of walk(base)) {
     for (;;) {
       const opens = (out.match(/\(/g) ?? []).length;
       const closes = (out.match(/\)/g) ?? []).length;
+      // The same for a square bracket: a card closes its source note with one,
+      // "[V, abstract; ... DOI 10.1038/ajh.2009.240]", and five entries in the
+      // index carried it as part of the DOI.
+      const sqOpens = (out.match(/\[/g) ?? []).length;
+      const sqCloses = (out.match(/\]/g) ?? []).length;
       if (closes > opens && out.endsWith(")")) out = out.slice(0, -1).replace(/[.,;:]+$/, "");
+      else if (sqCloses > sqOpens && out.endsWith("]")) out = out.slice(0, -1).replace(/[.,;:]+$/, "");
       else return out;
     }
   };

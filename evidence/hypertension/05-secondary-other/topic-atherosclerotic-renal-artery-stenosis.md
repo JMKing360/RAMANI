@@ -23,7 +23,7 @@
 - Abdominal bruit (systolic-diastolic), diffuse atherosclerosis, hypokalemia from secondary aldosteronism.
 
 ## 4. Pickering syndrome (flash pulmonary edema)
-- Pickering 1988: 11 patients with atheromatous renovascular hypertension and recurrent pulmonary edema; 7 bilateral, 2 solitary kidney, 2 unilateral with intact contralateral kidney. Revascularization (8 angioplasty, 3 surgery) improved BP and renal function and virtually eliminated pulmonary edema. In a second series of 55 azotemic renovascular patients, pulmonary edema occurred in 23%; predictors were coronary disease and bilateral (not unilateral) stenosis [V, PMID 2900930].
+- Pickering 1988: 11 patients with atheromatous renovascular hypertension and repeated pulmonary edema, 7 with bilateral stenosis, 2 with stenosis to a solitary kidney and 2 unilateral; revascularization (angioplasty in 8, surgery in 3) improved pressure and renal function and virtually eliminated it. In a second series of 55 consecutive azotemic patients it occurred in 13 (23 percent), predicted by coronary disease and by bilateral stenosis and not by pressure or renal function [V, abstract; Pickering TG et al., Lancet 1988;2:551-552. PMID 2900930. DOI 10.1016/s0140-6736(88)92668-2].
 - Mechanism: the volume-dependent bilateral state plus angiotensin II-driven afterload and diastolic stiffness [inference].
 
 ## 5. Testing
