@@ -324,3 +324,1117 @@ The second row has no name in Table 88.1; the text describes it (high flow, anem
 
 **Carding cautions.** The text extraction dropped every comparator in Figure 88.10 and both risk tools; read them from the PDF. TAPSE is 1.7 cm or less in the text and below 1.8 in Table 88.4. Vasoreactivity is printed with a fall or no change in cardiac output, which reads as a misprint. Fractional area change is printed over the end-systolic area. Veno-occlusive incidence is 0.1 to 0.2 per million on PDF p8 and 1 to 2 per million in Table 88.6. Reference 31 carries the journal citation of reference 30; references 48 and 61 are one paper.
 
+# Rulings of the panel (17 Dec 2026)
+
+The owner directed that the respective members of the panel rule on the open questions from evidence. Each ruling names its primary source, the level it was read at, and the exact change to build. Where two seats differ on the shape of the left panel, the fewest inputs wins unless a safety alert needs the input.
+
+
+## Rulings: Therapeutics and crisis
+
+### Therapeutics and crisis seat: rulings from evidence
+
+Panel seat: therapeutics and crisis. Date: 17 Dec 2026. Repo read-only; nothing under `/home/claude/ramani` was changed. Each ruling below is decided. Nothing is handed back as a tie. Two residual notes for the owner are at the end, each with the default already applied.
+
+How each source was read is stated beside it. "Full text" means the text itself was opened: the 2025 AHA/ACC guideline from the local extraction of the owner's Circulation PDF (`/home/claude/work/aha.txt`), the 2026 AHA/ASA stroke guideline from its PDF, and three papers through PubMed Central. "Abstract" means the PubMed abstract only. Bibliographic data and abstracts are from PubMed (National Library of Medicine); DOIs are given for every article used.
+
+Shorthand for existing cards, all under `/home/claude/ramani/evidence/hypertension/`:
+- AHA25 = `00-guidelines/2025-AHA-ACC.md` (Jones 2025, PMID 40811497, DOI 10.1161/CIR.0000000000001356)
+- ESH23 = `00-guidelines/2023-ESH.md` (Mancia 2023, PMID 37345492, DOI 10.1097/HJH.0000000000003480)
+- ESC24 = `00-guidelines/2024-ESC.md` (McEvoy 2024, PMID 39210715, DOI 10.1093/eurheartj/ehae178)
+- I4 = `02-targets-outcomes/2024-INTERACT4.md` (Li 2024, PMID 38752650, DOI 10.1056/NEJMoa2314741)
+- AUDIT = `07-matrix-audit/cell-audit.md`
+
+New sources opened for these rulings:
+
+| Tag | Source | PMID, DOI | Level read |
+|---|---|---|---|
+| AIS26 | Prabhakaran 2026, AHA/ASA guideline for early management of acute ischemic stroke, Stroke 57:e316 | 41582814, 10.1161/STR.0000000000000513 | Full text of sections 2.3 and 4.3 (ahead-of-print PDF). A correction exists, PMID 42507797; its content was not reviewed |
+| BIHS23 | Kulkarni 2023, British and Irish Hypertension Society position on hypertensive crisis, J Hum Hypertens 37:863 | 36418425, 10.1038/s41371-022-00776-9 | Full text (PMC10539169) |
+| ESC19 | van den Born 2019, ESC Council on Hypertension position on hypertensive emergencies, Eur Heart J Cardiovasc Pharmacother 5:37 | 30165588, 10.1093/ehjcvp/pvy032 | Abstract (PMC returns no full text) |
+| AHA24 | Bress 2024, AHA scientific statement, elevated BP in the acute care setting, Hypertension 81:e94 | 38804130, 10.1161/HYP.0000000000000238 | Abstract |
+| JAHA22 | Boulestreau 2022, malignant hypertension perspectives, J Am Heart Assoc 11:e023397 | 35289189, 10.1161/JAHA.121.023397 | Full text with its definitions table (PMC9075423) |
+| JACC24 | Boulestreau 2024, malignant hypertension as a systemic disease, J Am Coll Cardiol 83:1688 | 38658108, 10.1016/j.jacc.2024.02.037 | Abstract |
+| HAMA24 | Boulestreau 2024, first 302 patients of the HAMA cohort (ESH working group), J Hypertens 42:2131 | 39351849, 10.1097/HJH.0000000000003851 | Abstract |
+| MAISONS26 | Maisons 2026, renal histology in malignant hypertension, systematic review, Hypertension 83:177 | 41185998, 10.1161/HYPERTENSIONAHA.125.25069 | Abstract |
+| HALIMI22 | Halimi 2022, blood pressure in 563 adjudicated thrombotic microangiopathies, BMC Nephrol 23:39 | 35057750, 10.1186/s12882-022-02672-3 | Abstract. Already cited V in AUDIT item 29 |
+| FUGATE10 | Fugate 2010, 120 cases of PRES, Mayo Clin Proc 85:427 | 20435835, 10.4065/mcp.2009.0590 | Abstract |
+| QURESHI07 | Qureshi 2007, pressure at presentation in 563,704 strokes, Am J Emerg Med 25:32 | 17157679, 10.1016/j.ajem.2006.07.008 | Abstract |
+| DRIP | Agarwal 2009, dry-weight reduction in hypertensive hemodialysis patients, Hypertension 53:500 | 19153263, 10.1161/HYPERTENSIONAHA.108.125674 | Abstract |
+| HDPAL | Agarwal 2014, atenolol or lisinopril on hemodialysis, Nephrol Dial Transplant 29:672 | 24398888, 10.1093/ndt/gft515 | Abstract |
+| AGARWAL06 | Agarwal 2006, dialysis-unit against interdialytic ambulatory pressure, Clin J Am Soc Nephrol 1:389 | 17699236, 10.2215/CJN.01891105 | Abstract |
+| EURECA17 | Sarafidis 2017, ERA-EDTA and ESH consensus on hypertension in dialysis, J Hypertens 35:657 | 28157814, 10.1097/HJH.0000000000001283 | Abstract |
+| KDIGO20 | Flythe 2020, KDIGO Controversies Conference on BP and volume in dialysis, Kidney Int 97:861 | 32278617, 10.1016/j.kint.2020.01.046 | Full text, measurement and target sections (PMC7215236) |
+| GEYSKES79 | Geyskes 1979, clonidine withdrawal, mechanism and frequency, Br J Clin Pharmacol 7:55 | 760743, 10.1111/j.1365-2125.1979.tb00897.x | Abstract |
+| REID77 | Reid 1977, clonidine withdrawal and noradrenaline, Lancet 1:1171 | 68274, 10.1016/s0140-6736(77)92715-5 | Abstract |
+| HUNYOR73 | Hunyor 1973, clonidine withdrawal and its management, Br Med J 2:209 | 4700009, 10.1136/bmj.2.5860.209 | Abstract |
+| HOUSTON81 | Houston 1981, abrupt discontinuation of antihypertensive therapy, South Med J 74:1112 | 6116286, 10.1097/00007611-198109000-00026 | Abstract |
+
+Not opened and therefore not relied on: Qureshi 2008 (Circulation 118:176, PMID 18606927) and Hansson 1973 (Am Heart J 85:605, PMID 4697628), neither of which has an abstract in PubMed. ESC24 section 10.1.1 was read through a fetch tool's summary of the publisher page and not directly, so it is used at S and never for a number.
+
+---
+
+### 1. Organ-defined emergencies: cells or band
+
+**RULING.** They stay in the band over the map and in the can't-miss list and do not enter the crisis cells as causes: every guideline that defines an emergency names the injured organ as the damage that sets the pace and the agent, and the cells answer the other question, what drove the pressure.
+
+**EVIDENCE.**
+- AHA25, full text, e180: an emergency is a pressure above 180 or 120 with acute target-organ damage, and the synopsis lists pulmonary edema, encephalopathy, intracerebral hemorrhage, ischemic stroke, acute kidney injury and dissection as forms of that damage. Figure 9 (e185) adds PRES, retinal hemorrhage, papilledema and acute coronary syndrome to the same list. Card holds the definition (section 11, V); the list of injuries and the figure legend are not yet in the card.
+- AHA25, full text, e181, section 6.2.1: treatment depends on "the causal condition or emergency consequences". The guideline itself keeps two axes. Table 27 (e183) has one row per injured organ and a separate row for a driver, acute sympathetic discharge or catecholamine excess, and Table 26 (e182) lists the causal states for phentolamine: pheochromocytoma, an MAO inhibitor interaction, cocaine, amphetamine and clonidine withdrawal. Not in the card.
+- ESC19, abstract: the type of acute organ damage is the principal determinant of the drug, the target and the time frame. ESH23 Table 24 (carded V-am) is built the same way, one row per injured organ.
+- BIHS23, full text: in ischemic stroke and subarachnoid hemorrhage the pressure rise may not be the immediate cause of the emergency state but coexists with it.
+- No source read classifies an organ emergency by a mechanism column. Entering encephalopathy under Vascular as a cause would state that the encephalopathy raised the pressure, and the project rule that damage is never a cause already forbids it.
+
+**BUILD.**
+1. No organ-defined emergency is added to any cell's `causes`. The earlier proposal from this seat (Table 2 of `therapy.md`, Vascular holding four) is withdrawn.
+2. Finding `neuro_sx`: relabel "Acute neurological features: confusion, seizure, visual loss or focal deficit". No new input.
+3. `cantMiss`, add:
+   - `ich`: label "Intracerebral hemorrhage"; window "After imaging: a systolic of 150 to 220 comes to 130 to under 140 and is held for 7 days"; cue "Focal deficit, headache, vomiting or a falling level of consciousness. Only the scan separates it from an ischemic stroke"; `detectedBy` ["crisis.enceph", "neuro.below.severe"]; src V; cards AHA25, I4.
+   - `ais`: label "Acute ischemic stroke"; window "After imaging: no acute lowering below 220 over 120 unless reperfusion is planned, and below 185 over 110 before thrombolysis"; cue "Focal deficit. The pressure is in part the response to the stroke and falls on its own over days"; `detectedBy` ["crisis.enceph", "neuro.below.severe"]; src V; cards AHA25, I4, the new AIS26 card.
+   - `malignant`: label "Malignant hypertension"; window "Several hours: mean pressure down 20 to 25 percent"; cue "Hemorrhages, exudates or papilledema at a severe pressure, often with no symptoms. Look for hemolysis and acute kidney injury"; `detectedBy` ["crisis.retina"]; src S; cards ESH23, AUDIT. Today `crisis.retina` says "Can't miss" and no item answers to it.
+   - `acs`: label "Acute coronary syndrome"; window "First hour: systolic below 140"; cue "Ischemic chest pain or a new ischemic ECG change with a raised pressure"; `detectedBy` ["crisis.acs"]; src S; cards ESH23, AHA25. This one costs an input, because an item nothing can detect is forbidden: finding `ischemia`, toggle, group Presentation, label "Ischemic chest pain or new ischemic ECG change"; rule `crisis.acs`, when `ischemia` and systolic 140 or more, shift crisis row 2 and no cell, station 2, priority 1, grade E, cutoffs S, alert "Can't miss: acute coronary syndrome with a raised pressure. Systolic below 140 in the first hour with nitroglycerin, esmolol or labetalol, and no beta blocker with pulmonary edema." Its `because` says what `crisis.pe` already says of its own floor: 140 is the ESH target used as a floor, and it only separates this from a coronary syndrome at a normal pressure. Without it the engine's only chest pain at a severe pressure is aortic.
+   - `tma`: see ruling 2.
+   - `pheo` (existing): add "crisis.toxic" and "crisis.withdrawal" to `detectedBy`. Its cue already names stimulants and MAO inhibitors, which its one detecting rule never reads, and AHA25 Table 26 groups all of them as catecholamine excess.
+4. Driver lists for the crisis cells. A cell is a location and holds more than one culprit, and these are culprits of the pressure, never injured organs.
+   - `crisis.volume`, name unchanged. Causes: "Afterload rise with fluid redistribution" (`suspectedBy` crisis.pe; AUDIT, PMID 18279771); "Bilateral renal artery stenosis or stenosis to a solitary kidney" (overlay renovascular; `suspectedBy` crisis.pe, exam.bruit; `05-secondary-other/topic-atherosclerotic-renal-artery-stenosis`, AUDIT PMID 2900930); "Interdialytic volume overload" (overlay ckd; `suspectedBy` the new `dialysis` rule of ruling 5).
+   - `crisis.neuro`: see ruling 4.
+   - `crisis.vascular`: unchanged, single entity.
+   - `crisis.endocrine`: single entity stays. Replace "Acute crisis drugs are not yet carded" with "For the crisis itself the 2025 guideline lists phentolamine, nicardipine or clevidipine, and does not make the tumour a reason for the first-hour targets." Add AHA25 to its cards.
+   - `crisis.renal`: see ruling 6.
+   - `crisis.metabolic`: causes become Cocaine, Amphetamines, MAO inhibitor with tyramine or a sympathomimetic. Clonidine leaves (ruling 4), and the ReHOT card leaves with it. Add AHA25 (Table 26). The alert of `crisis.toxic` becomes "Sympathomimetic or MAO inhibitor crisis: a benzodiazepine first for a stimulant, then phentolamine, nicardipine or clevidipine, and no beta blocker alone." The benzodiazepine line is BIHS23 Table 13, full text; the three agents are AHA25 Tables 26 and 27; the beta blocker caution stays classic teaching at S. The sentence in the cell's teach that calls the sequence secondary-sourced can go.
+5. One pearl, src V, cards AHA25: "In a hypertensive emergency the injured organ sets the pace and the agent, and what drove the pressure sets the specific treatment. The band names the first and the cell names the second."
+6. Card lines. AHA25 section 11, add: "Common forms of acute target-organ damage: pulmonary edema, encephalopathy, intracerebral hemorrhage, ischemic stroke, acute kidney injury, dissection [V e180 synopsis]; Figure 9 adds PRES, retinal hemorrhage, papilledema and acute coronary syndrome [V e185]. Table 26: phentolamine for catecholamine excess, named as pheochromocytoma, an MAO inhibitor interaction, cocaine, amphetamine and clonidine withdrawal; nitroprusside to be avoided in acute cerebrovascular disease [V e182]. Table 27: aortic dissection esmolol or labetalol with beta blockade before a vasodilator; pulmonary edema clevidipine, nitroglycerin or nitroprusside with beta blockers contraindicated; acute coronary syndrome esmolol, labetalol, nicardipine or nitroglycerin; acute kidney injury clevidipine, fenoldopam or nicardipine; acute sympathetic discharge or catecholamine excess clevidipine, nicardipine or phentolamine [V e183]." `PRIOR-DECK.md` can then mark slide 66, the agent by organ table, as carded.
+
+**CONFIDENCE.** High. The definition and both tables were read in full text; the design follows the guideline's own two axes and the project's damage rule.
+
+---
+
+### 2. The silent zone below 180 over 120
+
+**RULING.** The crisis row and the word emergency stay at above 180 or 120, which is the newest definition that addresses the question, and a recorded organ injury or intoxication below it fires an evaluation alert in the can't-miss band that lights no crisis cell and says what the pressure does not explain.
+
+**EVIDENCE.**
+- AHA25, full text, e180: the definition carries the number, and its own footnote sends stroke and pregnancy to other sections where treatment starts lower: intracerebral hemorrhage from a systolic of 150 (e165, carded V), a thrombolysis candidate from 185 over 110 (e165, carded V), pregnancy from 160 over 110 (carded V), dissection with a target and no floor. So within the newest guideline the threshold defines a term and does not bound the injuries that need a pace.
+- BIHS23, full text: sets no pressure cut-off for an emergency, on the ground that "there cannot be a single cut off value of BP that is too low" to injure an organ, and gives preeclampsia at 160 over 100 as its example. Older than AHA25, so it is recorded as the divergence and does not move the row.
+- ESC19 and AHA24, abstracts: both define the emergency by acute organ damage and put no number in the definition as abstracted. ESC24 (card, V-text) uses 180 over 110.
+- FUGATE10, abstract: in 120 cases of PRES the peak systolic ranged from 160 to 268 and the peak diastolic from 60 to 144; hypertension was the etiology in 61 percent, cytotoxic drugs in 19, sepsis in 7 and preeclampsia or eclampsia in 6, and 45 percent had autoimmune disease.
+- HALIMI22, abstract: of 563 adjudicated thrombotic microangiopathies 43.1 percent presented with a normal pressure; 17 of 18 patients with TTP were normotensive or grade 1; and pressure could not separate isolated malignant hypertension (median 220 over 132) from malignant hypertension with atypical HUS (223 over 131).
+- The pocket's own pearl `urgency-retired` already says the injured organ and not the number makes the emergency. Five rules then stay silent on a recorded injury at 170 over 110, and a toggle that changes nothing is the defect the file names under "Nothing on the panel is there for show".
+
+**BUILD.** Three rules, each the complement of an existing pressure-gated rule. Each has shift none on the crisis row, station 2, priority 2, grade E, cutoffs V.
+1. `neuro.below.severe`: when `neuro_sx` and not (systolic above 180 or diastolic above 120). Alert: "Acute neurological features below 180 over 120: not a hypertensive emergency by the 2025 definition, and the brain still needs imaging now. Intracerebral hemorrhage is treated from a systolic of 150 and a thrombolysis candidate from 185 over 110, and PRES occurs below severe range with cytotoxic drugs, autoimmune disease, sepsis and eclampsia." Detects `ich`, `ais` and `enceph`. Cards AHA25, I4, `06-physiology/08-target-organs`.
+2. `tma.below.severe`: when `aki_hemolysis`, not `scleroderma`, and not severe. Alert: "AKI or microangiopathic hemolysis below 180 over 120: the pressure does not explain it. Of 563 adjudicated thrombotic microangiopathies 43 percent presented with a normal pressure, and 17 of 18 with TTP were normotensive or grade 1. Send ADAMTS13 with the smear, and think TTP, complement-mediated HUS, HELLP or a drug before malignant hypertension." Cards AUDIT.
+3. `toxic.below.severe`: when `intoxication` and not severe. Shift overlay `drugs` 2. Alert: "Stimulant intoxication or an MAO inhibitor interaction below 180 over 120: treat the syndrome and not the number, a benzodiazepine first for a stimulant, and no beta blocker alone." Station 3. Cards `05-secondary-other/topic-drug-substance-induced-hypertension`, AHA25.
+4. New can't-miss item `tma`: label "Primary thrombotic microangiopathy"; window "Hours"; cue "AKI or microangiopathic hemolysis, at any pressure. Pressure does not separate malignant hypertension from complement-mediated HUS"; `detectedBy` ["tma.below.severe", "crisis.renal"]; src V once the card line below is in.
+5. Divergence `emergency`: append to the European value "; BIHS 2023 sets no cut-off, the organ injury defines it", and add the three new rule ids to `links`. `00-guidelines/comparison-table.md`, row "Emergency definition", gets the same clause with [V, BIHS23 full text].
+6. Card lines. AUDIT item 29, add the three HALIMI22 figures above (the card today holds only the last). `06-physiology/08-target-organs.md` section 6, add the FUGATE10 pressure ranges and etiologies, tagged V at abstract level.
+7. Gate: `tests/pockets.test.ts` should sweep every Presentation toggle of every pocket across the pressure range and fail on one that fires nothing at some pressure, so the zone cannot reopen with the next toggle. `tests/overcall.test.ts` keeps holding that none of the three lights the crisis row.
+
+**CONFIDENCE.** High that an alert must fire and that the row stays closed. Medium on the two alert figures until the HALIMI22 full text is opened; the abstract states all three.
+
+---
+
+### 3. Acute stroke: placement, pace and the encephalopathy alert
+
+**RULING.** Stroke sits in the band and in the can't-miss list and never in a cell, the scan comes before any pace because the three diagnoses behind one presentation take three different paces, and the alert is rewritten so imaging leads.
+
+**EVIDENCE.** Paces, each from the newest guidance that addresses it.
+
+| Diagnosis | Pace | Source |
+|---|---|---|
+| Ischemic stroke, IV thrombolysis | Below 185 over 110 before, COR 1 B-NR; below 180 over 105 for at least 24 hours after, COR 1 B-R; a systolic target below 140 after thrombolysis adds nothing, COR 3 No Benefit B-R | AIS26 section 4.3, full text; AHA25 e165 agrees, carded V |
+| Ischemic stroke, thrombectomy | At or below 185 over 110 before, COR 2a; at or below 180 over 105 during and for 24 hours after, COR 2a; after successful recanalization a systolic target below 140 for 72 hours is harmful, COR 3 Harm A | AIS26 4.3, full text; AHA25 e165 to e166, carded V |
+| Ischemic stroke, no reperfusion | Below 220 over 120, starting or restarting drugs in the first 48 to 72 hours does not prevent death or dependency, COR 3 No Benefit A; at 220 over 120 or higher the benefit is uncertain, COR 2b C-EO, and the text advises an initial fall of 15 percent if treated; a coronary event, heart failure, dissection or preeclampsia overrides, COR 1 C-EO; the pressure falls on its own in about 75 percent within days | AIS26 4.3, full text. AHA25 gives the 15 percent as 2b C-LD: same class, and the newer wording wins |
+| Before the scan | Intensive lowering in the ambulance to a systolic of 130 to 140 does not improve outcome, COR 3 No Benefit B-R; prehospital nitroglycerin is potentially harmful, COR 3 Harm A | AIS26 section 2.3, full text; the trial is I4, carded V: better in hemorrhage, OR 0.75, worse in ischemia, OR 1.30 |
+| Intracerebral hemorrhage | Systolic 150 to 220: to 130 to under 140, held at least 7 days, stopping drugs below 130, COR 2a A; above 220, never below 130, COR 3 Harm | AHA25 e165, carded V. AIS26 does not address hemorrhage |
+| Encephalopathy or PRES | No compelling condition: systolic down by no more than 25 percent in the first hour, then below 160 over 100 over 2 to 6 hours, then 130 to 140 over 24 to 48 hours, COR 1 C-LD | AHA25 e180, carded V. ESH23 Table 24: mean pressure down 20 to 25 percent at once |
+
+- QURESHI07, abstract: more than 60 percent of 563,704 patients with stroke had a raised systolic on arrival. With the 75 percent spontaneous fall this is the evidence that in stroke the injured organ is also driving the pressure, which is why its pace is the slowest on the list.
+- BIHS23, full text: hypertensive encephalopathy is a diagnosis of exclusion. ESC24 section 10.1.1, at S: focal signs are rare in encephalopathy and should raise stroke.
+- The present alert gives the encephalopathy pace before the scan. Applied to an unimaged ischemic stroke below 220 over 120 that is a fall the newest guideline grades No Benefit, in the direction the carded trial found harmful.
+
+**BUILD.**
+1. `crisis.enceph` alert becomes: "Can't miss: acute neurological features at a severe pressure. Image the brain before setting a pace, because the scan chooses between three: hemorrhage with a systolic of 150 to 220, down to 130 to under 140; ischemic stroke, no lowering below 220 over 120 unless reperfusion is planned, then below 185 over 110; neither, hypertensive encephalopathy or PRES, no more than 25 percent in the first hour." Add I4 and the AIS26 card to its cards. Its `because` gains: "The same presentation is three diagnoses with three paces, and lowering before imaging helped hemorrhage and harmed ischemia in INTERACT4."
+2. `cantMiss.enceph`: window becomes "After imaging excludes stroke: no more than 25 percent in the first hour"; cue becomes "Confusion, seizure or visual loss with pressure above 180 or 120, and no focal deficit. A diagnosis of exclusion".
+3. Test me: for a patient in whom `crisis.enceph` or `neuro.below.severe` leads, imaging is the correct first step and any pace offered before it is a distractor.
+4. One new card, `00-guidelines/2026-AHA-ASA-AIS.md`, holding the eleven recommendations in the table above with section, COR and LOE, tagged V, and a line that the published correction has not been reviewed. Add it to `00-guidelines/00-INDEX.md`. In I4, "What it changed" moves from S to V with "AIS26 section 2.3: field lowering to 130 to 140, COR 3 No Benefit, B-R". In AHA25 section 16, add one line: "For ischemic stroke AIS26 is newer and agrees; it grades lowering at 220 over 120 or higher 2b C-EO."
+5. `stroke.secondary` already says the high pressure belongs to the acute phase. No change.
+
+**CONFIDENCE.** High. Every pace was read in guideline full text or is carded V.
+
+---
+
+### 4. Clonidine withdrawal
+
+**RULING.** Neurogenic: it is rebound central sympathetic outflow, the pocket already files it there in the systolic and diastolic row, and the first step is to give the missed dose back.
+
+**EVIDENCE.**
+- GEYSKES79, abstract: in 14 patients stopped abruptly, urinary noradrenaline rose in step with pressure and heart rate, renin fell at first, and the authors attribute the syndrome to sympathetic overactivity without the renin system; beta blockers did not prevent the pressure rise.
+- REID77, abstract: pressure returned to pretreatment levels within 24 to 48 hours, symptoms began 18 to 20 hours after the last dose, and plasma noradrenaline and urinary catecholamines rose at 24 to 72 hours.
+- HUNYOR73, abstract: the rebound was reproducible, came with a rise in urinary catecholamines, and was controlled promptly with intravenous phentolamine and propranolol together.
+- HOUSTON81, abstract: when a discontinuation syndrome develops, giving the stopped drug again is the most appropriate treatment. It is a review, so this stays S.
+- AHA25, full text: abrupt discontinuation gives rebound hypertension with a noradrenaline surge (e184); clonidine must be tapered (Table 13); severe hypertension without organ injury is treated by reinstating or intensifying oral drugs (e180); phentolamine is listed for clonidine withdrawal among the catecholamine excess states (Table 26, e182).
+- Inside the pocket: `sdh.neuro` lists "Alcohol, sedative or clonidine withdrawal" as a sympathetic driver while `crisis.metabolic` lists "Abrupt clonidine withdrawal" carded to ReHOT, a fourth-drug trial that reports nothing on withdrawal. Two rows, two columns, one mechanism, and two first steps from two alerts.
+
+**BUILD.**
+1. `crisis.neuro`: rename "Autonomic crisis", the owner's original name for this cell and the class name a cell with several causes requires. Entity grade stays C. Causes:
+   - "Baroreflex failure after neck irradiation or carotid surgery": `suspectedBy` ["crisis.baroreflex"]; src S; cards AUDIT (PMID 12034659), AHA25 (Table 27 names post-endarterectomy status under acute sympathetic discharge).
+   - "Abrupt withdrawal of a central alpha-2 agonist": `recordedBy` ["crisis.withdrawal"]; src S; cards `03-drugs-resistant/drug-classes`, AHA25.
+   - Autonomic dysreflexia is not authored as a cause until it has a card (AUDIT tags it U). The teach sentence that names it stays.
+   Teach: "Pressure driven by autonomic outflow with the brake gone. Baroreflex failure gives volatile pressure with hypotensive valleys. Rebound after a central alpha-2 agonist is stopped comes with a noradrenaline surge, and its treatment is the missed dose. Neither answers to escalating generic drugs. Autonomic dysreflexia follows a trigger below a cord lesion; its management is not yet carded."
+2. New rule `crisis.withdrawal`: when `central` is on, `adherence` is "gaps reported" or "not taking", and the pressure is above 180 or 120. Shift crisis row 2 and `crisis.neuro` 4 with `cause` set to the withdrawal cause. Station 2, priority 1, grade E, cutoffs V. Alert: "Central-agent withdrawal at a severe pressure: rebound sympathetic outflow. Give the missed dose back. With acute organ injury, phentolamine or labetalol, and never a beta blocker alone." Cards `03-drugs-resistant/drug-classes`, AHA25. It reads recorded facts the engine already holds, so no new input.
+3. Finding `intoxication`: relabel "Stimulant intoxication or MAOI interaction". `crisis.toxic` because: strike clonidine withdrawal.
+4. `sdh.neuro`, cause `withdrawal`: replace the ReHOT card with `03-drugs-resistant/drug-classes`.
+5. One statement, one sentence: "Give the missed dose back" is the phrase in `crisis.withdrawal`; `sympathetic.driver` already says a missed dose is the driver to treat; `drug.central.rebound` is unchanged.
+6. Card lines, `03-drugs-resistant/drug-classes.md` section 11, add: "Withdrawal: pressure back to pretreatment within 24 to 48 h, symptoms from 18 to 20 h, noradrenaline up at 24 to 72 h [V abstract, REID77]; noradrenaline excretion tracks pressure and heart rate, renin falls, beta blockers do not prevent the rise [V abstract, GEYSKES79]; controlled with phentolamine plus propranolol [V abstract, HUNYOR73]; re-administration of the stopped drug is the treatment [S, HOUSTON81 review]; phentolamine listed for clonidine withdrawal [V, AHA25 e182]; noradrenaline surge and tapering [V, AHA25 e184, Table 13]." `PRIOR-DECK.md`: mark the "Sympathetic Surge" regression as partly restored.
+
+**CONFIDENCE.** High on the column. Medium to high on the first step: guideline text and a review support it, and no trial compares re-administration with a parenteral agent.
+
+---
+
+### 5. Dialysis
+
+**RULING.** A new input: dialysis is a recorded fact that an eGFR cannot carry, it changes which reading counts, the mechanism, the first treatment and the target at once, and the eGFR below 15 gets only the alert that asks for it.
+
+**EVIDENCE.**
+- DRIP, abstract: 150 hypertensive patients on long-term hemodialysis, 100 randomized to have the dry weight probed and 50 to control. Post-dialysis weight fell 0.9 kg at 4 weeks with interdialytic ambulatory pressure changing by -6.9 over -3.1 mmHg, and 1 kg at 8 weeks with a systolic change of -6.6 mmHg (-12.2 to -1.0) and a diastolic change of -3.3; the odds ratio for a systolic fall of 10 or more was 2.24 (1.32 to 3.81). Write the interval with its negative bounds in the card, as `tests/evidence-numbers.test.ts` requires. This is randomized evidence that volume is the pressure in a treated dialysis patient.
+- EURECA17, abstract: sodium and volume excess is the prominent mechanism, treating it is fundamental, and drugs follow if pressure stays high; dialysability matters.
+- AGARWAL06, abstract: pre-dialysis systolic overestimated ambulatory pressure with limits of agreement from 41.7 above to 25.2 below, and post-dialysis underestimated it with limits as wide.
+- KDIGO20, full text: unit readings should not be used alone to diagnose or manage; 44-hour ambulatory pressure is the reference and home pressure the substitute; a definition of hypertension and a treatment target for dialysis have not been determined, with one pilot trial.
+- HDPAL, abstract: 200 patients, home pressure treated below 140 over 90 with drugs, dry weight and sodium; stopped early on safety; serious cardiovascular events 20 on atenolol against 43 on lisinopril, incidence rate ratio 2.36 (1.36 to 4.23); the primary outcome, LV mass index, did not differ. Open label and stopped early, so it is an association with a regimen and no class rule.
+- AHA25, full text, e164: its CKD recommendations refer to CKD not requiring dialysis. The KDIGO 2021 card already says its targets do not apply on dialysis (V).
+- Why the eGFR input cannot do this: an eGFR below 15 is a class with two different patients in it. Off dialysis the CKD rules still hold. On dialysis the estimating equation is no measurement, the office reading is not the pressure, and a rule that lit volume on the number alone would put a member of a class in the patient.
+
+**BUILD.**
+1. Finding `dialysis`: toggle, group "Past medical history", label "Maintenance dialysis", initial false. A history toggle, recorded whole, so two positions are honest.
+2. Rule `dialysis`: when `dialysis`. Shift overlay `ckd` 2, `sdh.volume` 2, `ish.volume` 2, `resistant.volume` 2. Station 6, grade E. No number is compared, so no cutoffs tag and never U. Alert: "On dialysis the pressure is volume first: probe the dry weight and the sodium before adding a drug. Judge control on home or 44-hour interdialytic readings, because readings in the unit agree poorly with them, and carry no CKD target across: KDIGO 2021 and the 2025 CKD recommendations exclude dialysis." Because: "In DRIP lowering dry weight by about 1 kg lowered interdialytic ambulatory pressure by 6.6 over 3.3 mmHg at eight weeks in patients already on drugs. An eGFR is not a measurement on dialysis, and neither is the reading taken in the unit." Cards `05-secondary-other/topic-renal-parenchymal-disease`, `00-guidelines/KDIGO-2021-BP-CKD`, AHA25.
+3. Rule `ckd.g5.ask`: when eGFR below 15 and not `dialysis`. No shift. Station 4, grade E, cutoffs V. Alert: "eGFR below 15: record whether the patient is on dialysis. Off dialysis the CKD rules still apply, beyond the entry limits of SPRINT at 20 and of CLICK's stage 4; on dialysis the eGFR is not a measurement and the plan is a different one." This closes the zone below 15 where `ckd.advanced` stops and nothing speaks.
+4. Overlay `ckd` teach, add: "None of this carries to dialysis, where volume is the pressure and the target is undetermined."
+5. Mosaic, Volume factor: add cause "Dialysis-dependent kidney failure", `recordedBy` ["dialysis"].
+6. Card lines, `05-secondary-other/topic-renal-parenchymal-disease.md`: a new section "5. Dialysis" holding the six sources above with their figures, each tagged V at the level read, and HDPAL with its limits written beside the number. No new card file.
+7. Not built: a dialysis pressure target, a beta blocker preference, or a dialysability rule. No source read supports a number for any of them.
+
+**CONFIDENCE.** High on the mechanism and the measurement. Medium on input over alert as a design call; the deciding fact is that the eGFR cannot record dialysis.
+
+---
+
+### 6. The name "Malignant hypertension" on the renal crisis cell
+
+**RULING.** Rename the cell "Renal hypertensive crisis" and keep "Malignant hypertension" as a named cause inside it and as the name the fundus alert uses: every recent document that addresses the term keeps it and defines it as a fundus-defined, multi-organ microangiopathy, which makes it a live term and the wrong title for a kidney cell.
+
+**EVIDENCE.**
+- The term is in use after the chapter that would retire it: ESH23 Table 24 (carded V-am) lists malignant hypertension with or without acute kidney injury as one of six emergencies; BIHS23, full text, treats it as a distinct entity whose diagnosis rests on the fundus; ESC24 section 10.1.1 (at S) defines it as extreme pressure with microangiopathy of kidney, retina and brain; JACC24 and MAISONS26, abstracts, use it without qualification; the ESH working group's HAMA cohort is built on it. AHA25, full text searched, never uses the term and so neither keeps nor retires it. The newest guidance that addresses the term is ESC24, and it keeps it.
+- JAHA22, full text, definitions table: ISH 2020, NICE 2019 and ESC/ESH 2018 all define it by severe pressure with advanced retinopathy, NICE from 180 over 120, and the 2018 European consensus adds acute kidney failure or thrombotic microangiopathy.
+- HAMA24, abstract: in 302 patients the eye was involved in 86.7 percent, the kidney in 58.6, the heart in 50, the brain in 32.8, with thrombotic microangiopathy in 15.6. As a title for the Renal column the name is wrong for about four patients in ten.
+- MAISONS26, abstract: in 1781 biopsied patients nephrosclerosis accounted for 68.4 percent, IgA nephropathy for 11.8, focal segmental glomerulosclerosis for 6.9 and atypical HUS for 4.1. A third had a kidney disease other than nephrosclerosis behind the crisis.
+- The cell's own teach already holds scleroderma renal crisis, which is not malignant hypertension. AUDIT item 29 asked for this retitle, the can't-miss item is already labelled "Renal hypertensive crisis", and `PRIOR-DECK.md` shows the owner's cell was scleroderma renal crisis, so the present name was the builder's and both entities survive the change.
+
+**BUILD.**
+1. `crisis.renal`: name "Renal hypertensive crisis"; the note stays. Causes:
+   - "Malignant hypertension with thrombotic microangiopathy": `suspectedBy` ["crisis.renal", "crisis.retina"]; note "Term kept by ESH 2023 and ESC 2024 and absent from the 2025 AHA/ACC text"; src S; cards ESH23, AUDIT.
+   - "Scleroderma renal crisis": `suspectedBy` ["crisis.renal"]; cards AUDIT (PMID 2382917).
+   - "Glomerular disease behind the crisis": `suspectedBy` ["crisis.renal", "autoimmune.glomerular"]; src S; cards AUDIT.
+   - "Complement-mediated HUS presenting as malignant hypertension": `suspectedBy` ["crisis.renal"]; src S; cards AUDIT.
+   Teach: "The kidney in a crisis is a class. Malignant hypertension with thrombotic microangiopathy needs a hemolysis work-up, and pressure does not separate it from complement-mediated HUS. A third of biopsied cases have a glomerular disease behind them. ACE inhibitors transformed survival in scleroderma renal crisis."
+2. `crisis.retina` alert: "Can't miss: look at the fundus. Hemorrhages, exudates or papilledema at this pressure meet the fundus definition of malignant hypertension, a hypertensive emergency, and the patient may have no symptoms at all." It keeps lighting no cell: the definition is the eye, and the kidney is involved in about six in ten.
+3. Card lines, AUDIT item 29, add: the HAMA24 organ shares, the MAISONS26 histology shares, and "Term: kept by ESH 2023 Table 24, BIHS 2023 and ESC 2024; not used in AHA/ACC 2025; Braunwald 12e chapter 26 would retire it, and is overtaken [S for ESC24, V for the rest at the level read]."
+
+**CONFIDENCE.** High on keeping the term. High on the rename, which rests on the project's class-cell rule and the cohort's organ shares.
+
+---
+
+### Residual notes for the owner, defaults already applied
+
+1. `crisis.volume` and `crisis.vascular` are themselves named for an injured organ, which ruling 1 would not allow a new cell to be. They are his kept cells and the audit already flagged both, so they are left as they stand, with drivers listed in the first and nothing changed in the second.
+2. Ruling 1 adds one input for acute coronary syndrome and ruling 5 one for dialysis. If either input is refused, the matching can't-miss item or rule is simply not authored; nothing else in these rulings depends on them.
+
+### Reading limits that bear on a tag
+
+- AIS26 was read from the ahead-of-print PDF; its published correction (PMID 42507797) was not reviewed.
+- ESC24 section 10.1.1 was read through a summarizing fetch and is used at S only.
+- HALIMI22, FUGATE10, DRIP, HDPAL and the four clonidine papers were read at abstract level, which is this base's stated standard for V on a figure the abstract states.
+
+
+## Rulings: Identifiable causes
+
+### Identifiable causes seat: rulings from evidence (17 Dec 2026)
+
+Seat: endocrine, renal, renovascular, aorta, drugs. Nothing under `/home/claude/ramani` was changed. Every ruling below is decided; none is handed back. Where a default had to be chosen, it is the one that keeps the engine from saying more than a source holds.
+
+How the evidence was read. According to PubMed, the abstracts of the papers listed under each ruling were opened for this report, and two were read in full text through PubMed Central (Egbe 2021, Sim 2013). KDIGO 2024 Table 1 and Table 3 were read through a summarising fetch of the first part of the guideline PDF, which is not the same as opening the table, so its lines are tagged S until a person confirms them. "Carded" means the figure is already in `evidence/hypertension/` and was not reopened. Every figure quoted in a BUILD line is in the abstract, the full text or the card named beside it.
+
+Card paths are relative to `evidence/hypertension/`. Deltas are authoring weights, as everywhere in the pocket.
+
+---
+
+### 1. Coarctation of the aorta: which cell
+
+**RULING.** Combined by Vascular is the home of the arm-over-leg sign, because an adult with a native coarctation is usually raised in both phases, and Isolated systolic by Vascular holds the same cause after repair, because the hypertension that persists is systolic; one rule shifts both and the row gate chooses.
+
+**EVIDENCE.**
+
+| Source | Level read | What it holds |
+|---|---|---|
+| Egbe 2021, Hypertension 78:672. PMID 34247510. [DOI](https://doi.org/10.1161/HYPERTENSIONAHA.121.17515). PMC8363521 | Full text | 172 adults repaired for native coarctation at one centre, median age 38. Right arm pressure before repair averaged 149 over 89 (men 154 over 92, women 142 over 87), with 84% of the followed group on drugs. In the 128 followed, the diastolic fell to 80 and 76 at one year and 78 and 75 at three years (men, women) while the systolic stayed at 132 to 138. Stage 1 or 2 hypertension was present in 78% before repair, 70% at one year and 73% at three. Of 176 identified, 146 were found by echocardiography, and in 108 of those the echocardiogram had been ordered for hypertension that had not responded to treatment. |
+| Johnson 1998, Eur Heart J 19:638. PMID 9597414. [DOI](https://doi.org/10.1053/euhj.1997.0804) | Abstract | Ambulatory monitoring after repair: daytime systolic hypertension in 20% of recordings within ten years of surgery and 49% beyond ten years; no diastolic hypertension was recorded. |
+| Bald 2000, Blood Press Monit 5:163. PMID 10915229. [DOI](https://doi.org/10.1097/00126097-200006000-00004) | Abstract | 78 patients aged 3.6 to 22.8 years after repair: daytime systolic hypertension in 29% on ambulatory monitoring; diastolic hypertension rare. |
+| Sendzikaite 2020, Pediatr Nephrol 35:2147. PMID 32529324. [DOI](https://doi.org/10.1007/s00467-020-04645-w) | Abstract | 90 children after repair with an arm-leg difference under 20 mmHg: 46.7% hypertensive; isolated systolic hypertension in 25 of the 29 with uncontrolled or masked hypertension (86.2%). |
+| Canniffe 2013, Int J Cardiol 167:2456. PMID 23041096. [DOI](https://doi.org/10.1016/j.ijcard.2012.09.084) | Abstract | Systematic review of 26 papers, selected on reporting of systolic pressure: median prevalence of hypertension late after a satisfactory repair 32.5%, range 25 to 68%. |
+| Trojnarska 2011, Clin Res Cardiol 100:447. PMID 21161708. [DOI](https://doi.org/10.1007/s00392-010-0263-2) | Abstract | 85 repaired adults: in the 47 who were normotensive, pulse wave velocity was 6.8 against 5.4 m/s in controls, and residual stenosis did not change resting pressure or stiffness. |
+| Carded already | `05-secondary-other/topic-coarctation.md`, `1989-COARCTATION-OUTCOMES.md` | Late hypertension 25%, 35% and 44% in three surgical cohorts [V]. The 20 mmHg gradient is [S] and stays [S]. |
+
+Reasoning. The one adult series that reports both pressures before repair puts the mean diastolic at 89, which is a combined pattern by the 2025 thresholds; with a standard deviation of 15 a minority of native cases will sit below 80, so the rule must reach the systolic cell too. After repair four independent sources agree that what persists is systolic and that diastolic hypertension is rare or absent, and the stiffness data say why. The Mayo series adds a third location: most of those adults were found while being worked up for hypertension that had not responded to treatment.
+
+**BUILD.**
+
+1. New overlay, so the cause is drawn over the map when no Vascular cell is in a row the patient is in (the two Vascular cells are primary and are not carried off their row):
+   `{"id":"coarctation","label":"Coarctation of the aorta","axes":["tone"],"teach":"A fixed obstruction beyond the left subclavian with a proximal aorta that stays stiff after repair. Right arm and leg pressures in every young hypertensive; after repair the pressure is treated for life and the aorta is imaged for recoarctation and aneurysm.","cards":["hypertension/05-secondary-other/topic-coarctation","hypertension/05-secondary-other/1989-COARCTATION-OUTCOMES"]}`
+   No `impossibleWhen`: a recorded "no gradient" does not exclude a repaired coarctation.
+2. Rule `exam.arm.leg`:
+   - `shift`: `[{"overlay":"coarctation","delta":3},{"node":"sdh.vascular","delta":1.5,"cause":"coarctation"},{"node":"ish.vascular","delta":1.5,"cause":"coarctation"},{"node":"resistant.vascular","delta":1,"cause":"coarctation"}]`, `"about":["coarctation"]`.
+   - `alert`: "Arm systolic above leg systolic with radiofemoral delay is coarctation until imaging says otherwise. Adults found late are usually raised in both phases, 149 over 89 on average before repair in a series of 172, and 108 of the 146 found by echocardiography were being investigated for hypertension that had not responded to treatment. After repair the hypertension that persists is systolic, a median of 32.5 percent across 26 reports, range 25 to 68."
+   - `because`: "Leg systolic normally runs above arm systolic, so the reversal is the finding. The pattern follows the state: combined before repair, systolic after it, because the proximal aorta stays stiff."
+   - Drop the 20 mmHg sentence from the alert. With no number compared, the rule needs no `cutoffs` tag.
+3. Cause lists (the cells keep kind "primary"; the archetype leads and the named cause sits beside it):
+   - `sdh.vascular`: `{"id":"remodeling","label":"Small-artery remodeling","suspectedBy":["resistance.sdh","resistance.sdh.older"],"cards":["hypertension/06-physiology/06-vessels-and-stiffness"]}`, `{"id":"coarctation","label":"Coarctation of the aorta, native or recurrent","overlay":"coarctation","suspectedBy":["exam.arm.leg"],"src":"V","cards":["hypertension/05-secondary-other/topic-coarctation"]}`.
+   - `ish.vascular`: `{"id":"aging","label":"Aging of the aorta","suspectedBy":["stiffness"],"cards":["hypertension/06-physiology/06-vessels-and-stiffness"]}`, `{"id":"coarctation","label":"Coarctation of the aorta, repaired or native","overlay":"coarctation","suspectedBy":["exam.arm.leg"],"note":"After repair the gradient may be gone and the hypertension is systolic","src":"V","cards":["hypertension/05-secondary-other/topic-coarctation"]}`.
+   - `resistant.vascular`: the same two entries as `ish.vascular`.
+4. Mosaic: on the caliber factor's existing "Coarctation of the aorta" add `"overlay":"coarctation"`. Add to the elasticity factor `{"label":"Coarctation of the aorta","grade":"E","src":"V","overlay":"coarctation","suspectedBy":["exam.arm.leg"],"cards":["hypertension/05-secondary-other/topic-coarctation"]}`. The label is identical in both factors on purpose, so the shared-overlay gate reads one cause and not two.
+5. Card `05-secondary-other/topic-coarctation.md`, new section "Pressure pattern", lines to add:
+   - "Native coarctation in adults (Mayo, 172 repaired, median age 38): right arm pressure before repair 149 over 89; diastolic 80 and 76 at one year (men, women) with systolic 138 and 133; hypertension stage 1 or 2 in 78%, 70% and 73% at baseline, one and three years; 108 of 146 found by echocardiography were investigated for hypertension unresponsive to treatment [V, full text, Egbe 2021, PMID 34247510]."
+   - "After repair the hypertension is systolic: no diastolic hypertension on ambulatory monitoring [V, Johnson 1998, PMID 9597414]; diastolic hypertension rare [V, Bald 2000, PMID 10915229]; isolated systolic in 25 of 29 hypertensive children (86.2%) [V, Sendzikaite 2020, PMID 32529324]."
+   - "Systematic review of 26 papers: median late hypertension 32.5%, range 25 to 68% [V, Canniffe 2013, PMID 23041096]."
+   - "Normotensive repaired adults: pulse wave velocity 6.8 against 5.4 m/s in controls [V, Trojnarska 2011, PMID 21161708]."
+   - In `screening-grid.md`, the coarctation trap cell: replace "late HTN 25% to 44%" with "late HTN median 32.5%, range 25% to 68% [V, 23041096]".
+6. Limit stated, not built: a repaired coarctation with no gradient has no input, so in that patient the entry is a culprit to think of. No history toggle is ruled in.
+
+**CONFIDENCE.** High that the pattern differs by state and that both cells are needed. Medium on the native pattern as a number: one centre, treated patients, office pressures. The resistant shift rests on the referral reasons in that same series.
+
+---
+
+### 2. Cause lists for `resistant.endocrine` and `resistant.renal`; renovascular disease; the kind
+
+**RULING.** Both cells take the lists below; renovascular disease belongs in `resistant.renal` with the carded 2.4%; and that cell becomes kind "secondary" and is retitled "Renal resistant hypertension", with two rule edits that keep the resistant row from being carried out of itself.
+
+**EVIDENCE.**
+
+| Source | Level read | What it holds |
+|---|---|---|
+| Pedrosa 2011, Hypertension 58:811. PMID 21968750. [DOI](https://doi.org/10.1161/HYPERTENSIONAHA.111.179788). Carded in `05-secondary-other/screening-grid.md` | Abstract, reopened | 125 consecutive resistant patients, mean age 52, worked up for every listed cause whatever the symptoms: sleep apnea 64.0%, primary aldosteronism 5.6%, renal artery stenosis 2.4%, renal parenchymal disease 1.6%, oral contraceptives 1.6%, thyroid disorders 0.8%, none identified 34.4%, two causes together 6.4%. Coarctation, Cushing syndrome and pheochromocytoma were sought and are not among the causes found. |
+| Martins 2012, J Hypertens 30:967. PMID 22406465. [DOI](https://doi.org/10.1097/HJH.0b013e3283521484) | Abstract | 423 resistant patients: 1 mg dexamethasone test positive in 26.5% (22.0 to 31.9); hypercortisolism confirmed on two late-night salivary cortisols in 8.0% (5.7 to 11.2); no overt Cushing syndrome. |
+| Benjamin 2014, Am J Cardiol 113:687. PMID 24342757. [DOI](https://doi.org/10.1016/j.amjcard.2013.10.046) | Abstract | 285 consecutive resistant patients, mean age 72.5, who underwent renal angiography: stenosis in 24.2%; peripheral vascular disease carried an odds ratio of 5.15. A group defined by having been sent for angiography. |
+| Sim 2013, Mayo Clin Proc 88:1099. PMID 24079679. [DOI](https://doi.org/10.1016/j.mayocp.2013.06.017). PMC3909733 | Full text | 470,386 hypertensive adults in one health system, 60,327 resistant: an eGFR under 60 in 52% of the resistant against 30% of the rest; adjusted odds ratio 1.84 (1.78 to 1.90). |
+| AHA/ACC 2025, carded in `00-guidelines/2025-AHA-ACC.md` | Card, V e134 | Table 10 lists CKD and renovascular disease among the common secondary causes. |
+| `04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN.md`, `2020-BROWN-PA-CONTINUUM.md`, `05-secondary-other/topic-atherosclerotic-renal-artery-stenosis.md` | Cards | Aldosteronism 5.6 to 22% of resistant series; Pickering 1988 on recurrent pulmonary edema with bilateral stenosis. |
+
+On the kind. Every culprit the cell can hold is a secondary cause in the guideline's own table, its three sister cells in the renal column are already "secondary", and the project rule calls a reduced eGFR the kidney as a cause. The engine consequence is the off-row carry, which applies to secondary cells: `albuminuria` and `ckd.advanced` each name `resistant.renal` and no other cell, so once the kind changes each would light a resistant cell in a patient who is not resistant. Both are edited below; the first edit is one the damage rule already requires.
+
+**BUILD.**
+
+1. `resistant.endocrine`, `causes` (acromegaly and hyperparathyroidism are left out: no card holds either in a resistant series, and Pedrosa screened for neither):
+   - `{"id":"pa","label":"Primary aldosteronism","overlay":"pa","recordedBy":["pa.screen","pa.in.resistant"],"suspectedBy":["resistant.screen","hypok.alkalosis","complaint.weakness","af.unexplained"],"cards":["hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN","hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM"]}`
+   - `{"id":"nonaldo","label":"Non-aldosterone mineralocorticoid excess","overlay":"nonaldo","recordedBy":["nonaldo.mineralocorticoid"],"note":"Licorice, Liddle, apparent mineralocorticoid excess, DOC excess","cards":["hypertension/06-physiology/04-raas-and-hormones"]}`
+   - `{"id":"cortisol","label":"Hypercortisolism","suspectedBy":["cortisol.screen"],"note":"Confirmed in 8.0% of 423 resistant patients; none had overt Cushing syndrome","src":"V","cards":["hypertension/05-secondary-other/topic-hypercortisolism"]}`
+   - `{"id":"ppgl","label":"Pheochromocytoma or paraganglioma","overlay":"ppgl","suspectedBy":["pheo.screen"],"note":"None among 125 resistant patients screened systematically","cards":["hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma","hypertension/05-secondary-other/screening-grid"]}`
+   - `{"id":"hypothyroid","label":"Hypothyroidism","recordedBy":["thyroid.hypo"],"cards":["hypertension/05-secondary-other/topic-thyroid-parathyroid"]}`
+   - `{"id":"hyperthyroid","label":"Hyperthyroidism","recordedBy":["thyroid.hyper"],"cards":["hypertension/05-secondary-other/topic-thyroid-parathyroid"]}`
+   - Plus the two drug entries from ruling 5.
+   - Rules: `thyroid.hypo` and `thyroid.hyper` each add `{"node":"resistant.endocrine","delta":1}`, so a resistant patient's thyroid result lights the cell that lists it and the pattern cell is not carried off its row beside it.
+   - `teach`: "Hormone excess behind resistance. Aldosterone and renin in every resistant patient; cortisol where the examination or an adrenal mass asks for it; metanephrines for paroxysms; TSH on the routine panel. One culprit found does not close the cell."
+2. `resistant.renal`: `"name":"Renal resistant hypertension"`, `"kind":"secondary"`, grade and note unchanged, `causes`:
+   - `{"id":"parenchymal","label":"Renal parenchymal disease","overlay":"ckd","recordedBy":["ckd"],"note":"An eGFR under 60 in 52% of 60,327 resistant hypertensives in one health system, against 30% of the rest","src":"V","cards":["hypertension/05-secondary-other/topic-renal-parenchymal-disease","hypertension/03-drugs-resistant/2021-CLICK"]}`
+   - `{"id":"ras","label":"Atherosclerotic renal artery stenosis","overlay":"renovascular","suspectedBy":["secondary.aldosteronism","exam.bruit","crisis.pe"],"cards":["hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis","hypertension/05-secondary-other/2014-CORAL"]}`
+   - `{"id":"fmd","label":"Fibromuscular dysplasia","overlay":"renovascular","suspectedBy":["exam.bruit"],"cards":["hypertension/05-secondary-other/topic-fibromuscular-dysplasia"]}`
+   - Add `crisis.pe` to the `ras` entry's `suspectedBy` in `sdh.renal` as well; the card already holds Pickering 1988.
+   - `teach`: keep the present text and append "Renal artery disease sits in the same cell: recognise it, treat medically, and intervene only for the red flags."
+3. Rule edits that go with the kind:
+   - `exam.bruit` and `secondary.aldosteronism`: add `{"node":"resistant.renal","delta":1,"cause":"renovascular"}`.
+   - `albuminuria`: remove `{"delta":1,"node":"resistant.renal"}`. Albuminuria is damage and moves nothing on the map; today it lights this cell.
+   - `ckd.advanced`: add `{"node":"sdh.renal","delta":1}`, `{"node":"ish.renal","delta":1}`, `{"node":"idh.renal","delta":1}` beside its existing `resistant.renal` shift, so the rule always names a cell in the patient's own row.
+4. Prevalence rows:
+   - New `renal.resistant`: cells `["resistant.renal"]`, population "resistant hypertension", low 1.6, high 2.4, src V, text "In 125 consecutive resistant patients worked up systematically, renal artery stenosis was the cause in 2.4% and renal parenchymal disease in 1.6%.", cards `["hypertension/05-secondary-other/screening-grid"]`. Tier: uncommon.
+   - Not a row: Sim's 52% and Benjamin's 24.2%. The first is a state the engine already records, and an open cell always coexists with an eGFR of 60 or more on the slider, so it is not the denominator for an open weight; it goes in the cause note above. The second is anatomy in a group selected by referral for angiography; it goes in the card and not in a tier.
+   - `endocrine.resistant`: range unchanged (5.6 to 22, the commonest culprit sets the tier of a class cell). Append to `text`: "Hypercortisolism was confirmed in 8.0% of 423 resistant patients after a positive dexamethasone test in 26.5%, with no overt Cushing syndrome." Add card `hypertension/05-secondary-other/topic-hypercortisolism`.
+5. Card lines:
+   - `05-secondary-other/topic-hypercortisolism.md`, section 3: "Resistant hypertension, 423 patients: 1 mg DST positive 26.5% (22.0 to 31.9); confirmed on two late-night salivary cortisols 8.0% (5.7 to 11.2); none overt [V, Martins 2012, PMID 22406465]. This is the primary figure; MOMENTUM's 27.3% stays [S]."
+   - `05-secondary-other/topic-atherosclerotic-renal-artery-stenosis.md`: "Resistant hypertension sent for renal angiography, 285 consecutive, mean age 72.5: stenosis 24.2%; peripheral vascular disease OR 5.15 [V, Benjamin 2014, PMID 24342757]. Selected by referral; anatomy, not cause."
+   - `05-secondary-other/topic-renal-parenchymal-disease.md`, section 1: "eGFR under 60 in 52% of 60,327 resistant hypertensives against 30% of the non-resistant, among 470,386 in one health system; adjusted OR 1.84 (1.78 to 1.90) [V, full text, Sim 2013, PMID 24079679]."
+
+**CONFIDENCE.** High on the lists and on renovascular disease belonging in the cell. High that the kind should be "secondary"; the two rule edits are a reading of `core/profile.ts` and were not run.
+
+---
+
+### 3. Kidney disease at a preserved eGFR
+
+**RULING.** Yes: the evidence supports a cause signal at a preserved eGFR, through two recordable findings that hypertension does not produce, polycystic kidneys on imaging and blood in the urine with albuminuria; albuminuria alone stays damage at any magnitude, and the damage rule is not broken but completed.
+
+**EVIDENCE.**
+
+| Source | Level read | What it holds |
+|---|---|---|
+| Kelleher 2004, Am J Hypertens 17:1029. PMID 15533729. [DOI](https://doi.org/10.1016/j.amjhyper.2004.06.020) | Abstract | 516 people with polycystic kidney disease, a normal creatinine and no dipstick proteinuria: hypertension was in clear excess of the US population at ages 20 to 34. The authors conclude that creatinine and urinalysis would seldom find the disease and that ultrasound in a young hypertensive should be considered. |
+| Chapman 1990, N Engl J Med 323:1091. PMID 2215576. [DOI](https://doi.org/10.1056/NEJM199010183231602) | Abstract | Hypertension in 50 to 75% early in the disease; renin activity higher in hypertensive polycystic patients than in matched essential hypertensives, most after converting-enzyme inhibition, at comparable renal function. |
+| Schrier 2014 (HALT-PKD A), N Engl J Med 371:2255. PMID 25399733. [DOI](https://doi.org/10.1056/NEJMoa1402685) | Abstract | A trial population of 558 hypertensive polycystic patients aged 15 to 49, all with an eGFR above 60. |
+| Vivante 2011, JAMA 306:729. PMID 21846854. [DOI](https://doi.org/10.1001/jama.2011.1141) | Abstract | 1,203,626 people aged 16 to 25; persistent isolated microscopic hematuria in 0.3%. Over about 22 years, adjusted hazard ratio 18.5 (12.4 to 27.6) for treated end-stage disease and 32.4 (18.9 to 55.7) for end-stage disease from primary glomerular disease. |
+| KDIGO 2024 CKD guideline, Kidney Int 105(4S):S117. [DOI](https://doi.org/10.1016/j.kint.2023.10.018) | Table 1 and Table 3 through a summarising fetch of the PDF; tag S | CKD is a GFR under 60 or a marker of kidney damage for at least three months. The markers named include albuminuria of 30 mg/g or more, urine sediment abnormalities, persistent hematuria, and structural abnormalities on imaging. A3 is above 300 mg/g. |
+| AHA/ACC 2025, carded | Card, V e128 Table 6 and V e133 | Urinalysis is on the routine panel. Target-organ damage out of proportion to the duration or severity of hypertension is a trigger to look for a secondary cause. |
+
+Reasoning. The canonical definition already separates the two questions the project separates. Albuminuria is a marker that hypertension itself produces, so it cannot say which came first. Cysts and glomerular hematuria are markers hypertension does not produce, so each is the kidney as a cause whatever the eGFR. The polycystic data are direct: the pressure rises with a normal creatinine and a clean dipstick, which means neither the eGFR nor the albumin ratio can ever see it. No source in the base gives a level of albuminuria that turns damage into cause, so none is written; the severe category raises an alert and moves nothing.
+
+**BUILD.**
+
+1. Two findings, each a choice that starts at "not done" (the engine already orders a urinalysis in `young.workup` and cannot record its result):
+   - `{"id":"urinalysis","label":"Urinalysis","group":"Routine labs","kind":"choice","options":["not done","no hematuria","hematuria"],"initial":"not done"}`
+   - `{"id":"kidney_imaging","label":"Kidney imaging","group":"Targeted tests","kind":"choice","options":["not done","normal","polycystic kidneys"],"initial":"not done"}`
+2. Rules:
+   - `renal.glomerular`: `when` `{"all":[{"f":"urinalysis","eq":"hematuria"},{"f":"uacr","op":">=","v":30}]}`; `shift` `[{"overlay":"ckd","delta":2},{"node":"sdh.renal","delta":1.5},{"node":"ish.renal","delta":1.5},{"node":"idh.renal","delta":1.5},{"node":"resistant.renal","delta":1}]`; grade P; `cutoffs` V; station 5; `alert` "Blood with albumin in the urine is a glomerular pattern and not hypertensive damage. Nephrology before the next antihypertensive."; `because` "Hypertension produces albuminuria and does not produce glomerular hematuria, so the pairing is the kidney as a cause at any eGFR. Isolated hematuria is left to its urological differential and moves nothing."; cards `["hypertension/05-secondary-other/topic-renal-parenchymal-disease","hypertension/00-guidelines/KDIGO-2021-BP-CKD"]`.
+   - `renal.cystic`: `when` `{"f":"kidney_imaging","eq":"polycystic kidneys"}`; same `shift`; grade E; station 5; `alert` "Polycystic kidney disease raises pressure before the eGFR falls and with a clean dipstick: among 516 patients with a normal creatinine and no proteinuria, hypertension was already in excess of the general population at 20 to 34. RAS blockade first, and ask about the family."; `because` "Cyst expansion activates renin while filtration is still preserved, so imaging is the only routine test that reaches it."; cards `["hypertension/05-secondary-other/topic-renal-parenchymal-disease"]`.
+   - `albuminuria.severe`, alert only: `when` `{"all":[{"f":"uacr","op":">","v":300},{"not":{"f":"pregnant","is":true}}]}`; `shift` `[]`; grade E; `cutoffs` S; `alert` "Albuminuria above 300 mg/g is the severe category. Damage out of proportion to the duration or severity of the hypertension is a guideline reason to look for a secondary cause: urinalysis for blood, and kidney imaging."; `because` "Magnitude does not turn damage into a cause, so nothing moves on the map; it changes what is ordered next."; cards `["hypertension/00-guidelines/2025-AHA-ACC","hypertension/00-guidelines/KDIGO-2021-BP-CKD"]`.
+3. Cause marks. The `parenchymal` entry in `sdh.renal` and `resistant.renal`: `"recordedBy":["ckd","renal.glomerular","renal.cystic"]`, `"suspectedBy":["autoimmune.glomerular"]`, `"note":"Polycystic and glomerular disease raise pressure before the eGFR falls"`.
+4. Mosaic, which today marks chronic kidney disease "in this patient" on albuminuria alone:
+   - Volume factor, "Chronic kidney disease": `"recordedBy":["ckd","renal.glomerular"]`.
+   - Elasticity factor, "Chronic kidney disease": `"recordedBy":["ckd"]`.
+   - Caliber factor, new cause `{"label":"Polycystic kidney disease","grade":"P","cards":["hypertension/05-secondary-other/topic-renal-parenchymal-disease"],"recordedBy":["renal.cystic"]}`.
+   - The `albuminuria` rule keeps its `ckd` overlay shift, because the overlay is also a modifier that changes drug choice, and loses its cell shift (ruling 2).
+5. Wording for the rule in `CLAUDE.md`, for whoever holds the file: "A reduced eGFR is the kidney as a cause, and so is a finding hypertension does not produce: blood with albumin in the urine, or polycystic kidneys on imaging. Albuminuria alone is damage at any magnitude."
+6. Card lines:
+   - `05-secondary-other/topic-renal-parenchymal-disease.md`, section 2, replacing the [S] line on polycystic disease: "ADPKD: among 516 with a normal creatinine and no dipstick proteinuria, hypertension exceeded the US population at ages 20 to 34 [V, Kelleher 2004, PMID 15533729]; hypertension in 50 to 75% early, with renin activity above matched essential hypertensives [V, Chapman 1990, PMID 2215576]; HALT-PKD A enrolled 558 hypertensive patients with an eGFR above 60 [V, PMID 25399733]."
+   - Same card, section 3: "Persistent isolated microscopic hematuria at 16 to 25: adjusted HR 18.5 (12.4 to 27.6) for treated ESRD and 32.4 (18.9 to 55.7) for ESRD from primary glomerular disease over about 22 years [V, Vivante 2011, PMID 21846854]."
+   - `00-guidelines/KDIGO-2021-BP-CKD.md`, new line: "CKD criteria (KDIGO 2024 CKD guideline, Table 1): GFR under 60, or one or more markers of damage for at least 3 months, among them ACR 30 mg/g or more, urine sediment abnormalities, persistent hematuria and structural abnormalities on imaging. A1 under 30, A2 30 to 300, A3 above 300 mg/g [S, read through a summary of the PDF; open the table before promoting]. DOI 10.1016/j.kint.2023.10.018."
+
+**CONFIDENCE.** High for polycystic disease. Medium to high for the glomerular pairing: the definition is canonical and the hematuria cohort is large, but hematuria with albuminuria as a cause of the hypertension is an inference, which is why the rule is graded P.
+
+---
+
+### 4. The three single-cause cells
+
+### 4a. Isolated systolic by Endocrine
+
+**RULING.** Single is correct: hyperthyroidism is the only endocrine cause with evidence for a high-output isolated systolic pattern, and the other high-output states are not endocrine and already sit on the mosaic's output factor.
+
+**EVIDENCE.** Marcisz 2012, Neuro Endocrinol Lett 33:81, PMID 22467117 (abstract; no DOI in the PubMed record): of 61 hyperthyroid premenopausal women, 28 had isolated systolic hypertension, which the authors attribute to a raised output and a lowered peripheral resistance; pressure correlated with the cardiac and resistance indices. Prisant 2006, J Clin Hypertens 8:596, PMID 16896276, [DOI](https://doi.org/10.1111/j.1524-6175.2006.05180.x) (abstract, review): the same hemodynamics, and systolic pressure, rate and output fall with treatment. The card `05-secondary-other/topic-thyroid-parathyroid.md` holds the pattern as [S]. Hyperparathyroidism has a stiffness figure in that card and no pattern evidence; acromegaly points the other way (4b).
+
+**BUILD.** No change to the cell. Card line in `topic-thyroid-parathyroid.md`, section 1: "Isolated systolic hypertension in 28 of 61 hyperthyroid premenopausal women, attributed by the authors to raised output and lowered resistance [V, Marcisz 2012, PMID 22467117]", which lets the pattern line move from [S] to [V].
+
+**CONFIDENCE.** High that no second endocrine culprit is supported. The primary study is small.
+
+### 4b. Isolated diastolic by Endocrine
+
+**RULING.** Single is correct: hypercortisolism has no diastolic signature in any source read, and acromegaly's diastolic predominance is a difference in means from one retrospective series, which earns a note on its existing entry and not a second culprit in this cell.
+
+**EVIDENCE.** Vitale 2005, Clin Endocrinol 63:470, PMID 16181242, [DOI](https://doi.org/10.1111/j.1365-2265.2005.02370.x) (abstract): 200 acromegalic patients and 200 matched controls; hypertension in 46% against 25%; among the hypertensive, systolic was lower and diastolic higher than in hypertensive controls. That is not isolated diastolic hypertension as a presenting pattern. The cell's grade B rests on Streeten 1988 (carded, PMID 3338842), where inducing hypothyroidism raised the diastolic and thyroxine reversed it, which is stronger than an association. Adding a culprit would also force the cell's TSH closure to be rebuilt as a class cell, a cost one grade C series does not justify.
+
+**BUILD.** `sdh.endocrine`, the `acromegaly` entry: `"note":"Diastolic-predominant in one controlled series of 200; IGF-1 is the first test"`. Card `05-secondary-other/topic-acromegaly-rare-endocrine.md`: "Hypertension in 46% of 200 acromegalic patients against 25% of matched controls; diastolic higher and systolic lower than in hypertensive controls [V, Vitale 2005, PMID 16181242]. The card's 20 to 30% is [S]; record the two as a divergence between sources."
+
+**CONFIDENCE.** High.
+
+### 4c. Resistant by Neurogenic
+
+**RULING.** Not single: beside sleep apnea the cell holds a sympathomimetic or noradrenergic drug, alcohol above the limit, and the sympathetic overactivity of true resistance, which has direct evidence and no bedside marker; short sleep without apnea is not added.
+
+**EVIDENCE.** Dell'Oro 2019, Hypertension 74:903, PMID 31378103, [DOI](https://doi.org/10.1161/HYPERTENSIONAHA.119.13009) (abstract): muscle sympathetic nerve traffic 89.2 bursts per 100 beats in 38 patients with true resistance, 74.8 in 32 with apparent resistance and 69.7 in 44 controlled hypertensives, with impaired baroreflex function in the first group only and plasma norepinephrine no different. The abstract does not say whether sleep apnea was excluded. Drugs: `05-secondary-other/topic-drug-substance-induced-hypertension.md`, sections 2, 3 and 13 [V]. Alcohol: AHA/ACC 2025 Table 10 (carded) and the Neural factor's own entry. Short sleep: of the three references opened for the first report, one supports incident hypertension, one ties poor sleep quality to resistance in women only, and one found no change in catecholamines or sympathetic activity, so it stays out.
+
+**BUILD.**
+
+- `causes`:
+  - `{"id":"osa","label":"Obstructive sleep apnea","overlay":"osa","recordedBy":["osa"],"cards":["hypertension/05-secondary-other/topic-obstructive-sleep-apnea"]}`
+  - `{"id":"sympathomimetic","label":"Sympathomimetic, stimulant or SNRI","suspectedBy":["substances"],"cards":["hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"]}`
+  - `{"id":"alcohol","label":"Alcohol above the guideline limit","recordedBy":["alcohol.excess"],"cards":["hypertension/00-guidelines/2025-AHA-ACC"]}`
+  - `{"id":"traffic","label":"Sympathetic overactivity without apnea","note":"Nerve traffic 89 against 75 bursts per 100 beats in apparent resistance; no bedside marker selects it","src":"V","cards":["hypertension/06-physiology/07-autonomic-and-airflow","hypertension/03-drugs-resistant/renal-denervation"]}`
+- No new node shifts. `substances` is a class that also holds an NSAID and licorice, so it suspects and does not light; and a cell shift on `alcohol.excess` would carry this secondary cell off its row in every drinker who is not resistant.
+- `teach`, appended: "After apnea is treated, look for a drug or alcohol driving the same pathway. What is left is the overactivity denervation is aimed at."
+- Card `06-physiology/07-autonomic-and-airflow.md`, section 2: "True against apparent resistance: MSNA 89.2 (true, n 38), 74.8 (apparent, n 32), 69.7 (controlled, n 44) bursts per 100 beats; baroreflex impaired in true resistance only; plasma norepinephrine no different [V, Dell'Oro 2019, PMID 31378103]. Sleep apnea status not stated in the abstract."
+
+**CONFIDENCE.** High for the drug and alcohol entries. Medium for the fourth: a real state, measured in one small study, and not a diagnosis a clinician can make.
+
+---
+
+### 5. Estrogen-containing contraceptives and exogenous glucocorticoids
+
+**RULING.** An input each. Each names one culprit, each explains a result the engine already reads, and the existing substances toggle is a class that can only ever suspect its members; both light the Endocrine cells and the Chemical factor, and neither lights Volume.
+
+**EVIDENCE.**
+
+| Source | Level read | What it holds |
+|---|---|---|
+| Chasan-Taber 1996, PMID 8759093. Carded in `05-secondary-other/topic-drug-substance-induced-hypertension.md` | Card, V | Relative risk 1.8 (1.5 to 2.3) for incident hypertension in current users against never users; 1.2 in past users. |
+| Pedrosa 2011, as above | Abstract | Oral contraceptives were the identified cause in 1.6% of 125 resistant patients. |
+| Sinclair 1987, Arch Intern Med 147:1289. PMID 3606286 (no DOI in the PubMed record) | Abstract | 3783 clinic hypertensives: the pill was the reversible cause in 38, the largest reversible group, ahead of renovascular disease in 27 and aldosteronism in 10. |
+| Ahmed 2011, J Clin Endocrinol Metab 96:1797. PMID 21411552. [DOI](https://doi.org/10.1210/jc.2010-2918) | Abstract | Ethinylestradiol with drospirenone for three weeks in 17 women raised aldosterone and renin activity and lowered direct renin concentration (median 22 to 14 mU/L), so the ratio rose only when computed from the concentration (6.6 to 29.8). A subdermal progestin changed nothing. |
+| ES 2025 and ESC 2024, carded in `00-guidelines/2025-EndoSoc-PA.md` and `2024-ESC.md` | Cards | Estrogen-progestin lowers renin concentration and raises renin activity; combined contraception is to be avoided in hypertensive women when there is an alternative. |
+| Nieman 2008, PMID 18334580. Carded in `05-secondary-other/topic-hypercortisolism.md` | Card, V | Exogenous glucocorticoid is the commonest cause of Cushing features and is excluded first. Estrogen gives a false positive dexamethasone test [S]. |
+| Mebrahtu 2020, CMAJ 192:E295. PMID 32392512. [DOI](https://doi.org/10.1503/cmaj.191012) | Abstract | 71,642 adults with chronic inflammatory disease: incident hypertension rose with cumulative prednisolone-equivalent dose, adjusted hazard ratios 1.14, 1.20 and 1.30 across three dose bands; no gradient with daily dose. |
+| Kelly, Mangos, Williamson and Whitworth 1998, Clin Exp Pharmacol Physiol 25 Suppl:S51. PMID 9809193. [DOI](https://doi.org/10.1111/j.1440-1681.1998.tb02301.x) | Abstract; a review by the group that ran the human studies | Oral cortisol at 80 to 200 mg a day raised systolic pressure by about 15 mmHg within a day. Sodium was retained, yet spironolactone did not prevent the rise, sympathetic activity was unchanged or lower, and suppressed nitric oxide is offered as a preliminary mechanism. |
+
+Why not fold. The project rule is that a class in play does not put its members in the patient, and the one toggle already lumps an NSAID, a decongestant and licorice. A confounder has to be declared on the test it explains: the class toggle cannot carry the estrogen effect on renin without accusing a decongestant of it. Two toggles in "Drugs and substances" are the cost.
+
+Why not Volume for the glucocorticoid. The human evidence says sodium retention accompanies the rise and is not what causes it. The mosaic files "Glucocorticoids" under Volume at grade E; that grade is not supported.
+
+**BUILD.**
+
+1. Findings, group "Drugs and substances":
+   - `{"id":"estrogen","label":"Estrogen-containing contraceptive","kind":"toggle","initial":false}`
+   - `{"id":"glucocorticoid","label":"Systemic glucocorticoid","kind":"toggle","initial":false}`
+2. Rule `drug.estrogen`: `when` `{"all":[{"f":"estrogen","is":true},{"not":{"f":"sex","in":["male","female, postmenopausal"]}}]}`; `shift` `[{"overlay":"drugs","delta":2},{"node":"sdh.endocrine","delta":1.5},{"node":"resistant.endocrine","delta":1}]`; grade E; station 8; `alert` "An estrogen-containing contraceptive raises pressure in a minority and the effect reverses on stopping: relative risk 1.8 for incident hypertension in current users, 1.2 in past users. Offer a progestin-only or non-hormonal method. Read a renin and a dexamethasone test with the pill in mind."; `because` "Estrogen raises hepatic angiotensinogen, so the cause sits with the hormonal ones, and it is the commonest reversible cause a clinic series found."; cards drug topic and `2024-ESC`.
+3. Rule `drug.glucocorticoid`: `when` `{"f":"glucocorticoid","is":true}`; same `shift`; grade E; station 8; `alert` "A prescribed glucocorticoid is the commonest cause of Cushing features: exclude it before any cortisol test. Incident hypertension rose with cumulative dose across 71,642 patients with inflammatory disease, hazard ratio 1.14 to 1.30 by dose band. Lowest dose, shortest course, and treat the pressure on its merits."; `because` "Exogenous cortisol excess is hormonal hypertension. Sodium is retained, but mineralocorticoid receptor blockade did not prevent the rise in the human studies, so the engine does not call it a volume state."; cards drug topic and hypercortisolism topic.
+4. `cortisol.screen`: `when` becomes `{"all":[{"f":"cushingoid","is":true},{"not":{"f":"glucocorticoid","is":true}}]}`, so no dexamethasone test is ordered for features a prescription explains.
+5. Cause entries in `sdh.endocrine` and in `resistant.endocrine`:
+   - `{"id":"estrogen","label":"Estrogen-containing contraceptive","recordedBy":["drug.estrogen"],"src":"V","cards":["hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"]}`
+   - `{"id":"steroid","label":"Exogenous glucocorticoid","recordedBy":["drug.glucocorticoid"],"note":"Exclude before any cortisol test","src":"V","cards":["hypertension/05-secondary-other/topic-hypercortisolism","hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"]}`
+6. Confounder on the `renin` finding: `{"id":"renin.estrogen","when":{"f":"estrogen","is":true},"values":["suppressed","not suppressed","high"],"weight":0.5,"text":"An estrogen-progestin preparation lowers a direct renin concentration and raises renin activity. A suppressed concentration may be a false positive and an unsuppressed activity a false negative: repeat with the other assay or off the preparation.","cards":["hypertension/00-guidelines/2025-EndoSoc-PA","hypertension/04-primary-aldosteronism/diagnosis-pathway"]}`.
+7. Mosaic:
+   - Chemical factor, new cause `{"label":"Estrogen-containing contraceptive","grade":"E","src":"V","recordedBy":["drug.estrogen"],"cards":["hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"]}`.
+   - Chemical factor, "Cortisol excess": relabel "Glucocorticoid excess, endogenous or prescribed"; add `"recordedBy":["drug.glucocorticoid"]`, `"suspectedBy":["cortisol.screen"]`.
+   - Volume factor, "Glucocorticoids": grade E to C, label "Glucocorticoids, where sodium is retained but MR blockade did not prevent the rise". No mark.
+   - The chemical-to-volume coupling stays as it is, limited to the two mineralocorticoid overlays, which is already the correct reading.
+8. Card lines:
+   - Drug topic, section 7: "Ethinylestradiol with drospirenone lowered direct renin concentration (22 to 14 mU/L) and raised renin activity, so the ratio rose only by concentration (6.6 to 29.8); a subdermal progestin had no effect [V, Ahmed 2011, PMID 21411552]." And "The pill was the reversible cause in 38 of 3783 clinic hypertensives [V, Sinclair 1987, PMID 3606286]."
+   - Drug topic, section 12, replacing "magnitude [U]": "Incident hypertension by cumulative prednisolone-equivalent dose in 71,642 patients: HR 1.14 (1.09 to 1.19), 1.20 (1.14 to 1.27), 1.30 (1.25 to 1.35); no gradient with daily dose [V, Mebrahtu 2020, PMID 32392512]. Oral cortisol 80 to 200 mg a day raised systolic pressure about 15 mmHg; spironolactone did not prevent it; sympathetic activity unchanged or lower [V as a review claim, Kelly 1998, PMID 9809193]."
+   - `04-primary-aldosteronism/diagnosis-pathway.md`, interference table: the oestrogen row moves from [U] to [V, Ahmed 2011].
+
+**CONFIDENCE.** High for the estrogen input and its confounder. High that the glucocorticoid is its own input; medium on its mechanism, which rests on a review abstract by the investigators, so the Volume entry is regraded and not deleted.
+
+---
+
+### 6. Prevalence rows the table lacks
+
+**RULING.** Rows or row text are supported for hypercortisolism in general and in resistant hypertension, for pheochromocytoma and for renal parenchymal disease; hyperthyroidism gets no row.
+
+A row sets one cell's tier and a class cell takes the tier of its commonest culprit, so a rarer culprit's figure is absorbed as text on that cell's existing row, quoted once with its denominator, and the range does not move. Only the renal cells need a new range.
+
+**EVIDENCE.** Anderson 1994, J Hypertens 12:609, PMID 7930562, [DOI](https://doi.org/10.1097/00004872-199405000-00015) (abstract): 4429 consecutively referred patients given a one-day protocol; renovascular 3.1%, aldosteronism 1.4%, Cushing syndrome 0.5%, pheochromocytoma 0.3%, primary hypothyroidism 3.0%, creatinine above 2.0 mg/dL 1.8%. Sinclair 1987, PMID 3606286 (abstract): 3783 clinic patients; renal parenchymal disease in 210 (5.6%). Omura 2004, Hypertens Res 27:193, PMID 15080378, [DOI](https://doi.org/10.1291/hypres.27.193) (abstract, reopened; carded): 1020 unselected outpatients; aldosteronism 61, renovascular 5, Cushing syndrome 11, preclinical Cushing 10, pheochromocytoma 6. Martins 2012 and Pedrosa 2011 as in ruling 2.
+
+**BUILD.**
+
+| Entity | Low | High | Population | Sentence (only figures the sources hold) | Source, PMID, level | Where it goes |
+|---|---|---|---|---|---|---|
+| Hypercortisolism, general | 0.5 | 1.1 | Referred and unselected hypertensive outpatients | "Cushing syndrome in 0.5% of 4429 referred and 11 of 1020 unselected hypertensive outpatients, with preclinical Cushing in a further 10." | Anderson 1994, 7930562; Omura 2004, 15080378; abstracts | Appended to `pa.all` text for `sdh.endocrine`; range stays 3.2 to 12.7. Card line in `topic-hypercortisolism.md` section 3: "Cushing syndrome 0.5% of 4429 referred [V, Anderson 1994, PMID 7930562]." |
+| Hypercortisolism, resistant | 8.0 | 8.0 | Resistant hypertension | "Hypercortisolism was confirmed in 8.0% of 423 resistant patients after a positive dexamethasone test in 26.5%, with no overt Cushing syndrome." | Martins 2012, 22406465; abstract | Appended to `endocrine.resistant` text; range stays 5.6 to 22. Card line given in ruling 2. |
+| Pheochromocytoma, general | 0.3 | 0.6 | Referred and unselected hypertensive outpatients | "Pheochromocytoma in 0.3% of 4429 referred and 6 of 1020 unselected hypertensive outpatients." | Anderson 1994; Omura 2004; abstracts | Appended to `pa.all` text. Card line in `topic-pheochromocytoma-paraganglioma.md`: "0.3% of 4429 referred [V, Anderson 1994, PMID 7930562]." |
+| Pheochromocytoma, resistant | no row | | | Already said in `endocrine.resistant`: none among 125. No second series was found. | Pedrosa 2011 | No change. |
+| Renal parenchymal and renovascular disease, general | 0.5 | 5.6 | Clinic and referred hypertension | "Renal parenchymal disease in 5.6% of 3783 clinic hypertensives and a creatinine above 2.0 mg/dL in 1.8% of 4429 referred. Renovascular hypertension in 0.5% of 1020 unselected outpatients and 3.1% of the referred." | Sinclair 1987, 3606286; Anderson 1994; Omura 2004; abstracts | Replaces `renovascular.all` as `renal.all`: cells `["sdh.renal","ish.renal","idh.renal"]`, `shared: true`, src V, cards `screening-grid` and `topic-renal-parenchymal-disease`. Tier moves from rare to uncommon, which is what "the commoner" in the cell's own teach already claims. `renovascular.older` stays as the specific row for `sdh.renal`. Card lines in `topic-renal-parenchymal-disease.md` section 1, replacing "commonly quoted 2% to 10% [S]": "5.6% of 3783 clinic hypertensives [V, Sinclair 1987, PMID 3606286]; creatinine above 2.0 mg/dL in 1.8% of 4429 referred, 8.0% with atherosclerosis [V, Anderson 1994, PMID 7930562]." |
+| Renal causes, resistant | 1.6 | 2.4 | Resistant hypertension | Given in ruling 2. | Pedrosa 2011 | New row `renal.resistant`. |
+| Hyperthyroidism | no row | | | Anderson measured thyroxine and TSH in all 4429 and the abstract reports hypothyroidism only; Pedrosa's 0.8% does not say which direction; no series of hypertensives with a hyperthyroid figure was found. | | `ish.endocrine` keeps no row and is weighted as rare, which is a debt and is said as one. |
+| Hypothyroidism (bonus, one clause) | 1.2 | 3.6 | Referred hypertension | Append to `hypothyroid.referred` text: "Primary hypothyroidism in 3.0% of 4429 referred in a second series." | Anderson 1994 | Range unchanged. |
+
+**CONFIDENCE.** High that each figure is in its abstract. These are referral and clinic series from 1987 to 2004 and one prospective outpatient series; they order magnitudes and nothing finer, which is all a tier asks of them.
+
+---
+
+### Found while ruling (not asked, each one line)
+
+- `albuminuria` shifts `resistant.renal` by 1, and the mosaic marks chronic kidney disease present on albuminuria alone. Both contradict the project rule that albuminuria moves nothing on the map. Fixed inside rulings 2 and 3.
+- AHA/ACC 2025 Table 10 carries a prevalence column for each secondary cause. The card holds the list and not the figures; a person with the PDF can card them in one sitting and they would outrank the 1987 to 2004 series under the newest-guidance rule.
+- The coarctation gradient of 20 mmHg is still [S]. It was taken out of the alert in ruling 1 and was not verified.
+- KDIGO 2024 Table 1 is tagged S here on purpose; the two renal rules need only the 30 mg/g threshold, which is already [V] in the base.
+
+### Limits
+
+- Abstract level except where full text is stated. No pooled estimate was computed and no figure was derived by arithmetic; where an abstract gives a count and no percent, the count is quoted.
+- The engine consequences in rulings 1 and 2 come from reading `core/profile.ts` and `core/schema.ts`. No test or build was run, and nothing was checked in Present mode. Every new rule compares either no number or a number tagged V or S, so none is stripped from the lecture surface.
+- Every new clinical line is review-pending until the owner attests it.
+
+
+## Rulings: Diagnosis and evaluation
+
+### Diagnosis and evaluation seat: rulings from evidence
+
+Read-only on `/home/claude/ramani`. Nothing in the repository was changed. Every paper below was matched in PubMed in this session and its DOI is the one PubMed returned; the level at which each was read is stated beside it. Two PMIDs I had carried from memory were wrong when checked and are not used. Guideline statements come from the cards already in the base unless a line says otherwise. Build text is written in the pocket's own dialect and is a specification, not a patch.
+
+Final count: **3 new rows** on the left panel (adrenal mass, family history, creatinine rise on a RAS blocker). Hematocrit and onset are ruled out. Five existing controls convert with no row added. Three zero-input rules are ruled in. One can't-miss item is added (acute stroke) and one is deferred with its reason (acute coronary syndrome).
+
+The test applied to every proposed input: it earns a row only if (a) a guideline names it as an indication or a primary study gives its yield, and (b) it opens a cause that no input already on the panel can reach, or it is the one clue the engine already words in an alert and cannot record.
+
+---
+
+### 1. New left-panel inputs
+
+### 1a. Adrenal mass on imaging
+
+**RULING: IN.** One toggle, one rule. It is a guideline indication for three separate tests and it is the only way in to mild autonomous cortisol secretion, which has no habitus.
+
+**EVIDENCE**
+- 2025 AHA/ACC 3.2.3.1: hypertension with an incidental adrenal mass is a COR 1, LOE C-EO indication to screen for primary aldosteronism. Carded V, `evidence/hypertension/00-guidelines/2025-AHA-ACC.md` line 108.
+- ESE/ENSAT 2023 incidentaloma guideline (Fassnacht et al, Eur J Endocrinol 2023;189:G1, PMID 37318239, [DOI](https://doi.org/10.1093/ejendo/lvad066)), abstract read: every patient gets plasma or urinary metanephrines and a 1 mg dexamethasone test at a cut-off of 50 nmol/L; a post-dexamethasone cortisol above it without overt features is named MACS and should prompt a look for hypertension and diabetes. Carded V in `05-secondary-other/topic-hypercortisolism.md` lines 5 and 48 and `topic-pheochromocytoma-paraganglioma.md` line 15.
+- ESC 2024, body text read through an automated reader of the OUP page (class not captured): an adrenal incidentaloma with hypertension warrants a basic secondary work-up.
+- Yield, primary. Prete et al, Ann Intern Med 2022;175:325, PMID 34978855, [DOI](https://doi.org/10.7326/M21-1737), abstract read: 1305 benign adrenal tumours at 14 centres; nonfunctioning 49.7 percent, possible MACS 34.6, definite MACS 10.7, Cushing syndrome 5.0; adjusted prevalence ratio for hypertension 1.15 (1.04 to 1.27) in definite MACS and 1.37 (1.16 to 1.62) in Cushing syndrome; for three or more antihypertensives 1.31 (1.02 to 1.68) and 2.22 (1.62 to 3.05). Mantero et al, J Clin Endocrinol Metab 2000;85:637, PMID 10690869, [DOI](https://doi.org/10.1210/jcem.85.2.6372), abstract read: 1004 incidentalomas, 85 percent nonsecretory, 9.2 percent subclinical Cushing, 4.2 percent pheochromocytoma, 1.6 percent aldosteronoma; only 43 percent of the pheochromocytomas were hypertensive. Pelsma et al, Eur J Endocrinol 2023;189:S88, PMID 37801655, [DOI](https://doi.org/10.1093/ejendo/lvad134), abstract read: MACS against nonfunctioning, relative risk of hypertension 1.24 (1.16 to 1.32), adjusted mortality hazard ratio 1.54 (1.27 to 1.81), with the authors' own caution about heterogeneity.
+- ESH 2023 (card, V-am): aldosteronism in 1.6 to 4.3 percent of incidentalomas.
+
+**BUILD**
+- Finding, group `Targeted tests`: `{"id":"adrenal_mass","label":"Adrenal mass on imaging","kind":"toggle","initial":false}`. A toggle on purpose: normal adrenal imaging excludes none of the three, so no rule may read the off position and the alert says so.
+- Rule `adrenal.mass`: `when {"f":"adrenal_mass","is":true}`; `shift [{"node":"sdh.endocrine","delta":1,"cause":"cortisol"},{"node":"resistant.endocrine","delta":1}]`, the same weight `cortisol.screen` gives a habitus; no overlay shift, because the indication for aldosterone and metanephrines is a reason to look and not a result. `about: []`, since the alert outlives the exclusion of any one of the three. Grade E, source V, station 5.
+- Alert: "Adrenal mass with hypertension: aldosterone and renin, plasma free metanephrines and a 1 mg dexamethasone suppression test, whatever its size. About half of benign adrenal tumours fail to suppress cortisol, and normal adrenal imaging excludes none of the three."
+- Because: "An incidental adrenal mass is a COR 1 indication to screen for aldosteronism, and the European incidentaloma guideline asks for metanephrines and a dexamethasone test in every patient. Cortisol autonomy is common enough in these tumours to move the cell a little; aldosteronism and pheochromocytoma are marked suspected and move nothing until a result is recorded."
+- Cause marks in `sdh.endocrine`: add `adrenal.mass` to `suspectedBy` of `pa`, `cortisol` and `ppgl`. Mosaic, Chemical factor: `Cortisol excess` gains `suspectedBy:["adrenal.mass"]`.
+- Card line to add, `05-secondary-other/topic-hypercortisolism.md`: "Prete 2022 (Ann Intern Med 175:325, PMID 34978855): 1305 benign adrenal tumours, 14 centres; nonfunctioning 49.7%, possible MACS 34.6%, definite MACS 10.7%, Cushing syndrome 5.0%; hypertension aPR 1.15 (1.04 to 1.27) in definite MACS, 1.37 (1.16 to 1.62) in Cushing; three or more antihypertensives aPR 1.31 and 2.22 [V abstract]. Mantero 2000 (JCEM 85:637, PMID 10690869): 1004 incidentalomas; 85% nonsecretory, 9.2% subclinical Cushing, 4.2% pheochromocytoma, 1.6% aldosteronoma; 43% of the pheochromocytomas hypertensive [V abstract]."
+
+**CONFIDENCE: High.** Two guidelines and three cohorts agree. The weight of 1 is an authoring weight.
+
+### 1b. Family history
+
+**RULING: IN.** One choice, starting at "not taken". It is a guideline indication and it opens three causes nothing else can reach: familial aldosteronism, hereditary PPGL without paroxysms, and polycystic kidney disease at a preserved eGFR.
+
+**EVIDENCE**
+- 2025 AHA/ACC 3.2.3.1: family history of early-onset hypertension, or of stroke before 40, is a COR 1, LOE C-EO indication to screen for aldosteronism. Carded V, same line 108. The guideline gives a number for the stroke and none for "early-onset", so the option carries 40 for stroke only.
+- Endocrine Society 2016 and 2025, carded V in `04-primary-aldosteronism/familial-and-variants.md` lines 25 and 26: test for type I familial disease when aldosteronism is confirmed before 20 or there is a family history of aldosteronism or of stroke before 40; genetic screening of first-degree relatives.
+- Mulatero et al (PATOGEN), Hypertension 2011;58:797, PMID 21876069, [DOI](https://doi.org/10.1161/HYPERTENSIONAHA.111.175083), abstract read: 300 consecutive patients with primary aldosteronism; type I in 2 (0.66 percent), and of 199 informative families 12 (6 percent) had type II. This is yield among patients who already have aldosteronism. No study in this search gives the yield of screening on family history alone, which is why the option raises an alert and moves nothing.
+- PPGL: up to 40 percent carry a germline variant, carded V (`topic-pheochromocytoma-paraganglioma.md` line 11). ESC 2024 body text (automated reader): suspect PPGL where there is a family history of it.
+- Polycystic kidney disease: Chapman, Stepniakowski and Rahbari-Oskoui, Adv Chronic Kidney Dis 2010;17:153, PMID 20219618, [DOI](https://doi.org/10.1053/j.ackd.2010.01.001), review abstract read: most adults with ADPKD are hypertensive before any loss of kidney function. A review, so tagged S.
+- Monogenic forms: Liddle syndrome in 0.91 percent of early-onset hypertension and 1.72 percent with onset before 30, carded V (Liu 2018, `topic-monogenic-hypertension.md`).
+
+**BUILD**
+- Finding, group `Patient`: `{"id":"family_hx","label":"Family history","kind":"choice","options":["not taken","none relevant","early hypertension, stroke before 40 or aldosteronism","PPGL, MEN2, VHL, NF1 or SDHx","polycystic kidney disease"],"initial":"not taken"}`.
+- Rule `fh.aldosteronism`: `when` the third option; `shift []`; `about ["pa"]`; grade E, source V, station 5. Alert: "Family history of early hypertension, stroke before 40 or aldosteronism is a COR 1 indication to screen: aldosterone and renin on current drugs. If aldosteronism is confirmed, test for a germline cause." Because: "The 2025 guideline lists it on expert opinion. Among 300 patients with primary aldosteronism 0.66 percent had type I familial disease and 6 percent of families type II, which is yield after the diagnosis and not before it, so the history raises the question and moves nothing on the map." Marks `pa` and `nonaldo` suspected.
+- Rule `fh.ppgl`: `when` the fourth option; `shift [{"overlay":"ppgl","delta":1},{"node":"sdh.endocrine","delta":1,"cause":"ppgl"}]`; `about ["ppgl"]`; grade P for the weight, a Mendelian inference. Alert: "Family history of PPGL or a syndrome that carries it: plasma free metanephrines whatever the symptoms. Up to 40 percent of PPGL carry a germline variant." Marks `ppgl` suspected.
+- Rule `fh.pkd`: `when` the fifth option; `shift [{"node":"sdh.renal","delta":1,"cause":"parenchymal"}]`; grade P, source S. Alert: "Family history of polycystic kidney disease: renal ultrasound. Most adults with ADPKD are hypertensive before any loss of kidney function, so a normal eGFR does not clear the kidney." Add `fh.pkd` to `parenchymal.suspectedBy`, which today can be reached only through an eGFR below 60.
+- Rule `fh.ask`, the rule that makes "not taken" do work: `when {"all":[{"f":"family_hx","eq":"not taken"},{"any":[{"f":"age","op":"<","v":30},{"all":[{"f":"renin","eq":"suppressed"},{"f":"aldo","eq":"10 or more"}]},{"f":"paroxysms","is":true}]}]}`; `shift []`; grade E. Alert: "Take the family history: early hypertension, stroke before 40, aldosteronism, PPGL and its syndromes, polycystic kidneys." Because: "Onset before 30, a positive aldosterone screen and paroxysms each have a heritable cause whose only bedside clue is the family."
+- Card lines to add. `04-primary-aldosteronism/familial-and-variants.md`: "PATOGEN (Mulatero 2011, Hypertension 58:797, PMID 21876069): 300 consecutive PA patients; FH-I 2 (0.66%); FH-II in 12 of 199 informative families (6%) [V abstract]." `05-secondary-other/topic-renal-parenchymal-disease.md`: "ADPKD: most adults are hypertensive before any loss of kidney function (Chapman 2010 review, PMID 20219618) [S]."
+- Neurocutaneous stigmata, virilization and the Geller phenotype get no option. They stay in teaching text.
+
+**CONFIDENCE: High** that it earns the row; **medium** on the two P-graded weights.
+
+### 1c. Creatinine rise over 30 percent on an ACE inhibitor or ARB
+
+**RULING: IN.** One toggle with its confounders declared on the finding. It is the red flag the engine already names in the `secondary.aldosteronism` alert and cannot record, and it is the renovascular clue with a measured sensitivity.
+
+**EVIDENCE**
+- The 30 percent ceiling is guideline text and already carded V: KDIGO 2021 practice point 3.2.5 (`00-guidelines/KDIGO-2021-BP-CKD.md` line 44) and 2025 AHA/ACC (card line 150).
+- Origin of the number: Bakris and Weir, Arch Intern Med 2000;160:685, PMID 10724055, [DOI](https://doi.org/10.1001/archinte.160.5.685), abstract read: 12 randomized trials, 1102 patients on an ACE inhibitor; a rise of up to 30 percent that stabilizes within 2 months went with long-term preservation of renal function, and withdrawal is advised only beyond 30 percent or with a potassium of 5.6 or more.
+- Diagnostic accuracy: van de Ven et al, Kidney Int 1998;53:986, PMID 9551408, [DOI](https://doi.org/10.1111/j.1523-1755.1998.00840.x), abstract read: 108 patients at risk, controlled ACE inhibitor exposure, angiography in all; a rise of 20 percent or more found all 52 with severe bilateral disease or a stenosed solitary kidney, sensitivity 100 percent and specificity 70 percent, in a selected high-risk group, with no acute renal failure. Note the study's threshold is 20 and the guideline's ceiling is 30; the rule says which is which.
+- The competing explanations: Schmidt et al, BMJ 2017;356:j791, PMID 28279964, [DOI](https://doi.org/10.1136/bmj.j791), abstract read: 122,363 patients starting an ACE inhibitor or ARB; 2078 (1.7 percent) rose 30 percent or more, and they were more often women, older, with cardiorenal disease, and on an NSAID, a loop or a potassium-sparing diuretic; incidence rate ratios 3.43 for end-stage renal disease and 1.84 for death.
+- ESC 2024 body text (automated reader): RAS blockers can cause acute renal failure with tight bilateral stenoses or a stenosed solitary kidney.
+
+**BUILD**
+- Finding, group `Routine labs`, after `egfr`: `{"id":"cr_rise_rasi","label":"Creatinine rise over 30% on an ACEi or ARB","kind":"toggle","initial":false,"confoundedBy":[{"id":"cr.rise.other.cause","when":{"any":[{"f":"diuretic","is":true},{"f":"substances","in":["sodium-retaining: NSAID, glucocorticoid, licorice, estrogen","more than one class"]},{"f":"hf","in":["HFrEF","HFmrEF"]}]},"values":["true"],"weight":0.5,"text":"A diuretic, an NSAID or a low-output state explains a creatinine rise on a RAS blocker without any stenosis. Among 122,363 patients starting one, the 1.7 percent who rose 30 percent or more were more often on a loop or potassium-sparing diuretic or an NSAID. Correct the volume, stop the NSAID and repeat before imaging.","cards":["hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis"]}]}`.
+- Rule `ras.creatinine.rise`: `when {"f":"cr_rise_rasi","is":true}`; `shift [{"overlay":"renovascular","delta":1},{"node":"sdh.renal","delta":0.5,"cause":"ras"}]`, below the bruit's weights because the bruit is the more specific sign; `about ["renovascular"]`; grade E, source V, station 5.
+- Alert: "A creatinine rise beyond the expected 30 percent on a RAS blocker is a renovascular clue once volume depletion, an NSAID and low output are excluded: bilateral stenosis or a stenosed solitary kidney. In a high-risk cohort a 20 percent rise on a controlled ACE inhibitor challenge found every case of severe bilateral disease, at a specificity of 70 percent."
+- Because: "Filtration beyond a tight stenosis is held by efferent tone, which the drug removes, and with both kidneys or the only kidney behind a stenosis there is no reserve. The 30 percent is the guidelines' ceiling for an expected rise; the diagnostic study used 20 percent, in patients already suspected."
+- Cause marks: add `ras.creatinine.rise` to `ras.suspectedBy` and `fmd.suspectedBy`. Add `crisis.pe` to `ras.suspectedBy`, since the Pickering series is carded V in the same file and the crisis cell's own teaching says bilateral stenosis predisposes.
+- Card lines to add, `05-secondary-other/topic-atherosclerotic-renal-artery-stenosis.md` section 3, replacing the S tag on line 15: "Creatinine rise on a RAS blocker: expected ceiling 30% (KDIGO 2021 PP 3.2.5; Bakris and Weir 2000, PMID 10724055) [V]. van de Ven 1998 (Kidney Int 53:986, PMID 9551408): 108 at-risk patients, controlled ACE inhibitor challenge, rise of 20% or more 100% sensitive and 70% specific for severe bilateral disease or a stenosed solitary kidney, n 52 [V abstract]. Schmidt 2017 (BMJ 356:j791, PMID 28279964): 122,363 starters, 1.7% rose 30% or more, more often on NSAIDs, loop or potassium-sparing diuretics [V abstract]."
+
+**CONFIDENCE: High.**
+
+### 1d. Hematocrit
+
+**RULING: OUT.** No guideline attaches a decision to it and no study gives its yield for a cause of hypertension; the one intervention-grade signal belongs to a drug, which converts into item 2c at no cost in rows.
+
+**EVIDENCE**
+- 2025 AHA/ACC Table 6 lists a CBC in the routine panel with no action tied to the result (card line 59, V).
+- The base's own card, `05-secondary-other/topic-erythrocytosis-viscosity.md`: the population data are cross-sectional correlations near 0.27 to 0.29; polycythemia vera and the erythrocytosis of sleep apnea are marked physiological inference, not to be taught as established; the trial evidence is testosterone (24-hour systolic up 3.8 mmHg with a hematocrit rise of 3.2 points, White 2021, PMID 34191621; office systolic 13.2 mmHg against placebo, Olesen 2024, PMID 38088425), where the recordable fact is the androgen.
+
+**BUILD.** No finding. The Viscosity factor's androgen cause becomes recordable through the `androgen` option in 2c. The card's bedside line, check a hematocrit before and after testosterone, is said by that option's alert.
+
+**CONFIDENCE: High.**
+
+### 1e. Onset or tempo
+
+**RULING: OUT as an input.** It has guideline support and a place in one prediction rule, and it opens no cause the panel cannot already reach, so the evidence does not compel a row.
+
+**EVIDENCE**
+- 2025 AHA/ACC 3.2.3 names sudden onset and loss of previous control among triggers, on expert opinion (card line 104, V). ESH 2023 Table 13 does the same (card line 61, V-am).
+- Krijnen et al, Ann Intern Med 1998;129:705, PMID 9841602, [DOI](https://doi.org/10.7326/0003-4819-129-9-199811010-00005), abstract read: 477 patients referred for angiography; recent onset of hypertension is one of nine predictors of renal artery stenosis, area under the curve 0.84. Of the other eight the panel already holds age, sex, atherosclerotic disease, smoking, BMI and bruit, and after 1c it holds the creatinine response.
+- The cause tempo points to, renovascular disease, is reachable through four inputs after this ruling (bruit, creatinine rise, flash pulmonary edema, high renin with high aldosterone), and drug causes through 2c.
+
+**BUILD.** No finding. Default that keeps the engine honest: no alert may speak as if tempo had been assessed; `hhd.absent` stays the only dating inference and already says it is one. If the owner later wants it, the control is one choice in `Presentation` ("not established / long-standing and stable / abrupt onset or loss of previous control") and it would be row four.
+
+**CONFIDENCE: Medium.** This is the closest call of the five. The evidence for it is real and of the same level as family history; what separates them is that it adds no reachable cause.
+
+---
+
+### 2. Conversions without a new row
+
+### 2a. Neurological features: focal deficit folded in
+
+**RULING: CONVERT.** The toggle becomes a three-option choice, a focal deficit gets its own emergency rule, and acute stroke becomes a can't-miss item because its window is already carded.
+
+**EVIDENCE**
+- Zampaglione et al, Hypertension 1996;27:144, PMID 8591878, [DOI](https://doi.org/10.1161/01.hyp.27.1.144), abstract read in the first pass: among emergencies, neurological deficit in 21 percent, and cerebral infarction the commonest injury at 24 percent.
+- 2025 AHA/ACC 5.3.9.1 and 5.3.9.2, carded V at lines 156 to 160: thrombolysis below 185 over 110; no reperfusion, lower by 15 percent only from 220 over 120, and below that starting drugs within 48 to 72 hours carries COR 3, no benefit; hemorrhage with a systolic of 150 to 220, aim for 130 to under 140.
+
+**BUILD**
+- Finding `neuro_sx`: `label "Acute neurological features"`, `kind "choice"`, `options ["none","encephalopathic: confusion, seizure, visual loss","focal deficit"]`, `initial "none"`. It starts at "none" and not at "not assessed" because every input in `Presentation` is the complaint as volunteered and `complaint.silent` reads the group as a whole; one input with a third state would make that rule inconsistent.
+- What each option lights. "none": nothing, and `complaint.silent` reads it. "encephalopathic": `crisis.enceph`, unchanged except `{"f":"neuro_sx","eq":"encephalopathic: confusion, seizure, visual loss"}`. "focal deficit": new rule `crisis.stroke`, `when` that option and the severe pair (`sbp > 180` or `dbp > 120`); `shift [{"row":"crisis","delta":2}]` and no cell, since an emergency is defined by the organ injured; grade E, cut-offs V, station 2, priority 1.
+- Alert: "Can't miss: a focal deficit at a severe pressure is a stroke until imaging says otherwise, and the type sets the pressure. Thrombolysis needs below 185 over 110; with no reperfusion, lower only from 220 over 120, and by 15 percent; in hemorrhage with a systolic of 150 to 220, aim for 130 to under 140."
+- Because: "Neurological deficit and cerebral infarction led the emergency department series. The 25 percent first-hour rule belongs to encephalopathy; in an infarct below 220 over 120 early lowering has shown no benefit, so the same instruction given to both is wrong for one of them."
+- Can't-miss item: `{"id":"stroke","label":"Acute stroke","window":"Image before lowering; the type sets the threshold","cue":"Focal deficit with pressure above 180 or 120","detectedBy":["crisis.stroke"],"src":"V","cards":["hypertension/00-guidelines/2025-AHA-ACC"]}`.
+- `complaint.silent`: `{"f":"neuro_sx","eq":"none"}`.
+
+**CONFIDENCE: High.**
+
+### 2b. Chest pain: ischemic pain folded in
+
+**RULING: CONVERT.** The aortic toggle becomes a three-option chest pain choice. Ischemic pain at a severe pressure activates the crisis row. The acute coronary syndrome can't-miss item is deferred: the base holds no card with its window, and an alert may quote no figure that is not in a card.
+
+**EVIDENCE**
+- Zampaglione 1996, as above: chest pain was the most frequent sign in emergencies, 27 percent.
+- ESC 2024 body text (automated reader, class not captured): myocardial ischaemia is named with aortic dissection, eclampsia and heart failure among the presentations that need urgent pressure reduction.
+- No card in `evidence/hypertension/` carries a pressure target or a time window for an acute coronary syndrome (searched `00-guidelines/` and `07-matrix-audit/cell-audit.md`).
+
+**BUILD**
+- Finding: rename `aortic_pain` to `chest_pain`, `label "Chest pain"`, `kind "choice"`, `options ["none","ischemic","tearing or interscapular, with pulse deficit"]`, `initial "none"`.
+- What each option lights. "tearing": `crisis.aas`, unchanged except its condition. "ischemic": new rule `crisis.acs`, `when` that option and the severe pair; `shift [{"row":"crisis","delta":2}]`; grade E, source S, station 2, priority 1. Alert: "Ischemic chest pain at a severe pressure is acute target-organ injury: ECG and troponin now, and the acute coronary syndrome pathway sets the drugs." No number in it. Because: "Chest pain was the commonest sign of a hypertensive emergency in the emergency department series. The pocket holds no card for coronary pressure targets, so the rule names the injury and gives no figure."
+- Four references to update: `crisis.aas`, `complaint.silent` (`eq "none"`), the `aortic` topic's values, and `bb.no.indication`, whose exclusion list should count both tearing and ischemic pain as a reason for the beta blocker.
+- Deferred, with the debt named: a can't-miss item `acs` waits for a card from the acute coronary syndrome or chest pain guideline carrying the window. I did not open that guideline, so nothing from it is asserted here.
+
+**CONFIDENCE: High** on the conversion; the deferral is a statement about this base and not about the literature.
+
+### 2c. Pressor substances, by mechanism class
+
+**RULING: CONVERT.** One choice by mechanism, so the mosaic lights the factor the drug acts through and not three at once. It also repairs a defect found while checking: `pheo.screen` is withheld by any pressor substance, so an NSAID silences the metanephrine screen in a patient with paroxysms.
+
+**EVIDENCE**
+- Grossman and Messerli, Am J Med 2012;125:14, PMID 22195528, [DOI](https://doi.org/10.1016/j.amjmed.2011.05.024), review abstract read: the agents sort into sodium retention or volume expansion, sympathetic activation, and direct action on arteriolar smooth muscle, with a remainder of undefined mechanism. That is the class structure used here.
+- Members and sizes are already carded in `05-secondary-other/topic-drug-substance-induced-hypertension.md`: NSAIDs, mean pressure up 5.0 mmHg and beta blocker antagonism [V]; licorice [V]; estrogen-containing contraception, relative risk 1.8 for incident hypertension [V]; bevacizumab, all-grade hypertension 23.6 percent [V]; ESA acting by vasoconstriction independent of red cell mass [V]; calcineurin inhibitors through NCC [V]. Testosterone in `topic-erythrocytosis-viscosity.md` [V].
+- Sympathomimetics, tricyclics and SNRIs as causes of a falsely raised normetanephrine: `topic-pheochromocytoma-paraganglioma.md` section 5.
+- ESC 2024 body text (automated reader) names corticosteroids, calcineurin inhibitors, NSAIDs, tyrosine kinase inhibitors, combined oral contraception and cold medication.
+
+**BUILD**
+- Finding `substances`: `label "Pressor substance, by mechanism"`, `kind "choice"`, `options ["none","sodium-retaining: NSAID, glucocorticoid, licorice, estrogen","sympathomimetic: decongestant, stimulant, SNRI","vasoconstrictor: calcineurin inhibitor, VEGF inhibitor, ESA","androgen","more than one class"]`, `initial "none"`.
+- Rule `substances`, kept: `when {"not":{"f":"substances","eq":"none"}}`, overlay `drugs` +3, alert unchanged.
+- One small rule per class, because a cause is marked by a rule id and never by a condition. Each fires on its own option or on "more than one class", which marks suspected and never recorded.
+  - `substances.sodium`: marks the Volume causes `NSAIDs`, `Licorice, apparent mineralocorticoid excess, Liddle` and `Glucocorticoids` suspected. Alert: "Sodium-retaining agent: it blunts diuretics and RAS blockers, NSAIDs raising mean pressure about 5 mmHg in pooled trials, and licorice mimics mineralocorticoid excess with renin and aldosterone both low." Source V.
+  - `substances.sympathetic`: marks the Neural cause `Stimulants, decongestants, SNRIs` suspected. Alert: "Sympathomimetic or SNRI on board: it can produce the paroxysms and raise normetanephrine, so remove it before screening for pheochromocytoma." Source S.
+  - `substances.vasoconstrictor`: marks the Reactivity causes `Calcineurin inhibitors`, `VEGF pathway inhibitors` and `Erythropoiesis-stimulating agents` suspected. Alert: "Calcineurin inhibitor, VEGF pathway inhibitor or ESA: the pressure is treated so the drug can continue." Source S.
+  - `substances.androgen`: marks the Viscosity cause `Testosterone and androgenic steroids` recorded, since the option names it. Alert: "Testosterone raised 24-hour systolic by about 4 mmHg in trials and the rise tracked the hematocrit: check a hematocrit before and after." Source V.
+- `pheo.screen`: replace `{"f":"substances","is":true}` in its exclusion with `{"f":"substances","in":["sympathomimetic: decongestant, stimulant, SNRI","more than one class"]}`.
+- Mosaic: move `suspectedBy:["substances"]` on `Cocaine`, `NSAIDs` and `Licorice` to the class rules above; cocaine sits with the sympathomimetic class.
+- No card line is needed for the members. Add to `topic-drug-substance-induced-hypertension.md`: "Mechanism classes follow Grossman and Messerli, Am J Med 2012;125:14, PMID 22195528 [S, review abstract]."
+
+**CONFIDENCE: Medium to high.** The classes are a review's and not a guideline's; the member data are verified.
+
+### 2d. Endocrine habitus, with acromegalic features
+
+**RULING: CONVERT.** One choice with "not examined" as its start, which also gives the sign the third position an examination needs.
+
+**EVIDENCE**
+- Hypertension in about 20 to 30 percent of acromegaly, through sodium retention and sleep apnea: `05-secondary-other/topic-acromegaly-rare-endocrine.md`, tagged S (Kamenicky 2021 review, PMID 33168155).
+- IGF-1 as the test: the same card, tagged S. The Endocrine Society guideline (Katznelson et al, J Clin Endocrinol Metab 2014;99:3933, PMID 25356808, [DOI](https://doi.org/10.1210/jc.2014-2700)) was matched and its abstract read; the abstract does not state the individual recommendations, so the IGF-1 line stays S.
+- No yield figure exists for screening hypertensive patients on habitus. The conversion is justified by cost, none, and by the cause list, where acromegaly is named in the Endocrine cell and the Chemical factor and nothing can mark it.
+
+**BUILD**
+- Finding: rename `cushingoid` to `endocrine_habitus`, `label "Endocrine habitus"`, `kind "choice"`, `options ["not examined","none","cushingoid","acromegalic"]`, `initial "not examined"`.
+- What each option lights. "not examined" and "none": nothing, and no rule may read either as reassurance. "cushingoid": `cortisol.screen`, unchanged except its condition. "acromegalic": new rule `acromegaly.screen`, `shift [{"node":"sdh.endocrine","delta":1,"cause":"acromegaly"},{"node":"resistant.endocrine","delta":1}]`, grade E, source S, station 5. Alert: "Acral enlargement, frontal bossing, macroglossia or a widening jaw: measure IGF-1, and look for sleep apnea." Because: "The habitus is a reason to test and not a diagnosis. Hypertension accompanies acromegaly in about a quarter, through sodium retention and sleep apnea."
+- Cause marks: `acromegaly.suspectedBy:["acromegaly.screen"]` in `sdh.endocrine` and on the Chemical factor.
+
+**CONFIDENCE: Medium.** Sound and free; rests on secondary sources.
+
+---
+
+### 3. Zero-input rules
+
+### 3a. Hyperkalemia with metabolic acidosis at a preserved eGFR, off the drugs that cause it
+
+**RULING: IN, with a citable number.** The rule uses a potassium above 5.0 and a bicarbonate below 22, which are the reference limits of the Gordon syndrome cohort itself, and says in its reason that a normal bicarbonate does not exclude the syndrome.
+
+**EVIDENCE**
+- Boyden et al, Nature 2012;482:98, PMID 22266938, [DOI](https://doi.org/10.1038/nature10814), full text read in PubMed Central (PMC3278668), Table 1: 52 kindreds, 126 affected, defined by renal hyperkalemia with otherwise normal renal function; hypertension in 71 percent and acidosis in 82 percent. Reference ranges printed in the table: potassium 3.5 to 5.0, bicarbonate 22 to 28. Means by genotype, potassium and bicarbonate: CUL3 7.5 and 15.5; KLHL3 recessive 6.8 and 17.6; KLHL3 dominant 6.2 and 17.2; WNK4 6.4 and 20.8; WNK1 5.8 and 22.4. Thiazides reverse the phenotype. The base's card held the genetics and the thiazide reversal at abstract level; these numbers are new to it.
+- Calcineurin inhibitors as the acquired form: `05-secondary-other/2011-CNI-HTN.md`, V.
+- A second citable anchor for the lower limit: Kraut and Madias, Clin J Am Soc Nephrol 2018;13:343, PMID 29339355, [DOI](https://doi.org/10.2215/CJN.11941017), abstract read: the expected normal range of venous total CO2 at sea level is 23 to 30, and laboratories often report limits as low as 18 to 20. So 22 is conservative against that range and identical to the cohort's.
+- Why not the 5.5 already in the pocket: it answers when to hold an MRA (AMBER, KDIGO). The WNK1 kindreds average 5.8 with a standard deviation of 0.8, so a share of them sit between 5.0 and 5.5. Two numbers, two questions.
+- The differential in diabetes, hyporeninemic hypoaldosteronism: DeFronzo, Kidney Int 1980;17:118, PMID 6990088, [DOI](https://doi.org/10.1038/ki.1980.14), matched by citation only; PubMed holds no abstract and I did not read the paper. It is therefore worded as a differential, tagged S, with no figure.
+
+**BUILD**
+- Rule `hyperk.acidosis`: `when {"all":[{"f":"k","op":">","v":5.0},{"f":"hco3","op":"<","v":22},{"f":"egfr","op":">=","v":60},{"not":{"f":"ras_blocker","is":true}},{"not":{"f":"mra","is":true}},{"not":{"f":"substances","in":["sodium-retaining: NSAID, glucocorticoid, licorice, estrogen","more than one class"]}}]}`; `shift [{"node":"sdh.volume","delta":0.5},{"node":"resistant.volume","delta":0.5}]`, half of what `transplant.cni` gives; grade P, cut-offs V, station 5.
+- Alert: "Potassium above 5.0 with a bicarbonate below 22 at a preserved eGFR, off a RAS blocker, an MRA and an NSAID: think sodium chloride cotransporter overactivity, Gordon syndrome or a calcineurin inhibitor, where a thiazide is the matched drug. In diabetes hyporeninemic hypoaldosteronism is the commoner explanation, and the pocket cannot see trimethoprim, heparin, amiloride or a hemolysed sample."
+- Because: "Hyperkalemia with otherwise normal renal function defined the syndrome in 126 affected members of 52 kindreds; acidosis was present in 82 percent and mean bicarbonate ran from 15.5 to 22.4 by genotype, so a normal bicarbonate does not exclude it. Both cut-offs are that cohort's reference limits and not treatment thresholds: the 5.5 in the hyperkalemia rule answers when to hold an MRA, which is a different question."
+- Mosaic, Volume factor: add cause `{"label":"Gordon syndrome (NCC overactivity)","grade":"E","suspectedBy":["hyperk.acidosis"],"cards":["hypertension/05-secondary-other/topic-monogenic-hypertension"]}`; add `hyperk.acidosis` to the Reactivity factor's `Calcineurin inhibitors` `suspectedBy`.
+- Card line to add, `05-secondary-other/topic-monogenic-hypertension.md` section 2: "Boyden 2012 Table 1 (full text, PMC3278668): 52 kindreds, 126 affected; hypertension 71%, acidosis 82%; reference ranges K 3.5 to 5.0, HCO3 22 to 28; mean K and HCO3 by genotype CUL3 7.5 and 15.5, KLHL3 recessive 6.8 and 17.6, KLHL3 dominant 6.2 and 17.2, WNK4 6.4 and 20.8, WNK1 5.8 and 22.4; 94% of CUL3 hypertensive by 18 [V full text]."
+
+**CONFIDENCE: High** on the thresholds and their source; **medium** on the sentence about diabetes until that paper is read.
+
+### 3b. Severe pressure with the fundus not examined
+
+**RULING: IN.** At a pressure above 180 or 120 with the fundus "not examined", the engine asks for it. The retina is the one route to the emergency call that needs no symptom, and it is the examination that is usually skipped.
+
+**EVIDENCE**
+- ESC 2024 body text (automated reader, class in Recommendation Table 10 not captured): fundoscopy is recommended in the work-up of malignant hypertension and hypertensive emergencies and in hypertensive patients with diabetes, and a screening pressure above 180 over 110 requires exclusion of an emergency.
+- Bruce et al (FOTO-ED), N Engl J Med 2011;364:387, PMID 21268749, [DOI](https://doi.org/10.1056/NEJMc1009733), full text of the letter read in PubMed Central: 350 emergency department patients with headache, focal deficit, visual change or a diastolic of 120 or more; emergency physicians performed ophthalmoscopy in 48 (14 percent); photography found relevant findings in 44 (13 percent), including 10 with grade 3 or 4 hypertensive retinopathy; of 33 findings not already known, 27 were found by photography alone, and in the 5 of those 33 who had been examined by an emergency physician the fundus was recorded as normal.
+- Henderson et al, West J Emerg Med 2012;13:529, PMID 23359839, [DOI](https://doi.org/10.5811/westjem.2011.10.6755), abstract read: 21 patients with a diastolic of 120 or more, 7 (33 percent) with grade III or IV retinopathy, median age 33 against 50. Small, and the alert gives the count and not only the percentage.
+- Muiesan et al, J Hypertens 2017;35:1660, PMID 28306635, [DOI](https://doi.org/10.1097/HJH.0000000000001354), abstract read in the first pass: a phone-mounted device found what conventional ophthalmoscopy by a trainee did not.
+
+**BUILD**
+- Rule `fundus.ask`: `when {"all":[{"any":[{"f":"sbp","op":">","v":180},{"f":"dbp","op":">","v":120}]},{"f":"retinopathy","eq":"not examined"}]}`; `shift []`; grade E, cut-offs V (the pocket's severe pair, which lies inside the European 180 over 110), station 2, priority after the can't-miss band.
+- Alert: "Severe pressure with the fundus not examined: look, or photograph it. Hemorrhages, exudates or papilledema make this an emergency with no symptom at all, and 7 of 21 emergency department patients with a diastolic of 120 or more had them."
+- Because: "The emergency call can rest on the retina alone, and it is the examination most often skipped: emergency physicians looked in 14 percent of 350 patients who warranted it, and recorded a normal fundus in all 5 they examined among those with a relevant finding. A fundus called normal by direct ophthalmoscopy in untrained hands is weak evidence of a normal retina."
+- Card lines to add, `09-end-organ-damage/2007-eye-in-hypertension.md`, new section "Who looks": the three studies above with the figures as written, each tagged with the level read.
+
+**CONFIDENCE: High.**
+
+### 3c. Masked hypertension suspected from organ damage at a normal office pressure
+
+**RULING: IN.** Recorded damage beside an office pressure below 130 over 80 with no out-of-office reading raises an alert to measure out of office. No shift, because damage never moves the map. The rule is graded P: it reads an association backwards and says so.
+
+**EVIDENCE**
+- Cuspidi et al, Am J Hypertens 2015;28:806, PMID 25468808, [DOI](https://doi.org/10.1093/ajh/hpu231), abstract read: 12 studies, 4884 untreated people; left ventricular mass index 79.2 in normotension, 91.6 in masked hypertension and 102.9 in sustained hypertension, each step significant.
+- Outcome: masked hypertension 1.24 (1.12 to 1.37) for all-cause death, equal to sustained, in the Spanish registry; 56 to 62 percent of clinic-controlled SPRINT participants uncontrolled out of office. Both carded V and already quoted by the `masked` alert, so this alert quotes neither.
+- Guideline. ESH 2023, card V-am: out-of-office measurement in high-normal office pressure to detect masked hypertension, class I, level B. ESC 2024 body text (automated reader): the threshold for acting on a screening office pressure should be lower where there are markers of organ damage. The 2018 ESC/ESH table that lists a normal office pressure with organ damage as a setting for masked hypertension was not opened in this session and is not relied on. The 2025 AHA/ACC wording on who to screen is still tagged U in `01-measurement/white-coat-masked.md` line 51 and I could not open the guideline text to settle it; the rule does not cite it.
+
+**BUILD**
+- Rule `masked.suspect`: `when {"all":[{"f":"sbp","op":"<","v":130},{"f":"dbp","op":"<","v":80},{"not":{"f":"home_sbp","op":">","v":0}},{"not":{"f":"abpm_sbp","op":">","v":0}},{"any":[{"f":"lvh","in":["concentric remodelling","eccentric hypertrophy","concentric hypertrophy"]},{"f":"uacr","op":">=","v":30},{"f":"retinopathy","in":["arteriolar narrowing or AV nicking","hemorrhages or exudates","papilloedema"]},{"f":"wmh","eq":"present"}]}]}`; `shift []`; grade P, cut-offs V, station 3.
+- Alert: "Organ damage at an office pressure below 130 over 80 with no out-of-office reading: measure at home or over 24 hours before reassuring. The office cuff cannot see masked hypertension, and it carries the risk of the sustained kind."
+- Because: "Left ventricular mass in masked hypertension sat between true normotension and sustained hypertension across 4884 untreated people, so damage beside a normal office reading makes it more likely that the office reading is not the patient's pressure. That reads an association backwards and is an inference: the damage may have another cause, and the out-of-office reading is what tells them apart."
+- A reduced eGFR is left out of the damage list on purpose: in this pocket it is the kidney as a cause.
+- Card line to add, `01-measurement/white-coat-masked.md` section 2: "Cuspidi 2015 (Am J Hypertens 28:806, PMID 25468808): 12 studies, 4884 untreated; LVMI 79.2 normotensive, 91.6 masked, 102.9 sustained [V abstract]."
+
+**CONFIDENCE: Medium to high.** The association is solid; the US guideline wording remains open and is the one thing here worth a person opening the document for.
+
+---
+
+### 4. The 591 percent figure
+
+**RULING: IN. It returns to the `abpm.htn` alert, in one sentence that names what the number is and gives the hazard ratios beside it.**
+
+**EVIDENCE**
+- Staplin et al, Lancet 2023;401:2041, PMID 37156250, [DOI](https://doi.org/10.1016/S0140-6736(23)00733-X). Abstract read in PubMed: with clinic systolic set at 100 percent, night systolic was the most informative measure for all-cause death (591 percent) and cardiovascular death (604 percent); per 1 SD, 24-hour systolic 1.41 (1.36 to 1.47) against clinic 1.18 (1.13 to 1.23). Carded V in `01-measurement/2023-SPANISH-ABPM-REGISTRY.md` line 30 and `abpm.md` line 47.
+- What the number is. Read from the open-access copy of the full text through an automated reader, not by eye: informativeness is 100 times the Wald chi-square of the measure's adjusted Cox model over that of clinic systolic, 361.7 against 61.2 for all-cause death; night systolic 1.42 (1.37 to 1.47) per SD of 11.5 mmHg. These three values are not yet in a card and are tagged S until a person opens Tables 2 and 3.
+- So the figure exists, is verified, and is a ratio of model-fit statistics. It is neither a hazard ratio nor a probability, which is exactly how a number followed by "percent" will be heard unless the sentence stops it.
+
+**BUILD**
+- `abpm.htn` alert, using only figures already tagged V: "A 24-hour mean at or above 125 systolic is high out-of-office pressure by the 2025 AHA/ACC definition; ESC 2024 sets it at 130. Read the night first: in the Spanish registry of 59,124 adults the model-fit statistic for night systolic was 5.9 times that for clinic systolic (relative informativeness 591 against 100). That ranks the measurements; it is not a hazard ratio or a probability. Per standard deviation the hazard ratios for death were 1.41 for the 24-hour mean and 1.18 for clinic."
+- `abpm.htn` because: strike the sentence that says the figure is in no card and cannot exist, and replace it with: "Informativeness is the Wald chi-square of each measure's model relative to clinic systolic. It says which reading sorts patients by risk best and says nothing about how much risk a given night pressure carries."
+- Card line to add, `01-measurement/2023-SPANISH-ABPM-REGISTRY.md` under Results: "Informativeness = 100 x Wald chi-square of the measure / Wald chi-square of clinic SBP; all-cause death 361.7 night against 61.2 clinic; night SBP HR 1.42 (1.37 to 1.47) per 1 SD of 11.5 mmHg, top four fifths [S, read through an automated reader of the open-access PDF; open Tables 2 and 3 to promote to V]." Once promoted, the alert's last sentence can give night 1.42 in place of the 24-hour 1.41.
+- One statement, one sentence: the figure lives in `abpm.htn` only. `nocturnal.htn` cites the card and does not repeat it. The card's own board pearl, "about 6 times as informative", should carry the same qualifier.
+
+**CONFIDENCE: High.**
+
+---
+
+### 5. Orthostatic measurement
+
+**RULING: The 15 over 7 criterion is citable to one derivation study and is not a guideline criterion, so it is taught in one sentence and never becomes the engine's threshold. The control should name its baseline: CONVERT, no row, by splitting the negative.**
+
+**EVIDENCE**
+- Shaw et al, J Hypertens 2017;35:1019, PMID 28129252, [DOI](https://doi.org/10.1097/HJH.0000000000001265), abstract read: 831 patients and controls at one autonomic centre; against supine-to-standing 20 over 10 as reference, a seated-to-standing systolic fall of 15 or more had sensitivity 80.2 percent and specificity 88.9 percent, and a diastolic fall of 7 or more 87.2 and 87.2 percent.
+- Juraschek et al, AHA scientific statement, Hypertension 2024;81:e16, PMID 38205630, [DOI](https://doi.org/10.1161/HYP.0000000000000236), full text read in PubMed Central: the recommended protocol is 5 to 10 minutes supine and then within 3 minutes of standing; seated protocols are an accepted alternative at the cost of sensitivity; the 15 over 7 threshold is noted as a suggestion that "has not been replicated in frailer or older populations".
+- ESC 2024 body text (automated reader): 20 over 10 at 1 and or 3 minutes after 5 minutes seated or lying, at the first visit and when symptoms arise, with lying described as possibly more sensitive and less practical. So the newest guidance that addresses the threshold keeps 20 over 10 from either baseline, and the engine's threshold stands.
+- The base's card already records that the trials measured seated to standing and under-detect (`01-measurement/orthostatic-hypotension-treated.md`, Juraschek 2021 limitations).
+
+**BUILD**
+- Finding `standing_drop`: `label "Standing BP fall at 1 and 3 min"`, `options ["not measured","under 20/10, supine baseline","under 20/10, seated baseline","20/10 or more"]`, `initial "not measured"`. A positive is a positive from either baseline; only the negative needs its baseline, because only the negative differs in meaning.
+- `orthostasis.asymptomatic`: unchanged, still `eq "20/10 or more"`.
+- New rule `orthostasis.seated.negative`: `when {"all":[{"f":"standing_drop","eq":"under 20/10, seated baseline"},{"f":"orthostasis","in":["light-headedness on standing","syncope or near-syncope on standing"]}]}`; `shift []`; grade E, cut-offs S, station 6. Alert: "A seated baseline under-detects: repeat after 5 minutes supine before calling these symptoms something else. From seated, a fall of 15 over 7 found supine-defined orthostatic hypotension with a sensitivity near 80 percent in one autonomic clinic cohort, a threshold not replicated in older or frailer patients." Because: "The 20 over 10 definition was built on a supine baseline. A seated negative in a symptomatic patient is a less sensitive test read as a negative one."
+- No rule reads either negative as reassurance.
+- Card lines to add, `01-measurement/orthostatic-hypotension-treated.md` under Definition: "Seated baseline: Shaw 2017 (J Hypertens 35:1019, PMID 28129252), 831 people at one autonomic centre; sit-to-stand SBP fall 15 or more, sensitivity 80.2%, specificity 88.9%; DBP fall 7 or more, 87.2% and 87.2%, against supine 20/10 [V abstract]. AHA 2024 statement (PMID 38205630): supine 5 to 10 min then within 3 min standing is recommended; seated is an alternative with lower sensitivity; 15/7 noted as unreplicated in older or frailer patients [V full text]."
+
+**CONFIDENCE: High.**
+
+---
+
+### Summary
+
+| Item | Ruling | Rows added |
+|---|---|---|
+| 1a Adrenal mass | IN, toggle, `adrenal.mass` | 1 |
+| 1b Family history | IN, choice from "not taken", four rules | 1 |
+| 1c Creatinine rise on a RAS blocker | IN, toggle with `confoundedBy`, `ras.creatinine.rise` | 1 |
+| 1d Hematocrit | OUT; androgen becomes an option in 2c | 0 |
+| 1e Onset or tempo | OUT; opens no cause the panel cannot reach | 0 |
+| 2a Focal deficit | CONVERT `neuro_sx` to three options; `crisis.stroke`; stroke is a can't-miss item | 0 |
+| 2b Ischemic chest pain | CONVERT to `chest_pain`, three options; `crisis.acs`; can't-miss item deferred, no card | 0 |
+| 2c Pressor substances | CONVERT to six options by mechanism; repairs `pheo.screen` | 0 |
+| 2d Endocrine habitus | CONVERT to four options from "not examined"; `acromegaly.screen` | 0 |
+| 3a Hyperkalemic acidosis | IN; potassium above 5.0, bicarbonate below 22, from Boyden Table 1 | 0 |
+| 3b Fundus at a severe pressure | IN; `fundus.ask` | 0 |
+| 3c Masked from organ damage | IN, graded P; `masked.suspect` | 0 |
+| 4 The 591 percent | IN, `abpm.htn` only, named as a ratio of model-fit statistics | 0 |
+| 5 Orthostatic baseline | 15 over 7 is one study and stays a sentence; control splits its negative by baseline | 0 |
+
+New rows on the left panel: **3**. New rules: 17. New can't-miss items: 1 (acute stroke).
+
+### Found while checking
+
+- `pheo.screen` is withheld whenever `substances` is true, so an NSAID suppresses the metanephrine screen in a patient with paroxysms. The exclusion was meant for sympathomimetics. Fixed by 2c.
+- `bb.no.indication` reads `aortic_pain`; it must follow the rename in 2b.
+- The `abpm.htn` reason still asserts that the 591 percent figure is in no card. CLAUDE.md has been corrected and the rule has not.
+- The base's monogenic card held Gordon syndrome at abstract level. The full text is open in PubMed Central and carries the cohort's potassium and bicarbonate by genotype, which is what settled item 3a.
+
+### What was not read, stated plainly
+
+- The 2025 AHA/ACC guideline text itself (PMIDs 40811497, 40811516, 40815242) is not in PubMed Central and was not opened; every statement attributed to it comes from the base's V-tagged card. Its wording on who to screen for masked hypertension remains U.
+- ESC 2024 was read as body text through an automated reader of the journal page, three segments of about 100,000 characters each out of roughly 650,000. Its recommendation tables, and so its classes and levels, did not come through.
+- The Staplin chi-square values and the night hazard ratio were read by the same kind of reader from the open-access PDF, not by eye.
+- DeFronzo 1980 was matched by citation only; PubMed holds no abstract for it. Katznelson 2014, Grossman 2012, Chapman 2010 and the ESE/ENSAT guideline were read at abstract level.
+
+
+## Rulings: Mechanisms and the mosaic
+
+### Mechanisms and hemodynamics seat: rulings
+
+Seat: mechanisms and hemodynamics. Owner direction: rule from evidence, escalate only a genuine tie.
+Binding rules read first: `/home/claude/ramani/CLAUDE.md` (couplings declared only where a card supports them, tier obligate or conditional, grade E, P or C, `through` naming the source's own cells, no coefficient), `/home/claude/braunwald/engine-digest.md`, this seat's earlier report `out/mechanisms.md`, and the `mosaic` block of `pockets/hypertension/pocket.json`.
+
+Level read is stated per paper: "abstract" means the PubMed abstract was opened for this review; "full text" means the PubMed Central article was opened. All PubMed metadata and abstracts in this file came from PubMed.
+
+One discipline applies throughout and is worth stating once, because it decides three of these rulings: the engine's null card is about **angiotensin II and sympathetic indices in essential hypertension** (PMID 14610101). That is one question. It does not answer whether aldosterone drives sympathetic outflow, whether a diseased kidney does, or whether angiotensin II does so in renovascular disease or in renal failure, and those are the questions the Braunwald figure is actually asking.
+
+---
+
+### 1. Chemical to neural (RAAS activation driving sympathetic outflow)
+
+**RULING.** Declare `chemical` to `neural`, conditional, grade C, held to primary aldosteronism (`ifOverlay: ["pa"]`), on Kontak's reversible sympathetic overactivity after adrenalectomy; the angiotensin-to-sympathetic arrow of Figure 26.8 is **not** declared for essential hypertension, because three human studies including a randomised crossover found no effect, and the renovascular case is already drawn by `caliber` to `neural`.
+
+**EVIDENCE.**
+- For the coupling: Kontak AC et al., J Clin Endocrinol Metab 2010;95:4756-4761. PMID 20660053. [DOI](https://doi.org/10.1210/jc.2010-0823). Cross-sectional microneurography in 14 patients with biochemically proven primary aldosteronism against 20 with essential hypertension and 18 normotensive controls, with 7 adenoma patients restudied a month after unilateral adrenalectomy. Nerve traffic was higher than normotensive (40 plus or minus 3 against 30 plus or minus 2 bursts per minute, P = 0.014) and no different from essential hypertension; after adrenalectomy it fell to 27 plus or minus 4 (P = 0.01) with aldosterone and pressure. Abstract read; the PubMed Central record returned no full text on request, so the within-patient numbers above are the abstract's own. Not carded.
+- Against, and why the grade is C: Miyajima E et al., Hypertension 1991;17:1057-1062. PMID 1828457. [DOI](https://doi.org/10.1161/01.hyp.17.6.1057). Microneurography in 8 renovascular and 11 primary aldosteronism patients against 20 essential hypertensives and 20 normotensives: traffic was **lower** in aldosteronism than in essential hypertension (P less than 0.01). Abstract read. Two small cohorts disagree about the same entity, which is what C is for.
+- Against the essential-hypertension arrow: Schlaich MP et al., Hypertension 2004;43:169-175. PMID 14610101 (already carded, `06-physiology/07`); Krum H et al., Am J Physiol Heart Circ Physiol 2006;290:H1706-H1712. PMID 16284232. [DOI](https://doi.org/10.1152/ajpheart.00885.2005), a randomised three-way placebo-controlled crossover in 19 essential hypertensives in which two angiotensin receptor blockers lowered pressure by about 11 over 6 mm Hg and changed neither nerve firing nor whole-body norepinephrine spillover; Grassi G et al., J Hypertens 1998;16:1789-1796. PMID 9869013. [DOI](https://doi.org/10.1097/00004872-199816120-00012), lisinopril for 2 months in 9 patients, renin up sixfold, pressure down 11 mm Hg, nerve traffic unchanged. Abstracts read.
+- The one human experiment that does show angiotensin II raising nerve traffic needed the baroreflex taken out of the way: Matsukawa T et al., Am J Physiol 1991;261:R690-R696. PMID 1887957. [DOI](https://doi.org/10.1152/ajpregu.1991.261.3.R690). In normal volunteers, infused angiotensin II lowered traffic on its own and raised it only when nitroprusside held arterial and central venous pressure at baseline. Abstract read. That is a pressor-independent central or reflex action in health, not a statement about an untreated hypertensive, so it belongs in the card and under no coupling.
+
+**BUILD.**
+
+```json
+{
+  "from": "chemical",
+  "to": "neural",
+  "tier": "conditional",
+  "through": ["sdh.endocrine", "resistant.endocrine"],
+  "ifOverlay": ["pa"],
+  "grade": "C",
+  "because": "In primary aldosteronism muscle sympathetic nerve activity sat at essential-hypertensive levels and fell after adrenalectomy with the aldosterone, so the mineralocorticoid signal is read as sympathoexcitatory in this entity alone. An earlier cohort found the opposite, lower traffic in aldosteronism than in essential hypertension, which is why this is taught as contested. Angiotensin II itself is not drawn into Neural: plasma concentrations tracked no sympathetic index, and neither an ACE inhibitor nor two angiotensin receptor blockers changed nerve firing in essential hypertension."
+}
+```
+Cards: `hypertension/06-physiology/07-autonomic-and-airflow`, `hypertension/06-physiology/04-raas-and-hormones`, `hypertension/04-primary-aldosteronism/...` (whichever file the seat for causes keeps the PA physiology in).
+
+Card line to add, `evidence/hypertension/06-physiology/07-autonomic-and-airflow.md`, section 2, after the established-hypertension paragraph:
+
+> **Aldosteronism.** Microneurography in 14 patients with proven primary aldosteronism, 20 with essential hypertension and 18 normotensive controls: traffic 40 plus or minus 3 against 30 plus or minus 2 bursts per minute in the normotensive group (P = 0.014) and no different from essential hypertension at 41 plus or minus 3; in 7 adenoma patients restudied one month after unilateral adrenalectomy it fell from 38 plus or minus 5 to 27 plus or minus 4 bursts per minute (P = 0.01) with aldosterone from 72.4 to 11.4 ng/dL and pressure from 155/94 to 117/77 mm Hg [V] (Kontak AC et al., J Clin Endocrinol Metab 2010;95:4756-4761. PMID 20660053. DOI 10.1210/jc.2010-0823). N 14 and 7, uncontrolled before and after. An earlier series reported traffic **lower** in aldosteronism than in essential hypertension (Miyajima E et al., Hypertension 1991;17:1057-1062. PMID 1828457) [V], so the direction is contested and is taught as such.
+>
+> **Angiotensin II is a separate question with a separate answer.** Infused angiotensin II lowered nerve traffic in normal volunteers through the baroreflex and raised it only when nitroprusside held arterial and central venous pressure constant [V] (Matsukawa T et al., Am J Physiol 1991;261:R690-R696. PMID 1887957). In patients, chronic ACE inhibition left traffic unchanged while renin rose sixfold [V] (PMID 9869013), and in a randomised placebo-controlled crossover two angiotensin receptor blockers lowered pressure without changing nerve firing or norepinephrine spillover [V] (PMID 16284232). The engine therefore lends nothing from Chemical to Neural in primary hypertension, and says why.
+
+**CONFIDENCE.** High that the coupling as written is honest; moderate that it should exist at all, since it rests on one before-and-after study of 7 patients against a contradicting cohort of 11. The grade and the `ifOverlay` carry that.
+
+---
+
+### 2. Neural to volume (sympathetic drive producing sodium retention and salt sensitivity)
+
+**RULING.** Declare `neural` to `volume`, conditional, grade P, on human evidence and not on the rat work: graded sympathetic activation in healthy men cut sodium excretion through the proximal tubule, mental stress cut sodium and fluid excretion in men at risk, and renal denervation raised fractional sodium excretion in resistant hypertension.
+
+**RULING on the standing question the earlier report escalated (may a coupling rest on animal evidence at grade P).** No. A coupling is declared only on human evidence; animal work goes in the card and supplies mechanism, never a line on the map. Grade P already means physiological inference from human measurement, and letting P absorb "true in rats" would make the grade unreadable: the room cannot tell a P resting on human lithium clearance from a P resting on a minipump in a rat. Where only animal data exist, card the mechanism and leave the coupling undeclared, as the pocket already does for the stiffness loop. The question is moot for this coupling because human data exist, and that is the point: it was escalated one search too early.
+
+**EVIDENCE.**
+- Würzner G et al., Kidney Int 2001;60:1469-1476. PMID 11576361. [DOI](https://doi.org/10.1046/j.1523-1755.2001.00950.x). Ten healthy men, three levels of lower body negative pressure to -22.5 mm Hg for an hour each in a triple crossover. Sodium excretion fell only at -22.5, with no change in glomerular filtration rate, and the fall was carried by proximal reabsorption on endogenous lithium clearance (P less than 0.05); the neurohormonal response preceded the tubular one, which preceded any renal hemodynamic change. Abstract read. This is the human counterpart of DiBona's frequency hierarchy, which card 07 currently holds as [U].
+- Light KC et al., Science 1983;220:429-431. PMID 6836285. [DOI](https://doi.org/10.1126/science.6836285). Competitive mental tasks reduced urinary sodium and fluid excretion in young men with one or two hypertensive parents or borderline hypertension, the degree of retention tracking the heart-rate rise. Abstract read.
+- Campese VM et al., Kidney Int 1982;21:371-378. PMID 7069999. [DOI](https://doi.org/10.1038/ki.1982.32). Twenty essential hypertensives and 10 controls at 10, 100 and 200 mEq sodium a day. Plasma norepinephrine fell on high sodium in controls and in salt-resistant patients and did not fall in the 12 salt-sensitive patients, with sodium retention and weight change no different between groups. Abstract read. This is the hinge: salt sensitivity went with failure to switch the sympathetic system off, not with retaining more salt.
+- Pöss J et al., Clin Res Cardiol 2015;104:672-678. PMID 25715938. [DOI](https://doi.org/10.1007/s00392-015-0832-5). 137 patients with resistant hypertension: six months after renal denervation, estimated 24-hour sodium excretion rose 13 percent (236 plus or minus 9 to 268 plus or minus 9 mmol a day, P less than 0.003) and fractional excretion from 1.19 to 1.64 percent (P less than 0.0001), independent of diuretic or MRA use. Abstract read. Uncontrolled, and sodium excretion was estimated from a formula, so it supports direction and not magnitude.
+- Named and not used: Johnson RJ et al., Hypertension 1999;34:151-159. PMID 10406839, the phenylephrine minipump rats, and the two rodent cotransporter papers (PMID 21499270, PMID 24799612). Abstracts read. They are the mechanism in the card and carry no coupling, per the ruling above.
+
+**BUILD.**
+
+```json
+{
+  "from": "neural",
+  "to": "volume",
+  "tier": "conditional",
+  "through": ["sdh.neuro", "resistant.neuro", "sdh.metabolic", "idh.metabolic", "resistant.metabolic"],
+  "grade": "P",
+  "because": "Graded sympathetic activation in healthy men cut sodium excretion through proximal reabsorption with no change in filtration, mental stress cut sodium and fluid excretion in men at familial risk, and denervating the kidney raised fractional sodium excretion in resistant hypertension. It is conditional because the traffic itself falls when humans are salt loaded, so this is the nerve holding sodium and not salt raising the nerve."
+}
+```
+Cards: `hypertension/06-physiology/01-pressure-natriuresis`, `hypertension/06-physiology/07-autonomic-and-airflow`.
+
+Card lines to add, `evidence/hypertension/06-physiology/07-autonomic-and-airflow.md`, section 3, under the efferent nerves, which is where the [U] frequency hierarchy sits:
+
+> **The human version of the tubular effect.** Ten healthy men underwent three levels of lower body negative pressure (0 to -22.5 mm Hg) for one hour each in a triple crossover. Sodium excretion fell significantly only at -22.5 mm Hg, independently of glomerular filtration rate, and was mediated by increased proximal reabsorption (fall in lithium clearance, P less than 0.05); the sequence was neurohormonal first, then tubular, then renal hemodynamic [V] (Würzner G et al., Kidney Int 2001;60:1469-1476. PMID 11576361. DOI 10.1046/j.1523-1755.2001.00950.x). N 10, healthy. This is the evidence the frequency hierarchy above is standing in for, at least for the tubular step, and it is human.
+>
+> **Stress and the kidney.** Competitive mental tasks reduced urinary sodium and fluid excretion in young men with one or two hypertensive parents or with borderline hypertension, the retention proportional to the heart-rate rise [V] (Light KC et al., Science 1983;220:429-431. PMID 6836285).
+>
+> **Salt sensitivity as a failure to switch off.** At 10, 100 and 200 mEq of sodium a day, plasma norepinephrine fell on high sodium in normal subjects and in salt-resistant hypertensives and did not fall in the 12 salt-sensitive patients, with no difference in sodium retention or weight change between the groups [V] (Campese VM et al., Kidney Int 1982;21:371-378. PMID 7069999). Read it beside Anderson 1989 in section 2: sodium loading lowers nerve traffic in people whose pressure does not rise with salt.
+>
+> **Taking the nerve away.** Six months after renal denervation in 137 patients with resistant hypertension, estimated 24-hour sodium excretion rose 13 percent and fractional sodium excretion from 1.19 plus or minus 0.11 to 1.64 plus or minus 0.14 percent (P less than 0.0001), independently of diuretic or MRA use [V] (Pöss J et al., Clin Res Cardiol 2015;104:672-678. PMID 25715938). Uncontrolled, with excretion estimated from a formula, so direction only. A sham-controlled trial found no denervation effect on salt sensitivity (de Beus E et al., J Clin Hypertens 2017;19:1125-1133. PMID 28929577) [V], and tissue sodium in muscle and skin did not change after denervation (Ott C et al., Clin Res Cardiol 2018;107:42-48. PMID 28845508) [V], so the claim stops at urinary handling.
+
+**CONFIDENCE.** High for the coupling. The controlled denervation evidence cuts against any stronger claim, which is why the tier is conditional and the card carries the two negative studies.
+
+---
+
+### 3. Neural to caliber, and neural to reactivity
+
+**RULING.** `neural` to `caliber` is already declared (obligate, P) and is supported by a human experiment better than the microneurography its `because` cites; add that card and leave the entry otherwise alone. Declare `neural` to `reactivity` as well, conditional, grade P: sympathetic activation at a physiological level halves flow-mediated dilation by an alpha-adrenergic mechanism, and the endothelial arrow of Figure 26.8 is therefore supportable as an acute consequence of drive and not as a cause of primary hypertension.
+
+**EVIDENCE.**
+- For caliber: Egan B et al., J Clin Invest 1987;80:812-817. PMID 3040806. PMC442307. [DOI](https://doi.org/10.1172/JCI113138). Twenty-four men with mild hypertension and 18 matched controls. Arterial norepinephrine was higher in the hypertensives (199 plus or minus 24 against 134 plus or minus 11 pg/mL, P less than 0.02), the concentration of intra-arterial norepinephrine needed to raise forearm resistance 30 percent was no different (P greater than 0.3), and the fall in resistance on phentolamine was larger in the hypertensives (-21.3 plus or minus 1.8 against -14.9 plus or minus 1.2 units, P less than 0.02). Abstract read. Normal receptor sensitivity with more alpha tone means the drive, not the receptor, is doing it, which is exactly what the obligate tier asserts.
+- For reactivity: Hijmering ML et al., J Am Coll Cardiol 2002;39:683-688. PMID 11849869. [DOI](https://doi.org/10.1016/s0735-1097(01)01786-7). Sixteen healthy volunteers, flow-mediated dilation with and without baroreceptor unloading by lower body negative pressure: dilation fell from 8.3 plus or minus 3.4 to 3.6 plus or minus 3.4 percent (P less than 0.01), and in 8 of them intra-arterial phentolamine abolished the attenuation entirely while leaving baseline dilation and the nitroglycerin response alone. Abstract read. Within-subject, with the mechanism identified by blockade.
+- Ghiadoni L et al., Circulation 2000;102:2473-2478. PMID 11076819. [DOI](https://doi.org/10.1161/01.cir.102.20.2473). In 10 healthy men a standardised mental stress test reduced flow-mediated dilation at 30 and 90 minutes (5.0 plus or minus 2.1 to 2.8 plus or minus 2.3 and 2.3 plus or minus 2.4 percent, P less than 0.01), recovering by 4 hours, with no change in the nitrate response and no change on a day without stress. Abstract read. N 10.
+- Against making the endothelium a cause: MESA (PMID 20308612) already in the earlier report, and the engine's own one-sided Framingham card. The direction stays contested and the coupling is the only thing declared.
+
+**BUILD.** Add `hypertension/06-physiology/07-autonomic-and-airflow` to the cards of the existing `neural` to `caliber` coupling and append to its `because`: "Alpha-receptor sensitivity to infused norepinephrine was normal in mild hypertensives while the fall in forearm resistance on phentolamine was larger, so the raised tone is drive and not receptor."
+
+```json
+{
+  "from": "neural",
+  "to": "reactivity",
+  "tier": "conditional",
+  "through": ["sdh.neuro", "resistant.neuro", "idh.neuro"],
+  "grade": "P",
+  "because": "Unloading the baroreceptors in healthy volunteers more than halved flow-mediated dilation and intra-arterial phentolamine abolished that effect, so sympathetic drive degrades endothelial vasodilation through the alpha receptor. It is conditional and graded P because the measurements are acute and in health, and because the larger prospective cohort found endothelial dysfunction to be a consequence of the pressure rather than a cause of it."
+}
+```
+Cards: `hypertension/06-physiology/07-autonomic-and-airflow`, `hypertension/06-physiology/06-vessels-and-stiffness`.
+
+Card lines, `evidence/hypertension/06-physiology/06-vessels-and-stiffness.md`, section 5, beside the Framingham and MESA pair:
+
+> **Drive degrades the measurement.** In 16 healthy volunteers, sympathetic stimulation by lower body negative pressure cut flow-mediated dilation from 8.3 plus or minus 3.4 to 3.6 plus or minus 3.4 percent (P less than 0.01); loco-regional phentolamine left baseline dilation unchanged and abolished the attenuation, and the endothelium-independent nitroglycerin response did not differ across conditions [V] (Hijmering ML et al., J Am Coll Cardiol 2002;39:683-688. PMID 11849869). A standardised mental stress test reduced dilation for up to 4 hours in 10 healthy men with no change in the nitrate response [V] (Ghiadoni L et al., Circulation 2000;102:2473-2478. PMID 11076819). Teaching point for a flow-mediated dilation result in a tense or stressed patient: part of what the number reports is adrenergic tone on the day.
+
+**CONFIDENCE.** High for both, with the caveat that neither says the endothelium initiates primary hypertension, which the engine already declines to claim.
+
+---
+
+### 4. The stiffness loop into elasticity
+
+**RULING.** Declare `caliber` to `elasticity`, conditional, grade E, and close index item 29 as settled in both directions: stiffness precedes pressure (five cohorts including two in young adults) and pressure stiffens the aorta load-dependently (a randomised trial), while structural stiffening did not fall with treatment. The loop is real, it is age-conditional, and the half the engine was missing is the one with the trial behind it.
+
+**EVIDENCE.**
+- The direction already carded, stiffness to pressure: Kaess 2012 (PMID 22948697, carded). Reinforced and no longer alone: Liao D et al., Hypertension 1999;34:201-206. PMID 10454441 ([DOI](https://doi.org/10.1161/01.hyp.34.2.201)), 6992 normotensive adults aged 45 to 64 in ARIC over 6 years, a standard-deviation fall in arterial elasticity carrying 15 percent greater risk of incident hypertension independent of baseline pressure; Najjar SS et al., J Am Coll Cardiol 2008;51:1377-1383. PMID 18387440 ([DOI](https://doi.org/10.1016/j.jacc.2007.10.065)), Baltimore Longitudinal Study of Aging, 449 volunteers, hazard ratio 1.10 per 1 m/s of pulse wave velocity for incident hypertension; Koivistoinen T et al., Hypertension 2018;71:451-456. PMID 29311251 ([DOI](https://doi.org/10.1161/HYPERTENSIONAHA.117.10368)), 1449 Finnish adults aged 30 to 45, odds ratio 1.96 per standard deviation for incident hypertension four years later; Agbaje AO et al., Hypertension 2022;79:159-169. PMID 34784721, PMC8654123 ([DOI](https://doi.org/10.1161/HYPERTENSIONAHA.121.18449)), 3862 adolescents followed from 17.7 to 24.5 years, where in the cross-lagged model stiffness at baseline predicted both pressures at follow-up and neither pressure predicted later stiffness. Abstracts read for the first three; full text read for the last, which is where the one-way direction is stated plainly.
+- The direction the engine lacked, pressure to stiffness: Chen W et al., Am J Epidemiol 2016;183:599-608. PMID 26960706 (already proposed in the earlier report; abstract read, PubMed Central returned no full text); AlGhatrif M et al., Hypertension 2013;62:934-941. PMID 24001897 ([DOI](https://doi.org/10.1161/HYPERTENSIONAHA.113.01445)), 777 Baltimore participants with 2 to 9 serial measurements over 25 years, in whom a systolic of 120 to 139 as well as 140 or above went with steeper rates of stiffening than below 120, and no traditional risk factor other than waist circumference in women predicted the longitudinal rise; Wu S et al., Hypertension 2019;73:893-899. PMID 30776974 ([DOI](https://doi.org/10.1161/HYPERTENSIONAHA.118.12396)) and Keehn L et al., Hypertension 2023;80:361-369. PMID 36408690, the second reporting progression of stiffness tracking contemporaneous rather than historic mean pressure in 2037 female twins, which is bidirectional. Abstracts read.
+- The trial, and the reason the grade is E: Pewowaruk R et al., Hypertension 2025;82:1004-1011. PMID 40260539, PMC12124415 ([DOI](https://doi.org/10.1161/HYPERTENSIONAHA.124.24816)). In the SPRINT pulse wave velocity ancillary, 605 participants (median age 73 and 74) measured at 0, 1, 2 and 3 years, intensive control slowed total stiffness at 3 years (-0.49 m/s, -0.02 to -0.96, P = 0.042), and that difference was carried entirely by load-dependent stiffness (-0.71 m/s, -0.58 to -0.85, P less than 0.001) with structural stiffness no different between groups (+0.20, -0.26 to +0.66, P = 0.40) and rising throughout in both. Full text read: the components are computed by adjusting measured velocity to a common 120 over 80 reference with participant-specific models, which is a model and not a measurement, and the authors say remodeling was not measured directly. A companion report puts the pressure fall needed for a 1 m/s reduction at about 11 mm Hg systolic (DeConne T et al., Am J Physiol Heart Circ Physiol 2026;331:H1608-H1617. PMID 42788285; abstract read).
+
+**BUILD.**
+
+```json
+{
+  "from": "caliber",
+  "to": "elasticity",
+  "tier": "conditional",
+  "through": ["sdh.vascular", "idh.vascular"],
+  "grade": "E",
+  "because": "A raised mean pressure distends the aorta onto its stiffer collagen, so measured stiffness rises with the load it is measured under. Lowering pressure in a randomised trial slowed total stiffness entirely through that load-dependent component and left structural stiffening rising in both arms, and in cohort data a systolic as low as 120 to 139 went with steeper stiffening. The resistance cell therefore lends Elasticity a share, and treating the pressure does not de-stiffen the wall."
+}
+```
+Cards: `hypertension/06-physiology/06-vessels-and-stiffness`, `hypertension/07-matrix-audit/cell-audit`.
+
+Card lines, `evidence/hypertension/06-physiology/06-vessels-and-stiffness.md`, replacing the closing sentence of "Which comes first" and extending it:
+
+> **Which comes first: both, at different ages and by different mechanisms.** Stiffness predicts later pressure in five cohorts: Framingham Offspring at a mean age of 60 (PMID 22948697), ARIC in 6992 normotensive adults aged 45 to 64, where a standard-deviation lower elasticity carried 15 percent greater risk of incident hypertension independent of baseline pressure [V] (Liao D et al., Hypertension 1999;34:201-206. PMID 10454441), the Baltimore Longitudinal Study of Aging (hazard ratio 1.10 per 1 m/s) [V] (PMID 18387440), 1449 Finns aged 30 to 45 (odds ratio 1.96 per SD at 4 years) [V] (PMID 29311251), and 3862 adolescents from 17.7 to 24.5 years, in whom the cross-lagged path ran from stiffness to both pressures and not back [V] (PMID 34784721).
+>
+> Pressure also stiffens the aorta, and here there is a trial. In the SPRINT pulse wave velocity ancillary (n = 605, median age 73 to 74, measurements at 0, 1, 2 and 3 years), intensive control slowed total stiffness at 3 years by 0.49 m/s (95 percent CI 0.02 to 0.96, P = 0.042), driven wholly by load-dependent stiffness (0.71 m/s lower, 0.58 to 0.85, P less than 0.001), while structural stiffness did not differ between arms (+0.20, -0.26 to +0.66, P = 0.40) and rose throughout in both [V] (Pewowaruk R et al., Hypertension 2025;82:1004-1011. PMID 40260539. DOI 10.1161/HYPERTENSIONAHA.124.24816). The split into load-dependent and structural is computed by adjusting measured velocity to a 120 over 80 reference with participant-specific models, so it is a modelled decomposition and not two measurements; wall remodeling was not measured. In observational data the same direction appears at ordinary pressures: a systolic of 120 to 139, not only 140 or more, went with steeper longitudinal stiffening over 25 years, and apart from waist circumference in women no other traditional risk factor predicted it [V] (AlGhatrif M et al., Hypertension 2013;62:934-941. PMID 24001897).
+>
+> What to say in the room: before midlife the pressure load leads and the aorta follows, after it the aorta leads, and antihypertensive treatment unloads the wall rather than rebuilding it. Index item 29 is closed on that basis.
+
+Index change, `evidence/hypertension/06-physiology/00-INDEX.md`, item 29: replace with a closure noting both directions are carded, the trial evidence is for the load-dependent component only, and the gap that remains is isolated systolic hypertension before 60, which is the owner's cell to rule on.
+
+**CONFIDENCE.** High. Grade E rests on a randomised comparison for the load-dependent half; the structural half is explicitly a null, and the card says so.
+
+---
+
+### 5. Caliber to volume through the renal cell, and CKD as a cause under Neural
+
+**RULING.** Both confirmed from the primary papers. Declare `caliber` to `volume`, conditional, grade P, through `sdh.renal`. Add chronic kidney disease to Neural's causes, grade E, recorded by the `ckd` rule, and correct the `caliber` to `neural` reason, which currently tells the room that the human evidence does not come from diseased kidneys. It does, three times over.
+
+**EVIDENCE.**
+- Caliber to volume: Pickering TG et al., Lancet 1988;2:551-552. PMID 2900930. [DOI](https://doi.org/10.1016/s0140-6736(88)92668-2). Eleven patients with atheromatous renovascular hypertension and recurrent pulmonary edema, 7 with bilateral stenosis, 2 with a stenosis to a solitary kidney, 2 unilateral with an intact contralateral kidney; revascularisation in all 11 improved pressure and renal function and practically abolished the edema, and in a second consecutive series of 55 azotemic patients, edema occurred in 13 (23 percent) and was predicted by bilateral rather than unilateral disease and by coronary disease, not by pressure or renal function. Abstract read; already carded in the renal artery stenosis topic. The clinical syndrome is the volume-dependent state made visible: with no kidney downstream of a normal perfusion pressure, nothing natriureses.
+- CKD under Neural: Converse RL et al., N Engl J Med 1992;327:1912-1918. PMID 1454086 ([DOI](https://doi.org/10.1056/NEJM199212313272704)), 18 hemodialysis patients with native kidneys at 58 plus or minus 3 bursts per minute against 23 plus or minus 3 in 11 controls (P less than 0.01) and 21 plus or minus 6 in 5 patients after bilateral nephrectomy, with calf vascular resistance and mean pressure higher in the group with native kidneys and no correlation between nerve traffic and either plasma norepinephrine or plasma renin activity. Hausberg M et al., Circulation 2002;106:1974-1979. PMID 12370222 ([DOI](https://doi.org/10.1161/01.cir.0000034043.16664.96)): traffic stayed elevated in transplant recipients with excellent graft function and retained native kidneys (34 to 44 bursts per minute against 21 plus or minus 3 in controls) and was low in 16 recipients after bilateral nephrectomy (20 plus or minus 3); in 6 studied before and after removal of the second native kidney it fell in every one. Grassi G et al., Hypertension 2011;57:846-851. PMID 21300663 ([DOI](https://doi.org/10.1161/HYPERTENSIONAHA.110.164780)): 42 hypertensive patients with a mean eGFR of 40.7 against 31 age-matched controls with preserved function, 60.0 plus or minus 2.1 against 45.7 plus or minus 2.0 bursts per 100 beats (P less than 0.001), rising across eGFR quartiles and inversely correlated with eGFR (r = -0.59, P less than 0.0001). Abstracts read. Taken together: the signal comes from the diseased kidney itself, is independent of uremia and of circulating renin, and is present well before dialysis.
+- Also relevant to the earlier report's open question 5 (whether "secondary" excludes sympathetic activation): Johansson M et al., Circulation 1999;99:2537-2542. PMID 10330385, 65 angiographically studied renovascular patients with norepinephrine spillover up 100 percent and nerve traffic up 60 percent, higher still above the median renin and angiotensin II; Miyajima 1991 (PMID 1828457) with traffic falling after angioplasty in 5 patients; Matsukawa T et al., J Clin Invest 1993;92:25-28. PMID 8325991, PMC293521, in which accelerated hypertension carried higher traffic that fell on captopril while benign hypertension's did not. Abstracts read. Against: Grassi 1998 (PMID 9449393), 13 patients. The weight of human evidence is that sympathetic activation is present in renovascular and renal hypertension, and the engine should say so.
+
+**BUILD.**
+
+```json
+{
+  "from": "caliber",
+  "to": "volume",
+  "tier": "conditional",
+  "through": ["sdh.renal"],
+  "grade": "P",
+  "because": "With a stenosis on both sides or to a solitary kidney, no nephron sits downstream of a normal perfusion pressure, so the state turns volume dependent and renin can normalize. That is the setting in which recurrent flash pulmonary edema clusters and in which revascularization abolishes it."
+}
+```
+Cards: `hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis`, `hypertension/06-physiology/01-pressure-natriuresis`.
+
+Neural cause entry, appended to `mosaic.factors[neural].causes`. Label must be exactly "Chronic kidney disease", matching the entries under Volume and Elasticity: `tests/pockets.test.ts` refuses one overlay standing for two differently named causes, and a third label for the same entity under the same `ckd` overlay would trip that gate for no gain. The afferent-nerve content goes in the cards and in the card text, not in the label.
+
+```json
+{
+  "label": "Chronic kidney disease",
+  "grade": "E",
+  "cards": [
+    "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+    "hypertension/06-physiology/07-autonomic-and-airflow"
+  ],
+  "overlay": "ckd",
+  "recordedBy": ["ckd"]
+}
+```
+
+Correction to the existing `caliber` to `neural` coupling: replace the final clause of its `because` with "The human evidence runs from denervation in resistant hypertension, where traffic to the leg fell, and from diseased kidneys themselves: nerve traffic is raised in renovascular disease and in renal failure at every stage, and falls to normal after bilateral nephrectomy."
+
+Card lines, `evidence/hypertension/06-physiology/07-autonomic-and-airflow.md`, section 3, replacing the [S] paragraph on the afferent arm's clinical consequences:
+
+> **The human evidence for the afferent arm, from kidneys rather than catheters.** Peroneal microneurography in 18 hemodialysis patients with native kidneys gave 58 plus or minus 3 bursts per minute against 23 plus or minus 3 in 11 normal subjects (P less than 0.01), while 5 patients on dialysis after bilateral nephrectomy sat at 21 plus or minus 6; calf vascular resistance and mean pressure were higher in the group with native kidneys, and traffic correlated with neither plasma norepinephrine nor plasma renin activity [V] (Converse RL et al., N Engl J Med 1992;327:1912-1918. PMID 1454086). Transplantation does not fix it and nephrectomy does: recipients with excellent graft function and retained native kidneys ran 34 to 44 bursts per minute against 21 plus or minus 3 in controls, those after bilateral nephrectomy 20 plus or minus 3, and in all 6 patients studied before and after removal of the second native kidney traffic fell [V] (Hausberg M et al., Circulation 2002;106:1974-1979. PMID 12370222). It is not a dialysis phenomenon: in 42 hypertensive patients with a mean eGFR of 40.7, traffic was 60.0 plus or minus 2.1 against 45.7 plus or minus 2.0 bursts per 100 beats in 31 controls with preserved function, rose across eGFR quartiles and correlated inversely with eGFR (r = -0.59, P less than 0.0001) [V] (Grassi G et al., Hypertension 2011;57:846-851. PMID 21300663).
+>
+> In renovascular disease the same arm is active and is partly angiotensin dependent: in 65 angiographically studied patients, whole-body norepinephrine spillover was doubled and muscle traffic up 60 percent against 15 age-matched controls, with higher spillover above the median renin and angiotensin II [V] (Johansson M et al., Circulation 1999;99:2537-2542. PMID 10330385); traffic fell within 4 to 10 days of successful angioplasty in 5 patients, with renin and angiotensin II [V] (PMID 1828457); and in accelerated essential hypertension, where renin and angiotensin II were high, captopril lowered traffic, which it did not do in benign hypertension [V] (Matsukawa T et al., J Clin Invest 1993;92:25-28. PMID 8325991). One cohort of 13 found no activation in secondary hypertension (PMID 9449393), and it is the minority report. In chronic renal failure, ACE inhibition normalised traffic (35 plus or minus 17 to 23 plus or minus 10 bursts per minute) while amlodipine lowered pressure and raised traffic to 56 plus or minus 14 [V] (Ligtenberg G et al., N Engl J Med 1999;340:1321-1328. PMID 10219067), enalapril and losartan reduced it equally [V] (PMID 12538743), and adding moxonidine to an angiotensin blocker took it the rest of the way down [V] (PMID 15504943), so part of the drive is angiotensin dependent and part is not.
+>
+> Teaching consequence: the sentence "sympathetic activation is a feature of primary and not secondary hypertension" is wrong as stated. It holds for aldosteronism in one cohort and fails for the kidney, where the evidence is as strong as anywhere in this file.
+
+**CONFIDENCE.** High. Three independent human designs, including a within-patient nephrectomy comparison, agree.
+
+---
+
+### 6. Obesity: which factors' cause lists it belongs in
+
+**RULING.** All three: Volume, Neural and Chemical, each on a human primary source, each `recordedBy: ["obesity"]`. This settles the earlier report's open question 4 in favour of including Chemical, and it does so on weight-loss studies in people rather than on the in vitro adipocyte work.
+
+**EVIDENCE.**
+- Volume: Rocchini AP et al., N Engl J Med 1989;321:580-585. PMID 2668763. [DOI](https://doi.org/10.1056/NEJM198908313210905). Sixty obese and 18 non-obese adolescents through two weeks of high salt (over 250 mmol a day) and two of low (under 30): mean arterial pressure fell 12 plus or minus 1 mm Hg in the obese group against a rise of 1 plus or minus 2 in the non-obese (P less than 0.001). Of 51 who entered a 20-week weight-loss programme, the 36 who lost more than 1 kg became salt resistant (change -1 plus or minus 1 mm Hg) while the other 15 stayed salt sensitive (-11 plus or minus 3). Abstract read. Salt sensitivity that weight loss removes is as close to a human intervention on this link as the literature offers.
+- Neural: Grassi G et al., Circulation 1998;97:2037-2042. PMID 9610534. [DOI](https://doi.org/10.1161/01.cir.97.20.2037). Twenty obese normotensive subjects; in the 10 who completed a 16-week hypocaloric diet with normal sodium, muscle sympathetic nerve activity fell from 50.0 plus or minus 5.1 to 32.9 plus or minus 4.6 bursts per 100 beats (P less than 0.01) and plasma norepinephrine from 356 to 258 pg/mL (P less than 0.05), with baroreflex control of nerve traffic improved by 124.5 plus or minus 22 percent and glucose uptake up 60.8 percent; nothing changed in the 10 not restricted. Abstract read. The cross-sectional half (PMID 7721398) is already carded; this is the reversibility.
+- Chemical: Engeli S et al., Hypertension 2005;45:356-362. PMID 15630041. [DOI](https://doi.org/10.1161/01.HYP.0000154361.47683.d3). Nineteen obese and 19 lean menopausal women; in 17 who reduced intake by 600 kcal a day for 13 weeks, a 5 percent weight loss went with angiotensinogen down 27 percent, renin 43 percent, aldosterone 31 percent and ACE activity 12 percent, adipose angiotensinogen expression down 20 percent, and ambulatory systolic pressure 7 mm Hg lower; the fall in plasma angiotensinogen correlated with the fall in waist circumference (r = 0.74, P less than 0.001). Supported by Tuck ML et al., N Engl J Med 1981;304:930-933. PMID 7010165 ([DOI](https://doi.org/10.1056/NEJM198104163041602)), where 12 weeks of dieting in 25 obese patients lowered renin activity (P less than 0.01) and aldosterone (P less than 0.05) regardless of sodium intake, with the pressure fall tracking weight loss (r = 0.56). Abstracts read.
+- Not used for a cause entry: Ehrhart-Bornstein 2003 (PMID 14614137), the adipocyte-conditioned-medium study the earlier report offered for Chemical. In vitro. It goes in the card as mechanism beneath a cause that now rests on human data.
+
+**BUILD.** Three entries, one per factor, all `recordedBy: ["obesity"]` so the mark reads "In this patient" only when the BMI rule has fired (the rule lights at 30, and 25 to under 30 holds the cells open, per the existing `openWhen`).
+
+```json
+// mosaic.factors[volume].causes
+{ "label": "Obesity", "grade": "E",
+  "cards": ["hypertension/06-physiology/07-autonomic-and-airflow", "hypertension/06-physiology/01-pressure-natriuresis"],
+  "recordedBy": ["obesity"] }
+
+// mosaic.factors[neural].causes
+{ "label": "Obesity", "grade": "E",
+  "cards": ["hypertension/06-physiology/07-autonomic-and-airflow"],
+  "recordedBy": ["obesity"] }
+
+// mosaic.factors[chemical].causes
+{ "label": "Obesity", "grade": "E",
+  "cards": ["hypertension/06-physiology/04-raas-and-hormones", "hypertension/06-physiology/07-autonomic-and-airflow"],
+  "recordedBy": ["obesity"] }
+```
+The engine folds one label across factors into a single cause marked `by` all three (`pullMosaic` in `core/decision.ts`), which is the reading the owner wants: one fact in the patient, three forces moved.
+
+Card lines, `evidence/hypertension/06-physiology/07-autonomic-and-airflow.md`, section 5:
+
+> **Reversibility, which is what makes it a cause and not a correlate.** In 20 obese normotensive subjects, a 16-week hypocaloric diet with normal sodium content (completed by 10) lowered muscle sympathetic nerve activity from 50.0 plus or minus 5.1 to 32.9 plus or minus 4.6 bursts per 100 beats (P less than 0.01) and plasma norepinephrine from 356.2 to 258.4 pg/mL (P less than 0.05), improved baroreflex control of nerve traffic by 124.5 plus or minus 22 percent (P less than 0.001) and raised glucose uptake 60.8 percent; the 10 who did not restrict intake were unchanged [V] (Grassi G et al., Circulation 1998;97:2037-2042. PMID 9610534).
+>
+> **Salt sensitivity that weight loss removes.** Sixty obese and 18 non-obese adolescents, two weeks of over 250 mmol sodium a day then two weeks of under 30: mean arterial pressure fell 12 plus or minus 1 mm Hg in the obese group against +1 plus or minus 2 in the non-obese (P less than 0.001). After a 20-week weight-loss programme the 36 who lost more than 1 kg were no longer salt sensitive (-1 plus or minus 1 mm Hg) while the 15 who did not remained so (-11 plus or minus 3) [V] (Rocchini AP et al., N Engl J Med 1989;321:580-585. PMID 2668763). The predictors of sensitivity were fasting insulin, aldosterone on low salt, norepinephrine on high salt and percentage body fat, which is the three mechanisms of obesity hypertension named by one experiment.
+
+Card lines, `evidence/hypertension/06-physiology/04-raas-and-hormones.md`, section 5 (where the obesity paradox already sits):
+
+> **The system comes down with the weight.** In menopausal women, a 13-week 600 kcal deficit producing 5 percent weight loss lowered angiotensinogen 27 percent, renin 43 percent, aldosterone 31 percent and ACE activity 12 percent, with adipose angiotensinogen expression down 20 percent and ambulatory systolic pressure 7 mm Hg lower; the plasma angiotensinogen fall correlated with the waist fall (r = 0.74, P less than 0.001) [V] (Engeli S et al., Hypertension 2005;45:356-362. PMID 15630041). Earlier, 12 weeks of dieting in 25 obese patients lowered renin activity and aldosterone irrespective of sodium intake, the pressure fall tracking weight loss (r = 0.56) [V] (Tuck ML et al., N Engl J Med 1981;304:930-933. PMID 7010165). Adipocyte-conditioned medium raising aldosterone secretion in adrenocortical cells is the in vitro mechanism beneath this (PMID 14614137) and is not what the cause rests on.
+
+**CONFIDENCE.** High for all three. Each has a human before-and-after with a concurrent untreated or unchanged comparison.
+
+---
+
+### 7. Figure 26.8, arrow by arrow
+
+Braunwald 12e Figure 26.8 (chapter 26, print 477) draws seven inputs into raised sympathetic activity and four outputs from it. Where the engine differs, it differs on purpose.
+
+**Inputs.**
+
+1. **Obesity (insulin resistance, leptin) to SNS.** Declared by ruling 6: Obesity joins Neural's causes, grade E, on weight loss halving nerve traffic and restoring baroreflex gain. The leptin pathway behind it is carded and rodent.
+2. **Baroreflex dysfunction to SNS.** Already in the engine as the Neural cause "Baroreflex failure" (grade C) and the `crisis.neuro` cell, and the engine is right not to generalise it: sympathetic baroreflex control is reset to the prevailing pressure and not weakened in essential hypertension (PMID 9449393, PMID 14610101, both carded), so the figure's arrow holds for obesity (PMID 7721398, carded) and for true baroreflex failure, and not for primary hypertension at large. No change.
+3. **Psychological stress to SNS.** Already in the engine as the Neural cause "Psychosocial stress" (C) and the `sdh.neuro` cell with its five named drivers. Ruling 2 adds what the figure does not show, that the stress arrow reaches the kidney directly (PMID 6836285). No new cause.
+4. **Chemoreflex activation, hypoxia in sleep apnea, to SNS.** Already declared: sleep apnea is a Neural cause (E), the `osa` overlay, and the `resistant.neuro` cell, with the mechanism carded in detail (PMID 7560081 and four others). No change.
+5. **Systemic inflammation to SNS.** Not supportable as a coupling or as a cause, and this is the one place the engine should visibly decline the textbook. What human microneurography exists is small and indirect: cyclooxygenase inhibition did not change cardiac or sympathetic baroreflex sensitivity in 7 lean and 6 obese adults despite lowering interleukin-6 (Al-Khateeb MA et al., Clin Auton Res 2017;27:17-23. PMID 27838779. PMC5292066); in rheumatoid arthritis the exaggerated sympathetic response was to exercise and metaboreflex activation rather than at rest, in 33 post-menopausal women (Peçanha T et al., J Physiol 2021;599:927-941. PMID 33180998); and in acute coronary syndrome nerve traffic and inflammatory markers both fell over six months with no correlation between them in 34 patients (Moreira HT et al., Clin Sci 2017;131:883-895. PMID 28289073). Abstracts read. The immune material stays a paragraph in `06-physiology/01` as the earlier report proposed, and inflammation is not a ninth factor.
+6. **RAAS activation to SNS.** Declared only for aldosteronism, conditional and contested (ruling 1), and declined for angiotensin II in primary hypertension on three human studies including a randomised crossover. In renovascular disease and in renal failure the link is real and reaches Neural by the kidney's own route, `caliber` to `neural`, whose reason ruling 5 corrects.
+7. **(Figure's own caption, SNS to salt sensitivity by reduced WNK4.)** Not adopted. The engine's nephron card holds the replicating direction, norepinephrine activating the cotransporter through beta-1 receptors and oxidative stress-response kinase 1 (PMID 24799612, abstract read), against the figure's beta-2 and WNK4 account (PMID 21499270, abstract read, two published corrections). The coupling of ruling 2 rests on human sodium handling, not on either rodent model.
+
+**Outputs.**
+
+8. **Salt sensitivity and sodium retention.** Declared by ruling 2 as `neural` to `volume`, conditional, grade P, on human lower body negative pressure, mental stress and denervation data.
+9. **Vasoconstriction.** Already declared as `neural` to `caliber`, obligate, grade P; ruling 3 adds the phentolamine evidence that the raised alpha tone is drive and not receptor sensitivity.
+10. **Endothelial dysfunction.** Declared by ruling 3 as `neural` to `reactivity`, conditional, grade P, on sympathetic stimulation halving flow-mediated dilation with the effect abolished by alpha blockade. The engine keeps its position that the endothelium is a cause where a named agent injures it and a consequence in primary hypertension, which is better than the figure's unlabelled arrow.
+11. **Vascular smooth muscle proliferation.** Already in the engine as Caliber's cause "Small-artery remodeling" (P), supported by the enhanced high-dose vascular reactivity to both norepinephrine and angiotensin II that Egan read as structural (PMID 3040806). No new entry; no coupling, because the engine would be drawing Neural to Caliber twice.
+
+**Net difference from the textbook.** The engine draws nine of the figure's eleven arrows, declines inflammation for want of human evidence, and splits the RAAS arrow into an aldosterone arrow it draws under protest and an angiotensin arrow it refuses with three human studies behind the refusal. It also draws two arrows the figure does not: stiffness and pressure as a loop (ruling 4), and a stenosed renal artery turning the state volume dependent (ruling 5).
+
+---
+
+### What remains the owner's
+
+Nothing in this seat's brief is a tie, so nothing here is escalated. Two items carried over from the earlier report are decided above (animal evidence under ruling 2, obesity under Chemical under ruling 6) and one is explicitly not this seat's: isolated systolic hypertension before 60 has no cell, and naming one is a matter for the matrix, not for the mosaic. The night-threshold divergence (earlier report row 13) belongs to the diagnosis seat and the standing newest-guidance ruling already settles it at 110 over 65.
+
