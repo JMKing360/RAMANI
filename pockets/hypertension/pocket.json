@@ -259,6 +259,9 @@
       "id": "coarctation",
       "label": "Coarctation of the aorta, repaired or native",
       "overlay": "coarctation",
+      "recordedBy": [
+       "coarctation.repaired"
+      ],
       "suspectedBy": [
        "exam.arm.leg"
       ],
@@ -1217,6 +1220,9 @@
       "id": "coarctation",
       "label": "Coarctation of the aorta, repaired or native",
       "overlay": "coarctation",
+      "recordedBy": [
+       "coarctation.repaired"
+      ],
       "suspectedBy": [
        "exam.arm.leg"
       ],
@@ -3297,7 +3303,8 @@
    "options": [
     "not measured",
     "no gradient",
-    "arm systolic above leg"
+    "arm systolic above leg",
+    "repaired coarctation, no gradient"
    ],
    "initial": "not measured"
   },
@@ -7963,6 +7970,40 @@
    ],
    "about": [
     "coarctation"
+   ]
+  },
+  {
+   "id": "coarctation.repaired",
+   "about": [
+    "coarctation"
+   ],
+   "when": {
+    "f": "arm_leg",
+    "eq": "repaired coarctation, no gradient"
+   },
+   "shift": [
+    {
+     "overlay": "coarctation",
+     "delta": 3
+    },
+    {
+     "node": "ish.vascular",
+     "delta": 1.5,
+     "cause": "coarctation"
+    },
+    {
+     "node": "resistant.vascular",
+     "delta": 1,
+     "cause": "coarctation"
+    }
+   ],
+   "alert": "A repaired coarctation with no gradient still raises the pressure, and what persists is systolic: on ambulatory monitoring daytime systolic hypertension was found in 20 percent of recordings within ten years of surgery and 49 percent beyond, with no diastolic hypertension. Confirm on ambulatory monitoring, treat the pressure for life and image for recoarctation and aneurysm.",
+   "station": 3,
+   "grade": "E",
+   "because": "After repair the gradient may be gone while the proximal aorta stays stiff, so an absent gradient is the expected finding and the pattern is systolic. In normotensive repaired adults the aorta was stiffer than in controls, and residual stenosis changed neither resting pressure nor stiffness. The repair is a recorded fact, so the culprit is marked present in the systolic cells and not merely suspected.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-coarctation",
+    "hypertension/05-secondary-other/1989-COARCTATION-OUTCOMES"
    ]
   },
   {

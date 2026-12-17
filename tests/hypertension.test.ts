@@ -2433,3 +2433,75 @@ describe("each etiology across the map: the footprints", () => {
     expect(p.cells.find((c) => c.id === "sdh.volume")!.reached?.map((x) => x.by)).toEqual(["pa"]);
   });
 });
+
+/*
+ * Coarctation after repair (mechanisms seat, section 9, built on the panel's
+ * ruling of 17 Dec 2026). The arm-over-leg sign was the only way in, and the
+ * systolic cell's own note says the gradient may be gone after repair: a cell
+ * reachable only by the patient it does not describe. The repair is an option
+ * on the control that already holds the sign, so no row is added.
+ */
+describe("coarctation after repair can be recorded", () => {
+  const REPAIRED = "repaired coarctation, no gradient";
+  const at = (v: Record<string, unknown>, topics: string[] = []) =>
+    computeProfile(pocket, { ...initialValues(pocket), ...combineTopics(pocket, topics), ...v } as never);
+  const got = (p: ReturnType<typeof at>, id: string) => p.cells.find((c) => c.id === id)!;
+  const here = (p: ReturnType<typeof at>, id: string, cause: string) => cellCauses(pocket, p, id).find((k) => k.id === cause)?.here;
+  const rule = pocket.rules.find((r) => r.id === "coarctation.repaired")!;
+
+  it("is an option on the control that holds the sign, and no new row", () => {
+    const f = pocket.findings.find((x) => x.id === "arm_leg")!;
+    expect(f.options).toEqual(["not measured", "no gradient", "arm systolic above leg", REPAIRED]);
+    expect(f.initial).toBe("not measured");
+    expect(pocket.findings.filter((x) => /coarct/i.test(x.label + (x.options ?? []).join(" ")))).toHaveLength(1);
+  });
+
+  it("lights the systolic stiffness cell and marks the culprit present, with no gradient to find", () => {
+    const p = at({ age: 34, sbp: 148, dbp: 74, arm_leg: REPAIRED });
+    expect(p.activeRows).toEqual(["ish"]);
+    expect(p.overlays.map((o) => o.id)).toContain("coarctation");
+    expect(got(p, "ish.vascular").contributions.map((c) => c.rule.id)).toContain("coarctation.repaired");
+    expect(got(p, "ish.vascular").step).toBe("leading");
+    expect(here(p, "ish.vascular", "coarctation")).toBe("recorded");
+    // The sign suspects; the repair is a recorded fact.
+    expect(here(at({ age: 34, sbp: 148, dbp: 74, arm_leg: "arm systolic above leg" }), "ish.vascular", "coarctation")).toBe("suspected");
+    expect(here(at({ age: 34, sbp: 148, dbp: 74, arm_leg: "no gradient" }), "ish.vascular", "coarctation")).toBeUndefined();
+  });
+
+  it("reaches the stiffness cell of the resistant row in a resistant patient", () => {
+    const p = at({ age: 40, sbp: 152, dbp: 76, arm_leg: REPAIRED }, ["resistant"]);
+    expect(got(p, "resistant.vascular").contributions.map((c) => c.rule.id)).toContain("coarctation.repaired");
+    expect(here(p, "resistant.vascular", "coarctation")).toBe("recorded");
+  });
+
+  it("shifts the overlay and the two systolic cells on the culprit's behalf, and no combined cell", () => {
+    expect(rule.shift).toEqual([
+      { overlay: "coarctation", delta: 3 },
+      { node: "ish.vascular", delta: 1.5, cause: "coarctation" },
+      { node: "resistant.vascular", delta: 1, cause: "coarctation" },
+    ]);
+    expect(rule.about).toEqual(["coarctation"]);
+    // At a combined pressure the repair is in play over the map and lights no combined cell on its own:
+    // before repair the pattern is combined, after it systolic, and the combined cell is the native one's.
+    const p = at({ age: 34, sbp: 150, dbp: 94, arm_leg: REPAIRED });
+    expect(acrossMap(pocket, p).causes.map((c) => c.label)).toContain("Coarctation of the aorta");
+    expect(got(p, "sdh.vascular").contributions.map((c) => c.rule.id)).not.toContain("coarctation.repaired");
+    expect(here(p, "sdh.vascular", "coarctation")).toBeUndefined();
+    expect(p.cells.filter((c) => c.offRow)).toEqual([]);
+    for (const id of ["ish.vascular", "resistant.vascular"])
+      expect(pocket.map.cells.find((c) => c.id === id)!.causes!.find((k) => k.id === "coarctation")).toMatchObject({ recordedBy: ["coarctation.repaired"], suspectedBy: ["exam.arm.leg"] });
+    expect(pocket.map.cells.find((c) => c.id === "sdh.vascular")!.causes!.find((k) => k.id === "coarctation")!.recordedBy).toBeUndefined();
+  });
+
+  it("quotes only what the coarctation card holds, and stays in the room", () => {
+    const card = readFileSync(cardPath("hypertension/05-secondary-other/topic-coarctation"), "utf8");
+    expect(card).toMatch(/daytime systolic hypertension in 20% of recordings within ten years of surgery and 49% beyond, with no diastolic hypertension on ambulatory monitoring/);
+    expect((rule.alert!.match(/\d+(\.\d+)?/g) ?? []).sort()).toEqual(["20", "49"]);
+    expect(rule.alert).toMatch(/systolic/);
+    expect(rule.cutoffs).toBeUndefined();
+    expect(presentable(pocket).rules.some((r) => r.id === "coarctation.repaired")).toBe(true);
+    // The mechanism lines the seat carded for the repaired patient.
+    expect(card).toMatch(/PMID 6858899/);
+    expect(card).toMatch(/PMID 3287872/);
+  });
+});
