@@ -1,6 +1,6 @@
 # Nephrotoxins in the congested patient: the one with a number and the one without
 Scope: what the evidence supports about drugs and contrast arriving during an admission for congestion, where they differ in size, and which of the two the engine should weight.
-Verification: PubMed records and published abstracts of the two studies below.
+Verification: PubMed records and published abstracts of the two studies below, and of the four sources in the section on the catheterization laboratory.
 
 ## Why this file exists
 The cardiorenal pocket treated a dose of contrast and a dose of an anti-inflammatory as the same kind of insult, both graded as physiological inference and both citing a card about venous congestion that says nothing about either. The evidence separates them, and it separates them in the direction opposite to the usual teaching: the drug combination has a measured effect and the contrast does not.
@@ -21,8 +21,17 @@ That held in every subgroup, whatever the baseline renal function, and whether c
 No increase in new chronic kidney disease, dialysis or renal transplantation at six months. [V]
 Clinicians were less likely to give contrast to patients whose renal function was already reduced, and more likely to give intravenous fluids when they did. [V]
 
+## After the catheterization laboratory
+Hinson is intravenous contrast for computed tomography in an emergency department. It says nothing about an arterial load at catheterization, which is the exposure a cardiology fellow orders. Four sources read at abstract level bear on that, and none of them measures what the contrast itself did.
+Citation: James et al., Circulation 2011;123:409. PMID: 21242477. DOI: 10.1161/CIRCULATIONAHA.110.970160. Retrospective cohort of 14,782 adults after coronary angiography. Adjusted hazard ratio for death 2.00 (1.69 to 2.36) after stage 1 acute kidney injury and 3.72 (2.92 to 4.76) after stage 2 or 3; for end-stage renal disease 4.15 (2.32 to 7.42) and 11.74 (6.38 to 21.59). An association in sicker patients. [V]
+Citation: Weisbord et al., N Engl J Med 2018;378:603 (PRESERVE). PMID: 29130810. DOI: 10.1056/NEJMoa1710933. Two-by-two factorial trial, 4993 high-risk patients having angiography analysed. Primary endpoint 4.4 against 4.7 percent for bicarbonate against saline, odds ratio 0.93 (0.72 to 1.22), and 4.6 against 4.5 percent for acetylcysteine against placebo, odds ratio 1.02 (0.78 to 1.33). [V]
+Citation: Nijssen et al., Lancet 2017;389:1312 (AMACING). PMID: 28233565. DOI: 10.1016/S0140-6736(17)30057-0. Non-inferiority trial, 660 patients with an eGFR of 30 to 59 having elective contrast. Contrast nephropathy 2.6 percent with no prophylaxis against 2.7 percent with saline; 5.5 percent of the hydrated had a complication of the hydration; patients below an eGFR of 30 were excluded. [V]
+Citation: Davenport et al., Radiology 2020;294:660, consensus statement of the radiology and nephrology societies. PMID: 31961246. DOI: 10.1148/radiol.2019192094. For intravenous contrast, saline prophylaxis is indicated with acute kidney injury or an eGFR below 30 off dialysis, and may be considered at 30 to 44. [V]
+Adapted from Braunwald 12e Figures 101.4 and 101.7. No number is taken from either: the caption counts of Figure 101.4 do not match the paper's abstract, and Figure 101.7 predates the two trials and the consensus above and was not visible as a drawing.
+
 ## What a rule can take from this
 The two exposures are not the same size and should not shift the profile by the same amount. The drug combination has a rate ratio above one in half a million people, strongest in the first month, and the mechanism is the one this pocket teaches: the congested kidney is holding its filtration with prostaglandin-dependent afferent dilatation and angiotensin-dependent efferent constriction, and the triple combination removes both at once. The contrast has an odds ratio of one in the largest controlled emergency department series, in every subgroup.
+Below an eGFR of 30 a second rule speaks and moves nothing: that is the group the hydration trial excluded and the group the consensus still gives saline, so the evidence that prophylaxis can be dropped does not reach it, and in a congested patient the saline is itself a cost. The rule joins a consensus about intravenous contrast to a trial's exclusion, which is an inference and is graded P.
 What the contrast study cannot settle is the confounding it names itself: clinicians withheld contrast from the patients whose kidneys were worst and gave fluids when they did not. So the honest reading is not that contrast is safe in the congested patient, it is that the effect is smaller than the reflex assumes and the entity stays contested rather than evidenced.
 
 ## Considerations and limitations
@@ -40,3 +49,7 @@ Two panels at the same scale so the sizes can be compared by eye. Left: the doub
 ## Sources
 PubMed PMID 23299844. DOI 10.1136/bmj.e8525.
 PubMed PMID 28131489. DOI 10.1016/j.annemergmed.2016.11.021.
+PubMed PMID 21242477. DOI 10.1161/CIRCULATIONAHA.110.970160.
+PubMed PMID 29130810. DOI 10.1056/NEJMoa1710933.
+PubMed PMID 28233565. DOI 10.1016/S0140-6736(17)30057-0.
+PubMed PMID 31961246. DOI 10.1148/radiol.2019192094.

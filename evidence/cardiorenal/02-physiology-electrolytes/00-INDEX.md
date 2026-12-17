@@ -1,6 +1,6 @@
 # Physiology and electrolytes: index
 
-Six files that between them explain why the creatinine moves, what the movement means, and why the diuretic stops working. Verified against PubMed records and published abstracts, review-pending until the owner attests.
+Fifteen files that between them explain why the creatinine moves, what the movement means, and why the diuretic stops working. Verified against PubMed records and published abstracts, review-pending until the owner attests.
 
 | File | One line |
 |---|---|
@@ -10,6 +10,15 @@ Six files that between them explain why the creatinine moves, what the movement 
 | 2008-intra-abdominal-pressure.md | A fall in intra-abdominal pressure tracked the renal recovery at r = 0.77, and no hemodynamic variable tracked either. |
 | 2022-chloride-bicarbonate-OPERA-HF.md | Hypochloremia with a low sodium is congestion; hypochloremia with a normal sodium and a bicarbonate above 32 is decongestion. |
 | topic-potassium-in-heart-failure.md | Potassium and death are U-shaped in heart failure, and hyperkalemia was set at above 5.0 and at 5.5 or above in the two cohorts. |
+| 2018-WRF-tubular-injury-ROSE-AHF.md | In 283 patients diuresed hard, worsening renal function went with no rise in NGAL, NAG or KIM-1. |
+| 2012-WRF-and-congestion-Metra.md | In 599 admissions a creatinine rise without congestion at discharge carried the outcome of no rise; its hazard ratio is held and not quoted. |
+| 2016-creatinine-change-DOSE.md | In DOSE a rising creatinine went with lower risk, 0.81 per 0.3 mg/dL, and an improving one carried 2.52. |
+| 2022-SGLT2-initiation-dip-DAPA-HF.md | eGFR fell 4.2 against 1.1 in two weeks on dapagliflozin, and the patients who dipped more than 10 percent did better. |
+| 2017-RAS-inhibitor-WRF-meta-analysis.md | Worsening renal function on a RAS inhibitor: 1.19 against 1.48 on placebo in HFrEF, 1.78 against 1.25 in HFpEF. |
+| 2017-ATHENA-HF.md | Spironolactone 100 mg for 96 hours changed nothing measured in 360 patients. |
+| 1990-sympathetic-activity-and-stroke-volume.md | Nerve traffic tracked stroke volume index at r = minus 0.85; renin followed the diuretic and not the ventricle. |
+| 1991-aldosterone-and-sodium-retention.md | Aldosterone blockade reversed sodium retention in six patients and 1 mg of captopril augmented loop natriuresis in ten. |
+| 2017-renal-venous-flow-volume-expansion.md | A litre of volume blunted renal venous flow before filling pressures rose, and the blunting tracked diuretic response. |
 
 ## What these papers say together
 They correct three reflexes at the bedside, and each of the three maps onto one of the practice gaps the owner named.
@@ -22,7 +31,10 @@ A rising creatinine during diuresis has two readings, and they call for opposite
 
 ## Gaps and unverified items
 - Every file here is verified at abstract level.
+- Metra 2012: the abstract's mortality hazard ratio, 5.35 univariable and 2.44 multivariable, is carded and tagged U as to which group it belongs to, persistent congestion alone or congestion with worsening renal function. Nothing quotes it until the full text is read. [U]
+- Ahmad 2018 has a published correction that was not reviewed, and its full text in PubMed Central was not opened.
+- The three couplings on the pocket's mosaic rest on the three cards dated 1990, 1991 and 2017. Each is small, human, and read at abstract level, which is what grade P and the conditional tier say. Firth 1988 supplies mechanism inside the venous congestion card and no line on the mosaic; Bradley and Bradley 1947 has not been read.
 - Nothing in this folder, or anywhere in this evidence base, links a potassium level to an electrocardiographic change or to a time window, so no rule may claim one.
 - The alkalosis threshold of a bicarbonate above 32 is a laboratory reference range used by a 1002-patient cohort, not an outcome-derived cut-point. It defines a state and carries no risk of its own.
 - Mullens 2009 and Testani 2010 are observational and post hoc respectively. Neither shows that acting on the finding improves anything.
-- Not yet carded: the 2019 AHA cardiorenal scientific statement, the 2019 HFA diuretic position statement, hepatocardiorenal physiology, and the venous excess ultrasound literature.
+- Not yet carded: the 2019 HFA diuretic position statement (read only through a secondary review; see the decongestion index), hepatocardiorenal physiology, and the venous excess ultrasound literature. The 2019 AHA cardiorenal statement is carded in 00-guidelines.

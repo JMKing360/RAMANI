@@ -4,12 +4,58 @@
   "pmids": [],
   "dois": []
  },
+ "cardiorenal/00-guidelines/00-INDEX": {
+  "title": "Guidelines and statements: index",
+  "pmids": [
+   "35363499",
+   "37622666",
+   "35115207",
+   "31908120",
+   "32469155"
+  ],
+  "dois": []
+ },
+ "cardiorenal/00-guidelines/2019-AHA-cardiorenal-statement": {
+  "title": "Cardiorenal syndrome: the definition and the five types",
+  "pmids": [
+   "30852913",
+   "19007588"
+  ],
+  "dois": [
+   "10.1161/CIR.0000000000000664",
+   "10.1016/j.jacc.2008.07.051"
+  ]
+ },
+ "cardiorenal/00-guidelines/2024-KDIGO-CKD": {
+  "title": "KDIGO 2024: SGLT2 inhibitors and RAS blockade in chronic kidney disease with heart failure",
+  "pmids": [
+   "38490803",
+   "36331190"
+  ],
+  "dois": [
+   "10.1016/j.kint.2023.10.018",
+   "10.1056/NEJMoa2204233"
+  ]
+ },
  "cardiorenal/01-decongestion-trials/00-INDEX": {
   "title": "Decongestion trials: index",
   "pmids": [
-   "37820896"
+   "37820896",
+   "30600580"
   ],
-  "dois": []
+  "dois": [
+   "10.1002/ejhf.1369",
+   "10.3390/jcm13020311"
+  ]
+ },
+ "cardiorenal/01-decongestion-trials/2005-ESCAPE": {
+  "title": "ESCAPE: a pulmonary artery catheter added to careful examination",
+  "pmids": [
+   "16204662"
+  ],
+  "dois": [
+   "10.1001/jama.294.13.1625"
+  ]
  },
  "cardiorenal/01-decongestion-trials/2011-DOSE": {
   "title": "DOSE: Diuretic strategies in patients with acute decompensated heart failure",
@@ -45,6 +91,17 @@
   ],
   "dois": [
    "10.1056/NEJMoa2203094"
+  ]
+ },
+ "cardiorenal/01-decongestion-trials/2022-EMPULSE": {
+  "title": "EMPULSE and DICTATE-AHF: an SGLT2 inhibitor started in hospital",
+  "pmids": [
+   "35228754",
+   "38569758"
+  ],
+  "dois": [
+   "10.1038/s41591-021-01659-1",
+   "10.1016/j.jacc.2024.02.009"
   ]
  },
  "cardiorenal/01-decongestion-trials/2022-STRONG-HF": {
@@ -95,6 +152,15 @@
    "10.1001/jama.2022.23924"
   ]
  },
+ "cardiorenal/01-decongestion-trials/2024-ENACT-HF": {
+  "title": "ENACT-HF: a natriuresis-guided protocol, tested before and after",
+  "pmids": [
+   "38179728"
+  ],
+  "dois": [
+   "10.1161/CIRCHEARTFAILURE.123.011105"
+  ]
+ },
  "cardiorenal/02-physiology-electrolytes/00-INDEX": {
   "title": "Physiology and electrolytes: index",
   "pmids": [],
@@ -106,6 +172,32 @@
    "2913385"
   ],
   "dois": []
+ },
+ "cardiorenal/02-physiology-electrolytes/1990-sympathetic-activity-and-stroke-volume": {
+  "title": "Sympathetic outflow and renin in heart failure: what tracks the output and what tracks the diuretic",
+  "pmids": [
+   "2229759",
+   "7909822",
+   "2146040",
+   "3541995"
+  ],
+  "dois": [
+   "10.1016/0735-1097(90)90544-y",
+   "10.1016/0735-1097(94)90385-9",
+   "10.1161/01.cir.82.5.1724",
+   "10.1136/hrt.57.1.17"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/1991-aldosterone-and-sodium-retention": {
+  "title": "Aldosterone, angiotensin and the sodium the kidney holds",
+  "pmids": [
+   "1840232",
+   "1638713"
+  ],
+  "dois": [
+   "10.1159/000168356",
+   "10.1161/01.cir.86.2.439"
+  ]
  },
  "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure": {
   "title": "Intra-abdominal pressure: the compartment nobody measures",
@@ -119,19 +211,49 @@
  "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF": {
   "title": "Venous congestion, not low output, drives worsening renal function",
   "pmids": [
-   "19215833"
+   "19215833",
+   "19215832",
+   "18371557",
+   "18672199",
+   "17586090",
+   "2896877"
   ],
   "dois": [
-   "10.1016/j.jacc.2008.05.068"
+   "10.1016/j.jacc.2008.05.068",
+   "10.1016/j.jacc.2008.08.080",
+   "10.1016/j.jacc.2007.08.072",
+   "10.1016/j.cardfail.2008.02.010",
+   "10.1016/j.ejheart.2007.05.010",
+   "10.1016/s0140-6736(88)91851-x"
   ]
  },
  "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion": {
   "title": "Hemoconcentration: a creatinine rise during effective decongestion is not the same as kidney injury",
   "pmids": [
-   "20606118"
+   "20606118",
+   "25838436"
   ],
   "dois": [
-   "10.1161/CIRCULATIONAHA.109.933275"
+   "10.1161/CIRCULATIONAHA.109.933275",
+   "10.1093/eurheartj/ehv010"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2012-WRF-and-congestion-Metra": {
+  "title": "Worsening renal function read with the congestion at discharge",
+  "pmids": [
+   "22167320"
+  ],
+  "dois": [
+   "10.1161/CIRCHEARTFAILURE.111.963413"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2016-creatinine-change-DOSE": {
+  "title": "Which direction of creatinine change carried the risk in DOSE",
+  "pmids": [
+   "27374839"
+  ],
+  "dois": [
+   "10.1016/j.cardfail.2016.06.423"
   ]
  },
  "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance": {
@@ -141,6 +263,51 @@
   ],
   "dois": [
    "10.1161/CIRCHEARTFAILURE.116.003180"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2017-ATHENA-HF": {
+  "title": "ATHENA-HF: high-dose spironolactone in acute heart failure",
+  "pmids": [
+   "28700781"
+  ],
+  "dois": [
+   "10.1001/jamacardio.2017.2198"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2017-RAS-inhibitor-WRF-meta-analysis": {
+  "title": "Worsening renal function on a RAS inhibitor: read by the ejection fraction",
+  "pmids": [
+   "28209765"
+  ],
+  "dois": [
+   "10.1161/CIRCHEARTFAILURE.116.003588"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2017-renal-venous-flow-volume-expansion": {
+  "title": "Renal venous flow blunts with volume before the filling pressures move",
+  "pmids": [
+   "28711449"
+  ],
+  "dois": [
+   "10.1016/j.jchf.2017.05.006"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2018-WRF-tubular-injury-ROSE-AHF": {
+  "title": "Worsening renal function during hard diuresis, with no rise in tubular injury markers",
+  "pmids": [
+   "29352071"
+  ],
+  "dois": [
+   "10.1161/CIRCULATIONAHA.117.030112"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2022-SGLT2-initiation-dip-DAPA-HF": {
+  "title": "The initiation dip: an early eGFR fall on dapagliflozin and what it went with",
+  "pmids": [
+   "35442064"
+  ],
+  "dois": [
+   "10.1161/CIRCULATIONAHA.121.058910"
   ]
  },
  "cardiorenal/02-physiology-electrolytes/2022-chloride-bicarbonate-OPERA-HF": {
@@ -163,6 +330,20 @@
    "10.1016/j.amjcard.2016.08.078"
   ]
  },
+ "cardiorenal/03-low-output-inotropes/00-INDEX": {
+  "title": "Low output and inotropes: index",
+  "pmids": [],
+  "dois": []
+ },
+ "cardiorenal/03-low-output-inotropes/2002-OPTIME-CHF": {
+  "title": "OPTIME-CHF: milrinone in patients who did not need an inotrope",
+  "pmids": [
+   "11911756"
+  ],
+  "dois": [
+   "10.1001/jama.287.12.1541"
+  ]
+ },
  "cardiorenal/03-perfusion-and-shock/00-INDEX": {
   "title": "Perfusion and shock: index",
   "pmids": [
@@ -171,6 +352,15 @@
    "32469155"
   ],
   "dois": []
+ },
+ "cardiorenal/03-perfusion-and-shock/2000-nonhypotensive-shock-SHOCK-registry": {
+  "title": "Hypoperfusion at a held pressure: the SHOCK registry",
+  "pmids": [
+   "10759093"
+  ],
+  "dois": [
+   "10.1016/s0002-9343(00)00310-7"
+  ]
  },
  "cardiorenal/03-perfusion-and-shock/2003-Nohria-profiles": {
   "title": "Nohria and Stevenson profiles: congestion and perfusion read at the bedside",
@@ -226,13 +416,26 @@
   "pmids": [],
   "dois": []
  },
+ "cardiorenal/04-kidney-modifiers/2005-ADHERE-risk-tree": {
+  "title": "ADHERE: the three admission variables that split in-hospital mortality",
+  "pmids": [
+   "15687312"
+  ],
+  "dois": [
+   "10.1001/jama.293.5.572"
+  ]
+ },
  "cardiorenal/04-kidney-modifiers/2006-baseline-renal-function-CHARM": {
   "title": "Baseline renal function: the modifier that decides what a creatinine rise means",
   "pmids": [
-   "16461840"
+   "16461840",
+   "20483451",
+   "37787795"
   ],
   "dois": [
-   "10.1161/CIRCULATIONAHA.105.580506"
+   "10.1161/CIRCULATIONAHA.105.580506",
+   "10.1016/S0140-6736(10)60674-5",
+   "10.1001/jama.2023.17002"
   ]
  },
  "cardiorenal/04-kidney-modifiers/2010-obstruction-renal-ultrasound": {
@@ -244,15 +447,32 @@
    "10.1001/archinternmed.2010.419"
   ]
  },
+ "cardiorenal/04-kidney-modifiers/topic-KDIGO-AKI-definition": {
+  "title": "The KDIGO definition and staging of acute kidney injury",
+  "pmids": [
+   "23394211"
+  ],
+  "dois": [
+   "10.1186/cc11454"
+  ]
+ },
  "cardiorenal/04-kidney-modifiers/topic-nephrotoxins": {
   "title": "Nephrotoxins in the congested patient: the one with a number and the one without",
   "pmids": [
    "23299844",
-   "28131489"
+   "28131489",
+   "21242477",
+   "29130810",
+   "28233565",
+   "31961246"
   ],
   "dois": [
    "10.1136/bmj.e8525",
-   "10.1016/j.annemergmed.2016.11.021"
+   "10.1016/j.annemergmed.2016.11.021",
+   "10.1161/CIRCULATIONAHA.110.970160",
+   "10.1056/NEJMoa1710933",
+   "10.1016/S0140-6736(17)30057-0",
+   "10.1148/radiol.2019192094"
   ]
  },
  "cardiorenal/BRIEF": {

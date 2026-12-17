@@ -30,8 +30,13 @@ It is the clearest single piece of evidence that creatinine rising during succes
 - The question it leaves open: how to tell this patient apart from the one who is truly over-diuresed. The answer is not the creatinine, it is whether the patient is still congested.
 - Axes: volume, kidney.
 
+## The same question asked three other ways
+Three later studies are carded beside this one, each a different design: the ROSE-AHF biomarker analysis (2018-WRF-tubular-injury-ROSE-AHF), the congestion cohort (2012-WRF-and-congestion-Metra) and the DOSE reanalysis (2016-creatinine-change-DOSE). All agree in direction, all were read at abstract level, and none shows that acting on the reading changes an outcome.
+Adapted from Damman and Testani, Eur Heart J 2015;36:1437, as reproduced in Braunwald 12e, Figure 49.5; the triangle is not drawn until the three cohorts are carded. The review is PMID: 25838436, DOI: 10.1093/eurheartj/ehv010, read at abstract level, and no number is taken from it or from the plate.
+
 ## Illustration spec
 Two outcomes from the same event, drawn as one branch point: creatinine rises, then one arm labeled with the odds ratio for worsening renal function and the other with the mortality hazard ratio pointing the opposite way. The tension between the two numbers is the figure. Navy on white, emphasis by line weight.
 
 ## Sources
 PubMed PMID 20606118. DOI 10.1161/CIRCULATIONAHA.109.933275.
+PubMed PMID 25838436. DOI 10.1093/eurheartj/ehv010 (the review behind the plate, abstract only).

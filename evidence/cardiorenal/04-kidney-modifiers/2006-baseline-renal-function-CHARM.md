@@ -19,6 +19,11 @@ Risk rose significantly below an estimated glomerular filtration rate of 60 mL/m
 The prognostic value of the estimated glomerular filtration rate did not differ significantly across the three trials, so it held with a preserved ejection fraction as well as a reduced one. [V]
 There was no significant interaction between renal function and the effect of candesartan. [V]
 
+## The same gradient outside a trial
+CKD Prognosis Consortium, Lancet 2010;375:2073. PMID: 20483451. DOI: 10.1016/S0140-6736(10)60674-5. Meta-analysis of general population cohorts, read at abstract level: against an eGFR of 95, all-cause mortality hazard ratios of 1.18 (1.05 to 1.32) at 60, 1.57 (1.39 to 1.78) at 45 and 3.14 (2.39 to 4.13) at 15; albuminuria added risk log-linearly with no threshold and multiplied with eGFR, with no interaction; 105,872 participants had an albumin to creatinine ratio. [V]
+CKD Prognosis Consortium, JAMA 2023;330:1266. PMID: 37787795. DOI: 10.1001/jama.2023.17002. Individual-participant meta-analysis of 27,503,140 people in 114 cohorts, read at abstract level: lower eGFR and higher albuminuria each went with higher risk of ten outcomes, heart failure and acute kidney injury among them. A correction dated 2026 exists (PubMed record 42646846) and has not been reviewed. [V]
+The pocket takes no albuminuria input from this: albuminuria changes no decision the pocket teaches. The heat map of eGFR against albuminuria is drawn once, for both pockets, under the ledger row that already asks for it, and not from Braunwald 12e Figure 101.3, whose title claims kidney outcomes the paper it cites does not report.
+
 ## Why this card sits behind a modifier and not a cell
 A baseline that was never normal is not a driver of where a patient sits on the map. It changes what every other reading on the map means: which creatinine rise is a fall from a long way up, what a safe landing point looks like, and how much room there is before a drug has to be held. So it is carried as a modifier of every cell rather than as a cell of its own, and the threshold the engine reads is the one this paper names, 60 mL/min/1.73 m2, with 45 as the step below it.
 The entry criterion matters as much as the threshold: creatinine was required to be below 3.0 mg/dL, so nothing here describes advanced chronic kidney disease, and a rule built on this card should not be stretched to it.
@@ -39,3 +44,5 @@ A single estimated glomerular filtration rate axis with the three bands drawn, a
 
 ## Sources
 PubMed PMID 16461840. DOI 10.1161/CIRCULATIONAHA.105.580506.
+PubMed PMID 20483451. DOI 10.1016/S0140-6736(10)60674-5.
+PubMed PMID 37787795. DOI 10.1001/jama.2023.17002.
