@@ -82,7 +82,7 @@ Every [U] item across the nine files, with what is needed to close it.
 **Contested points carried in the text rather than resolved.**
 27. Hall versus Kurtz on whether the salt-resistant kidney excretes sodium faster (files 01 and 05).
 28. Whether renin status should select patients for aldosterone-directed therapy: PATHWAY-2 says it predicts weakly, Target-HTN says response was similar without renin suppression (files 03, 04 and 09).
-29. Whether arterial stiffening precedes or follows blood pressure elevation: Kaess 2012 shows a one-way temporal association in an observational cohort, which is suggestive but not causal (file 06).
+29. CLOSED 17 Dec 2026 by the panel's mechanisms seat. Whether arterial stiffening precedes or follows blood pressure elevation: both directions are carded in file 06. Stiffness predicts later pressure in five cohorts, and pressure stiffens the aorta in a randomised comparison, where the evidence is for the load-dependent component only and structural stiffening was a null. The gap that remains is not a physiology question: isolated systolic hypertension before 60 has no cell, which is the owner's to rule on.
 
 ---
 

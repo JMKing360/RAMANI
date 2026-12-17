@@ -847,10 +847,14 @@ describe("mosaic coupling", () => {
    * aldosterone does, the defect the owner had found an hour earlier in the
    * causes, one level up.
    */
+  // Rewritten for the mechanisms seat's ruling 2 (17 Dec 2026). This asserted that volume was
+  // lent nothing at all, which was true while Chemical was the only factor coupled into it. The
+  // nerve holds sodium on human evidence, so the obesity cell this patient still holds open lends
+  // volume a little through Neural. What the test is for is unchanged: nothing comes from Chemical.
   it("a hormone that does not hold sodium lends no volume", () => {
     const a = act(hypothyroid);
     expect(a.chemical.direct).toBeGreaterThan(0);
-    expect(a.volume.indirect).toBe(0);
+    expect(a.volume.via.filter((v) => v.from === "chemical")).toEqual([]);
     expect(a.caliber.via[0].from).toBe("chemical");
   });
   it("a phaeochromocytoma screen in a resistant patient lends no volume either", () => {
@@ -863,10 +867,25 @@ describe("mosaic coupling", () => {
     expect(act(suspected).volume.via.some((v) => v.from === "chemical")).toBe(true);
     expect(act({ ...suspected, renin: "high" }).volume.via.some((v) => v.from === "chemical")).toBe(false);
   });
+  // Rewritten for the mechanisms seat's rulings 2 and 3 (17 Dec 2026). This asserted that
+  // Neural lent nothing in this patient, and two new couplings run through the sympathetic cells
+  // the patient still holds open. The point stands in the form that survives: the supine cell is
+  // in no coupling out of Neural, so what Neural lends is exactly what the other cells hold and
+  // none of the autonomic failure.
   it("supine hypertension in autonomic failure is not sympathetic drive", () => {
-    const a = act({ supine_oh: true, sbp: 172, dbp: 84 });
+    const values = { supine_oh: true, sbp: 172, dbp: 84 };
+    const a = act(values);
     expect(a.neural.direct).toBeGreaterThan(0);
-    for (const f of Object.values(a)) expect(f.via.filter((v) => v.from === "neural"), f.id).toEqual([]);
+    const w = new Map(computeProfile(pocket, { ...initialValues(pocket), ...values } as never).cells.map((c) => [c.id, c.weight]));
+    expect(w.get("ish.neuro")!).toBeGreaterThan(0.3);
+    for (const c of pocket.mosaic!.couplings!.filter((x) => x.from === "neural")) {
+      expect(c.through, `${c.from} to ${c.to}`).toBeDefined();
+      expect(c.through, `${c.from} to ${c.to}`).not.toContain("ish.neuro");
+      const lent = a[c.to].via.find((v) => v.from === "neural")?.share ?? 0;
+      expect(lent).toBeCloseTo(c.through!.reduce((t, id) => t + (w.get(id) ?? 0), 0) * COUPLING_SCALE[c.tier], 10);
+      // Small beside what the supine cell itself holds.
+      expect(lent).toBeLessThan(w.get("ish.neuro")! / 4);
+    }
   });
 
   /*
@@ -883,6 +902,12 @@ describe("mosaic coupling", () => {
     "neural>chemical": (pocket.presets ?? []).find((x) => x.id === "young-fast")!.values,
     "caliber>chemical": { bruit: true, renin: "high", aldo: "10 or more" },
     "caliber>neural": { bruit: true, renin: "high", aldo: "10 or more" },
+    // Mechanisms seat, 17 Dec 2026.
+    "chemical>neural": { renin: "suppressed", aldo: "10 or more", k: 3.1, hco3: 30 },
+    "neural>volume": { stressor: true, sbp: 158, dbp: 96 },
+    "neural>reactivity": (pocket.presets ?? []).find((x) => x.id === "young-fast")!.values,
+    "caliber>elasticity": { sbp: 156, dbp: 98, age: 44 },
+    "caliber>volume": { bruit: true, renin: "high", aldo: "10 or more" },
   };
   it("names a reaching patient for every coupling it declares, and for no other", () => {
     expect(Object.keys(REACHED_BY).sort()).toEqual(pocket.mosaic!.couplings!.map((c) => `${c.from}>${c.to}`).sort());
@@ -1829,5 +1854,97 @@ describe("the left panel: four rows added, five controls converted, none for sho
     const live = new Set(presentable(pocket).rules.map((x) => x.id));
     for (const id of ["adrenal.mass", "fh.ask", "fh.aldosteronism", "fh.ppgl", "fh.pkd", "ras.creatinine.rise", "substances.sodium", "substances.sympathetic", "substances.vasoconstrictor", "substances.androgen", "drug.estrogen", "drug.glucocorticoid", "acromegaly.screen", "hyperk.acidosis", "fundus.ask", "masked.suspect", "orthostasis.seated.negative"])
       expect(live.has(id), id).toBe(true);
+  });
+});
+
+/*
+ * The mosaic, as the mechanisms seat ruled it on 17 Dec 2026. One discipline
+ * decides most of it: the engine's null card is about angiotensin II and
+ * sympathetic indices in essential hypertension, which is one question, and it
+ * does not answer whether aldosterone drives sympathetic outflow or whether a
+ * diseased kidney does. And a coupling is declared on human evidence only.
+ */
+describe("the mosaic: couplings on human evidence, and the causes the factors lacked", () => {
+  const f = (id: string) => pocket.mosaic!.factors.find((x) => x.id === id)!;
+  const c = (from: string, to: string) => pocket.mosaic!.couplings!.find((x) => x.from === from && x.to === to)!;
+  const at = (v: Record<string, unknown>, topics: string[] = []) =>
+    computeProfile(pocket, { ...initialValues(pocket), ...combineTopics(pocket, topics), ...v } as never);
+  const act = (r: ReturnType<typeof at>) => Object.fromEntries(mosaicActivity(pocket, r).map((x) => [x.id, x]));
+
+  it("draws aldosterone into Neural as contested and held to primary aldosteronism, and angiotensin not at all", () => {
+    const k = c("chemical", "neural");
+    expect(k.tier).toBe("conditional");
+    expect(k.grade).toBe("C");
+    expect(k.ifOverlay).toEqual(["pa"]);
+    expect(k.because).toMatch(/contested/);
+    expect(k.because).toMatch(/Angiotensin II itself is not drawn into Neural/);
+    // With aldosteronism in play Chemical lends Neural a share; a hormonal cell without it lends none.
+    const pa = act(at({ renin: "suppressed", aldo: "10 or more", k: 3.1, hco3: 30 }));
+    expect(pa.neural.via.some((v) => v.from === "chemical")).toBe(true);
+    const cortisol = act(at({ endocrine_habitus: "cushingoid" }));
+    expect(cortisol.chemical.direct).toBeGreaterThan(0);
+    expect(cortisol.neural.via.some((v) => v.from === "chemical")).toBe(false);
+    // A renin that rules it out withdraws the coupling with it.
+    const out = act(at({ af: "AF, no other cause identified", renin: "high" }));
+    expect(out.neural.via.some((v) => v.from === "chemical")).toBe(false);
+  });
+
+  it("lets the nerve hold sodium and blunt the endothelium, both conditional and graded P", () => {
+    for (const to of ["volume", "reactivity"]) {
+      expect(c("neural", to).tier, to).toBe("conditional");
+      expect(c("neural", to).grade, to).toBe("P");
+    }
+    expect(c("neural", "volume").because).toMatch(/the nerve holding sodium and not salt raising the nerve/);
+    const stressed = act(at({ stressor: true, sbp: 158, dbp: 96 }));
+    expect(stressed.volume.via.some((v) => v.from === "neural")).toBe(true);
+    expect(stressed.reactivity.via.some((v) => v.from === "neural")).toBe(true);
+  });
+
+  it("closes the stiffness loop on a randomised comparison: pressure lends Elasticity a share", () => {
+    const k = c("caliber", "elasticity");
+    expect(k.grade).toBe("E");
+    expect(k.tier).toBe("conditional");
+    expect(k.through).toEqual(["sdh.vascular", "idh.vascular"]);
+    expect(k.because).toMatch(/does not de-stiffen the wall/);
+    const young = act(at({ sbp: 156, dbp: 98, age: 44 }));
+    expect(young.elasticity.direct).toBe(0);
+    expect(young.elasticity.indirect).toBeGreaterThan(0);
+    expect(young.elasticity.via[0].from).toBe("caliber");
+  });
+
+  it("turns the renal cell volume dependent, and says where the human evidence for its nerve comes from", () => {
+    expect(c("caliber", "volume").through).toEqual(["sdh.renal"]);
+    expect(c("caliber", "volume").grade).toBe("P");
+    const why = c("caliber", "neural").because;
+    expect(why).not.toMatch(/not from ischemic kidneys/);
+    expect(why).toMatch(/falls to normal after bilateral nephrectomy/);
+  });
+
+  it("names chronic kidney disease under Neural exactly as the other two factors name it", () => {
+    const label = "Chronic kidney disease";
+    for (const id of ["volume", "elasticity", "neural"]) expect(f(id).causes.filter((x) => x.label === label), id).toHaveLength(1);
+    expect(f("neural").causes.find((x) => x.label === label)!.recordedBy).toEqual(["ckd"]);
+    expect(pullMosaic(pocket, ["neural"], at({ egfr: 42 })).causes.find((x) => x.label === label)!.here).toBe("recorded");
+  });
+
+  it("puts obesity under three factors as one fact: recorded at a BMI of 30, and not marked below it", () => {
+    for (const id of ["volume", "neural", "chemical"]) expect(f(id).causes.find((x) => x.label === "Obesity")!.recordedBy, id).toEqual(["obesity"]);
+    const pulled = pullMosaic(pocket, ["volume", "neural", "chemical"], at({ bmi: 34 })).causes.find((x) => x.label === "Obesity")!;
+    expect(pulled.by).toEqual(["chemical", "volume", "neural"]);
+    expect(pulled.here).toBe("recorded");
+    expect(pullMosaic(pocket, ["volume"], at({ bmi: 27 })).causes.find((x) => x.label === "Obesity")!.here).toBeUndefined();
+    // The obesity cells stay out of Chemical's own cells: the cause is named, the cells are not moved.
+    expect(f("chemical").profiles).not.toContain("sdh.metabolic");
+  });
+
+  it("declares thirteen couplings and none into or out of inflammation, which is no factor", () => {
+    expect(pocket.mosaic!.couplings).toHaveLength(13);
+    expect(pocket.mosaic!.factors.map((x) => x.id)).toEqual(["chemical", "reactivity", "volume", "caliber", "viscosity", "output", "elasticity", "neural"]);
+  });
+
+  it("rests no coupling on animal evidence: the reasons name people, and the rodent work stays in the card", () => {
+    for (const k of pocket.mosaic!.couplings!) expect(k.because, `${k.from} to ${k.to}`).not.toMatch(/\brat\b|\brats\b|rodent|mice|mouse|minipump|knockout/i);
+    const card = readFileSync(cardPath("hypertension/06-physiology/07-autonomic-and-airflow"), "utf8");
+    expect(card).toMatch(/a coupling is declared on human evidence only/);
   });
 });

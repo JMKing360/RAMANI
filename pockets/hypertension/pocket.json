@@ -1480,6 +1480,17 @@
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ]
+     },
+     {
+      "label": "Obesity",
+      "grade": "E",
+      "cards": [
+       "hypertension/06-physiology/04-raas-and-hormones",
+       "hypertension/06-physiology/07-autonomic-and-airflow"
+      ],
+      "recordedBy": [
+       "obesity"
+      ]
      }
     ],
     "axes": [
@@ -1643,6 +1654,17 @@
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-monogenic-hypertension"
+      ]
+     },
+     {
+      "label": "Obesity",
+      "grade": "E",
+      "cards": [
+       "hypertension/06-physiology/07-autonomic-and-airflow",
+       "hypertension/06-physiology/01-pressure-natriuresis"
+      ],
+      "recordedBy": [
+       "obesity"
       ]
      }
     ],
@@ -1925,6 +1947,28 @@
       "cards": [
        "hypertension/07-matrix-audit/cell-audit"
       ]
+     },
+     {
+      "label": "Chronic kidney disease",
+      "grade": "E",
+      "cards": [
+       "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+       "hypertension/06-physiology/07-autonomic-and-airflow"
+      ],
+      "overlay": "ckd",
+      "recordedBy": [
+       "ckd"
+      ]
+     },
+     {
+      "label": "Obesity",
+      "grade": "E",
+      "cards": [
+       "hypertension/06-physiology/07-autonomic-and-airflow"
+      ],
+      "recordedBy": [
+       "obesity"
+      ]
      }
     ],
     "axes": [
@@ -2013,7 +2057,7 @@
      "crisis.neuro"
     ],
     "grade": "P",
-    "because": "Muscle sympathetic nerve activity is vasoconstrictor traffic to resistance vessels, and it is raised in established hypertension on microneurography.",
+    "because": "Muscle sympathetic nerve activity is vasoconstrictor traffic to resistance vessels, and it is raised in established hypertension on microneurography. Alpha-receptor sensitivity to infused norepinephrine was normal in mild hypertensives while the fall in forearm resistance on phentolamine was larger, so the raised tone is drive and not receptor.",
     "cards": [
      "hypertension/06-physiology/07-autonomic-and-airflow"
     ]
@@ -2054,9 +2098,92 @@
      "sdh.renal"
     ],
     "grade": "P",
-    "because": "Afferent renal sensory nerves carry signal from the kidney to the hypothalamus and brainstem and raise central sympathetic outflow. The human evidence is from denervation in resistant hypertension, where sympathetic traffic to the leg fell, and not from ischemic kidneys.",
+    "because": "Afferent renal sensory nerves carry signal from the kidney to the hypothalamus and brainstem and raise central sympathetic outflow. The human evidence runs from denervation in resistant hypertension, where traffic to the leg fell, and from diseased kidneys themselves: nerve traffic is raised in renovascular disease and in renal failure at every stage, and falls to normal after bilateral nephrectomy.",
     "cards": [
+     "hypertension/06-physiology/07-autonomic-and-airflow",
+     "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+    ]
+   },
+   {
+    "from": "chemical",
+    "to": "neural",
+    "tier": "conditional",
+    "through": [
+     "sdh.endocrine",
+     "resistant.endocrine"
+    ],
+    "ifOverlay": [
+     "pa"
+    ],
+    "grade": "C",
+    "because": "In primary aldosteronism muscle sympathetic nerve activity sat at essential-hypertensive levels and fell after adrenalectomy with the aldosterone, so the mineralocorticoid signal is read as sympathoexcitatory in this entity alone. An earlier cohort found the opposite, lower traffic in aldosteronism than in essential hypertension, which is why this is taught as contested. Angiotensin II itself is not drawn into Neural: plasma concentrations tracked no sympathetic index, and neither an ACE inhibitor nor two angiotensin receptor blockers changed nerve firing in essential hypertension.",
+    "cards": [
+     "hypertension/06-physiology/07-autonomic-and-airflow",
+     "hypertension/06-physiology/04-raas-and-hormones",
+     "hypertension/04-primary-aldosteronism/physiology"
+    ]
+   },
+   {
+    "from": "neural",
+    "to": "volume",
+    "tier": "conditional",
+    "through": [
+     "sdh.neuro",
+     "resistant.neuro",
+     "sdh.metabolic",
+     "idh.metabolic",
+     "resistant.metabolic"
+    ],
+    "grade": "P",
+    "because": "Graded sympathetic activation in healthy men cut sodium excretion through proximal reabsorption with no change in filtration, mental stress cut sodium and fluid excretion in men at familial risk, and denervating the kidney raised fractional sodium excretion in resistant hypertension. It is conditional because the traffic itself falls when humans are salt loaded, so this is the nerve holding sodium and not salt raising the nerve.",
+    "cards": [
+     "hypertension/06-physiology/01-pressure-natriuresis",
      "hypertension/06-physiology/07-autonomic-and-airflow"
+    ]
+   },
+   {
+    "from": "neural",
+    "to": "reactivity",
+    "tier": "conditional",
+    "through": [
+     "sdh.neuro",
+     "resistant.neuro",
+     "idh.neuro"
+    ],
+    "grade": "P",
+    "because": "Unloading the baroreceptors in healthy volunteers more than halved flow-mediated dilation and intra-arterial phentolamine abolished that effect, so sympathetic drive degrades endothelial vasodilation through the alpha receptor. It is conditional and graded P because the measurements are acute and in health, and because the larger prospective cohort found endothelial dysfunction to be a consequence of the pressure rather than a cause of it.",
+    "cards": [
+     "hypertension/06-physiology/07-autonomic-and-airflow",
+     "hypertension/06-physiology/06-vessels-and-stiffness"
+    ]
+   },
+   {
+    "from": "caliber",
+    "to": "elasticity",
+    "tier": "conditional",
+    "through": [
+     "sdh.vascular",
+     "idh.vascular"
+    ],
+    "grade": "E",
+    "because": "A raised mean pressure distends the aorta onto its stiffer collagen, so measured stiffness rises with the load it is measured under. Lowering pressure in a randomised trial slowed total stiffness entirely through that load-dependent component and left structural stiffening rising in both arms, and in cohort data a systolic still short of the old threshold for hypertension went with steeper stiffening. The resistance cell therefore lends Elasticity a share, and treating the pressure does not de-stiffen the wall.",
+    "cards": [
+     "hypertension/06-physiology/06-vessels-and-stiffness",
+     "hypertension/07-matrix-audit/cell-audit"
+    ]
+   },
+   {
+    "from": "caliber",
+    "to": "volume",
+    "tier": "conditional",
+    "through": [
+     "sdh.renal"
+    ],
+    "grade": "P",
+    "because": "With a stenosis on both sides or to a solitary kidney, no nephron sits downstream of a normal perfusion pressure, so the state turns volume dependent and renin can normalize. That is the setting in which recurrent flash pulmonary edema clusters and in which revascularization abolishes it.",
+    "cards": [
+     "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+     "hypertension/06-physiology/01-pressure-natriuresis"
     ]
    }
   ]
