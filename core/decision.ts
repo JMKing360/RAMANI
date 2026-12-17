@@ -221,7 +221,16 @@ export interface FactorActivity {
  */
 export function mosaicActivity(pocket: Pocket, profile: Profile): FactorActivity[] {
   const factors = pocket.mosaic?.factors ?? [];
-  const weight = new Map(profile.cells.map((c) => [c.id, c.weight]));
+  /*
+   * A cell's own weight, and not what a filed cell has lent it. A lent share is
+   * not the patient's own, so it stays out of a factor's disc: counted here, a
+   * reached cell would fill the disc its factor is lent a ring for, the ring
+   * would no longer stand clear, and the loan would be said twice. It is said
+   * once on each surface, as a lent step on the map and as a ring or a named
+   * cause here.
+   */
+  const total = profile.cells.reduce((t, c) => t + c.raw, 0);
+  const weight = new Map(profile.cells.map((c) => [c.id, c.reached && total > 0 ? (c.ownRaw ?? 0) / total : c.weight]));
   const sum = (ids: string[]) => ids.reduce((t, id) => t + (weight.get(id) ?? 0), 0);
   const cellsOf = new Map(factors.map((f) => [f.id, f.profiles]));
   // An overlay the patient cannot have is already out of profile.overlays, so a
@@ -447,16 +456,33 @@ export function stillOpen(pocket: Pocket, profile: Profile): OpenGroup[] {
     .filter((g) => g.cells.length > 0);
 }
 
-export interface CellCause { id: string; label: string; note?: string; here?: "recorded" | "suspected" | "ruled out"; cards: string[] }
+export interface CellCause {
+  id: string;
+  label: string;
+  note?: string;
+  /*
+   * "reached" is a recorded etiology that is filed in another cell and whose
+   * physiology gets to this one. It is marked apart from "recorded", which
+   * says the culprit is filed here, and it is said only where the profile lent
+   * the cell something: in a row the patient is not in, nothing is reached.
+   */
+  here?: "recorded" | "reached" | "suspected" | "ruled out";
+  /** The mechanism of a reach and how well it is established, for the line under the mark. */
+  reach?: { tier: "obligate" | "conditional"; grade: Rule["grade"]; because: string };
+  cards: string[];
+}
 
 /** The culprits a class cell holds, each marked by what the record says about it in this patient. */
 export function cellCauses(pocket: Pocket, profile: Profile, cellId: string): CellCause[] {
   const cell = pocket.map.cells.find((c) => c.id === cellId);
   const fired = new Set(profile.fired.map((r) => r.id));
   const out = new Set(profile.ruledOut.map((r) => r.id));
+  const lent = new Set((profile.cells.find((c) => c.id === cellId)?.reached ?? []).map((x) => x.by));
   return (cell?.causes ?? []).map((k) => ({
     id: k.id, label: k.label, note: k.note, cards: k.cards,
+    ...(k.reach ? { reach: { tier: k.reach.tier, grade: k.reach.grade, because: k.reach.because } } : {}),
     here: k.overlay && out.has(k.overlay) ? "ruled out"
+      : k.reach ? (lent.has(k.id) ? "reached" : undefined)
       : (k.recordedBy ?? []).some((id) => fired.has(id)) ? "recorded"
       : (k.suspectedBy ?? []).some((id) => fired.has(id)) ? "suspected"
       : undefined,

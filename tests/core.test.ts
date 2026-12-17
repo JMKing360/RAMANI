@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MULTI_SEP, chosen, combineTopics, computeProfile, evaluate, loadPocket, toggled } from "../core";
+import { MULTI_SEP, REACH_SCALE, STEP_FLOOR, cellCauses, chosen, combineTopics, computeProfile, evaluate, loadPocket, mosaicActivity, presentable, toggled } from "../core";
 
 const tiny = {
   id: "tiny",
@@ -257,5 +257,207 @@ describe("a multi finding records several facts in one row", () => {
     const r = computeProfile(loadPocket(p), { flag: true, m: "a" });
     expect(r.discounted.col).toBe(0.5);
     expect(computeProfile(loadPocket(p), { flag: true, m: "" }).discounted.col).toBeUndefined();
+  });
+});
+
+/*
+ * A footprint is a lent share, never an authored shift (mechanisms seat, 17 Dec
+ * 2026). An etiology is filed in one cell and its physiology reaches others. As
+ * a shift on the recording rule every reached cell read Leading, because the
+ * first clue a cell receives also admits its row's lane weight. So the reached
+ * cell is lent a share of the filed cell's own weight at an ordinal tier: the
+ * larger of its own and the lent one and never the sum, one hop, only in a row
+ * the patient is in, only on a recorded fact, and never on an emergency.
+ */
+describe("a footprint is a lent share", () => {
+  const cause = (over: Record<string, unknown> = {}) => ({
+    id: "x", label: "Etiology X", overlay: "ov", recordedBy: ["rec"], src: "V",
+    reach: { from: ["r1.filed", "r2.filed"], tier: "obligate", grade: "E", because: "X holds sodium, so its physiology reaches this cell." },
+    cards: ["c"], ...over,
+  });
+  const arch = (id: string) => ({ id, label: `Archetype ${id}`, cards: ["c"] });
+  const make = (edit?: (p: Record<string, any>) => void) => {
+    const p: Record<string, any> = {
+      id: "reach", title: "Reach", status: "review-pending", disclaimer: "test",
+      map: {
+        kind: "grid", prior: 0.1, requireClue: true, open: 0.4,
+        rows: [{ id: "r1", label: "R1", axes: ["volume"], gated: true }, { id: "r2", label: "R2", axes: ["pump"], gated: true }],
+        cols: [
+          { id: "filed", label: "Filed", axes: ["tone"] }, { id: "reached", label: "Reached", axes: ["rate"] },
+          { id: "second", label: "Second", axes: ["kidney"] }, { id: "urgent", label: "Urgent", axes: ["delivery"] },
+        ],
+        cells: [
+          { id: "r1.filed", row: "r1", col: "filed", name: "filed one", entity: "A", kind: "secondary", teach: "t", cards: [] },
+          { id: "r1.reached", row: "r1", col: "reached", name: "reached one", entity: "A", kind: "primary", teach: "t", cards: [], causes: [arch("a1"), cause()] },
+          { id: "r1.second", row: "r1", col: "second", name: "second hop", entity: "A", kind: "primary", teach: "t", cards: [], causes: [arch("a2"), cause({ reach: { from: ["r1.reached"], tier: "obligate", grade: "P", because: "Lent from a cell that was itself only lent to." } })] },
+          { id: "r1.urgent", row: "r1", col: "urgent", name: "urgent one", entity: "A", kind: "emergency", teach: "t", cards: [] },
+          { id: "r2.filed", row: "r2", col: "filed", name: "filed two", entity: "A", kind: "secondary", teach: "t", cards: [] },
+          { id: "r2.reached", row: "r2", col: "reached", name: "reached two", entity: "A", kind: "primary", teach: "t", cards: [], causes: [arch("a3"), cause({ reach: { from: ["r1.filed"], tier: "conditional", grade: "C", because: "A contested reach, lent from the other row's filed cell." } })] },
+          { id: "r2.second", row: "r2", col: "second", name: "second two", entity: "A", kind: "primary", teach: "t", cards: [] },
+          { id: "r2.urgent", row: "r2", col: "urgent", name: "urgent two", entity: "A", kind: "emergency", teach: "t", cards: [] },
+        ],
+      },
+      overlays: [{ id: "ov", label: "Etiology X", teach: "t", cards: ["c"], impossibleWhen: { f: "out", is: true } }],
+      mosaic: {
+        hub: "Hub", sub: "sub", cite: "cite", cards: ["c"],
+        factors: [
+          { id: "fa", label: "FA", profiles: ["r1.filed", "r2.filed"], causes: [] },
+          { id: "fb", label: "FB", profiles: ["r1.reached", "r2.reached"], causes: [] },
+          { id: "fc", label: "FC", profiles: ["r1.second", "r2.second"], causes: [] },
+        ],
+      },
+      findings: ["in1", "in2", "etiology", "own", "out", "u1", "u2", "clue"].map((id) => ({ id, label: id, group: "g", kind: "toggle", initial: false })),
+      derived: [],
+      rules: [
+        { id: "row1", when: { f: "in1", is: true }, shift: [{ row: "r1", delta: 3 }], grade: "E", because: "the patient is in the first row", cards: ["c"] },
+        { id: "row2", when: { f: "in2", is: true }, shift: [{ row: "r2", delta: 3 }], grade: "E", because: "the patient is in the second row", cards: ["c"] },
+        { id: "rec", when: { f: "etiology", is: true }, shift: [{ node: "r1.filed", delta: 3 }, { node: "r2.filed", delta: 2 }, { overlay: "ov", delta: 3 }], grade: "E", because: "the etiology is on record", cards: ["c"] },
+        { id: "own", when: { f: "own", is: true }, shift: [{ node: "r1.reached", delta: 4 }], grade: "P", because: "the reached cell has a clue of its own", cards: ["c"] },
+        { id: "clue", when: { f: "clue", is: true }, shift: [{ col: "reached", delta: 1 }, { col: "second", delta: 1 }], grade: "P", because: "a column clue so every cell can be lit", cards: ["c"] },
+        { id: "urgent1", when: { f: "u1", is: true }, shift: [{ row: "r1", delta: 3 }, { node: "r1.urgent", delta: 5 }], grade: "E", because: "an emergency in the first row", cards: ["c"], alert: "a" },
+        { id: "urgent2", when: { f: "u2", is: true }, shift: [{ row: "r2", delta: 3 }, { node: "r2.urgent", delta: 5 }], grade: "E", because: "an emergency in the second row", cards: ["c"], alert: "a" },
+      ],
+      presets: [], cantMiss: [],
+    };
+    edit?.(p);
+    return p;
+  };
+  const pocket = loadPocket(make());
+  const at = (v: Record<string, boolean>, p = pocket) => computeProfile(p, { in1: false, in2: false, etiology: false, own: false, out: false, u1: false, u2: false, clue: false, ...v });
+  const cell = (r: ReturnType<typeof at>, id: string) => r.cells.find((c) => c.id === id)!;
+
+  it("lends the reached cell a share of the filed cell's own weight, and marks it", () => {
+    const r = at({ in1: true, etiology: true });
+    const filed = cell(r, "r1.filed"), reached = cell(r, "r1.reached");
+    expect(filed.raw).toBeCloseTo(0.1 + 3 + 3, 10);
+    expect(reached.raw).toBeCloseTo(filed.raw * REACH_SCALE.obligate, 10);
+    expect(reached.reached).toEqual([{ by: "x", tier: "obligate", grade: "E" }]);
+    // It was held open and is lit now, and what it held of its own is kept apart.
+    expect(reached.open).toBeUndefined();
+    expect(reached.ownRaw).toBeCloseTo(0.4 * 0.25, 10);
+    expect(filed.step).toBe("leading");
+    expect(reached.step).toBe("supported");
+    // Lent weight is never a leading profile in the reading rail.
+    expect(r.top.map((c) => c.id)).toEqual(["r1.filed"]);
+  });
+
+  it("keeps the tiers inside the floors they were chosen against, so an obligate reach is never Leading and a conditional one is Weak", () => {
+    expect(REACH_SCALE.obligate).toBeLessThan(STEP_FLOOR.leading);
+    expect(REACH_SCALE.obligate).toBeGreaterThanOrEqual(STEP_FLOOR.supported);
+    expect(REACH_SCALE.conditional).toBeLessThan(STEP_FLOOR.supported);
+    expect(REACH_SCALE.conditional).toBeGreaterThan(0);
+  });
+
+  it("reads the strongest filed cell, and a cell carried off its row counts", () => {
+    // An etiology whose rule names only the first row's filed cell, in a patient in the second row.
+    const oneRow = loadPocket(make((p) => {
+      p.rules[2].shift = [{ node: "r1.filed", delta: 3 }, { overlay: "ov", delta: 3 }];
+      p.rules.push({ id: "other", when: { f: "clue", is: true }, shift: [{ node: "r2.filed", delta: 1 }], grade: "P", because: "keeps the second filed cell reachable", cards: ["c"] });
+    }));
+    const r = at({ in2: true, etiology: true }, oneRow);
+    // The first row's filed cell is carried: 3, by name, with no lane weight.
+    expect(cell(r, "r1.filed").offRow).toBe(true);
+    expect(cell(r, "r1.filed").raw).toBeCloseTo(3, 10);
+    const reached = cell(r, "r2.reached");
+    expect(reached.raw).toBeCloseTo(Math.max(3 * REACH_SCALE.conditional, 0.4 * 0.25), 10);
+    expect(reached.step).toBe("weak");
+    expect(reached.reached).toEqual([{ by: "x", tier: "conditional", grade: "C" }]);
+    // Where the rule names a filed cell in the patient's own row, that one lends and nothing is carried.
+    const both = at({ in2: true, etiology: true });
+    expect(cell(both, "r1.filed").offRow).toBeUndefined();
+    expect(cell(both, "r2.reached").reached).toBeUndefined();
+  });
+
+  it("lights a reach only in a row the patient is in, and never carries it off its row", () => {
+    const r = at({ in2: true, etiology: true });
+    expect(cell(r, "r1.reached").raw).toBe(0);
+    expect(cell(r, "r1.reached").reached).toBeUndefined();
+    expect(cell(r, "r1.reached").offRow).toBeUndefined();
+  });
+
+  it("takes the larger of its own weight and the lent one, never the sum, and still names the etiology", () => {
+    const r = at({ in1: true, etiology: true, own: true });
+    const reached = cell(r, "r1.reached");
+    expect(reached.raw).toBeCloseTo(0.1 + 3 + 4, 10);
+    expect(reached.ownRaw).toBeCloseTo(reached.raw, 10);
+    expect(reached.reached?.map((x) => x.by)).toEqual(["x"]);
+    const two = loadPocket(make((p) => p.map.cells[1].causes.push(cause({ id: "y", label: "Etiology Y", overlay: undefined }))));
+    const both = cell(at({ in1: true, etiology: true }, two), "r1.reached");
+    expect(both.raw).toBeCloseTo((0.1 + 3 + 3) * REACH_SCALE.obligate, 10);
+    expect(both.reached?.map((x) => x.by)).toEqual(["x", "y"]);
+  });
+
+  it("carries the loan one hop: a lent share is not lent on", () => {
+    const r = at({ in1: true, etiology: true });
+    expect(cell(r, "r1.reached").reached).toBeDefined();
+    expect(cell(r, "r1.second").reached).toBeUndefined();
+    expect(cell(r, "r1.second").open).toBe(true);
+    // With a clue of its own the middle cell lends what is its own, and no more.
+    const own = at({ in1: true, etiology: true, own: true });
+    expect(cell(own, "r1.second").raw).toBeCloseTo((0.1 + 3 + 4) * REACH_SCALE.obligate, 10);
+  });
+
+  it("never lowers a cell: one held open above the loan is lit at its open weight", () => {
+    const high = loadPocket(make((p) => { p.map.open = 12; }));
+    const r = at({ in1: true, etiology: true }, high);
+    const reached = cell(r, "r1.reached");
+    expect(reached.raw).toBeCloseTo(12 * 0.25, 10);
+    expect(reached.open).toBeUndefined();
+    expect(reached.reached).toBeDefined();
+  });
+
+  it("lends nothing without the recorded fact, and nothing for an entity that is ruled out", () => {
+    expect(cell(at({ in1: true }), "r1.reached").reached).toBeUndefined();
+    expect(cell(at({ in1: true }), "r1.reached").open).toBe(true);
+    const out = at({ in1: true, etiology: true, out: true });
+    expect(out.ruledOut.map((x) => x.id)).toContain("ov");
+    expect(cell(out, "r1.reached").reached).toBeUndefined();
+  });
+
+  it("keeps a lent share out of the mosaic factor's disc", () => {
+    const r = at({ in1: true, etiology: true });
+    const total = r.cells.reduce((t, c) => t + c.raw, 0);
+    const fb = mosaicActivity(pocket, r).find((f) => f.id === "fb")!;
+    expect(fb.direct).toBeCloseTo(cell(r, "r1.reached").ownRaw! / total, 10);
+    expect(fb.direct).toBeLessThan(cell(r, "r1.reached").weight);
+    const fa = mosaicActivity(pocket, r).find((f) => f.id === "fa")!;
+    expect(fa.direct).toBeCloseTo(cell(r, "r1.filed").weight, 10);
+  });
+
+  it("marks the cause as reached, with its mechanism and grade, and not as filed", () => {
+    const k = cellCauses(pocket, at({ in1: true, etiology: true }), "r1.reached").find((c) => c.id === "x")!;
+    expect(k.here).toBe("reached");
+    expect(k.reach).toEqual({ tier: "obligate", grade: "E", because: "X holds sodium, so its physiology reaches this cell." });
+    // In a row the patient is not in, nothing is reached and nothing is claimed.
+    expect(cellCauses(pocket, at({ in2: true, etiology: true }), "r1.reached").find((c) => c.id === "x")!.here).toBeUndefined();
+    expect(cellCauses(pocket, at({ in1: true, etiology: true, out: true }), "r1.reached").find((c) => c.id === "x")!.here).toBe("ruled out");
+  });
+
+  it("refuses at load a reach that rests on anything but a recorded fact", () => {
+    expect(() => loadPocket(make((p) => { delete p.map.cells[1].causes[1].recordedBy; }))).toThrow(/r1\.reached, cause x: a reach lights only on a recorded fact/);
+    expect(() => loadPocket(make((p) => { p.map.cells[1].causes[1].recordedBy = []; }))).toThrow(/a reach lights only on a recorded fact/);
+    expect(() => loadPocket(make((p) => { p.map.cells[1].causes[1].suspectedBy = ["own"]; }))).toThrow(/a reach never rests on a suspicion/);
+  });
+
+  it("refuses a reach from the cell itself, from a cell nobody declared, and on an emergency", () => {
+    expect(() => loadPocket(make((p) => { p.map.cells[1].causes[1].reach.from = ["r1.reached"]; }))).toThrow(/a cell does not reach itself/);
+    expect(() => loadPocket(make((p) => { p.map.cells[1].causes[1].reach.from = ["nowhere"]; }))).toThrow(/reaches from unknown node nowhere/);
+    expect(() => loadPocket(make((p) => { p.map.cells[3].causes = [arch("e1"), cause()]; }))).toThrow(/r1\.urgent, cause x: an emergency is defined by what it has injured/);
+  });
+
+  it("is taken away by Present mode with its U tag, and with the rule that records it", () => {
+    const doubted = loadPocket(make((p) => { p.map.cells[1].causes[1].src = "U"; }));
+    expect(presentable(doubted).map.cells[1].causes!.map((k) => k.id)).toEqual(["a1"]);
+    const stripped = loadPocket(make((p) => {
+      p.findings.push({ id: "n", label: "n", group: "g", kind: "number", min: 0, max: 10, step: 1, initial: 0 });
+      p.rules[2].when = { all: [{ f: "etiology", is: true }, { f: "n", op: ">=", v: 0 }] };
+      p.rules[2].cutoffs = "U";
+      p.rules.push({ id: "keep", when: { f: "etiology", is: true }, shift: [{ node: "r1.filed", delta: 1 }, { node: "r2.filed", delta: 1 }, { overlay: "ov", delta: 1 }], grade: "E", because: "keeps the filed cells reachable in Present mode", cards: ["c"] });
+    }));
+    const shown = presentable(stripped);
+    expect(shown.rules.map((r) => r.id)).not.toContain("rec");
+    // A reach nothing can record is a bed nothing can raise, so it goes with the rule.
+    expect(shown.map.cells[1].causes!.map((k) => k.id)).toEqual(["a1"]);
+    expect(cell(computeProfile(shown, { in1: true, etiology: true, n: 1 }), "r1.reached").reached).toBeUndefined();
   });
 });

@@ -5,6 +5,7 @@ import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
 import CITATIONS from "../core/citations.json";
+import { noWidow } from "../core/breaks";
 import { THEMES, applyTokens, axisColor, axisLabel, axisMark, blend, ghost, setTheme, tokens, type ThemeId } from "./tokens";
 import { Mosaic } from "./Mosaic";
 import { PointDetail, Timeline } from "./Timeline";
@@ -573,9 +574,13 @@ export function App() {
                         : withBreaks(cell.name, fit.needs)}
                     </span>
                     {showNicknames && cell.note && <span className="cell-note">{withBreaks(cell.note, fit.needs)}</span>}
-                    {/* A class cell names the culprit the record points at, and stays a class when it points at none. */}
-                    {(lit || res.offRow) && cellCauses(pocket, profile, cell.id).filter((k) => k.here === "recorded" || k.here === "suspected").slice(0, 2).map((k) => (
-                      <span key={k.id} className="cell-cause">{k.label}{k.here === "suspected" ? "?" : ""}</span>
+                    {/*
+                      * A class cell names the culprit the record points at, and stays a class when it points at none.
+                      * An etiology filed in another cell whose physiology reaches this one reads "via", so a lent
+                      * step is never taken for a culprit filed here.
+                      */}
+                    {(lit || res.offRow) && cellCauses(pocket, profile, cell.id).filter((k) => k.here === "recorded" || k.here === "reached" || k.here === "suspected").slice(0, CELL_CHIPS).map((k) => (
+                      <span key={k.id} className={k.here === "reached" ? "cell-cause reached" : "cell-cause"}>{k.here === "reached" ? "via " : ""}{k.label}{k.here === "suspected" ? "?" : ""}</span>
                     ))}
                     <span className="cell-meta">
                       {res.offRow && <span className="badge offrow" title="This cause is in play. The patient is not in the row the matrix files it in.">Off its row</span>}
@@ -834,7 +839,7 @@ export function App() {
             </motion.div>
           ) : focus ? (
             <motion.div key={focus.id} {...fade}>
-              <CellDetail cell={focus} result={resultById.get(focus.id)!} onClose={() => setSelected(null)} grid={baseGrid!} />
+              <CellDetail cell={focus} result={resultById.get(focus.id)!} causes={cellCauses(pocket, profile, focus.id)} onClose={() => setSelected(null)} grid={baseGrid!} />
             </motion.div>
           ) : (
             <motion.div key={tab} {...fade}>
@@ -1205,6 +1210,9 @@ function Bar({ value }: { value: number }) {
   );
 }
 
+/** The most culprits a cell names on the map. The slide lists every one. */
+const CELL_CHIPS = 2;
+
 function GradeChip({ g }: { g: Rule["grade"] }) {
   const label = { E: "Evidence", P: "Physiology", C: "Contested" }[g];
   return <span className={`grade grade-${g}`} title={label}>{g}</span>;
@@ -1264,8 +1272,22 @@ function CellSlide({ cell, result, closes, causes, grid, onClose }: {
    * silently, because a learner who cannot see that there is more reads the
    * list as complete.
    */
+  /*
+   * A cell an etiology reaches says so before anything else: the mechanism
+   * that gets it here, from the pocket, under the same budget as the reasons,
+   * so three etiologies reaching one cell cannot run the slide off its card.
+   * The grade of every reach is on the list of culprits, where no budget hides it.
+   */
+  const reached = causes.filter((k) => k.here === "reached" && k.reach);
+  const shownReach: CellCause[] = [];
   const shownReasons: { rule: Rule; delta: number }[] = [];
   let budget = 520;
+  for (const k of reached) {
+    if (budget - k.reach!.because.length < 0) break;
+    budget -= k.reach!.because.length;
+    shownReach.push(k);
+  }
+  const hiddenReach = reached.length - shownReach.length;
   for (const c of moved) {
     if (shownReasons.length >= 5 || budget - c.rule.because.length < 0) break;
     budget -= c.rule.because.length;
@@ -1273,7 +1295,7 @@ function CellSlide({ cell, result, closes, causes, grid, onClose }: {
   }
   const hidden = moved.length - shownReasons.length;
   const alerts = moved.map((c) => c.rule).filter((r) => r.alert);
-  const cites = [...new Set([...cell.cards, ...(result?.prevalence?.cards ?? []), ...causes.filter((k) => k.here === "recorded" || k.here === "suspected").flatMap((k) => k.cards)])].slice(0, 8)
+  const cites = [...new Set([...cell.cards, ...(result?.prevalence?.cards ?? []), ...causes.filter((k) => k.here === "recorded" || k.here === "reached" || k.here === "suspected").flatMap((k) => k.cards)])].slice(0, 8)
     .map((id) => ({ id, ...(CITATIONS as Record<string, { title: string; pmids: string[]; dois: string[] }>)[id] }))
     .filter((c) => c.title);
 
@@ -1299,9 +1321,11 @@ function CellSlide({ cell, result, closes, causes, grid, onClose }: {
             {causes.length > 0 && (
               <ul className="cell-causes">
                 {causes.map((k) => (
-                  <li key={k.id} className={k.here === "recorded" ? "live" : k.here === "ruled out" ? "out" : ""}>
+                  <li key={k.id} className={k.here === "recorded" || k.here === "reached" ? "live" : k.here === "ruled out" ? "out" : ""}>
                     <span>{k.label}</span>
-                    {k.here && <em>{k.here === "recorded" ? "In this patient" : k.here === "suspected" ? "Suspected here" : "Ruled out"}</em>}
+                    {k.here === "reached"
+                      ? <em>Reached through <GradeChip g={k.reach!.grade} /></em>
+                      : k.here && <em>{k.here === "recorded" ? "In this patient" : k.here === "suspected" ? "Suspected here" : "Ruled out"}</em>}
                   </li>
                 ))}
               </ul>
@@ -1310,6 +1334,16 @@ function CellSlide({ cell, result, closes, causes, grid, onClose }: {
 
           <section>
             <h3>Why they sit here</h3>
+            {shownReach.length > 0 && (
+              <ul className="reach-why">
+                {shownReach.map((k) => (
+                  <li key={k.id}><strong>Reached through {k.label}.</strong> {noWidow(k.reach!.because)}</li>
+                ))}
+              </ul>
+            )}
+            {hiddenReach > 0 && (
+              <p className="muted">{noWidow(`${hiddenReach} more recorded cause${hiddenReach > 1 ? "s reach" : " reaches"} this cell.`)}</p>
+            )}
             {moved.length > 0 ? (
               <>
                 <ul>{shownReasons.map((c) => <li key={c.rule.id}>{c.rule.because}</li>)}</ul>
@@ -1317,7 +1351,7 @@ function CellSlide({ cell, result, closes, causes, grid, onClose }: {
                   <p className="muted">{hidden} more finding{hidden > 1 ? "s" : ""} move{hidden > 1 ? "" : "s"} this cell.</p>
                 )}
               </>
-            ) : (
+            ) : reached.length > 0 ? null : (
               <p className="muted">No finding has moved this cell yet.</p>
             )}
           </section>
@@ -1356,7 +1390,8 @@ function CellSlide({ cell, result, closes, causes, grid, onClose }: {
   );
 }
 
-function CellDetail({ cell, result, onClose, grid }: { cell: Cell; result: CellResult; onClose: () => void; grid: GridMap }) {
+function CellDetail({ cell, result, causes, onClose, grid }: { cell: Cell; result: CellResult; causes: CellCause[]; onClose: () => void; grid: GridMap }) {
+  const reached = causes.filter((k) => k.here === "reached" && k.reach);
   const rows = grid.rows.find((r) => r.id === cell.row)!.label;
   const cols = grid.cols.find((c) => c.id === cell.col)!.label;
   return (
@@ -1373,8 +1408,19 @@ function CellDetail({ cell, result, onClose, grid }: { cell: Cell; result: CellR
         <dt>Kind</dt><dd>{cell.kind}</dd>
       </dl>
       <h3>Why it moved</h3>
+      {/* The same content as the slide: a reach is named with its mechanism and its grade, apart from what rules said. */}
+      {reached.length > 0 && (
+        <ul className="why reach-why">
+          {reached.map((k) => (
+            <li key={k.id}>
+              <GradeChip g={k.reach!.grade} />
+              <span><strong>Reached through {k.label}.</strong> {k.reach!.because}</span>
+            </li>
+          ))}
+        </ul>
+      )}
       <Why contributions={result.contributions} />
-      {!result.contributions.some((c) => c.delta > 0) && <p className="muted">No finding has moved this cell yet.</p>}
+      {!result.contributions.some((c) => c.delta > 0) && reached.length === 0 && <p className="muted">No finding has moved this cell yet.</p>}
       <h3>Evidence cards</h3>
       <ul className="cards">
         {cell.cards.map((c) => <li key={c}>{c.replace(/^hypertension\//, "")}</li>)}

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COUPLING_SCALE, PROFILE_CELLS, acrossMap, combineTopics, computeProfile, decisionItem, isGrid, mosaicActivity, presentable, readouts, type Pocket } from "../core";
+import { COUPLING_SCALE, PROFILE_CELLS, acrossMap, applyCouples, cellCauses, combineTopics, computeProfile, decisionItem, isGrid, loadPocket, mosaicActivity, presentable, readouts, type Condition, type Pocket, type Values } from "../core";
 import { POCKETS, initialValues } from "../ui/pockets";
 import CITATIONS from "../core/citations.json";
 
@@ -913,6 +913,170 @@ describe("a presenting complaint that speaks at one pressure speaks at every pre
       const couple = pocket.couples![0];
       const low = computeProfile(pocket, { ...initialValues(pocket), [couple.upper]: pocket.findings.find((x) => x.id === couple.upper)!.min, [couple.lower]: pocket.findings.find((x) => x.id === couple.lower)!.min, [id]: option ?? true } as never);
       expect(low.fired.some((r) => mentions(r.when, id) && (r.alert || r.shift.length > 0)), `${key} is no longer silent at the floor`).toBe(false);
+    }
+  });
+});
+
+/*
+ * A footprint is a lent share, never an authored shift (mechanisms seat, 17 Dec
+ * 2026). An etiology is filed in one cell and its physiology reaches others,
+ * and the reached cell is lent a share of the filed cell's weight at an ordinal
+ * tier. Four things are held for every pocket in the registry, because the next
+ * pocket is where the next reach will be written:
+ *
+ *   on the etiology alone a reached cell never reads Leading and never
+ *   outweighs the cell the etiology is filed in, and a conditional reach reads
+ *   Weak;
+ *   the mosaic agrees with the map about every reach;
+ *   a reach rests on a recorded fact, or the pocket does not load;
+ *   the rule that records the etiology does not also shift the cell it reaches,
+ *   which would be the authored shift this replaced.
+ *
+ * Each reach is also shown in a patient the gate builds from the pocket's own
+ * rules, the recording rule and a rule that puts the patient in the cell's row,
+ * so a reach no patient can show fails here and is not found in a room.
+ */
+const UNSHOWN_REACH: Record<string, string> = {};
+
+describe("a footprint is a lent share, in every pocket", () => {
+  /** Set the findings a condition reads so that it holds. A negation is left to the defaults and checked by firing the rule. */
+  const satisfy = (pocket: Pocket, c: Condition, v: Values): void => {
+    if ("all" in c) return c.all.forEach((x) => satisfy(pocket, x, v));
+    if ("any" in c) return satisfy(pocket, c.any[0], v);
+    if ("not" in c) return;
+    const f = pocket.findings.find((x) => x.id === c.f);
+    if (!f) return;
+    if ("is" in c) v[c.f] = c.is;
+    else if ("eq" in c) v[c.f] = c.eq;
+    else if ("in" in c) v[c.f] = c.in[0];
+    else if ("has" in c) v[c.f] = c.has;
+    else {
+      const step = f.step ?? 1;
+      v[c.f] = c.op === ">=" || c.op === "<=" ? c.v : c.op === ">" ? c.v + step : c.v - step;
+    }
+  };
+  const ownClue = (c: { contributions: { via: string; delta: number }[] }) => c.contributions.some((k) => k.via !== "row" && k.delta > 0);
+
+  for (const pocket of POCKETS) {
+    const decl = new Map(pocket.map.cells.map((c) => [c.id, c]));
+    const rule = new Map(pocket.rules.map((r) => [r.id, r]));
+    const reaches = pocket.map.cells.flatMap((c) => (c.causes ?? []).filter((k) => k.reach).map((k) => ({ cell: c, k })));
+
+    /** A patient with this etiology on record, in the row of the cell it reaches. */
+    const shows = (cellId: string, causeId: string): Values | undefined => {
+      const { cell, k } = reaches.find((x) => x.cell.id === cellId && x.k.id === causeId)!;
+      const rows = pocket.rules.filter((r) => r.shift.some((s) => s.row !== undefined && s.row === cell.row && s.delta > 0));
+      for (const rec of (k.recordedBy ?? []).map((id) => rule.get(id)!))
+        for (const row of rows.length ? rows : [undefined])
+          for (const order of [[row, rec], [rec, row]]) {
+            const v: Values = { ...initialValues(pocket) };
+            for (const r of order) if (r) satisfy(pocket, r.when, v);
+            const laid = applyCouples(pocket, v);
+            const p = computeProfile(pocket, laid);
+            if (p.cells.find((c) => c.id === cellId)!.reached?.some((x) => x.by === causeId)) return laid;
+          }
+      return undefined;
+    };
+
+    it(`${pocket.id}: every reach is shown in a patient built from the pocket's own rules, or says why not`, () => {
+      const unshown = reaches
+        .filter(({ cell, k }) => !UNSHOWN_REACH[`${pocket.id}/${cell.id}/${k.id}`] && !shows(cell.id, k.id))
+        .map(({ cell, k }) => `${cell.id} via ${k.id}`);
+      expect(unshown, "a reach no patient can show is a bed nothing can raise").toEqual([]);
+    });
+
+    it(`${pocket.id}: on the etiology alone a reached cell is never Leading, never outweighs the filed cell, and a conditional reach is Weak`, () => {
+      const ids = (pocket.topics ?? []).map((t) => t.id);
+      const patients: [string, Values][] = [
+        ...reaches.flatMap(({ cell, k }): [string, Values][] => { const v = shows(cell.id, k.id); return v ? [[`${cell.id} via ${k.id}`, v]] : []; }),
+        ...(pocket.presets ?? []).map((x): [string, Values] => [x.id, { ...initialValues(pocket), ...x.values }]),
+        ...ids.map((a): [string, Values] => [a, { ...initialValues(pocket), ...combineTopics(pocket, [a]) }]),
+        ...ids.flatMap((a) => ids.filter((b) => a < b).map((b): [string, Values] => [`${a}+${b}`, { ...initialValues(pocket), ...combineTopics(pocket, [a, b]) }])),
+      ];
+      const bad: string[] = [];
+      for (const [who, v] of patients) {
+        const p = computeProfile(pocket, v);
+        const raw = new Map(p.cells.map((c) => [c.id, c]));
+        for (const c of p.cells) {
+          if (!c.reached) continue;
+          // Where a rule of its own lit the cell, its standing is that rule's to give.
+          if (ownClue(c)) continue;
+          const causes = decl.get(c.id)!.causes!.filter((k) => c.reached!.some((x) => x.by === k.id));
+          const filed = Math.max(...causes.flatMap((k) => k.reach!.from.map((id) => (raw.get(id)!.open ? 0 : raw.get(id)!.raw))));
+          if (c.step === "leading") bad.push(`${who}: ${c.id} reads Leading on a lent share`);
+          if (c.raw > filed + 1e-9) bad.push(`${who}: ${c.id} outweighs the cell its etiology is filed in`);
+          if (c.reached.every((x) => x.tier === "conditional") && c.step !== "weak") bad.push(`${who}: ${c.id} is reached conditionally and reads ${c.step}`);
+          if (c.open) bad.push(`${who}: ${c.id} is reached and still drawn as open`);
+          // The mark the cell and the slide print agrees with the profile.
+          for (const x of c.reached) if (cellCauses(pocket, p, c.id).find((k) => k.id === x.by)?.here !== "reached") bad.push(`${who}: ${c.id} is lent to by ${x.by} and does not say so`);
+        }
+        // A reached cell is in a row the patient is in, and is never an emergency.
+        for (const c of p.cells.filter((x) => x.reached)) {
+          const d = decl.get(c.id)!;
+          if (d.row !== undefined && isGrid(pocket.map) && pocket.map.rows.find((r) => r.id === d.row)?.gated && !p.activeRows.includes(d.row)) bad.push(`${who}: ${c.id} is reached outside the patient's rows`);
+          if (c.offRow) bad.push(`${who}: ${c.id} is reached and carried off its row`);
+          if (d.kind === "emergency") bad.push(`${who}: ${c.id} is an emergency and is reached`);
+        }
+      }
+      expect([...new Set(bad)].slice(0, 12)).toEqual([]);
+    });
+
+    it(`${pocket.id}: the rule that records an etiology never also shifts the cell it reaches`, () => {
+      const authored = reaches
+        .filter(({ cell, k }) => (k.recordedBy ?? []).some((id) => rule.get(id)?.shift.some((s) => s.node === cell.id && s.delta > 0)))
+        .map(({ cell, k }) => `${cell.id} via ${k.id}`);
+      expect(authored, "a footprint is a lent share, never an authored shift").toEqual([]);
+    });
+
+    it(`${pocket.id}: the mosaic agrees with the map about every reach`, () => {
+      /*
+       * For each reach the mosaic says the same thing in its own terms: one
+       * factor owns both the filed cell and the reached one, so its disc already
+       * holds the etiology; or a coupling that is live for the etiology runs
+       * from a factor that owns a filed cell to one that owns the reached cell;
+       * or a factor that owns the reached cell names the etiology among its
+       * causes by the same recording rule.
+       */
+      if (!pocket.mosaic) return;
+      const factors = pocket.mosaic.factors;
+      const owners = (id: string) => factors.filter((f) => f.profiles.includes(id));
+      const loose = reaches
+        .filter(({ cell, k }) => {
+          const to = owners(cell.id);
+          const same = to.some((f) => k.reach!.from.some((id) => f.profiles.includes(id)));
+          const coupled = (pocket.mosaic!.couplings ?? []).some((c) =>
+            to.some((f) => f.id === c.to) &&
+            k.reach!.from.some((id) => (c.through ?? factors.find((f) => f.id === c.from)?.profiles ?? []).includes(id) && owners(id).some((f) => f.id === c.from)) &&
+            (!c.ifOverlay || (k.overlay !== undefined && c.ifOverlay.includes(k.overlay))));
+          const named = to.some((f) => f.causes.some((c) => (c.recordedBy ?? []).some((id) => (k.recordedBy ?? []).includes(id))));
+          return !same && !coupled && !named;
+        })
+        .map(({ cell, k }) => `${cell.id} via ${k.id}`);
+      expect(loose, "couple the factors, or name the etiology under a factor that owns the reached cell").toEqual([]);
+    });
+
+    it(`${pocket.id}: a reach with no rule that records it does not load`, () => {
+      const copy = JSON.parse(JSON.stringify(pocket)) as Pocket;
+      const cells = copy.map.cells.filter((c) => !c.vacant && c.kind !== "emergency");
+      const [a, b] = cells;
+      const card = pocket.rules[0].cards[0];
+      const filler = (id: string) => ({ id, label: id, cards: [card] });
+      a.causes = [
+        ...(a.causes ?? [filler("gate-one"), filler("gate-two")]),
+        { id: "gate-reach", label: "A reach nothing records", reach: { from: [b.id], tier: "conditional", grade: "P", because: "Written by the gate to see that the loader refuses it." }, cards: [card] },
+      ];
+      expect(() => loadPocket(copy)).toThrow(/a reach lights only on a recorded fact/);
+      // And with a rule that records it, the same entry loads: the refusal is about the fact, not the field.
+      a.causes[a.causes.length - 1].recordedBy = [pocket.rules[0].id];
+      expect(() => loadPocket(copy)).not.toThrow();
+    });
+  }
+
+  it("keeps the exceptions honest: every reach named as unshown is still declared", () => {
+    for (const key of Object.keys(UNSHOWN_REACH)) {
+      const [pid, cell, cause] = key.split("/");
+      const pocket = POCKETS.find((p) => p.id === pid)!;
+      expect(pocket.map.cells.find((c) => c.id === cell)?.causes?.some((k) => k.id === cause && k.reach), key).toBe(true);
     }
   });
 });

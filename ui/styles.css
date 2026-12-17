@@ -235,6 +235,11 @@ button { font-family: inherit; }
 .cell-causes li.live { color: var(--ink); font-weight: 700; }
 .cell-causes li.out span { text-decoration: line-through; }
 .cell-causes em { font-style: normal; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.cell-causes em .grade { margin-left: 0.3rem; }
+/* A reach is a mechanism of an etiology filed elsewhere: its sentence leads the reasons, the name in weight and the rest plain. */
+.reach-why strong { font-weight: 700; color: var(--ink); }
+.cellslide-body .reach-why { margin-bottom: 0.2rem; }
+.why.reach-why { margin-bottom: 0.45rem; }
 /* What the panel says when a pressure reaches the floor of its slider. */
 .at-floor { display: block; grid-column: 1 / -1; font-size: 0.74rem; line-height: 1.4; font-weight: 700; color: var(--ink-soft); margin-top: 0.2rem; }
 .offrow-note { font-size: 0.8rem; line-height: 1.45; font-weight: 700; color: var(--ink-soft); margin: 0.3rem 0 0; }

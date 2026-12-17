@@ -112,6 +112,10 @@ export interface CellResult {
   step?: Step;
   /** How often this entity is found in the population the patient is in, from the pocket's table. */
   prevalence?: PrevalenceRead;
+  /** The recorded etiologies whose physiology reaches this cell from the cell they are filed in. */
+  reached?: { by: string; tier: ReachTier; grade: Rule["grade"] }[];
+  /** What the cell held before anything was lent to it. Set with `reached`, and the only part a mosaic disc counts. */
+  ownRaw?: number;
   contributions: Contribution[];
   /** The patient cannot have this at all, as distinct from carrying no weight today. */
   impossible: boolean;
@@ -153,6 +157,18 @@ export interface Profile {
   /** Fired rules that lean on such a result, and what their shifts were counted for. */
   discounted: Record<string, number>;
 }
+
+/*
+ * How much of the filed cell's own weight a reached cell is lent. Like the
+ * coupling scale on the mosaic these are a drawing convention and not
+ * physiology: no card carries a coefficient for any reach, and no number is
+ * ever printed from them. They are chosen against the floors of the three
+ * steps below and nothing else: 0.4 sits between Supported and Leading, so an
+ * obligate reach reads Supported at most on the etiology alone, and 0.2 sits
+ * under Supported, so a conditional one reads Weak.
+ */
+export type ReachTier = "obligate" | "conditional";
+export const REACH_SCALE: Record<ReachTier, number> = { obligate: 0.4, conditional: 0.2 };
 
 /** The most cells one patient's profile may carry (owner ruling, 17 Dec 2026). */
 export const PROFILE_CELLS = 7;
@@ -369,6 +385,58 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
   });
 
   /*
+   * A footprint is a lent share, never an authored shift (mechanisms seat, 17
+   * Dec 2026). An etiology is filed in one cell and its physiology reaches
+   * others. Written as a shift on the recording rule, every reached cell read
+   * Leading on a delta of any size, because the first clue a cell receives also
+   * admits its row's lane weight; kidney disease was already built that way,
+   * and its volume cell outranked the cell the kidney is filed in.
+   *
+   * So the reached cell is lent a share of the strongest cell the etiology is
+   * filed in, at its tier. It takes the larger of its own weight and the lent
+   * one and never the sum, since three etiologies reaching one cell are not
+   * three times the evidence. A clue never lowers a cell, so one that was held
+   * open is lit at no less than its open weight. One hop: the loan is read off
+   * what the filed cell holds of its own, with every loan worked out before any
+   * is applied, so a lent share is never lent on. A cell held open holds no
+   * evidence and lends nothing. Only in a row the patient is in, which also
+   * means a reached cell is never carried off its row: the carry is for an
+   * entity and a reach is a mechanism of one. Only on a recorded fact, and not
+   * for an entity the record has ruled out.
+   */
+  {
+    const firedIds = new Set(fired.map((r) => r.id));
+    const result = new Map(cells.map((c) => [c.id, c]));
+    const own = (id: string) => {
+      const c = result.get(id);
+      return c && !c.open ? c.raw : 0;
+    };
+    const loans: { cell: CellResult; lent: number; reached: NonNullable<CellResult["reached"]> }[] = [];
+    for (const decl of pocket.map.cells) {
+      const cell = result.get(decl.id)!;
+      if (!decl.causes || decl.vacant === true || cell.impossible || cell.offRow || dark(decl.id)) continue;
+      let lent = 0;
+      const reached: NonNullable<CellResult["reached"]> = [];
+      for (const k of decl.causes) {
+        if (!k.reach) continue;
+        if (!(k.recordedBy ?? []).some((id) => firedIds.has(id))) continue;
+        if (k.overlay !== undefined && cannot.get(k.overlay) === true) continue;
+        const share = Math.max(0, ...k.reach.from.map(own)) * REACH_SCALE[k.reach.tier];
+        if (share <= 0) continue;
+        lent = Math.max(lent, share);
+        reached.push({ by: k.id, tier: k.reach.tier, grade: k.reach.grade });
+      }
+      if (reached.length) loans.push({ cell, lent, reached });
+    }
+    for (const { cell, lent, reached } of loans) {
+      cell.ownRaw = cell.raw;
+      cell.raw = Math.max(cell.raw, lent);
+      cell.reached = reached;
+      delete cell.open;
+    }
+  }
+
+  /*
    * No more than seven cells per patient profile (owner ruling, 17 Dec 2026).
    * The likeliest seven keep their weight and the shares are taken over them.
    * A cell with a clue outranks one held open at the same weight.
@@ -386,7 +454,7 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
       // Counted, so the reader is told there is more: a list that quietly
       // stops at seven is read as complete.
       if (c.raw > 0) c.capped = true;
-      c.raw = 0; delete c.open; delete c.offRow;
+      c.raw = 0; delete c.open; delete c.offRow; delete c.reached; delete c.ownRaw;
     }
 
   const total = cells.reduce((t, c) => t + c.raw, 0);

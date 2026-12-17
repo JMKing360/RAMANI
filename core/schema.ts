@@ -260,6 +260,15 @@ export const Cell = z.object({
    * (`suspectedBy`), and withdrawn with its own overlay when that is ruled
    * out. A cause with neither is a culprit the engine has no input for yet,
    * and the slide lists it as one to think of.
+   *
+   * `reach` says the etiology is filed elsewhere and its physiology gets to
+   * this cell (owner ruling, 17 Dec 2026: an etiology sits in as many cells as
+   * its physiology reaches). A footprint is a lent share and never an authored
+   * shift: the first clue a cell receives also admits its row's lane weight, so
+   * a shift of any size read Leading, and kidney disease put the volume cell
+   * above the cell the kidney is filed in. `from` names the cells the etiology
+   * is filed in, the tier is ordinal as a coupling's is, and the reason and its
+   * grade are shown where the cell is, so a contested reach is seen to be one.
    */
   causes: z.array(z.object({
     id: z.string(),
@@ -268,6 +277,12 @@ export const Cell = z.object({
     overlay: z.string().optional(),
     recordedBy: z.array(z.string()).optional(),
     suspectedBy: z.array(z.string()).optional(),
+    reach: z.object({
+      from: z.array(z.string()).min(1),
+      tier: z.enum(["obligate", "conditional"]),
+      grade: Grade,
+      because: z.string().min(10),
+    }).optional(),
     src: Src.optional(),
     cards: z.array(z.string()).min(1),
   })).min(2).optional(),
@@ -870,6 +885,22 @@ export function loadPocket(raw: unknown): Pocket {
         if (k.overlay && !overlayIds.has(k.overlay)) problems.push(`node ${c.id}, cause ${k.id}: unknown overlay ${k.overlay}`);
         for (const id of [...(k.recordedBy ?? []), ...(k.suspectedBy ?? [])])
           if (!ruleIds.has(id)) problems.push(`node ${c.id}, cause ${k.id}: unknown rule ${id}`);
+        /*
+         * A footprint lights only on a recorded fact. An indication to look is
+         * not evidence of the disease, so a reach that rested on a suspicion
+         * would be an inference resting on an indication. An emergency is
+         * defined by what it has injured and is never lent to.
+         */
+        if (k.reach) {
+          const at = `node ${c.id}, cause ${k.id}`;
+          if (!k.recordedBy?.length) problems.push(`${at}: a reach lights only on a recorded fact, and this one names no rule that records it`);
+          if (k.suspectedBy?.length) problems.push(`${at}: a reach never rests on a suspicion; drop suspectedBy or drop the reach`);
+          if (c.kind === "emergency") problems.push(`${at}: an emergency is defined by what it has injured, and is never reached`);
+          for (const id of k.reach.from) {
+            if (id === c.id) problems.push(`${at}: a cell does not reach itself`);
+            else if (!nodeIds.has(id)) problems.push(`${at}: reaches from unknown node ${id}`);
+          }
+        }
       }
     }
   }
@@ -1135,7 +1166,19 @@ export function presentable(p: Pocket): Pocket {
     divergences: keep(p.divergences),
     prevalence: p.prevalence ? keep(p.prevalence) : p.prevalence,
     // A cause tagged U goes and the cell stays: the map must be full, its list of culprits need not be.
-    map: { ...p.map, cells: p.map.cells.map((c) => (c.causes ? { ...c, causes: keep(c.causes).map((k) => ({ ...k, recordedBy: k.recordedBy?.filter((id) => live.has(id)), suspectedBy: k.suspectedBy?.filter((id) => live.has(id)) })) } : c)) } as PocketMap,
+    // A reach goes with the last rule that could record it: a footprint nothing can light is a bed nothing can raise.
+    map: {
+      ...p.map,
+      cells: p.map.cells.map((c) =>
+        c.causes
+          ? {
+              ...c,
+              causes: keep(c.causes)
+                .map((k) => ({ ...k, recordedBy: k.recordedBy?.filter((id) => live.has(id)), suspectedBy: k.suspectedBy?.filter((id) => live.has(id)) }))
+                .filter((k) => !k.reach || (k.recordedBy ?? []).length > 0),
+            }
+          : c),
+    } as PocketMap,
     mosaic: p.mosaic
       ? { ...p.mosaic, factors: p.mosaic.factors.map((f) => ({ ...f, causes: keep(f.causes) })) }
       : p.mosaic,
