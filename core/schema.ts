@@ -285,7 +285,20 @@ export const MosaicFactor = z.object({
     grade: Grade,
     src: Src.optional(),
     cards: z.array(z.string()).min(1),
+    /*
+     * What puts this cause in the patient on screen. An overlay is a class, so
+     * an overlay in play only ever suspects: it marked hyperthyroidism "in this
+     * patient" on a recorded hypothyroidism, because both are filed under one
+     * thyroid overlay. `recordedBy` names the rules whose firing is a recorded
+     * fact that names this cause, and is the only thing that says present.
+     * `suspectedBy` names rules that raise it without naming it, a transplant
+     * for a calcineurin inhibitor. They are rule ids and not conditions of
+     * their own, so a threshold is written once, in the rule that carries its
+     * source tag, and a cause cannot disagree with the rule about it.
+     */
     overlay: z.string().optional(),
+    recordedBy: z.array(z.string()).min(1).optional(),
+    suspectedBy: z.array(z.string()).min(1).optional(),
   })),
   /*
    * Why this factor drives no cell in this matrix. A factor of Page's that the
@@ -741,6 +754,9 @@ export function loadPocket(raw: unknown): Pocket {
   for (const f of p.mosaic?.factors ?? []) {
     for (const c of f.profiles) if (!nodeIds.has(c)) problems.push(`mosaic ${f.id}: unknown node ${c}`);
     for (const c of f.causes) if (c.overlay && !overlayIds.has(c.overlay)) problems.push(`mosaic ${f.id}: unknown overlay ${c.overlay}`);
+    for (const c of f.causes)
+      for (const id of [...(c.recordedBy ?? []), ...(c.suspectedBy ?? [])])
+        if (!ruleIds.has(id)) problems.push(`mosaic ${f.id}, cause ${c.label}: unknown rule ${id}`);
   }
 
   // A can't-miss item nothing can detect is a poster, not a safety net.

@@ -753,7 +753,9 @@
       "cards": [
        "hypertension/05-secondary-other/topic-thyroid-parathyroid"
       ],
-      "overlay": "thyroid"
+      "recordedBy": [
+       "thyroid.hyper"
+      ]
      },
      {
       "label": "Hypothyroidism",
@@ -761,7 +763,9 @@
       "cards": [
        "hypertension/05-secondary-other/topic-thyroid-parathyroid"
       ],
-      "overlay": "thyroid"
+      "recordedBy": [
+       "thyroid.hypo"
+      ]
      },
      {
       "label": "Primary hyperparathyroidism",
@@ -782,8 +786,7 @@
       "grade": "E",
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
-      ],
-      "overlay": "drugs"
+      ]
      }
     ],
     "axes": [
@@ -805,7 +808,9 @@
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
        "hypertension/05-secondary-other/2011-CNI-HTN"
       ],
-      "overlay": "drugs"
+      "suspectedBy": [
+       "transplant.cni"
+      ]
      },
      {
       "label": "VEGF pathway inhibitors",
@@ -813,16 +818,14 @@
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
        "hypertension/05-secondary-other/2010-VEGF-INHIBITOR-HTN"
-      ],
-      "overlay": "drugs"
+      ]
      },
      {
       "label": "Erythropoiesis-stimulating agents",
       "grade": "E",
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
-      ],
-      "overlay": "drugs"
+      ]
      },
      {
       "label": "Cocaine",
@@ -830,7 +833,9 @@
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ],
-      "overlay": "drugs"
+      "suspectedBy": [
+       "substances"
+      ]
      },
      {
       "label": "Preeclampsia",
@@ -876,7 +881,11 @@
       "cards": [
        "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
       ],
-      "overlay": "ckd"
+      "overlay": "ckd",
+      "recordedBy": [
+       "ckd",
+       "albuminuria"
+      ]
      },
      {
       "label": "NSAIDs",
@@ -885,7 +894,9 @@
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
        "hypertension/05-secondary-other/1994-NSAID-BP-META"
       ],
-      "overlay": "drugs"
+      "suspectedBy": [
+       "substances"
+      ]
      },
      {
       "label": "Licorice, apparent mineralocorticoid excess, Liddle",
@@ -894,15 +905,17 @@
        "hypertension/05-secondary-other/topic-monogenic-hypertension",
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ],
-      "overlay": "nonaldo"
+      "overlay": "nonaldo",
+      "suspectedBy": [
+       "substances"
+      ]
      },
      {
       "label": "Glucocorticoids",
       "grade": "E",
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
-      ],
-      "overlay": "drugs"
+      ]
      }
     ],
     "axes": [
@@ -966,8 +979,7 @@
       "src": "V",
       "cards": [
        "hypertension/05-secondary-other/topic-erythrocytosis-viscosity"
-      ],
-      "overlay": "drugs"
+      ]
      },
      {
       "label": "Secondary erythrocytosis, including sleep apnea and obesity hypoventilation",
@@ -977,7 +989,9 @@
        "hypertension/05-secondary-other/topic-erythrocytosis-viscosity",
        "hypertension/05-secondary-other/topic-obstructive-sleep-apnea"
       ],
-      "overlay": "osa"
+      "suspectedBy": [
+       "osa"
+      ]
      },
      {
       "label": "Polycythemia vera",
@@ -994,8 +1008,7 @@
       "cards": [
        "hypertension/05-secondary-other/topic-erythrocytosis-viscosity",
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
-      ],
-      "overlay": "drugs"
+      ]
      }
     ],
     "note": "Page put viscosity on the mosaic and the physics holds: viscosity sits in the resistance term. What the evidence supports is narrower than the physics. The testosterone trials are randomised and the pressure rise tracks the hematocrit rise, so check a hematocrit before and after starting it. Polycythemia vera and the erythrocytosis of sleep apnea rest on inference, not on outcome data. Erythropoietin agents raise pressure by constricting vessels, independently of red cell mass, so they argue against viscosity as the pathway rather than for it.",
@@ -1026,7 +1039,9 @@
       "cards": [
        "hypertension/05-secondary-other/topic-thyroid-parathyroid"
       ],
-      "overlay": "thyroid"
+      "recordedBy": [
+       "thyroid.hyper"
+      ]
      },
      {
       "label": "Anemia or AV fistula (high output)",
@@ -1062,6 +1077,9 @@
       "grade": "P",
       "cards": [
        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "recordedBy": [
+       "diabetes"
       ]
      },
      {
@@ -1070,7 +1088,11 @@
       "cards": [
        "hypertension/07-matrix-audit/cell-audit"
       ],
-      "overlay": "ckd"
+      "overlay": "ckd",
+      "recordedBy": [
+       "ckd",
+       "albuminuria"
+      ]
      }
     ],
     "axes": [
@@ -1093,7 +1115,10 @@
       "cards": [
        "hypertension/05-secondary-other/topic-obstructive-sleep-apnea"
       ],
-      "overlay": "osa"
+      "overlay": "osa",
+      "recordedBy": [
+       "osa"
+      ]
      },
      {
       "label": "Stimulants, decongestants, SNRIs",
@@ -1101,7 +1126,9 @@
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ],
-      "overlay": "drugs"
+      "suspectedBy": [
+       "substances"
+      ]
      },
      {
       "label": "Alcohol",
@@ -1109,7 +1136,9 @@
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ],
-      "overlay": "drugs"
+      "recordedBy": [
+       "alcohol.excess"
+      ]
      },
      {
       "label": "Baroreflex failure",

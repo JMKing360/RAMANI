@@ -337,6 +337,55 @@ describe("pulling several mosaic factors", () => {
   });
 });
 
+/*
+ * A cause was marked "In this patient" whenever the overlay it is filed under
+ * was in play, and an overlay is a class. The thyroid overlay is raised by
+ * either thyroid state, so a recorded overt hypothyroidism printed "In this
+ * patient" beside hyperthyroidism under Cardiac output, the opposite
+ * hemodynamic state, on the surface a room reads. A cause is in this patient
+ * on a recorded fact that names it and on nothing wider.
+ */
+describe("a pulled cause is marked on a fact that names it, never on its class", () => {
+  const here = (values: Record<string, unknown>, factor: string) => {
+    const v = { ...initialValues(pocket), ...values } as never;
+    const r = pullMosaic(pocket, [factor], computeProfile(pocket, v));
+    return Object.fromEntries(r.causes.filter((c) => c.here).map((c) => [c.label, c.here]));
+  };
+  it("recorded hypothyroidism does not put hyperthyroidism in the patient", () => {
+    expect(here({ tsh: "overt hypothyroidism" }, "output")).toEqual({});
+    expect(here({ tsh: "overt hypothyroidism" }, "chemical")).toEqual({ Hypothyroidism: "recorded" });
+  });
+  it("recorded hyperthyroidism marks it under both factors it explains", () => {
+    expect(here({ tsh: "overt hyperthyroidism" }, "output")).toEqual({ Hyperthyroidism: "recorded" });
+    expect(here({ tsh: "overt hyperthyroidism" }, "chemical")).toEqual({ Hyperthyroidism: "recorded" });
+  });
+  it("a pressor substance on record suspects the classes its label names and no other drug", () => {
+    const volume = here({ substances: true }, "volume");
+    expect(volume.NSAIDs).toBe("suspected");
+    expect(volume.Glucocorticoids).toBeUndefined();
+    expect(here({ substances: true }, "viscosity")).toEqual({});
+    expect(Object.keys(here({ substances: true }, "chemical"))).toEqual([]);
+  });
+  it("a transplant suspects the calcineurin inhibitor and nothing else in the drug list", () => {
+    expect(here({ transplant: true }, "reactivity")).toEqual({ "Calcineurin inhibitors": "suspected" });
+  });
+  it("sleep apnea is recorded when it is recorded, and suspected on a non-dipping night", () => {
+    expect(here({ osa: true }, "neural")["Obstructive sleep apnea"]).toBe("recorded");
+    expect(here({ dipping: "non-dipper, under 10%" }, "neural")["Obstructive sleep apnea"]).toBe("suspected");
+  });
+  it("a screen that scores an entity suspects it and does not diagnose it", () => {
+    expect(here({ af: "AF, no other cause identified" }, "chemical")["Primary aldosteronism"]).toBe("suspected");
+  });
+  it("a comorbidity on record reaches the factor it stiffens", () => {
+    expect(here({ diabetes: true }, "elasticity")).toEqual({ Diabetes: "recorded" });
+    expect(here({ egfr: 45 }, "elasticity")["Chronic kidney disease"]).toBe("recorded");
+    expect(here({ dipping: "riser, night above day" }, "elasticity")["Chronic kidney disease"]).toBe("suspected");
+  });
+  it("marks nothing in a patient with nothing recorded", () => {
+    for (const f of pocket.mosaic!.factors) expect(here({}, f.id), f.id).toEqual({});
+  });
+});
+
 import { AXES } from "../core";
 import { axisColor, tokens } from "../ui/tokens";
 

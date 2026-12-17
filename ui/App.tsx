@@ -750,7 +750,6 @@ export function App() {
                 notes={pocket.mosaic.factors.filter((f) => pulled.includes(f.id) && f.note).map((f) => f.note!)}
                 cellName={(id) => cellById.get(id)!.name}
                 weightOf={(id) => resultById.get(id)?.weight ?? 0}
-                inPlay={new Set(profile.overlays.map((o) => o.id))}
                 onCell={(id) => { setView("grid"); setSelected(id); }}
                 onClear={() => setPulled([])}
               />
@@ -916,9 +915,9 @@ export function App() {
   );
 }
 
-function PullDetail({ pulled, labelOf, pull, notes, cellName, weightOf, inPlay, onCell, onClear }: {
+function PullDetail({ pulled, labelOf, pull, notes, cellName, weightOf, onCell, onClear }: {
   pulled: string[]; labelOf: (id: string) => string; pull: ReturnType<typeof pullMosaic>; notes: string[];
-  cellName: (id: string) => string; weightOf: (id: string) => number; inPlay: Set<string>;
+  cellName: (id: string) => string; weightOf: (id: string) => number;
   onCell: (id: string) => void; onClear: () => void;
 }) {
   const many = pulled.length > 1;
@@ -932,10 +931,10 @@ function PullDetail({ pulled, labelOf, pull, notes, cellName, weightOf, inPlay, 
       <section>
         <h3>{many ? "Combined differential" : "Causes to consider"}</h3>
         {pull.causes.map((c) => (
-          <div key={c.label} className={`cause${c.overlay && inPlay.has(c.overlay) ? " live" : ""}${many && c.by.length > 1 ? " shared" : ""}`}>
+          <div key={c.label} className={`cause${c.here === "recorded" ? " live" : ""}${many && c.by.length > 1 ? " shared" : ""}`}>
             <GradeChip g={c.grade} />
             <span className="cause-text">{c.label}{tag(c.by)}</span>
-            {c.overlay && inPlay.has(c.overlay) && <span className="inplay">In this patient</span>}
+            {c.here && <span className="inplay">{c.here === "recorded" ? "In this patient" : "Suspected here"}</span>}
           </div>
         ))}
       </section>

@@ -455,3 +455,45 @@ describe("no rule takes an examination nobody performed for a normal one", () =>
     });
   }
 });
+
+/*
+ * An overlay is a class, and one class in play cannot say which of its members
+ * the patient has. Two differently named causes filed under one overlay are
+ * both marked by anything that raises it, which is how hypothyroidism put
+ * hyperthyroidism "in this patient". Each cause is told apart by a recorded
+ * fact of its own, or the pair is named here with the reason nothing in the
+ * pocket can tell them apart, and then the mark says suspected and not present.
+ */
+const SHARED_OVERLAY: Record<string, string> = {
+  "hypertension/renovascular":
+    "no finding tells an atherosclerotic stenosis from a fibromuscular one; a bruit or secondary aldosteronism suspects both",
+};
+
+describe("a mosaic cause is marked by a fact that names it", () => {
+  for (const pocket of POCKETS) {
+    it(`${pocket.id}: no overlay stands for two differently named causes`, () => {
+      const by = new Map<string, Set<string>>();
+      for (const f of pocket.mosaic?.factors ?? [])
+        for (const c of f.causes)
+          if (c.overlay) by.set(c.overlay, (by.get(c.overlay) ?? new Set()).add(c.label));
+      const shared = [...by.entries()]
+        .filter(([o, labels]) => labels.size > 1 && !SHARED_OVERLAY[`${pocket.id}/${o}`])
+        .map(([o, labels]) => `${o}: ${[...labels].join(" | ")}`);
+      expect(shared, "name the rule that records each cause, or drop the overlay").toEqual([]);
+    });
+    it(`${pocket.id}: a rule that marks a cause survives Present mode, or the room is shown a mark that Explore has and it lacks`, () => {
+      const live = new Set(presentable(pocket).rules.map((r) => r.id));
+      const stripped = (pocket.mosaic?.factors ?? []).flatMap((f) =>
+        f.causes.flatMap((c) => [...(c.recordedBy ?? []), ...(c.suspectedBy ?? [])].filter((id) => !live.has(id)).map((id) => `${f.id}: ${c.label} (${id})`)));
+      expect(stripped).toEqual([]);
+    });
+  }
+  it("keeps the exceptions honest: every pair named is still a shared overlay", () => {
+    for (const key of Object.keys(SHARED_OVERLAY)) {
+      const [pid, o] = key.split("/");
+      const pocket = POCKETS.find((p) => p.id === pid)!;
+      const labels = new Set((pocket.mosaic?.factors ?? []).flatMap((f) => f.causes.filter((c) => c.overlay === o).map((c) => c.label)));
+      expect(labels.size, key).toBeGreaterThan(1);
+    }
+  });
+});

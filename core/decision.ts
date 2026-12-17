@@ -130,7 +130,12 @@ function hash(s: string): number {
 
 export interface MosaicPull {
   profiles: { id: string; by: string[] }[]; // map cells, shared ones first
-  causes: { label: string; grade: Rule["grade"]; cards: string[]; overlay?: string; by: string[] }[]; // one cause that explains several pulled pieces comes first
+  /*
+   * `here` says what this patient's record supports: "recorded" on a fact that
+   * names the cause, "suspected" on a fact or a scored overlay that only raises
+   * it. It is absent without a profile and absent when nothing bears on it.
+   */
+  causes: { label: string; grade: Rule["grade"]; cards: string[]; overlay?: string; by: string[]; here?: "recorded" | "suspected" }[]; // one cause that explains several pulled pieces comes first
 }
 
 // Pull several of Page's factors at once. Profiles and causes are merged; anything that more than one
@@ -141,15 +146,32 @@ export function pullMosaic(pocket: Pocket, factorIds: string[], profile?: Profil
   const weight = new Map((profile?.cells ?? []).map((c) => [c.id, c.weight]));
   const prof = new Map<string, string[]>();
   const cause = new Map<string, MosaicPull["causes"][number]>();
+  const inPlay = new Set((profile?.overlays ?? []).map((o) => o.id));
+  const fired = new Set((profile?.fired ?? []).map((r) => r.id));
+  const hereFor = (c: { overlay?: string; recordedBy?: string[]; suspectedBy?: string[] }): MosaicPull["causes"][number]["here"] => {
+    if (!profile) return undefined;
+    if (c.recordedBy?.some((id) => fired.has(id))) return "recorded";
+    if (c.suspectedBy?.some((id) => fired.has(id)) || (c.overlay !== undefined && inPlay.has(c.overlay))) return "suspected";
+    return undefined;
+  };
   for (const f of factors) {
     for (const id of f.profiles) prof.set(id, [...(prof.get(id) ?? []), f.id]);
     for (const c of f.causes) {
       const key = c.label.toLowerCase();
       const prev = cause.get(key);
+      const here = hereFor(c);
       if (prev) {
         if (!prev.by.includes(f.id)) prev.by.push(f.id);
         prev.cards = [...new Set([...prev.cards, ...c.cards])];
-      } else cause.set(key, { ...c, cards: [...c.cards], by: [f.id] });
+        // The same cause under two factors is one cause, and the stronger statement about it stands.
+        if (here === "recorded" || (here && !prev.here)) prev.here = here;
+      } else {
+        cause.set(key, {
+          label: c.label, grade: c.grade, cards: [...c.cards], by: [f.id],
+          ...(c.overlay !== undefined ? { overlay: c.overlay } : {}),
+          ...(here ? { here } : {}),
+        });
+      }
     }
   }
   const order = (pocket.mosaic?.factors ?? []).map((f) => f.id);
