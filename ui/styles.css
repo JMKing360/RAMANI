@@ -200,6 +200,8 @@ button { font-family: inherit; }
    stage the grid stopped short of the canvas. */
 .mapview > .scroller { grid-row: 2; }
 .badge.offrow { border-style: dashed; }
+.still-open { font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); margin: 0.6rem 0 0; }
+.still-open strong { color: var(--ink); font-weight: 700; }
 .offrow-note { font-size: 0.8rem; line-height: 1.45; font-weight: 700; color: var(--ink-soft); margin: 0.3rem 0 0; }
 .across-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex: none; }
 .grid { display: grid; gap: 0.45rem; align-items: stretch; }

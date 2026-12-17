@@ -67,7 +67,11 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
    * factor already holds more than it is lent, nothing is added: the lent share
    * is the larger of the two, never a sum.
    */
-  const lent = activity.map((a) => (a.indirect > a.direct && a.via[0] ? a.via[0] : null));
+  // A ring the eye cannot tell from its disc is noise, and once every open
+  // possibility holds a little weight almost every factor is lent a little. A
+  // ring is drawn where it stands at least two units clear of the disc.
+  const CLEAR = 2;
+  const lent = activity.map((a) => (a.via[0] && radius(a.indirect) - radius(a.direct) >= CLEAR ? a.via[0] : null));
   const uid = useId().replace(/:/g, "");
   const at = (i: number, r: number) => {
     const a = -Math.PI / 2 + (2 * Math.PI * i) / n;

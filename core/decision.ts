@@ -237,7 +237,7 @@ export interface AcrossMap {
   /** Beds the exposure has already damaged. */
   damage: { id: string; label: string }[];
   bedsTotal: number;
-  /** Rows the patient is in where no cell has a clue, so the map is empty there and has to say so. */
+  /** Rows the patient is in where no cell has a clue. */
   unplaced: string[];
 }
 
@@ -252,6 +252,7 @@ export function acrossMap(pocket: Pocket, profile: Profile): AcrossMap {
   const fired = new Set(profile.fired.map((r) => r.id));
   const overlay = new Map((pocket.overlays ?? []).map((o) => [o.id, o]));
   const bed = new Map((pocket.damage ?? []).map((d) => [d.id, d]));
+  const rowOf = new Map(pocket.map.cells.map((c) => [c.id, c.row]));
   return {
     cantMiss: profile.cantMiss.filter((c) => c.detectedBy.some((id) => fired.has(id))).map((c) => ({ id: c.id, label: c.label })),
     causes: profile.overlays.flatMap((o) => {
@@ -260,11 +261,15 @@ export function acrossMap(pocket: Pocket, profile: Profile): AcrossMap {
     }),
     damage: profile.damage.flatMap((x) => (bed.get(x.id) ? [{ id: x.id, label: bed.get(x.id)!.label }] : [])),
     bedsTotal: profile.bedsTotal,
-    // An empty map reads as a patient with nothing wrong, or as a fault. Where
-    // the patient is in a row and nothing in it is lit, the map names the row.
-    unplaced: profile.cells.some((c) => c.weight > 0) || !isGrid(pocket.map)
+    // A row the patient is in where nothing on record points to any cell. The
+    // possibilities are still held open there, level with one another, and the
+    // map says that no clue separates them instead of leaving it to be guessed.
+    unplaced: !isGrid(pocket.map)
       ? []
-      : pocket.map.rows.filter((r) => profile.activeRows.includes(r.id)).map((r) => r.label),
+      : pocket.map.rows
+          .filter((r) => profile.activeRows.includes(r.id))
+          .filter((r) => !profile.cells.some((c) => c.weight > 0 && !c.open && rowOf.get(c.id) === r.id))
+          .map((r) => r.label),
   };
 }
 

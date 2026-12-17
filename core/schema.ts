@@ -487,6 +487,15 @@ export const GridMap = z.object({
   // When true, a node is a hypothesis that needs its own evidence: it carries weight only when a
   // rule shifts that node or its column. The lane alone never names a driver.
   requireClue: z.boolean().optional(),
+  /*
+   * What a possibility nobody has evaluated yet holds (owner ruling, 17 Dec
+   * 2026: 100 percent is almost always an overstatement, and the others are
+   * open until the work-up closes them). A cell in a row the patient is in,
+   * with no clue for it and nothing on record against it, is held at this
+   * weight where it used to be held at zero. It is an authoring weight like
+   * every delta, not a prevalence, and it is deliberately small against a clue.
+   */
+  open: z.number().min(0).optional(),
 });
 
 export const FieldAxis = z.object({

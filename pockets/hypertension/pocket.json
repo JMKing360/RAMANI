@@ -173,7 +173,14 @@
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/topic-thyroid-parathyroid"
     ],
-    "note": "The Overclocked Heart"
+    "note": "The Overclocked Heart",
+    "impossibleWhen": {
+     "f": "tsh",
+     "in": [
+      "normal",
+      "overt hypothyroidism"
+     ]
+    }
    },
    {
     "id": "ish.renal",
@@ -347,7 +354,14 @@
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/topic-thyroid-parathyroid"
     ],
-    "note": "The Sluggish Thyroid"
+    "note": "The Sluggish Thyroid",
+    "impossibleWhen": {
+     "f": "tsh",
+     "in": [
+      "normal",
+      "overt hyperthyroidism"
+     ]
+    }
    },
    {
     "id": "idh.renal",
@@ -546,7 +560,8 @@
    }
   ],
   "prior": 0.15,
-  "requireClue": true
+  "requireClue": true,
+  "open": 0.4
  },
  "overlays": [
   {

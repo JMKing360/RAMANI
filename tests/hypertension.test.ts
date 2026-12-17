@@ -72,7 +72,9 @@ describe("state rows", () => {
 describe("secondary causes need a clue", () => {
   it("does not light the hyperthyroid cell from an ISH pattern alone", () => {
     const r = computeProfile(pocket, { age: 74, sbp: 168, dbp: 72 } as never);
-    expect(r.cells.find((c) => c.id === "ish.endocrine")!.weight).toBe(0);
+    // Unmeasured, it is held open and never named; it leads only on the result.
+    expect(r.cells.find((c) => c.id === "ish.endocrine")!.open).toBe(true);
+    expect(r.top.map((c) => c.id)).not.toContain("ish.endocrine");
     const t = computeProfile(pocket, { age: 74, sbp: 168, dbp: 72, tsh: "overt hyperthyroidism" } as never);
     expect(t.top[0].id).toBe("ish.endocrine");
   });
@@ -90,12 +92,17 @@ describe("pressure pattern rows", () => {
   });
 });
 
+// Named by a rule, as against held open because nothing has ruled it out.
+const clued = (r: ReturnType<typeof computeProfile>, id: string) => { const c = r.cells.find((x) => x.id === id)!; return c.weight > 0 && !c.open; };
+
 describe("clinical review fixes", () => {
   const run = (v: Record<string, unknown>) => computeProfile(pocket, v as never);
   const lit = (v: Record<string, unknown>) => run(v).cells.filter((c) => c.weight > 0).map((c) => c.id);
 
   it("M1: a pressure pattern alone names no driver", () => {
-    expect(lit({ sbp: 150, dbp: 92 })).toEqual([]);
+    const r = run({ sbp: 150, dbp: 92 });
+    expect(r.top).toEqual([]);
+    expect(r.cells.filter((c) => c.weight > 0).every((c) => c.open)).toBe(true);
   });
 
   it("M1: an unexplained resistant patient leads with sodium retention", () => {
@@ -109,13 +116,13 @@ describe("clinical review fixes", () => {
 
   it("M3: sleep apnea outside resistant hypertension never lands on supine hypertension or stress cells", () => {
     const r = run({ sbp: 168, dbp: 72, age: 74, osa: true });
-    expect(r.cells.find((c) => c.id === "ish.neuro")!.weight).toBe(0);
+    expect(clued(r, "ish.neuro")).toBe(false);
     expect(r.overlays.map((o) => o.id)).toContain("osa");
   });
 
   it("M4: CKD with combined hypertension does not land on renovascular disease", () => {
     const r = run({ sbp: 150, dbp: 92, egfr: 40 });
-    expect(r.cells.find((c) => c.id === "sdh.renal")!.weight).toBe(0);
+    expect(clued(r, "sdh.renal")).toBe(false);
     expect(r.overlays.map((o) => o.id)).toContain("ckd");
   });
 
@@ -279,7 +286,7 @@ describe("panel rulings, 14 Dec 2026", () => {
   it("CKD is one concept: no CKD cell outside the resistant row, the overlay at every pattern", () => {
     for (const bp of [{ sbp: 158, dbp: 72, age: 72 }, { sbp: 126, dbp: 88, age: 34 }, { sbp: 158, dbp: 86, age: 72 }]) {
       const r = run({ ...bp, egfr: 25, uacr: 600 });
-      expect(r.cells.filter((c) => ["ish.renal", "idh.renal", "sdh.renal"].includes(c.id) && c.weight > 0)).toEqual([]);
+      expect(["ish.renal", "idh.renal", "sdh.renal"].filter((id) => clued(r, id))).toEqual([]);
       expect(r.overlays[0].id).toBe("ckd");
     }
   });
@@ -293,7 +300,7 @@ describe("panel rulings, 14 Dec 2026", () => {
   it("the stiffness rule uses no pulse pressure number", () => {
     const rule = pocket.rules.find((r) => r.id === "stiffness")!;
     expect(JSON.stringify(rule.when)).not.toContain('"pp"');
-    expect(run({ age: 64, sbp: 150, dbp: 84, drugs: 3, diuretic: true }).cells.find((c) => c.id === "resistant.vascular")!.weight).toBe(0);
+    expect(clued(run({ age: 64, sbp: 150, dbp: 84, drugs: 3, diuretic: true }), "resistant.vascular")).toBe(false);
   });
 
   it("Present mode drops every rule that rests on an unsourced cut-off", () => {
@@ -785,9 +792,10 @@ describe("mosaic coupling", () => {
     // nothing from it, because volume has no weight of its own in this patient
     // and a lent share is not lent on: that would be an inference on an inference.
     const a = pa();
-    expect(a.volume.direct).toBe(0);
-    expect(a.volume.indirect).toBeGreaterThan(0);
-    expect(a.output.via.filter((v) => v.from === "volume")).toEqual([]);
+    expect(a.volume.indirect).toBeGreaterThan(a.volume.direct);
+    // What volume passes on is its own share, the little it holds while salt
+    // sensitivity is still open, and none of what chemical lent it.
+    expect(a.output.via.find((v) => v.from === "volume")!.share).toBeCloseTo(a.volume.direct * COUPLING_SCALE.obligate, 10);
   });
   it("carries exactly the source's own weight in the cells the coupling names, at its tier", () => {
     const profile = computeProfile(pocket, { ...initialValues(pocket), ...hypothyroid } as never);
@@ -978,17 +986,79 @@ describe("a patient with a pressure pattern is not shown an empty map in silence
     expect(p.activeRows).toEqual(["ish"]);
     expect(p.cells.find((c) => c.id === "ish.volume")!.weight).toBeGreaterThan(0);
   });
-  it("leaves empty only what the matrix has no cell for, and says so over the map", () => {
-    const empty: string[] = [];
+  it("says over the map where no clue separates the possibilities, which is one place only", () => {
+    const flat: string[] = [];
     for (const age of [25, 35, 45, 55, 62, 70, 80, 90])
-      for (const [sbp, dbp] of [[150, 95], [165, 70], [126, 88], [190, 110]]) {
+      for (const [sbp, dbp] of [[150, 95], [165, 70], [126, 88]]) {
         const p = at({ age, sbp, dbp });
-        if (p.activeRows.length && !p.cells.some((c) => c.weight > 0)) {
-          empty.push(`${age} ${sbp}/${dbp}`);
-          expect(acrossMap(pocket, p).unplaced, `${age} ${sbp}/${dbp}`).toEqual(["Isolated systolic"]);
-        } else expect(acrossMap(pocket, p).unplaced).toEqual([]);
+        const rows = acrossMap(pocket, p).unplaced;
+        if (rows.length) { flat.push(`${age} ${sbp}/${dbp}`); expect(rows).toEqual(["Isolated systolic"]); expect(p.top).toEqual([]); }
       }
     // Isolated systolic hypertension before 60: no cell in the matrix, the owner's to rule on.
-    expect(empty).toEqual(["25 165/70", "35 165/70", "45 165/70", "55 165/70"]);
+    expect(flat).toEqual(["25 165/70", "35 165/70", "45 165/70", "55 165/70"]);
+  });
+});
+
+/*
+ * Owner ruling, 17 Dec 2026: 100 percent is almost always an overstatement.
+ * High-resistance hypertension is close to universal, and until the work-up is
+ * done and every underlying etiology has been evaluated, the others are still
+ * open. The map carries as many cells as is reasonable and never more than
+ * seven, the likelier ones higher, without overstating or understating.
+ *
+ * The engine gave a cell weight only on a clue and gave everything else zero,
+ * so the untouched patient read High-resistance hypertension, 100 percent,
+ * with no renin, no aldosterone and no thyroid test on record. A possibility
+ * nobody has evaluated is held open at a small weight, and it closes when the
+ * result that rules it out is recorded.
+ */
+describe("the profile is a differential, not a verdict", () => {
+  const at = (v: Record<string, unknown>) => computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+  const w = (p: ReturnType<typeof at>, id: string) => p.cells.find((c) => c.id === id)!.weight;
+
+  it("leaves the untouched patient short of certainty, with the common pattern well in front", () => {
+    const p = at({});
+    expect(w(p, "sdh.vascular")).toBeGreaterThan(0.5);
+    expect(w(p, "sdh.vascular")).toBeLessThan(0.9);
+    for (const id of ["sdh.volume", "sdh.endocrine", "sdh.renal", "sdh.metabolic"]) {
+      expect(w(p, id), id).toBeGreaterThan(0);
+      expect(w(p, id), id).toBeLessThan(w(p, "sdh.vascular") / 4);
+      expect(p.cells.find((c) => c.id === id)!.open, id).toBe(true);
+    }
+  });
+  it("closes a possibility when the result that rules it out is on record, and the rest gain", () => {
+    const before = at({});
+    const after = at({ renin: "not suppressed" });
+    expect(w(after, "sdh.endocrine")).toBe(0);
+    expect(after.ruledOut.map((r) => r.id)).toContain("sdh.endocrine");
+    expect(w(after, "sdh.vascular")).toBeGreaterThan(w(before, "sdh.vascular"));
+  });
+  it("closes the thyroid cells on a normal TSH and keeps them open while it is unmeasured", () => {
+    const ish = { age: 74, sbp: 168, dbp: 72 };
+    expect(w(at(ish), "ish.endocrine")).toBeGreaterThan(0);
+    expect(w(at({ ...ish, tsh: "normal" }), "ish.endocrine")).toBe(0);
+    expect(w(at({ sbp: 126, dbp: 88, tsh: "normal" }), "idh.endocrine")).toBe(0);
+  });
+  it("never names an open possibility as a leading profile", () => {
+    const p = at({});
+    expect(p.top.map((c) => c.id)).toEqual(["sdh.vascular"]);
+    expect(p.top.every((c) => !c.open)).toBe(true);
+  });
+  it("holds no emergency open on suspicion: an emergency is defined by what it has injured", () => {
+    const p = at({ aortic_pain: true, sbp: 198, dbp: 104 });
+    expect(p.cells.filter((c) => c.id.startsWith("crisis.") && c.weight > 0).map((c) => c.id)).toEqual(["crisis.vascular"]);
+  });
+  it("opens nothing in a row the patient is not in", () => {
+    const p = at({});
+    expect(p.cells.filter((c) => c.weight > 0).every((c) => c.id.startsWith("sdh."))).toBe(true);
+  });
+  it("keeps the likelier cell higher than any possibility held open", () => {
+    for (const t of pocket.topics ?? []) {
+      const p = at(t.values);
+      const clued = p.cells.filter((c) => c.weight > 0 && !c.open);
+      const open = p.cells.filter((c) => c.open);
+      if (clued.length && open.length)
+        expect(Math.max(...open.map((c) => c.weight)), t.id).toBeLessThan(Math.max(...clued.map((c) => c.weight)));
+    }
   });
 });

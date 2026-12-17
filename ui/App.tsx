@@ -803,6 +803,23 @@ export function App() {
                   </motion.div>
                 );
               })}
+              {/*
+                * The profile is a differential (owner ruling, 17 Dec 2026). What
+                * is held open is named with what would close it left to the
+                * work-up, and what fell below the seventh cell is counted, so
+                * the list is never read as complete when it is not.
+                */}
+              {profile.cells.some((c) => c.open) && (
+                <p className="still-open">
+                  <strong>Still open until the work-up closes them:</strong>{" "}
+                  {profile.cells.filter((c) => c.open).map((c) => cellById.get(c.id)!.name).join(", ")}, {pct(profile.cells.filter((c) => c.open).reduce((t, c) => t + c.weight, 0))} between them.
+                </p>
+              )}
+              {profile.cells.some((c) => c.capped) && (
+                <p className="still-open">
+                  {profile.cells.filter((c) => c.capped).length} more fall below the seventh cell and are not drawn.
+                </p>
+              )}
               {profile.overlays.length > 0 && (
                 <section className="overlays">
                   <h2>Causes and modifiers in play</h2>
@@ -1053,7 +1070,7 @@ function Across({ pocket, profile }: { pocket: Parameters<typeof acrossMap>[0]; 
           transition={{ duration: tokens.motion.duration, ease }}>
           {a.unplaced.length > 0 && (
             <span className="across-group across-empty">
-              <span className="across-title">{a.unplaced.join(", ")}: no cell on this map has a clue for this patient yet</span>
+              <span className="across-title">{a.unplaced.join(", ")}: nothing on record points to one cell over another yet</span>
             </span>
           )}
           {shown.map(([kind, title, xs]) => (

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COUPLING_SCALE, acrossMap, combineTopics, computeProfile, decisionItem, isGrid, mosaicActivity, presentable, readouts, type Pocket } from "../core";
+import { COUPLING_SCALE, PROFILE_CELLS, acrossMap, combineTopics, computeProfile, decisionItem, isGrid, mosaicActivity, presentable, readouts, type Pocket } from "../core";
 import { POCKETS, initialValues } from "../ui/pockets";
 import CITATIONS from "../core/citations.json";
 
@@ -730,10 +730,34 @@ describe("no fired rule has every secondary cause it named thrown away", () => {
           // Secondary causes: an entity is in play whatever row the patient is in.
           // A primary archetype in a row the patient is not in is rightly dark.
           const open = named.filter((id) => decl.get(id)!.kind === "secondary" && !decl.get(id)!.vacant && !cell.get(id)!.impossible);
-          if (open.length && open.every((id) => cell.get(id)!.weight === 0)) lost.push(`${name}: ${r.id}`);
+          // A cell that fell below the seventh is counted and reported, not thrown away.
+          if (open.length && open.every((id) => cell.get(id)!.weight === 0 && !cell.get(id)!.capped)) lost.push(`${name}: ${r.id}`);
         }
       }
       expect([...new Set(lost)].slice(0, 12)).toEqual([]);
     });
   }
+});
+
+/*
+ * No more than seven cells per patient profile (owner ruling, 17 Dec 2026).
+ * Swept over every declared patient and every pair of topics of every pocket.
+ */
+describe("a profile carries at most seven cells", () => {
+  for (const pocket of POCKETS) {
+    it(`${pocket.id}: across every declared patient and pair of topics, and the shares still make a whole`, () => {
+      const ids = (pocket.topics ?? []).map((t) => t.id);
+      const patients = [
+        {}, ...(pocket.presets ?? []).map((x) => x.values), ...ids.map((a) => combineTopics(pocket, [a])),
+        ...ids.flatMap((a) => ids.filter((b) => a < b).map((b) => combineTopics(pocket, [a, b]))),
+      ];
+      for (const v of patients) {
+        const p = computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+        const lit = p.cells.filter((c) => c.weight > 0);
+        expect(lit.length).toBeLessThanOrEqual(PROFILE_CELLS);
+        if (lit.length) expect(lit.reduce((t, c) => t + c.weight, 0)).toBeCloseTo(1, 10);
+      }
+    });
+  }
+  it("is seven", () => expect(PROFILE_CELLS).toBe(7));
 });

@@ -95,6 +95,10 @@ export interface CellResult {
   weight: number; // share of the profile, 0 to 1
   /** Lit outside the patient's own row, because a rule named it and the gate would otherwise have discarded what the rule said. */
   offRow?: boolean;
+  /** Held open: nothing points to it and nothing on record rules it out. Never a leading profile. */
+  open?: boolean;
+  /** Would have held a share and fell below the seventh cell. */
+  capped?: boolean;
   contributions: Contribution[];
   /** The patient cannot have this at all, as distinct from carrying no weight today. */
   impossible: boolean;
@@ -132,6 +136,9 @@ export interface Profile {
   /** Entities ruled out for this patient, for the line that says what was dropped and why. */
   ruledOut: { id: string; label: string }[];
 }
+
+/** The most cells one patient's profile may carry (owner ruling, 17 Dec 2026). */
+export const PROFILE_CELLS = 7;
 
 export function computeProfile(pocket: Pocket, input: Values): Profile {
   const values = deriveValues(pocket, input);
@@ -243,9 +250,43 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
       const said = contributions.filter((c) => c.via === "node");
       return { id: cell.id, raw: Math.max(0, said.reduce((t, c) => t + c.delta, 0)), weight: 0, contributions: said, impossible, offRow: true };
     }
+    /*
+     * A possibility nobody has evaluated is still a possibility. The clue rule
+     * used to hold it at zero, so the untouched patient read one cell at 100
+     * percent with no renin, no aldosterone and no thyroid test on record. In
+     * a row the patient is in, a cell with no clue and nothing against it is
+     * held open at the pocket's own small weight, and it closes when the
+     * result that rules it out is recorded. An emergency is never held open:
+     * it is defined by what it has injured, not by not having been excluded.
+     */
+    const openWeight = isGrid(pocket.map) ? pocket.map.open ?? 0 : 0;
+    const heldOpen =
+      openWeight > 0 && needsClue && !clue && cell.kind !== "emergency" && cell.vacant !== true && !impossible &&
+      !(cell.row !== undefined && gated.has(cell.row) && !activeRows.has(cell.row));
+    if (heldOpen) return { id: cell.id, raw: openWeight, weight: 0, contributions, impossible, open: true };
     const raw = off ? 0 : Math.max(0, pocket.map.prior + contributions.reduce((t, c) => t + c.delta, 0));
     return { id: cell.id, raw, weight: 0, contributions, impossible };
   });
+
+  /*
+   * No more than seven cells per patient profile (owner ruling, 17 Dec 2026).
+   * The likeliest seven keep their weight and the shares are taken over them.
+   * A cell with a clue outranks one held open at the same weight.
+   */
+  const kept = new Set(
+    cells
+      .filter((c) => c.raw > 0)
+      .sort((a, b) => b.raw - a.raw || Number(a.open ?? false) - Number(b.open ?? false) || a.id.localeCompare(b.id))
+      .slice(0, PROFILE_CELLS)
+      .map((c) => c.id),
+  );
+  for (const c of cells)
+    if (!kept.has(c.id)) {
+      // Counted, so the reader is told there is more: a list that quietly
+      // stops at seven is read as complete.
+      if (c.raw > 0) c.capped = true;
+      c.raw = 0; delete c.open; delete c.offRow;
+    }
 
   const total = cells.reduce((t, c) => t + c.raw, 0);
   for (const c of cells) c.weight = total > 0 ? c.raw / total : 0;
