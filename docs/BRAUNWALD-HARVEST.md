@@ -2271,3 +2271,398 @@ This entry has no `reach`: the cell is lit by its own finding and diabetes only 
 - **Debts, each written as one.** Result inputs for a dexamethasone test, a metanephrine and renal artery imaging, without which three etiologies have no footprint. An input for a repaired coarctation. A search for a resistance mechanism in CKD, which was not made.
 - **Read at abstract level only**, so tagged V at that level and no higher: every new source above except Petrák 2010 and Williams 2018. Pirpiris 1992 is a truncated abstract and its last sentences were not seen.
 - **Not for the owner.** The one place the owner's own example was not taken at face value is stiffness in aldosteronism: it is built, as he named it, and graded C because the human series disagree about whether the aorta is stiffer than the pressure explains.
+
+---
+
+# Cardiorenal: chapters 101 and 49 (17 Dec 2026)
+
+The renal and cardiorenal seat read the 32 plates against the cardiorenal pocket, ruled from evidence, and ruled on ledger rows P8, P9 and P22. Its report follows whole.
+
+## Renal and cardiorenal seat: Braunwald 12e chapters 101 and 49, harvest and rulings
+
+Panel seat: renal and cardiorenal. Date: 17 Dec 2026. For the fellows lecture of 12 May 2027. The repository was read and not changed. No plate was copied into it; the 32 crops sit in `/home/claude/braunwald/figs/media`, mapped by document order to `catalogue.json` (indices 8 to 24 and 212 to 226).
+
+Every ruling below is decided. Three residual notes for the owner are at the end, each with the default already applied.
+
+### How things were read
+
+- The plates are caption-anchored page crops. Seven of the 32 show the caption and a sliver of the drawing and nothing more: Figures 101.3, 101.8, 101.12, 101.14 (caption only), 101.13 (lower third), 49.3 (left half) and 49.10 (lower panels). The crop filed as Figure 101.7 holds that figure's caption and the top two rows of the Figure 101.8 table. So nothing in this file is read off a drawing, and where a plate could not be seen that is said.
+- The engine was run, not only read: `computeProfile` on the cardiorenal pocket from a probe outside the repository (`/home/claude/braunwald/scripts/probe`). Findings from it are marked "engine run".
+- "Abstract" means the PubMed abstract and no more. "Full text" means the text was opened in PubMed Central. "S" means a secondary source, named. Bibliographic data and abstracts are from PubMed (National Library of Medicine); every article carries its DOI as a link.
+- Existing cards are named by path under `/home/claude/ramani/evidence/cardiorenal/`.
+
+### Sources opened for these rulings
+
+| Tag | Source | PMID, DOI | Design, n | Level read |
+|---|---|---|---|---|
+| AHMAD18 | Ahmad 2018, Circulation 137:2016 | 29352071, [10.1161/CIRCULATIONAHA.117.030112](https://doi.org/10.1161/CIRCULATIONAHA.117.030112) | Biomarker analysis inside the ROSE-AHF trial, 283 | Abstract. Full text is in PMC6066176, not opened. A correction exists (PMID 29915102), not reviewed |
+| METRA12 | Metra 2012, Circ Heart Fail 5:54 | 22167320, [10.1161/CIRCHEARTFAILURE.111.963413](https://doi.org/10.1161/CIRCHEARTFAILURE.111.963413) | Single-centre cohort, daily creatinine, 599 | Abstract |
+| BRISCO16 | Brisco 2016, J Card Fail 22:753 | 27374839, [10.1016/j.cardfail.2016.06.423](https://doi.org/10.1016/j.cardfail.2016.06.423) | Post hoc analysis of the DOSE trial, 301 | Abstract |
+| DAMMAN15 | Damman and Testani 2015, Eur Heart J 36:1437 (source of Figure 49.5) | 25838436, [10.1093/eurheartj/ehv010](https://doi.org/10.1093/eurheartj/ehv010) | Review | Abstract |
+| KDIGO-AKI | Kellum and Lameire 2013, Crit Care 17:204, the KDIGO 2012 guideline summarised by its chairs | 23394211, [10.1186/cc11454](https://doi.org/10.1186/cc11454) | Guideline summary | Full text, PMC4057151: the definition and Table 1 |
+| DAMMAN09 | Damman 2009, J Am Coll Cardiol 53:582 | 19215832, [10.1016/j.jacc.2008.08.080](https://doi.org/10.1016/j.jacc.2008.08.080) | Right heart catheterization cohort, 2557 | Abstract |
+| DAMMAN07 | Damman 2007, Eur J Heart Fail 9:872 | 17586090, [10.1016/j.ejheart.2007.05.010](https://doi.org/10.1016/j.ejheart.2007.05.010) | Measured GFR and renal blood flow, 51 | Abstract |
+| NOHRIA08 | Nohria 2008, J Am Coll Cardiol 51:1268 | 18371557, [10.1016/j.jacc.2007.08.072](https://doi.org/10.1016/j.jacc.2007.08.072) | ESCAPE database; catheter arm 194 | Abstract |
+| ESCAPE05 | Binanay 2005, JAMA 294:1625 | 16204662, [10.1001/jama.294.13.1625](https://doi.org/10.1001/jama.294.13.1625) | Randomized trial, 433 | Abstract |
+| NIJST17 | Nijst 2017, JACC Heart Fail 5:672 | 28711449, [10.1016/j.jchf.2017.05.006](https://doi.org/10.1016/j.jchf.2017.05.006) | Human volume-expansion experiment, 50 heart failure and 6 healthy | Abstract |
+| MULLENS08 | Mullens 2008, J Card Fail 14:508 | 18672199, [10.1016/j.cardfail.2008.02.010](https://doi.org/10.1016/j.cardfail.2008.02.010) | Prospective series, 9 | Abstract |
+| BRADLEY47 | Bradley and Bradley 1947, J Clin Invest 26:1010 | 16695476, [10.1172/JCI101867](https://doi.org/10.1172/JCI101867) | Human experiment | Not read: PubMed holds no abstract. Full text is in PMC439406. A lead, not a source |
+| FIRTH88 | Firth 1988, Lancet 1:1033 | 2896877, [10.1016/s0140-6736(88)91851-x](https://doi.org/10.1016/s0140-6736(88)91851-x) | Experimental | Abstract, which does not name the preparation |
+| FERGUSON90 | Ferguson 1990, J Am Coll Cardiol 16:1125 | 2229759, [10.1016/0735-1097(90)90544-y](https://doi.org/10.1016/0735-1097(90)90544-y) | Microneurography with invasive hemodynamics, 29 heart failure and 10 normal | Abstract |
+| BENEDICT94 | Benedict 1994, J Am Coll Cardiol 23:1410 | 7909822, [10.1016/0735-1097(94)90385-9](https://doi.org/10.1016/0735-1097(94)90385-9) | SOLVD registry substudy, 859 | Abstract |
+| FRANCIS90 | Francis 1990, Circulation 82:1724 | 2146040, [10.1161/01.cir.82.5.1724](https://doi.org/10.1161/01.cir.82.5.1724) | SOLVD substudy, 56 controls, 151 and 81 patients | Abstract |
+| BAYLISS87 | Bayliss 1987, Br Heart J 57:17 | 3541995, [10.1136/hrt.57.1.17](https://doi.org/10.1136/hrt.57.1.17) | Before and after diuretics, 12 | Abstract |
+| HENSEN91 | Hensen 1991, Am J Nephrol 11:441 | 1840232, [10.1159/000168356](https://doi.org/10.1159/000168356) | Sodium balance study, 6 | Abstract |
+| MOTWANI92 | Motwani 1992, Circulation 86:439 | 1638713, [10.1161/01.cir.86.2.439](https://doi.org/10.1161/01.cir.86.2.439) | Randomized double-blind crossover, 10 | Abstract |
+| ATHENA | Butler 2017, JAMA Cardiol 2:950 | 28700781, [10.1001/jamacardio.2017.2198](https://doi.org/10.1001/jamacardio.2017.2198) | Randomized trial, 360 | Abstract |
+| RONCO08 | Ronco 2008, J Am Coll Cardiol 52:1527 | 19007588, [10.1016/j.jacc.2008.07.051](https://doi.org/10.1016/j.jacc.2008.07.051) | Classification paper | Abstract |
+| AHA19 | Rangaswami 2019, Circulation 139:e840, AHA scientific statement | 30852913, [10.1161/CIR.0000000000000664](https://doi.org/10.1161/CIR.0000000000000664) | Scientific statement | Abstract, which holds no number |
+| HFA19 | Mullens 2019, Eur J Heart Fail 21:137, HFA position on diuretics | 30600580, [10.1002/ejhf.1369](https://doi.org/10.1002/ejhf.1369) | Position statement | Abstract. Its thresholds reached only through S: Bilgeri 2024, J Clin Med 13:311, [10.3390/jcm13020311](https://doi.org/10.3390/jcm13020311), PMC10816514 |
+| HFA20 | Mullens 2020, Eur J Heart Fail 22:584, HFA position on kidney function | 31908120, [10.1002/ejhf.1697](https://doi.org/10.1002/ejhf.1697) | Position statement | Abstract, which holds no number |
+| MENON00 | Menon 2000, Am J Med 108:374 | 10759093, [10.1016/s0002-9343(00)00310-7](https://doi.org/10.1016/s0002-9343(00)00310-7) | SHOCK registry, 49, 943 and 76 | Abstract |
+| OPTIME | Cuffe 2002, JAMA 287:1541 | 11911756, [10.1001/jama.287.12.1541](https://doi.org/10.1001/jama.287.12.1541) | Randomized trial, 951 | Abstract |
+| ALARM | Mebazaa 2011, Intensive Care Med 37:290 (the data behind Figure 49.10) | 21086112, [10.1007/s00134-010-2073-4](https://doi.org/10.1007/s00134-010-2073-4) | Registry, propensity matched, 1007 pairs | Abstract |
+| GALACTIC | Kozhuharov 2019, JAMA 322:2292 | 31846016, [10.1001/jama.2019.18598](https://doi.org/10.1001/jama.2019.18598) | Randomized trial, 788 | Abstract |
+| ELISABETH | Freund 2020, JAMA 324:1948 | 33201202, [10.1001/jama.2020.19378](https://doi.org/10.1001/jama.2020.19378) | Stepped-wedge cluster trial, 503 | Abstract |
+| ENACT | Dauw 2024, Circ Heart Fail 17:e011105 | 38179728, [10.1161/CIRCHEARTFAILURE.123.011105](https://doi.org/10.1161/CIRCHEARTFAILURE.123.011105) | Two-phase, not randomized, 401 | Abstract |
+| EMPULSE | Voors 2022, Nat Med 28:568 | 35228754, [10.1038/s41591-021-01659-1](https://doi.org/10.1038/s41591-021-01659-1) | Randomized trial, 530 | Abstract |
+| DICTATE | Cox 2024, J Am Coll Cardiol 83:1295 | 38569758, [10.1016/j.jacc.2024.02.009](https://doi.org/10.1016/j.jacc.2024.02.009) | Randomized open-label trial, 240 | Abstract |
+| ADAMSON22 | Adamson 2022, Circulation 146:438 | 35442064, [10.1161/CIRCULATIONAHA.121.058910](https://doi.org/10.1161/CIRCULATIONAHA.121.058910) | Post hoc analysis of DAPA-HF | Abstract |
+| EMPAKIDNEY | EMPA-KIDNEY 2023, N Engl J Med 388:117 | 36331190, [10.1056/NEJMoa2204233](https://doi.org/10.1056/NEJMoa2204233) | Randomized trial, 6609 | Abstract |
+| BELDHUIS17 | Beldhuis 2017, Circ Heart Fail 10:e003588 | 28209765, [10.1161/CIRCHEARTFAILURE.116.003588](https://doi.org/10.1161/CIRCHEARTFAILURE.116.003588) | Meta-analysis, 8 trials, 28,961 | Abstract |
+| KDIGO24 | KDIGO 2024 CKD guideline, Kidney Int 105(4S):S117 | 38490803, [10.1016/j.kint.2023.10.018](https://doi.org/10.1016/j.kint.2023.10.018) | Guideline | S: the official KDIGO summary of recommendations and practice points (kdigo.org PDF), read through an extraction tool. PubMed holds no abstract |
+| CKDPC10 | CKD Prognosis Consortium 2010, Lancet 375:2073 (the paper Figure 101.3 cites) | 20483451, [10.1016/S0140-6736(10)60674-5](https://doi.org/10.1016/S0140-6736(10)60674-5) | Meta-analysis of general population cohorts | Abstract |
+| CKDPC23 | CKD Prognosis Consortium 2023, JAMA 330:1266 | 37787795, [10.1001/jama.2023.17002](https://doi.org/10.1001/jama.2023.17002) | Individual-participant meta-analysis, 27,503,140 | Abstract. A correction dated 2026 exists (PMID 42646846), not reviewed |
+| LEVEY11 | Levey 2011, Kidney Int 80:17 | 21150873, [10.1038/ki.2010.483](https://doi.org/10.1038/ki.2010.483) | KDIGO conference report, 45 cohorts, 1,555,332 | Abstract |
+| JAMES11 | James 2011, Circulation 123:409 (source of Figure 101.4) | 21242477, [10.1161/CIRCULATIONAHA.110.970160](https://doi.org/10.1161/CIRCULATIONAHA.110.970160) | Retrospective cohort, 14,782 | Abstract |
+| PRESERVE | Weisbord 2018, N Engl J Med 378:603 | 29130810, [10.1056/NEJMoa1710933](https://doi.org/10.1056/NEJMoa1710933) | Two-by-two factorial trial, 4993 analysed | Abstract |
+| AMACING | Nijssen 2017, Lancet 389:1312 | 28233565, [10.1016/S0140-6736(17)30057-0](https://doi.org/10.1016/S0140-6736(17)30057-0) | Non-inferiority trial, 660 | Abstract |
+| ACRNKF20 | Davenport 2020, Radiology 294:660 | 31961246, [10.1148/radiol.2019192094](https://doi.org/10.1148/radiol.2019192094) | Consensus statement | Abstract |
+| ADHERE05 | Fonarow 2005, JAMA 293:572 | 15687312, [10.1001/jama.293.5.572](https://doi.org/10.1001/jama.293.5.572) | Registry, 33,046 derivation and 32,229 validation | Abstract |
+| EVEREST | Konstam 2007, JAMA 297:1319 | 17384437, [10.1001/jama.297.12.1319](https://doi.org/10.1001/jama.297.12.1319) | Randomized trial, 4133 | Abstract |
+| Plate sources, abstracts only | McCullough 2016 (Figure 101.7), 27659469, [10.1016/j.jacc.2016.05.099](https://doi.org/10.1016/j.jacc.2016.05.099); House 2019 (Figures 101.12, 101.14), 31053387, [10.1016/j.kint.2019.02.022](https://doi.org/10.1016/j.kint.2019.02.022); Herzog 2011 (Figure 101.13), 21750584, [10.1038/ki.2011.223](https://doi.org/10.1038/ki.2011.223); Butler 2015 (Figure 49.9), 26235192, [10.1002/ejhf.333](https://doi.org/10.1002/ejhf.333) | | Reviews and conference reports | Abstracts, none of which holds a number |
+| Not read | 2022 AHA/ACC/HFSA guideline, 35363499, [10.1161/CIR.0000000000001063](https://doi.org/10.1161/CIR.0000000000001063) (abstract holds no recommendation); 2023 ESC focused update, 37622666, [10.1093/eurheartj/ehad195](https://doi.org/10.1093/eurheartj/ehad195) (no abstract); 2022 SCAI update, 35115207 (no abstract); HFA position on shock, 32469155, [10.1002/ejhf.1922](https://doi.org/10.1002/ejhf.1922) (abstract holds no number) | | | Anything this file says about them is marked U |
+
+---
+
+## PART 1. Harvest: 32 plates
+
+"Has it" is judged against `pockets/cardiorenal/pocket.json` as it stands. Rank is teaching value for the 12 May lecture within its chapter, 1 highest; a plate with no absorption carries "none".
+
+### Chapter 49, Diagnosis and Management of Acute Heart Failure (17)
+
+| Plate | What it teaches | Pocket has it | Smallest absorption | Rank |
+|---|---|---|---|---|
+| Figure 49.5, renal function by clinical context (from Damman and Testani 2015) | The same fall in kidney function is true worsening when the patient is deteriorating and a false alarm when the patient is improving: pseudo-WRF and pseudo-AKI | Yes in substance: `dr-tub`, `r-hemoconcentration`, `pl-hemo`, `ch-creatinine`. It rests on one post hoc card | Three cohorts carded beside Testani 2010, an alert on `r-congested-rising`, one pearl, and the plate as a redraw row. Ruling 1 | 1 |
+| Figure 49.8, management by congestion and perfusion (2016 ESC) | Wet or dry, warm or cold, with a systolic of 90 dividing the wet and cold patient | Yes: rows, `r-cold`, `r-shock`, Nohria card. The plate's vasodilator and inotrope boxes are not in the pocket | Nothing added to the map. The plate is why P9 matters: the pocket names shock without the systolic branch the plate draws. Ruling P9. Vasodilator boxes superseded, ruling 9 | 2 |
+| Table 49.6, volume management | Loop dosing by severity, add-on thiazide, acetazolamide, ultrafiltration, dopamine | Mostly, and newer: DOSE, ADVOR, CLOROTIC, CARRESS-HF, ROSE-AHF, PUSH-AHF are carded | None from the plate. Four of its lines are superseded by cards already in the base. ENACT-HF is one card to add. Ruling 8 | 3 |
+| Table 49.2, symptoms and signs | Signs sorted into volume overload and hypoperfusion; narrow and low proportional pulse pressure listed under hypoperfusion | Partly: JVP, edema, ascites, peripheries, proportional pulse pressure. Not: mental state, urine output | One input, urine output. Ruling 2 | 4 |
+| Table 49.8, selected trials | VMAC, OPTIME-CHF, ESCAPE, VERITAS | No: `03-low-output-inotropes/` is an empty folder and ESCAPE is named as uncarded in the index | Two cards, OPTIME-CHF and ESCAPE, each already owed. Ruling 7 | 5 |
+| Table 49.3, risk models | Urea nitrogen, creatinine and systolic pressure recur in every model | No BUN input and no risk model, by design | One pearl from ADHERE, no input. Ruling 10 | 6 |
+| Figure 49.9, inpatient trajectories | Uncomplicated course, worsening, improvement then worsening, refractory | Rows are states of one admission; the run has no trajectory stop | None in the engine. A run stop could name the three paths over the map; no card needed, since the source is a review with no number | 7 |
+| Figure 49.3, pathophysiology (left half visible) | Substrate, triggers, amplifying mechanisms (myocardial, renal), congestion feeding back | Yes: mosaic and overlays | None | none |
+| Figure 49.6, initial stabilization (2016 ESC) | Shock and respiratory failure first, then the CHAMP causes | Shock is the pocket's first can't-miss item | None. Not this pocket's job; the acronym has moved on (U, verify) | none |
+| Figure 49.7, classification | Substrate, time course, severity, triggers | Triggers: intake is `ov-nonadherence` | None | none |
+| Figure 49.10, vasodilators by systolic pressure (lower panels visible) | In a matched registry, vasodilator plus diuretic went with lower in-hospital mortality at a low systolic | No | None. Observational, and two randomized trials since found no benefit. Ruling 9 | none |
+| Table 49.7, vasoactive agents | Doses of vasodilators and inotropes | No drug doses in the pocket, by design | None. One dose on it is wrong by a factor of ten (see flags) | none |
+| Table 49.4, discharge criteria (HFSA 2010) | Volume near optimal, oral regimen, follow-up in 7 to 10 days | Superseded in the pocket by STRONG-HF, `pl-window`, `ch-discharge` | None | none |
+| Table 49.1, registry demographics | CKD in 8 to 30 percent of registry patients | No prevalence table in this pocket (ledger P26) | Not from the plate. If the pocket gets a prevalence table it is built from each registry's own report | none |
+| Table 49.5, outcomes | In-hospital and post-discharge mortality by trial and registry | No | None. Not for this pocket | none |
+| Figure 49.4, troponin in RELAX-AHF | Troponin is above the 99th percentile in most acute heart failure | No | None. Not for this pocket | none |
+| Figure 49.11, TRUE-HF and RELAX-AHF-2 | Two large neutral vasodilator trials | No | None. Not for this pocket | none |
+
+### Chapter 101, Interface Between Renal Disease and Cardiovascular Illness (15)
+
+| Plate | What it teaches | Pocket has it | Smallest absorption | Rank |
+|---|---|---|---|---|
+| Figure 101.8, KDIGO stages of acute kidney injury (table seen in the 101.7 crop, first two rows) | Stage by creatinine multiple or a rise of 0.3 mg/dL, and by urine output | Partly: every creatinine rule sits at 0.3 mg/dL, sourced to the venous congestion paper and not to KDIGO. No ratio, no window, no urine output | One card, already owed by the kidney index; one clause in two `because` lines; no staging rule. Ruling 1 and ruling 2 | 1 |
+| Figure 101.13, type 1 cardiorenal syndrome (lower third visible) | Precipitants (nonadherence, sodium, ischemia, AF, sleep apnea), added insults (NSAID, thiazolidinedione), natriuretic peptide resistance, inflammation, injury biomarkers | Partly: intake overlay, NSAID input. No classification anywhere in the pocket | One history node and one card for the classification. Ruling 3. Its biomarker list is qualified by AHMAD18, ruling 1 | 2 |
+| Table 101.6, heart failure therapy in CKD | Inotropes, vasodilators, sacubitril and valsartan, dapagliflozin, digoxin, potassium binders with renal dosing | No SGLT2 inhibitor anywhere; index names EMPULSE as uncarded | Two pearls, one practice change, four cards; no input. Ruling 6 | 3 |
+| Figure 101.7, contrast algorithm (caption only) and Figure 101.4, outcomes after angiography | Contrast injury is graded and tracks death, heart failure admission and dialysis | Partly: `r-contrast`, graded C on an intravenous CT cohort | Four lines in the existing nephrotoxin card, one pearl, one rule on existing inputs. Ruling 5 | 4 |
+| Figure 101.3, eGFR and albuminuria risk grid (caption only) | Risk rises with lower eGFR and higher albuminuria, independently | eGFR yes (`ov-ckd`, CHARM). Albuminuria no | No input. Two lines in the CHARM card; the heat map is already a redraw row from chapter 26. Ruling 4 | 5 |
+| Figure 101.12, heart failure in CKD (caption only) | Pressure overload, volume overload and cardiomyopathy as the routes from CKD to heart failure | No, and correctly: this is type 4, kidney to heart, and the pocket's map is heart to kidney | None in this pocket. Belongs to the hypertension pocket's renal cells. Named in ruling 3 | 6 |
+| Figure 101.14, HFrEF drugs across CKD stages (caption only) | Which drug class at which CKD stage | No | None from the plate, which predates the SGLT2 evidence. Ruling 6 | none |
+| Table 101.7, antiarrhythmics | Dofetilide and sotalol by creatinine clearance | No | Not for this pocket | none |
+| Table 101.1, coronary drugs | Antiplatelet dosing in CKD | No | Not for this pocket | none |
+| Table 101.2, beta blockers | Dialysability by agent | No | Not for this pocket | none |
+| Table 101.3, lipid lowering | Statin dosing in CKD | No | Not for this pocket | none |
+| Table 101.4, glycoprotein IIb/IIIa inhibitors | Dose by creatinine clearance | No | Not for this pocket | none |
+| Table 101.5, antithrombotics | Heparins, fondaparinux, bivalirudin, dabigatran by clearance | No | Not for this pocket | none |
+| Figure 101.2, APOL1 | How risk variants injure the tubular cell | No | Not for this pocket. A cause note for the hypertension pocket's renal cells if that seat wants it | none |
+
+---
+
+## PART 2. Rulings
+
+### Ruling 1. A creatinine rise during decongestion is read with the congestion, and it is not tubular injury (Figures 49.5, 101.8, 101.13)
+
+RULING | The pocket's central lesson stands and is under-sourced: it rests on one post hoc analysis. Three later studies ask the same question three different ways and agree, so they are carded and the congested half of the lesson gets an alert. KDIGO's definition is carded as a definition. No KDIGO staging rule is built, because the pocket holds no baseline creatinine, no time window and no urine output, and a stage needs a ratio.
+
+EVIDENCE |
+- AHMAD18 (abstract): 283 patients given a median of 560 mg of intravenous furosemide equivalents over 72 hours. Worsening renal function, defined there as a fall of 20 percent or more in cystatin C eGFR, occurred in 21.2 percent and went with no rise in NGAL (P = 0.21), NAG (P = 0.46) or KIM-1 (P = 0.22). Rising injury markers went with better survival, adjusted hazard ratio 0.80 per 10 percentile increase, 95 percent CI 0.69 to 0.91.
+- METRA12 (abstract): 599 consecutive admissions with daily creatinine. Worsening renal function without congestion at discharge had the outcome of patients with neither. Risk rose with persistent congestion alone and with both; the abstract gives a mortality hazard ratio of 5.35 (3.0 to 9.55) univariable and 2.44 (1.24 to 4.18) multivariable, and its sentence does not make plain which of the two groups the figures belong to. That is settled in the full text before any slide quotes them.
+- BRISCO16 (abstract): in 301 DOSE patients a rising creatinine went with lower risk, hazard ratio 0.81 per 0.3 mg/dL (0.67 to 0.98); worsening renal function was neutral, 1.17 (0.77 to 1.78); an improving creatinine carried the risk, 2.52 (1.57 to 4.03).
+- KDIGO-AKI (full text): acute kidney injury is any of a rise of 0.3 mg/dL or more within 48 hours, a rise to 1.5 times baseline within 7 days, or urine below 0.5 mL/kg/h for 6 hours. Stage 1 is 1.5 to 1.9 times baseline or the 0.3 rise, or that urine output for 6 to 12 hours; stage 2 is 2.0 to 2.9 times, or 12 hours or more; stage 3 is 3.0 times, a creatinine of 4.0 mg/dL or more, or renal replacement, or below 0.3 mL/kg/h for 24 hours or anuria for 12.
+- Already carded: `02-physiology-electrolytes/2010-hemoconcentration-decongestion.md`, `2009-venous-congestion-WRF.md`.
+
+BUILD |
+- Cards, one per study as the base's brief requires: `02-physiology-electrolytes/2018-WRF-tubular-injury-ROSE-AHF.md`, `2012-WRF-and-congestion-Metra.md`, `2016-creatinine-change-DOSE.md`; and `04-kidney-modifiers/topic-KDIGO-AKI-definition.md`, which that folder's index already lists as owed. Figures as above and no others. The hemoconcentration card gains the line "Adapted from Damman and Testani, Eur Heart J 2015;36:1437, as reproduced in Braunwald 12e, Figure 49.5; the triangle is not drawn until the three cohorts are carded."
+- `r-congested-rising`: no change to the condition. Add `alert`: "Creatinine up by 0.3 or more with congestion still on examination. In 599 admissions it was this pair, and not the creatinine alone, that carried the excess mortality. The creatinine by itself is not the reason to stop." Grade stays E. `priority` 5. Cards gain the Metra card. The figure is not quoted until the attribution above is settled.
+- `r-congested-rising` and `r-dry-rising` `because`: add one clause, "0.3 mg/dL is also the KDIGO stage 1 rise when it happens within 48 hours, and this pocket holds no window, no ratio and no urine output, so it names no stage."
+- `r-hemoconcentration` `because` and the `dr-tub` teach: add "and in 283 patients diuresed hard, the same fall in filtration went with no rise in any tubular injury marker."
+- New pearl `pl-not-injury`, grade E, src V, links `dr-tub`, `r-hemoconcentration`, `r-congested-rising`: "A creatinine rise of 0.3 meets the acute kidney injury definition by number. In 283 patients on a median of 560 mg of loop diuretic, worsening renal function went with no rise in NGAL, NAG or KIM-1."
+- Ledger row, plate to draw: the Figure 49.5 triangle in RAMANI's own design, raised from `dr-tub`, two axes (kidney marker, clinical course), four regions revealed one per click, no number on it.
+
+CONFIDENCE | High for the direction, three designs agreeing with the card already in the base. Medium for any single figure until full text: all three are abstracts, two are post hoc, none shows that acting on the reading changes an outcome, which the alert's wording respects.
+
+### Ruling 2. One input, urine output; mental state stays out (Table 49.2, Figure 101.8)
+
+RULING | IN, one row. The pocket's can't-miss detector reads two of the four hypoperfusion signs its own card lists and says so in two alerts; KDIGO's third limb is also urine output. One input serves two carded definitions. Mental state is OUT: it serves one definition and stays named in the alert as the sign the pocket cannot see. The HFA response check (urine output over the first 6 hours) is a different number answering a different question and does not share the control.
+
+EVIDENCE | CardShock inclusion: oliguria is one of four alternative hypoperfusion signs, with no figure given in the card (`03-perfusion-and-shock/2015-CardShock.md`, V, PMC4931696). KDIGO-AKI (full text): below 0.5 mL/kg/h for 6 hours. The SCAI stage C table gives below 30 mL/h (S, an adapted table in Cardiol Ther 2022;11:369, [10.1007/s40119-022-00274-6](https://doi.org/10.1007/s40119-022-00274-6)); it is not used for the option's wording. HFA19 (S): urine output of 100 to 150 mL/h over the first 6 hours as the response target.
+
+BUILD |
+- Finding `urine_output`, group Exam, kind choice, initial "not measured", options "not measured", "0.5 mL/kg/h or more", "below 0.5 mL/kg/h for 6 hours". merge max. The threshold is KDIGO's, tagged V.
+- `r-shock` condition: the `any` gains `{f: urine_output, eq: "below 0.5 mL/kg/h for 6 hours"}`. `because` and alert: replace "cannot see the vasopressor, the urine output" with "cannot see the vasopressor or the mental state". Note in `because` that CardShock's own card gives oliguria no figure and the option uses KDIGO's.
+- `r-hypotension`: its `not any` gains the same leaf; alert reads "look for the mental state, which this pocket cannot see".
+- `r-hypoperfusion-signs`: unchanged condition; `because` names oliguria as the third sign now on the panel.
+- `cm-shock` cue: "Systolic below 90 with a cold periphery, oliguria or a lactate above 2."
+- Test Me: "not measured" is never the right first step unless a rule asks for it (as `r-congestion-unassessed` does for the neck).
+
+CONFIDENCE | High that the definition has four signs and the pocket reads two. Medium on pairing CardShock's unnumbered oliguria with KDIGO's 0.5; the alternative is an option worded "oliguria" with no figure, which records less.
+
+### Ruling 3. The five types are carded as history, and the map says which two it draws (Figures 101.12, 101.13)
+
+RULING | The run's first stop already tells the room that the five types do not decide anything at the bedside. The pocket then carries no card for the thing it has just named. Card it, give it one history node, and state once that this map is heart to kidney (types 1 and 2), that type 4 enters only as the CKD overlay, and that types 3 and 5 are outside it.
+
+EVIDENCE | RONCO08 (abstract): five subtypes by direction and tempo; type 1 acute heart to kidney, type 2 chronic heart to kidney, type 3 acute kidney to heart, type 4 chronic kidney to heart, type 5 a systemic condition injuring both. AHA19 (abstract): defines the syndrome as dysfunction of one organ inducing dysfunction of the other across hemodynamic, neurohormonal and inflammatory interfaces; the abstract holds no number, so no number is carded from it.
+
+BUILD |
+- Card `00-guidelines/2019-AHA-cardiorenal-statement.md` (the folder exists and is empty), holding the classification with RONCO08 as its origin, both read at abstract level and said so. One line: "Adapted from Braunwald 12e Figures 101.12 and 101.13; neither drawing was visible in full and nothing is taken from them."
+- `history` node `h-2008-types`, date 2008-11, kind idea, label "Five types named", detail "A classification by direction and tempo: acute or chronic, heart first or kidney first, or a systemic illness injuring both.", oddity "It tells you which organ went first and nothing about which mechanism is limiting the kidney today.", src V on the classification, cards the new card.
+- `ov-ckd` teach: add "This is the one place type 4, kidney to heart, enters this map."
+- Pocket `disclaimer` or the `frame` section intent: one sentence, "The map draws heart to kidney; a kidney that failed first, and sepsis, are not positions on it."
+- Not built: the plate's thiazolidinedione as an added insult. No card in the base, no input needs it, and the 2022 guideline text was not opened (U).
+
+CONFIDENCE | High. The only risk is over-teaching a classification the lecture argues past, which is why it is one node and not a row.
+
+### Ruling 4. eGFR and albuminuria: no albuminuria input here (Figure 101.3)
+
+RULING | No input. Albuminuria changes no decision this pocket teaches, and the hypertension pocket already rules it damage. The CKD overlay keeps its trial-population card and gains the general-population anchor. The heat map is drawn once, for both pockets, from the 2023 analysis and KDIGO 2024, under the chapter 26 ledger row that already asks for it.
+
+EVIDENCE | CKDPC10 (abstract): against an eGFR of 95, all-cause mortality hazard ratios of 1.18 (1.05 to 1.32) at 60, 1.57 (1.39 to 1.78) at 45 and 3.14 (2.39 to 4.13) at 15; albuminuria added risk log-linearly with no threshold and multiplied with eGFR, no interaction; 105,872 participants with ACR. CKDPC23 (abstract): 27,503,140 people in 114 cohorts; lower eGFR and higher albuminuria each went with higher risk of ten outcomes, heart failure and acute kidney injury among them. Existing card: `04-kidney-modifiers/2006-baseline-renal-function-CHARM.md`.
+
+BUILD | Two lines in the CHARM card under a heading "The same gradient outside a trial", with the figures above. `ov-ckd` teach unchanged. No rule. The redraw is not duplicated: it is the "KDIGO heat map" already listed for chapter 26 in ledger row Q24.
+
+CONFIDENCE | High.
+
+### Ruling 5. Contrast: say the route, card the prophylaxis trials, and fire below an eGFR of 30 (Figures 101.7, 101.4)
+
+RULING | The pocket's contrast evidence is intravenous contrast for CT in an emergency department. A cardiology fellow's exposure is arterial, at catheterization, and the plate's whole subject is that. The weight stays small and contested. What changes is what the engine says: the route its number belongs to, that the classic prophylaxis did nothing, and that hydration is itself a cost in a congested patient.
+
+EVIDENCE |
+- Carded: Hinson 2017, odds ratio 1.00 across 17,934 emergency visits, intravenous (`04-kidney-modifiers/topic-nephrotoxins.md`).
+- JAMES11 (abstract): 14,782 adults after coronary angiography; adjusted hazard ratio for death 2.00 (1.69 to 2.36) after stage 1 and 3.72 (2.92 to 4.76) after stage 2 or 3; for end-stage renal disease 4.15 (2.32 to 7.42) and 11.74 (6.38 to 21.59). Association.
+- PRESERVE (abstract): 4993 high-risk patients having angiography; primary endpoint 4.4 against 4.7 percent for bicarbonate against saline, odds ratio 0.93 (0.72 to 1.22), and 4.6 against 4.5 percent for acetylcysteine against placebo, 1.02 (0.78 to 1.33).
+- AMACING (abstract): eGFR 30 to 59, elective contrast; contrast nephropathy 2.6 percent with no prophylaxis against 2.7 with saline; 5.5 percent of the hydrated had a complication of the hydration; patients below 30 were excluded.
+- ACRNKF20 (abstract): for intravenous contrast, saline prophylaxis is indicated with acute kidney injury or an eGFR below 30 off dialysis, and may be considered at 30 to 44.
+
+BUILD |
+- `topic-nephrotoxins.md`: a section "After the catheterization laboratory" with the four sources above, and one sentence that Hinson is intravenous and says nothing about an arterial load.
+- `r-contrast` `because`: begin "Intravenous contrast for CT carried..." (it already says intravenous) and end "after coronary angiography a creatinine rise tracked later death and dialysis in 14,782 adults, which is an association in sicker patients and not a measure of what the contrast did."
+- New rule `r-contrast-low-egfr`: when `{all: [{f: recent_contrast, is: true}, {f: egfr, op: "<", v: 30}]}`, no shift, grade P, cutoffs V, station 3, priority 6. Because: "Below an eGFR of 30 is the group the hydration trial excluded and the group the radiology and nephrology consensus still gives saline, so the evidence that prophylaxis can be dropped does not reach this patient." Alert: "Contrast at an eGFR below 30. The trial that found saline unnecessary excluded this patient and the consensus still gives it, and in a congested patient saline is a cost: weigh it, do not default to it."
+- New pearl `pl-contrast-prophylaxis`, grade E, src V, links `cr-intr`, `r-contrast`: "Bicarbonate and acetylcysteine did nothing in 4993 patients. At an eGFR of 30 to 59, no prophylaxis matched saline, 2.6 against 2.7 percent, and 5.5 percent of the hydrated had a complication of the hydration."
+- No route input. One toggle stays one toggle; the label becomes "Iodinated contrast within 72 hours".
+
+CONFIDENCE | High on the prophylaxis trials. Medium on the rule: it joins a consensus about intravenous contrast to a trial's exclusion, which is why it is P.
+
+### Ruling 6. Heart failure therapy in CKD: the plate's SGLT2 line is superseded; three creatinine movements are not injury (Table 101.6, Figure 101.14)
+
+RULING | The table starts dapagliflozin above an eGFR of 30 and stops there. The newest guidance that addresses it starts from 20 and continues below. The table has no mineralocorticoid antagonist, no empagliflozin and nothing on the initiation dip. For this pocket the gain is not a drug list. It is the lesson the map already teaches, extended: hemoconcentration, the RAS blocker in HFrEF and the SGLT2 inhibitor each move the creatinine without marking harm, and the RAS blocker in HFpEF does not share that reading.
+
+EVIDENCE |
+- KDIGO24 (S, official summary): SGLT2 inhibitor recommended in CKD with heart failure whatever the albuminuria, and with an ACR of 200 mg/g or more, from an eGFR of 20 (1A); reasonable to continue below 20 until not tolerated or kidney replacement begins; the reversible fall in eGFR on starting is generally not a reason to stop; RAS blocker continued unless creatinine rises more than 30 percent within 4 weeks.
+- ADAMSON22 (abstract): eGFR change to day 14 of minus 4.2 on dapagliflozin against minus 1.1 on placebo; a fall of more than 10 percent in 38.2 against 21.0 percent; that fall went with a hazard ratio of 0.73 (0.59 to 0.91) for the primary outcome on dapagliflozin and 1.45 (1.19 to 1.78) on placebo. DAPA-HF enrolled at 30 or above.
+- EMPULSE (abstract): 530 patients started in hospital at a median of 3 days; win ratio 1.36 (1.09 to 1.68). DICTATE (abstract): 240 started within 24 hours; diuretic efficiency odds ratio 0.65 (0.41 to 1.02), P = 0.06; loop dose 560 against 800 mg. EMPAKIDNEY (abstract): enrolled from an eGFR of 20; hazard ratio 0.72 (0.64 to 0.82).
+- BELDHUIS17 (abstract): 8 trials, 28,961 patients. In HFrEF, worsening renal function on a RAS inhibitor carried a mortality relative risk of 1.19 (1.08 to 1.31) against 1.48 (1.35 to 1.62) on placebo. In HFpEF the reverse: 1.78 (1.43 to 2.21) on drug, 1.25 (0.88 to 1.77) on placebo.
+
+BUILD |
+- Cards: `00-guidelines/2024-KDIGO-CKD.md` (tagged S until the guideline's own pages are opened; the extraction garbled its inequality signs), `01-decongestion-trials/2022-EMPULSE.md` (named as owed in that index) with DICTATE-AHF as a second section, `02-physiology-electrolytes/2022-SGLT2-initiation-dip-DAPA-HF.md`, `02-physiology-electrolytes/2017-RAS-inhibitor-WRF-meta-analysis.md`.
+- `changes` entry `ch-sglt2-egfr`, date 2024-04, grade E: was "An SGLT2 inhibitor was started above an eGFR of 30 and stopped when the eGFR dipped." now "Started from an eGFR of 20, continued below it, and the first fall in eGFR is expected and is not a reason to stop." Links `dr-nh`, `r-uptitrate`.
+- Pearl `pl-dip`, grade E, src V, links `dr-tub`, `dr-nh`: "Starting dapagliflozin dropped the eGFR by 4.2 against 1.1 in two weeks, and the patients who dipped more than 10 percent did better, not worse."
+- Pearl `pl-ras-wrf`, grade E, src V, links `dr-nh`, `r-uptitrate`: "A creatinine that rises on a RAS blocker carried less risk than the same rise on placebo in HFrEF, 1.19 against 1.48. In HFpEF it carried more, 1.78 against 1.25. The ejection fraction decides how to read it."
+- No input for an SGLT2 inhibitor or a RAS blocker start. Nothing on the panel can reach either, and a pearl is where a lesson with no rule lives.
+- `r-uptitrate` is not touched: it cites STRONG-HF and keeps STRONG-HF's holds.
+
+CONFIDENCE | High on the direction of each. The KDIGO lines are S and must be opened before a slide. BELDHUIS17 is published-data meta-analysis, and "induced by placebo" is its own phrase for a rise in the placebo arm.
+
+### Ruling 7. The empty inotrope folder gets its two cards (Table 49.8, Table 101.6)
+
+RULING | `lo-nh`, Catecholamine-dependent circulation, is sourced to a dopamine trial and nothing else, and `03-low-output-inotropes/` is empty. OPTIME-CHF is the evidence that an inotrope given without a low-output indication costs pressure and rhythm and buys nothing. ESCAPE is the evidence that a catheter added to careful examination did not change outcome, and it is the parent of two cards the pocket already leans on.
+
+EVIDENCE | OPTIME (abstract): 951 patients not needing inotropic support; days in hospital 6 against 7, P = 0.71; sustained hypotension 10.7 against 3.2 percent; new atrial arrhythmia 4.6 against 1.5 percent; in-hospital mortality 3.8 against 2.3 percent, P = 0.19. ESCAPE05 (abstract): 433 patients, mean ejection fraction 19 percent; days alive out of hospital 133 against 135, hazard ratio 1.00 (0.82 to 1.21); in-hospital adverse events 21.9 against 11.5 percent; catheter targets a wedge of 15 and a right atrial pressure of 8. ALARM (abstract): catecholamine use went with a 1.5-fold in-hospital mortality for dopamine or dobutamine in matched pairs, observational.
+
+BUILD | Cards `03-low-output-inotropes/2002-OPTIME-CHF.md` and `01-decongestion-trials/2005-ESCAPE.md`. `lo-nh` cards gain OPTIME-CHF; its teach gains "and 48 hours of milrinone in 951 patients who did not need an inotrope raised sustained hypotension from 3.2 to 10.7 percent and changed nothing else." New pearl `pl-inotrope`, grade E, src V, links `lo-nh`. The ESCAPE card records that its right atrial target was 8, the same figure `r-cvp-high` takes from the venous congestion paper, as a second independent source for that number being a target and not a cut-off.
+
+CONFIDENCE | High.
+
+### Ruling 8. Diuretic strategy: the plate is behind the base (Table 49.6)
+
+RULING | Nothing is absorbed from the table. It lists dopamine for renal vasodilation, ultrafiltration beside loop diuretics, and combination as "may be better" than a high loop dose; the base's cards answer each. Two things are owed that the plate lacks. ENACT-HF is carded as the second study of treating the urine. And the 160 mg in `r-resistant` (ledger P12) has no source here or in any card: no document read for this file defines resistance by a daily dose.
+
+EVIDENCE | ENACT (abstract): 401 patients, two-phase and not randomized; natriuresis on day 1 of 282 against 174 mmol; length of stay 5.8 against 7.0 days. HFA19 (S): spot urine sodium of 50 to 70 mmol/L or more at 2 hours and urine output of 100 to 150 mL/h over 6 hours as the response targets, doubling the dose to a daily ceiling of 400 to 600 mg when they are missed. ATHENA (abstract): spironolactone 100 mg for 96 hours changed neither natriuretic peptide, urine output nor weight in 360 patients, against the table's line that it is the best add-on. Carded: ROSE-AHF, CARRESS-HF, ADVOR, CLOROTIC, DOSE, PUSH-AHF.
+
+BUILD | Card `01-decongestion-trials/2024-ENACT-HF.md`; `r-low-urine-na` cards gain it, and its `because` says the second study was not randomized. `r-resistant` cutoffs: retag from V to U today. That strips the rule in Present mode and leaves the resistant row unlit in the lecture, so the debt is to open HFA19 in full before May and write the condition on what it actually defines: urine sodium below threshold after a dose that has been doubled. A dose in mg per day is not that. Card `02-physiology-electrolytes/2017-ATHENA-HF.md` is shared with ruling P22.
+
+CONFIDENCE | High that the plate adds nothing. High that 160 is uncarded. The rewording of `r-resistant` waits on a full-text read and is not attempted here.
+
+### Ruling 9. Vasodilators by systolic pressure are recorded as superseded and kept out (Figures 49.8, 49.10, 49.11)
+
+RULING | Not for this pocket. Recorded so nobody rebuilds it from the plate: the mortality signal in Figure 49.10 is a propensity-matched registry, and a randomized strategy trial and a cluster trial since found nothing.
+
+EVIDENCE | ALARM (abstract): in-hospital mortality 7.8 against 11.0 percent in 1007 matched pairs; the plate's four strata sum to 2014. GALACTIC (abstract): 788 patients with a systolic of 100 or more; death or readmission at 180 days 30.6 against 27.8 percent, adjusted hazard ratio 1.07 (0.83 to 1.39); hypotension 8 against 2 percent. ELISABETH (abstract): 503 patients aged 75 or more; days alive out of hospital 19 in both arms.
+
+BUILD | None. If a vasodilator stop is ever wanted, it is built from GALACTIC.
+
+CONFIDENCE | High. GALACTIC excluded a systolic below 100, the one stratum where the registry's signal was strongest, so the trial does not test that stratum; it does not support it either.
+
+### Ruling 10. One pearl from the risk models (Table 49.3)
+
+RULING | No BUN input and no model. One pearl, because it opens the lecture's argument in one line: at the door, the kidney and the pressure are the prognosis.
+
+EVIDENCE | ADHERE05 (abstract): of 39 variables the best single predictor of in-hospital death was a urea nitrogen of 43 mg/dL or more, then a systolic below 115, then a creatinine of 2.75 mg/dL or more; mortality across the tree ran from 2.1 to 21.9 percent.
+
+BUILD | Card `04-kidney-modifiers/2005-ADHERE-risk-tree.md`. Pearl `pl-door`, grade E, src V, links `ov-ckd`: "Of 39 admission variables in 33,046 hospitalizations, the three that split in-hospital mortality from 2.1 to 21.9 percent were urea nitrogen, systolic pressure and creatinine."
+
+CONFIDENCE | High.
+
+---
+
+## PART 3. The pocket's known faults
+
+### P8. Which numbers start not measured, and what a rule reads when they are
+
+RULING | Thirteen of the pocket's fourteen numbers start not measured. Eight must, because a default is read as a result today. Five should by the same mechanism, so the next rule cannot read their default. One keeps a value. A rule reads nothing from a number nobody measured, in either direction, and where the missing number is the lesson the engine asks for it.
+
+Must (engine run, and the rule that reads the default):
+
+| Input | Default | What reads it as a result today |
+|---|---|---|
+| `urine_na` | 60 | `r-low-urine-na` fires at rest and lights six cells, `cr-tub`, `rs-tub` and `dr-tub` at the leading step; the mosaic shows tubular 0.61 and neurohormonal 0.39 in an untouched patient |
+| `weight_delta` | 0 | `r-intake` reads "no weight lost" |
+| `cvp` | 6 | Renal perfusion pressure prints 77 mmHg; four rules read "below 8" as a measured venous pressure |
+| `creat_delta` | 0 | `r-uptitrate` reads "no worsening renal function" |
+| `potassium` | 4.0 | `r-uptitrate` reads STRONG-HF's potassium indicator as met |
+| `egfr` | 75 | `r-uptitrate` reads STRONG-HF's eGFR indicator as met |
+| `sbp`, `dbp` | 110, 70 | `r-uptitrate` reads the systolic indicator as met; `r-hypoperfusion-signs` says "the systolic still 90 or more" of a pressure nobody took; pulse pressure, its proportion and the mean print at rest |
+
+Should: `chloride`, `bicarb`, `sodium`, `lactate`, `urine_osm`. No rule reads their normal side today, so no rule changes.
+
+Keeps a value: `loop_dose` alone (a drug list is recorded whole, the project's own rule).
+
+EVIDENCE | Engine run at defaults: one rule fired, `r-low-urine-na`, with the cells and mosaic shares above and four readouts printed. With a dry examination recorded and a creatinine rise of 0.5, `dr-tub`, Hemoconcentration, led with no hematocrit on record, and `cr-tub`, Loop ceiling not reached in the congested row, stayed lit at the leading step beside a neck and legs recorded as clear; both come from the default urine sodium. `core/profile.ts` `evaluate` already returns false for a number that is missing, with the comment that missing numbers never fire a rule, and `deriveValues` already yields nothing when an argument is missing, so the core is most of the way there: what is missing is a schema that lets a number have no initial value, a control that can show it, and a leaf that can ask whether it was recorded. The thresholds themselves are unchanged and are all carded: PUSH-AHF 70, venous congestion 8, STRONG-HF's 30, 5.0 and 95, CardShock's 90.
+
+BUILD |
+- Schema: a number finding may omit `initial`, meaning not measured. The `floor` sentinel stays for sliders whose minimum is the sentinel; `weight_delta` and `creat_delta` run through zero and cannot use it, which is why the state has to be real and not a slider position. `readouts` drops its special case for a slider at zero.
+- New condition leaf `{f, recorded: true | false}`, valid for any finding. Without it a `not` cannot tell an unrecorded number from a false one.
+- What each rule reads:
+  - `r-low-urine-na`, `r-resistant`, `r-intake`, `r-cvp-high`, `r-overdiuresed`, `r-ckd`, `r-hyperkalemia`, `r-hypokalemia`, `r-low-pp` and every creatinine rule: silent, with no edit, because the leaf is false.
+  - `r-dry-rising`, `r-contraction-alkalosis`, `r-congestion-unassessed`, `r-uptitrate`: `{f: cvp, op: "<", v: 8}` becomes `{not: {f: cvp, op: ">=", v: 8}}`. An unmeasured venous pressure neither supports nor blocks; a measured 8 or more still overrules a clear neck. This does not breach the rule that a finding is read in the positive: each of these still rests on a neck and legs that were examined, and the venous pressure is only what can overrule them.
+  - `r-uptitrate`: no edit. With creatinine, potassium, eGFR or systolic unrecorded it cannot fire, which is correct: the trial's holds were checked on measured values.
+  - `r-hypoperfusion-signs`: `{f: sbp, op: ">=", v: 90}` becomes `{not: {f: sbp, op: "<", v: 90}}`, and the alert reads "with no systolic below 90 on record" so it is true of an unrecorded pressure and tells the reader to take one.
+- Three ask rules, each grade P, no shift, on the model of `r-congestion-unassessed`:
+  - `r-urine-na-ask`: when `{all: [{any: [{f: jvp, eq: "elevated"}, {f: edema, eq: "present"}]}, {f: loop_dose, op: ">", v: 0}, {f: urine_na, recorded: false}]}`. Alert: "Congested on a loop diuretic with no spot urine sodium. It is the one reading that says within hours whether this dose is working; PUSH-AHF escalated below 70 mmol/L." Cards PUSH-AHF, ENACT-HF. Station 5, priority 6.
+  - `r-labs-ask`: when the same congestion and dose with `{any: [{f: creat_delta, recorded: false}, {f: potassium, recorded: false}]}`. Alert: "On a loop diuretic with no creatinine or potassium recorded today. Every reading on this map starts from them." Station 7, priority 6. It quotes no guideline class: the daily-laboratory recommendation was not opened for this file (U), and an alert may quote no figure that is not in a card.
+  - `r-uptitrate-ask`: when `{all: [{f: jvp, eq: "not elevated"}, {f: edema, eq: "absent"}, {not: {f: cvp, op: ">=", v: 8}}, {any: [{f: creat_delta, recorded: false}, {f: potassium, recorded: false}, {f: egfr, recorded: false}, {f: sbp, recorded: false}]}]}`. Alert: "Decongested on examination. STRONG-HF held up-titration on an eGFR below 30, a potassium above 5.0 or a systolic below 95, and one of those has not been recorded." Cards the two STRONG-HF cards. Station 6.
+- The blood pressure couple applies once both members are recorded, and one gesture records the pair.
+- Tests: every preset, topic and run stop is re-laid over the new defaults; `tests/pockets.test.ts` gains the sweep that no rule fires and nothing prints in the untouched patient of any pocket.
+
+CONFIDENCE | High on the eight and on what each rule reads; it follows from the cards and from the project's own rule that a sign nobody looked for is not absent. The pressure pair is the one place a builder may object, since a couple with an unrecorded member is new to the engine. The ruling stands because three outputs read the default pressure as a measurement, and one of them is in the can't-miss band.
+
+### P9. What may give the low-output forward cell weight
+
+RULING | Three things, and they are one fault. (1) A cell is lit only in a row the patient is in: all four rows are gated, as all five of the hypertension pocket's are. (2) The words "cardiogenic shock" are given by `r-shock` alone, the rule whose condition is the definition, and shown in the band and the can't-miss list. The cell at Hypoperfused by Forward flow is named for the mechanism and takes weight from a recorded hypoperfusion sign together with a recorded forward-flow sign. (3) A raised lactate alone activates the row and names no column.
+
+EVIDENCE |
+- Engine run: a cold periphery with a lactate of 2.6 at 170 over 100 leads with `lo-fwd`, named Cardiogenic shock, at the strongest step, while the alert beside it says the definition is not met; `lo-nh`, Catecholamine-dependent circulation, is second with no catecholamine on record; `cr-fwd`, Congested with a low index, and `rs-fwd` light with no congestion and no resistance recorded. A cold periphery alone does the same. The score is a sum of row, column and node shifts, so a row shift from `r-cold` and a column shift from the same rule land on the one cell where they cross.
+- The definition has two halves: a systolic below 90 for 30 minutes after fluid, or a vasopressor, and one of four hypoperfusion signs (`03-perfusion-and-shock/2015-CardShock.md`, V).
+- Hypoperfusion at a held pressure is real, lethal and separately named: MENON00 (abstract), 49 patients with hypoperfusion and a systolic above 90 off vasopressors had an in-hospital mortality of 43 percent, against 66 percent in 943 with hypotension and 26 percent in 76 with hypotension and no hypoperfusion. All were infarcts. The staging card already says hypoperfusion separates stage C from B.
+- A lactate of 2 or more was present in 43 percent of warm admissions and its card ties it to organ injury markers and mortality, not to a measured output (`2018-lactate-in-AHF.md`, V).
+- A proportional pulse pressure below 25 percent with a reduced ejection fraction is the pocket's one carded forward-flow sign, 91 and 83 percent for an index under 2.2 (`1989-proportional-pulse-pressure.md`, V).
+
+BUILD |
+- `map.rows`: `gated: true` on `congested-rising`, `resistant` and `dry-rising`, as on `low-output`. A column shift then lights its column only in rows a rule has opened, so a cold periphery no longer lights Congested with a low index in a patient nobody found congested.
+- `lo-fwd`: name "Forward failure", kind primary, note "Shock is named in the band, by its definition". `causes`: "Cardiogenic shock, definition met" with `recordedBy: ["r-shock"]`; "Hypoperfusion at a held pressure" with `recordedBy: ["r-hypoperfusion-signs"]`; "Low output read from a narrow pulse" with `suspectedBy: ["r-low-pp"]`. Teach: "Hypoperfusion with the forward side as the mechanism. Whether it is shock is a definition with two halves, and the band above the map says which half is on record." Cards gain a new `03-perfusion-and-shock/2000-nonhypotensive-shock-SHOCK-registry.md`.
+- `r-shock`: keeps its node shift on `lo-fwd` and its row shift. It is the only rule that puts "cardiogenic shock" on the stage, through `cm-shock` and the band.
+- `r-hypoperfusion-signs`: gains `shift: [{row: "low-output", delta: 0.6}, {node: "lo-fwd", delta: 0.6}]`. Its `because` gains the SHOCK registry line. It stays out of `r-shock`'s mortality figure.
+- `r-cold`: keeps the row shift; the column shift on `forward` falls from 0.8 to 0.4. A cool periphery says hypoperfused. It is weaker evidence of which column.
+- `r-hypoperfusion` (lactate alone): row shift only; the `{col: "forward", delta: 0.5}` goes. With no column clue the map names the row and says no cell has a clue, which the engine already knows how to say, and the alert carries the reading.
+- `lo-back`, Cold and wet: `impossibleWhen` `{all: [{f: jvp, eq: "not elevated"}, {f: edema, eq: "absent"}, {not: {f: cvp, op: ">=", v: 8}}]}`. A recorded dry examination withdraws it, by name, in `ruledOut`.
+- `lo-nh`: stays secondary, so it needs a clue; no rule gives it one from a catecholamine today, and with the rows gated and P8 built the neurohormonal column no longer reaches it from a default urine sodium. It is then a cell nothing can light, and it is declared `vacant` with that reason until the pocket has a vasoactive input. That input is not proposed here.
+- Gate: `tests/pockets.test.ts` holds that no cell is lit in a row no rule has opened, and that the label Cardiogenic shock appears on a surface only when `r-shock` has fired.
+
+CONFIDENCE | High on gating and on who may say shock: both follow from the pocket's own cards. Medium on the three deltas, which are authoring weights. The SHOCK registry is an infarct population, so its 43 percent is quoted as that and not as the congested patient's risk.
+
+### P22. Couplings between the mosaic's factors: what human evidence carries
+
+RULING | Three couplings are declared, all conditional, none obligate, all graded P. The test's standing reason that the two a cardiologist expects have no card is retired: they have human sources, and a search is what found them. One expected arrow is not a coupling at all, and one is declined.
+
+| Coupling | Tier, grade | Through | Human evidence | What it does not show |
+|---|---|---|---|---|
+| Arterial inflow to Neurohormonal drive | Conditional, P | `lo-fwd`, `cr-fwd` for the sympathetic arm; `dr-fwd` for the renin arm | FERGUSON90: muscle sympathetic nerve activity 54.7 against 16.7 bursts/min, correlating with stroke volume index at r = minus 0.85 and stroke work index at minus 0.86, and not with mean arterial pressure or ejection fraction. BENEDICT94: in 859 patients ejection fraction against norepinephrine rho minus 0.18 and against renin activity minus 0.24, holding after adjustment. FRANCIS90 and BAYLISS87: renin activity was normal in ventricular dysfunction off diuretics and rose once diuretics were given (12 patients before and after) | The registry correlations are weak. The renin arm follows the diuretic more than the output, which is why it runs through the over-diuresed cell |
+| Neurohormonal drive to Tubular handling | Conditional, P | `cr-nh`, `dr-nh` | HENSEN91: in 6 sodium-retaining patients, spironolactone 200 mg twice daily reversed a positive sodium balance while renin and norepinephrine rose. MOTWANI92: in 10 patients, randomized double-blind crossover, 1 mg of captopril augmented furosemide natriuresis and 25 mg did not | ATHENA: 100 mg of spironolactone for 96 hours changed nothing in 360 patients. The coupling is a mechanism shown in sixteen people, not a treatment effect, and the reason has to say so |
+| Venous outflow to Tubular handling | Conditional, P | `cr-back`, `rs-back`, `rs-intr` | NIJST17: 1 litre of volume expansion raised the renal venous impedance index from 0.4 to 0.7 in heart failure and not in 6 healthy subjects, before filling pressures rose; the index tracked diuretic response, R squared 0.35, independent of baseline renal function; a loop diuretic reversed it | One centre, 50 patients, Doppler index and not a pressure |
+
+Not a coupling: venous congestion lowering GFR. It is the Venous outflow factor's own claim on the hub, already drawn, grade E. Its human evidence is wider than the one card behind it and is added there: DAMMAN09, 2557 catheterized patients, venous pressure against eGFR r = minus 0.147 and minus 0.108 after adjustment, mortality hazard ratio 1.03 per mmHg (1.01 to 1.05); NOHRIA08, right atrial pressure the only hemodynamic correlate of baseline creatinine in ESCAPE's catheter arm, weakly, r = 0.165, and nothing hemodynamic predicted worsening renal function; MULLENS08, 9 patients, intra-abdominal pressure 13 to 7 mmHg and creatinine 3.4 to 2.4 mg/dL within 12 hours of mechanical fluid removal with no hemodynamic change.
+
+Declined: Venous outflow to Neurohormonal drive. FERGUSON90 also found nerve activity tracking pulmonary artery pressures, r = 0.82, in the same patients whose stroke volume it tracked; the two cannot be separated in 29 people.
+
+Not usable as a line: FIRTH88, raised renal venous pressure causing sodium retention directly. Its abstract does not name the preparation, and by the standing rule a coupling never rests on animal work, so it goes in the card as mechanism until the paper is read. BRADLEY47, abdominal compression in man, is the human experiment that would carry it and has not been read.
+
+One correction comes with this. DAMMAN07 measured GFR and renal blood flow by clearance in 51 patients: renal blood flow was the main determinant of GFR, r = 0.664, and right atrial pressure an independent second, r = minus 0.367, mattering most where flow was low. So the pocket's line that forward flow is "invoked far more often than the data support" holds for worsening renal function in decompensated heart failure, where MULLENS09 and NOHRIA08 found no output signal, and does not hold as a statement about what sets GFR.
+
+BUILD |
+- `mosaic.couplings`, three entries as tabled, each with `tier: "conditional"`, `grade: "P"`, `through`, a one-sentence reason and its cards. Reasons: (a) "Sympathetic outflow rose as stroke volume fell in 29 patients with direct nerve recordings, and renin rose with the diuretic and not with the ventricle, so a low output lends the sympathetic arm and an over-diuresed patient lends the renin arm." (b) "Blocking aldosterone reversed sodium retention in six patients and a trace of ACE inhibition augmented loop natriuresis in ten, while 100 mg of spironolactone for 96 hours changed nothing in 360, so this is how the kidney holds sodium and not a promise that a drug will release it." (c) "A litre of volume blunted renal venous flow before filling pressures moved, and the blunting tracked a poorer diuretic response."
+- Cards: `02-physiology-electrolytes/1990-sympathetic-activity-and-stroke-volume.md` (with BENEDICT94, FRANCIS90, BAYLISS87 as sections), `1991-aldosterone-and-sodium-retention.md` (with MOTWANI92), `2017-ATHENA-HF.md`, `2017-renal-venous-flow-volume-expansion.md`. `2009-venous-congestion-WRF.md` gains a section "The same axis in three other cohorts" with DAMMAN09, NOHRIA08, MULLENS08 and DAMMAN07, and FIRTH88 as mechanism.
+- `mf-back` cards gain nothing new by path, since the additions sit inside its existing card. `mf-forward` note becomes: "Renal blood flow is the main determinant of GFR; what the data do not support is blaming it for a creatinine that rises in a congested patient."
+- `pl-cvp`: add the limit, "in decompensated heart failure; across 51 patients with measured flow, renal blood flow still set most of the GFR."
+- `tests/pockets.test.ts`: the reason held for cardiorenal's absence of couplings is replaced by the three, each with the patient in whom it is the visible one. With P8 and P9 built those are: Cold and underperfused (forward disc, neurohormonal ring); Congested on arrival with no urine sodium measured (venous disc, tubular ring); the decongested patient `r-uptitrate` lights (neurohormonal disc, tubular ring).
+- The chloride to renin relation stays in the rules and out of the ring, as already ruled.
+
+CONFIDENCE | Medium for each coupling: human, small, mostly cross-sectional or mechanistic, all read at abstract level, which is what P and conditional say. High that none is obligate and that none may be graded E.
+
+---
+
+## Plates that are wrong or superseded
+
+Wrong on the page:
+
+1. Figure 101.8, the KDIGO table: the stage 1 rise is printed as 26.5 mmol/L. KDIGO's figure is 26.5 micromol/L (KDIGO-AKI, full text). A thousandfold unit error.
+2. Table 101.6: nitroprusside is given in mg/kg/min. Table 49.7 of the same book gives it in micrograms/kg/min. One of the two is wrong and it is not Table 49.7.
+3. Table 49.7: levosimendan infusion printed as 0.5 to 2.0 micrograms/kg/min. Its trials infused 0.1 to 0.2, and 0.1 to 0.4 in one (S: trial summary table, Eur Heart J Suppl 2018;20(Suppl I):I2, [10.1093/eurheartj/suy039](https://doi.org/10.1093/eurheartj/suy039)). A tenfold error on a pressure-lowering inotrope. Verify against the label before anyone corrects a slide from this note.
+4. Table 49.6: acetazolamide entered as 0.5 under a column headed in mg; ADVOR gave 500 mg (carded). Its indication is printed as alkalosis; ADVOR tested it for decongestion.
+5. Figure 101.3: the title names heart and kidney outcomes including acute kidney injury and end-stage disease, and the paper cited reports all-cause and cardiovascular mortality in general population cohorts only (CKDPC10 abstract). The kidney outcomes come from the consortium's other analyses, summarised in LEVEY11.
+6. Figure 101.4: the caption's three procedure counts sum to 14,836 and the paper's abstract gives 14,782; the plate stratifies by percent creatinine change where the abstract reports network stages. Take no number from it.
+7. Table 49.5: the RELAX-AHF-2 report is cited under "Teerlink MM"; the book's own Figure 49.11 cites the same pages under Metra.
+
+Superseded:
+
+8. Table 101.6, dapagliflozin from an eGFR above 30: KDIGO 2024 starts from 20 and continues below (S). The table has no mineralocorticoid antagonist, no empagliflozin, no finerenone, and nothing on the initiation dip.
+9. Figure 101.14 and Figure 101.12 (2019 conference): predate EMPULSE, EMPA-KIDNEY and KDIGO 2024. Neither drawing was visible.
+10. Figure 101.7 (2016 review): predates PRESERVE (2018), AMACING (2017) and the 2020 radiology and nephrology consensus. The drawing was not visible, so which of its boxes fall is not itemised.
+11. Figure 101.13: its list of injury biomarkers for type 1 is qualified by AHMAD18, where the creatinine fell without them.
+12. Table 49.6: dopamine for renal vasodilation (ROSE-AHF, carded); ultrafiltration beside loop diuretics for severe overload (CARRESS-HF, carded); spironolactone as best add-on (ATHENA); no response check by urine sodium (PUSH-AHF carded, ENACT).
+13. Figure 49.10: a matched registry, against GALACTIC and ELISABETH.
+14. Figures 49.6 and 49.8: the 2016 ESC algorithms. The 2021 ESC guideline replaced both; that guideline was not opened for this file, so what replaced them is U here.
+15. Table 49.4: HFSA 2010, with an ACE inhibitor and a beta blocker as the drug target and follow-up at 7 to 10 days, against STRONG-HF (carded).
+16. Table 101.6 and Table 49.7 list nesiritide as a therapy with no result beside it; ROSE-AHF is carded.
+
+---
+
+## For the owner: three notes, defaults already applied
+
+1. The blood pressure starts not measured (P8). Applied. The alternative is to keep 110 over 70 as the pocket's stated starting patient and accept that `r-uptitrate` and one can't-miss alert read it as a measurement.
+2. The forward cell of the Hypoperfused row is renamed Forward failure and shock moves to the band (P9). Applied, on the same reasoning as the hypertension crisis row: the emergency sets the pace from above the map and the cell names the mechanism. The cell name is the owner's to word.
+3. The pocket's map is declared heart to kidney, types 1 and 2 (ruling 3). Applied as one sentence. If the owner wants type 4 on the map and not only as an overlay, that is a new row and a different pocket conversation.
+
+Debts this file creates, each a full-text read before May: METRA12 (which group the hazard ratio belongs to), HFA19 (the thresholds and the definition of resistance, for `r-resistant`), KDIGO24 (the recommendation pages), the 2022 AHA/ACC/HFSA and 2021 ESC guidelines (daily laboratory monitoring, the shock criteria, the replacement of Figures 49.6 and 49.8), BRADLEY47 and FIRTH88 (the venous pressure and sodium line), and the levosimendan label.
