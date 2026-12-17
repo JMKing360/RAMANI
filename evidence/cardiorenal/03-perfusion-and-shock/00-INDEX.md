@@ -5,7 +5,7 @@ Three papers that say how the congested patient is told from the underperfused o
 | File | One line |
 |---|---|
 | 2003-Nohria-profiles.md | Wet and cold carried a multivariate hazard ratio of 2.73 for death or urgent transplantation, within class III and IV alone. |
-| 2015-CardShock.md | Shock was defined as severe hypotension with signs of hypoperfusion or a lactate above 2, and in-hospital mortality was 37 percent. |
+| 2015-CardShock.md | Shock was a systolic below 90 for 30 minutes, or a vasopressor, with any one of four hypoperfusion signs, and in-hospital mortality was 37 percent. |
 | 2018-lactate-in-AHF.md | 43 percent of warm acute heart failure admissions had a lactate at or above 2; one-year mortality 36 against 21 percent. |
 
 ## What these three say together
@@ -13,6 +13,7 @@ Congestion and perfusion are two questions, not one, and both are asked at every
 Read against Mullens 2009 in the physiology folder, these complete the pocket's hardest discrimination. A creatinine that rises in a congested patient is usually back pressure. The same creatinine in a patient whose lactate has risen is the other diagnosis, and it is the one that stops being a diuretic decision.
 
 ## Gaps and unverified items
-- No numeric arterial pressure threshold for hypoperfusion is carded anywhere in this base. The 2022 SCAI expert consensus update, PMID 35115207, is the document that carries one, and PubMed holds no abstract for it and PubMed Central no full text, so nothing from its table is written here. The consequence is deliberate: the pocket has no rule on an absolute systolic or mean arterial pressure, and a patient at 60 over 40 with a normal lactate is reached by no rule. Filling that by writing 90 from memory is the thing this evidence base exists to prevent.
+- The arterial pressure threshold is carded now, and it is CardShock's own: a systolic below 90 mmHg for at least 30 minutes after an adequate fluid challenge, or a vasopressor, with any one of four hypoperfusion signs, as the investigators state it in an open-access report of the cohort, PMID 27374027, full text in PubMed Central. This index used to say no threshold was carded anywhere and that writing 90 from memory was the thing the base exists to prevent. The second half of that still holds and the first half was a claim about the literature made from one abstract. What the pocket cannot see of the definition is the vasopressor, the urine output, the mental state and the 30 minutes, and its rules say so.
+- The 2022 SCAI expert consensus update, PMID 35115207, still has no abstract in PubMed and no full text in PubMed Central, so nothing from its table is written here.
 - CardShock is four fifths coronary. The congested heart failure patient is the smaller part of it.
 - Not yet carded: the 2019 AHA cardiorenal scientific statement, the HFA position statement on cardiogenic shock (PMID 32469155), venous excess ultrasound, and any serial lactate or lactate clearance data.

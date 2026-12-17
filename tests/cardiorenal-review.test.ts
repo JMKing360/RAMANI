@@ -53,7 +53,7 @@ const reads = (r: Rule): string[] => {
  * low output row, and put "Loop ceiling not reached" at the top of the profile.
  */
 describe("hypoperfusion is reachable without the cold toggle", () => {
-  const sick = { sbp: 60, dbp: 40, lactate: 6.0, jvp: true, creat_delta: 0.5 };
+  const sick = { sbp: 60, dbp: 40, lactate: 6.0, jvp: "elevated", creat_delta: 0.5 };
 
   it("activates the low output row on the lactate alone", () => {
     const p = run(sick);
@@ -80,18 +80,32 @@ describe("hypoperfusion is reachable without the cold toggle", () => {
   });
 
   /*
-   * The engine still has no rule on an absolute systolic or mean arterial
-   * pressure, and that is deliberate: no document this evidence base can verify
-   * states one. The card that would is the 2022 SCAI update, which PubMed
-   * carries without an abstract and PubMed Central not at all. This asserts the
-   * refusal rather than the gap, so that anybody who fills it has to card it.
+   * This used to assert a refusal: no rule read an arterial pressure, because
+   * no document this base could verify stated a threshold, and the test was
+   * written so that whoever filled the gap would have to card it. Three
+   * thresholds are carded now and each is the source's own. CardShock's
+   * investigators state the cohort's inclusion criteria in an open-access
+   * report whose full text is in PubMed Central, and STRONG-HF's safety
+   * analysis states its systolic indicator in its abstract. The tripwire
+   * stays: a rule that reads a pressure has to appear here with its card.
    */
-  it("still names the pressure threshold it refuses to invent", () => {
-    const card = cardText("cardiorenal/03-perfusion-and-shock/2015-CardShock");
-    expect(card).toMatch(/pressure threshold this card does not give/i);
-    expect(card).toMatch(/35115207/);
+  it("reads an arterial pressure only at a threshold a card carries", () => {
+    const carded: Record<string, { card: string; says: RegExp }> = {
+      "r-shock": { card: "cardiorenal/03-perfusion-and-shock/2015-CardShock", says: /below 90 mmHg/ },
+      "r-hypoperfusion-signs": { card: "cardiorenal/03-perfusion-and-shock/2015-CardShock", says: /below 90 mmHg/ },
+      "r-hypotension": { card: "cardiorenal/03-perfusion-and-shock/2015-CardShock", says: /below 90 mmHg/ },
+      "r-uptitrate": { card: "cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS", says: /below 95 mmHg/ },
+    };
     const pressureRules = pocket.rules.filter((r) => reads(r).some((f) => f === "sbp" || f === "dbp" || f === "map"));
-    expect(pressureRules.map((r) => r.id), "a rule now reads the pressure directly: card the threshold").toEqual([]);
+    expect(pressureRules.map((r) => r.id).sort(), "a new rule reads the pressure directly: card the threshold and list it").toEqual(Object.keys(carded).sort());
+    for (const r of pressureRules) {
+      expect(r.cards, r.id).toContain(carded[r.id].card);
+      expect(cardText(carded[r.id].card), r.id).toMatch(carded[r.id].says);
+      expect(r.cutoffs, r.id).toBe("V");
+    }
+    const card = cardText("cardiorenal/03-perfusion-and-shock/2015-CardShock");
+    expect(card).toMatch(/27374027/);
+    expect(card).toMatch(/PMC4931696/);
   });
 });
 
@@ -114,7 +128,7 @@ describe("Present mode keeps all three can't-miss items", () => {
   });
 
   it("raises the shock alert in Present mode, from a carded lactate", () => {
-    const p = computeProfile(live, { ...base, cold: true, lactate: 3.1, sbp: 85, dbp: 68 } as never);
+    const p = computeProfile(live, { ...base, cold: "cool", lactate: 3.1, sbp: 85, dbp: 68 } as never);
     expect(p.alerts.map((r) => r.id)).toContain("r-shock");
     expect(rule("r-shock").cutoffs).toBe("V");
   });
@@ -144,7 +158,7 @@ describe("an alkalosis is not called without the bicarbonate", () => {
   it("names neither alkalosis in an acidotic patient", () => {
     expect(weight(acidotic, "dr-lyte")).toBe(0);
     expect(weight(acidotic, "cr-lyte")).toBe(0);
-    expect(weight({ ...acidotic, jvp: true, edema: true }, "cr-lyte")).toBe(0);
+    expect(weight({ ...acidotic, jvp: "elevated", edema: "present" }, "cr-lyte")).toBe(0);
   });
 
   it("still reaches chloride depleted resistance, which the chloride alone supports", () => {
@@ -152,13 +166,23 @@ describe("an alkalosis is not called without the bicarbonate", () => {
     expect(fired(acidotic)).toContain("r-hypochloremia");
   });
 
+  // A contraction alkalosis is an alkalosis in a patient who is no longer
+  // congested, and this used to pass on a patient nobody had examined, because
+  // an unset toggle read as a clear neck and clear legs.
+  const clear = { jvp: "not elevated", edema: "absent" };
+
   it("names the contraction alkalosis once the bicarbonate is above 32", () => {
-    expect(weight({ chloride: 90, bicarb: 36 }, "dr-lyte")).toBeGreaterThan(0);
-    expect(weight({ chloride: 90, bicarb: 32 }, "dr-lyte"), "32 is not above 32").toBe(0);
+    expect(weight({ chloride: 90, bicarb: 36, ...clear }, "dr-lyte")).toBeGreaterThan(0);
+    expect(weight({ chloride: 90, bicarb: 32, ...clear }, "dr-lyte"), "32 is not above 32").toBe(0);
+  });
+
+  it("does not call it contraction when nobody has looked for congestion", () => {
+    expect(weight({ chloride: 90, bicarb: 36 }, "dr-lyte")).toBe(0);
+    expect(fired({ chloride: 90, bicarb: 36 })).toContain("r-hypochloremia");
   });
 
   it("puts the congested patient's alkalosis in the congested row", () => {
-    expect(weight({ chloride: 92, bicarb: 36, jvp: true, edema: true }, "cr-lyte")).toBeGreaterThan(0);
+    expect(weight({ chloride: 92, bicarb: 36, jvp: "elevated", edema: "present" }, "cr-lyte")).toBeGreaterThan(0);
   });
 
   it("has every alkalosis rule read the bicarbonate, at the one carded threshold", () => {
@@ -225,7 +249,7 @@ describe("the pulse pressure reading is withdrawn where its card withdraws it", 
     const narrow = { sbp: 150, dbp: 115 };
     expect(fired(narrow)).toContain("r-low-pp");
     expect(fired({ ...narrow, lvef: "preserved" })).not.toContain("r-low-pp");
-    expect(weight({ ...narrow, lvef: "preserved", jvp: true, edema: true }, "cr-fwd")).toBe(0);
+    expect(weight({ ...narrow, lvef: "preserved", jvp: "elevated", edema: "present" }, "cr-fwd")).toBe(0);
   });
 
   it("keeps firing for the population the threshold came from", () => {
@@ -244,7 +268,7 @@ describe("the pulse pressure reading is withdrawn where its card withdraws it", 
  * fired at 6.0 and its threshold was uncarded anyway.
  */
 describe("the up-titration window carries the holds that came with it", () => {
-  const decongested = { creat_delta: 0.1, jvp: false, edema: false };
+  const decongested = { creat_delta: 0.1, jvp: "not elevated", edema: "absent" };
 
   it("offers up-titration when nothing holds it", () => {
     expect(fired(decongested)).toContain("r-uptitrate");
@@ -261,7 +285,7 @@ describe("the up-titration window carries the holds that came with it", () => {
   });
 
   it("holds it on the congestion and the creatinine as well", () => {
-    expect(fired({ ...decongested, jvp: true })).not.toContain("r-uptitrate");
+    expect(fired({ ...decongested, jvp: "elevated" })).not.toContain("r-uptitrate");
     expect(fired({ ...decongested, creat_delta: 0.4 })).not.toContain("r-uptitrate");
   });
 
@@ -330,7 +354,7 @@ describe("every overlay a rule can raise", () => {
   });
 
   it("lights them for the patient the review ran", () => {
-    const p = run({ recent_contrast: true, nsaid: true, tense_ascites: true, egfr: 38, jvp: true, edema: true, urine_na: 90 });
+    const p = run({ recent_contrast: true, nsaid: true, tense_ascites: true, egfr: 38, jvp: "elevated", edema: "present", urine_na: 90 });
     expect(p.overlays.map((o) => o.id).sort())
       .toEqual(["ov-abdominal", "ov-ckd", "ov-nephrotoxin", "ov-nonadherence"]);
   });

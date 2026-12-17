@@ -5,7 +5,7 @@ Six files that between them explain why the creatinine moves, what the movement 
 | File | One line |
 |---|---|
 | 2009-venous-congestion-WRF.md | Central venous pressure, not cardiac index, separated who lost renal function. |
-| 2010-hemoconcentration-decongestion.md | Hemoconcentration raised worsening renal function fivefold and cut 180 day mortality by about two thirds. |
+| 2010-hemoconcentration-decongestion.md | Hemoconcentration went with fivefold odds of worsening renal function and a 180 day mortality hazard ratio of 0.31, post hoc. |
 | 2016-hypochloremia-diuretic-resistance.md | Chloride tracked renin, sodium did not, and hypochloremia carried a sevenfold odds of poor diuretic response. |
 | 2008-intra-abdominal-pressure.md | A fall in intra-abdominal pressure tracked the renal recovery at r = 0.77, and no hemodynamic variable tracked either. |
 | 2022-chloride-bicarbonate-OPERA-HF.md | Hypochloremia with a low sodium is congestion; hypochloremia with a normal sodium and a bicarbonate above 32 is decongestion. |

@@ -2,7 +2,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { combineTopics, computeProfile, decisionItem, isGrid, presentable, type Pocket } from "../core";
-import { POCKETS } from "../ui/pockets";
+import { POCKETS, initialValues } from "../ui/pockets";
 import CITATIONS from "../core/citations.json";
 
 // The two characters the house rule forbids, written as code points so this file
@@ -329,9 +329,15 @@ describe("switching pocket resets everything", () => {
  */
 describe("Test Me, across every declared patient in every pocket", () => {
   for (const pocket of POCKETS) {
+    // Laid over the pocket's defaults, as the app lays them. The first version
+    // of this sweep passed the bare preset and topic values, which is a patient
+    // with most findings missing and one no room can be shown: it held only
+    // while a missing finding and a normal one were the same thing.
+    const rest = initialValues(pocket);
     const patients: [string, Record<string, unknown>][] = [
-      ...pocket.presets.map((p) => [`preset ${p.id}`, p.values] as [string, Record<string, unknown>]),
-      ...(pocket.topics ?? []).map((t) => [`topic ${t.id}`, combineTopics(pocket, [t.id])] as [string, Record<string, unknown>]),
+      ["the patient at rest", rest],
+      ...pocket.presets.map((p) => [`preset ${p.id}`, { ...rest, ...p.values }] as [string, Record<string, unknown>]),
+      ...(pocket.topics ?? []).map((t) => [`topic ${t.id}`, { ...rest, ...combineTopics(pocket, [t.id]) }] as [string, Record<string, unknown>]),
     ];
 
     it(`${pocket.id}: offers the answer once and only once`, () => {
@@ -408,6 +414,44 @@ describe("source tags agree with each other about the same number", () => {
         );
       }
       expect(soft.length).toBeLessThanOrEqual(pocket.rules.length);
+    });
+  }
+});
+
+/*
+ * A sign nobody looked for is not a sign that is absent.
+ *
+ * A toggle has two positions and the bedside has three, so a rule that reads
+ * an examination toggle in its off position is reading "nobody looked" as
+ * "looked and found nothing". Three cardiorenal rules did: a creatinine rise in
+ * an unexamined patient was filed under dry, the same patient was offered
+ * up-titration, and a contraction alkalosis was named in someone whose
+ * congestion had never been assessed. A sign that has to carry reassurance is a
+ * choice with the negative written out and "not assessed" as where it starts.
+ * History and drug toggles are left alone on purpose: a drug list and a
+ * presenting complaint are recorded whole, an examination is performed one
+ * sign at a time.
+ */
+describe("no rule takes an examination nobody performed for a normal one", () => {
+  for (const pocket of POCKETS) {
+    it(`${pocket.id}: no rule reads an examination toggle in its off position`, () => {
+      const exam = new Set(pocket.findings.filter((f) => f.kind === "toggle" && /^exam/i.test(f.group)).map((f) => f.id));
+      const offReads = (c: unknown, negated = false): string[] => {
+        if (Array.isArray(c)) return c.flatMap((x) => offReads(x, negated));
+        if (c === null || typeof c !== "object") return [];
+        const o = c as Record<string, unknown>;
+        const here =
+          typeof o.f === "string" && exam.has(o.f) && typeof o.is === "boolean" && o.is === negated ? [o.f] : [];
+        return [
+          ...here,
+          ...Object.entries(o).flatMap(([k, v]) => (k === "not" ? offReads(v, !negated) : k === "f" || k === "is" ? [] : offReads(v, negated))),
+        ];
+      };
+      const offenders = pocket.rules
+        .map((r) => ({ id: r.id, signs: [...new Set(offReads(r.when))] }))
+        .filter((x) => x.signs.length > 0)
+        .map((x) => `${x.id} (${x.signs.join(", ")})`);
+      expect(offenders, "make the sign a choice with its negative written out").toEqual([]);
     });
   }
 });

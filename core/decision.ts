@@ -8,6 +8,12 @@ import type { Profile } from "./profile";
 export function combineTopics(pocket: Pocket, topicIds: string[]): Values {
   const out: Values = {};
   const mode = new Map(pocket.findings.map((f) => [f.id, f.merge ?? "last"]));
+  // A choice declares its options in order of abnormality, so the same merge
+  // mode reads their position. It has to: once a sign has three states, raised,
+  // not raised and nobody looked, "last wins" lets a topic that documents a
+  // normal neck erase the raised one another topic brought, in whichever order
+  // the teacher happened to click them.
+  const rank = new Map(pocket.findings.map((f) => [f.id, f.options ?? []]));
   for (const id of topicIds) {
     const t = (pocket.topics ?? []).find((x) => x.id === id);
     if (!t) throw new Error(`unknown topic ${id}`);
@@ -17,7 +23,11 @@ export function combineTopics(pocket: Pocket, topicIds: string[]): Values {
       if (typeof prev === "number" && typeof v === "number" && m === "max") out[k] = Math.max(prev, v);
       else if (typeof prev === "number" && typeof v === "number" && m === "min") out[k] = Math.min(prev, v);
       else if (typeof prev === "boolean" && typeof v === "boolean") out[k] = prev || v;
-      else out[k] = v;
+      else if (typeof prev === "string" && typeof v === "string" && (m === "max" || m === "min")) {
+        const order = rank.get(k) ?? [];
+        const later = order.indexOf(v) > order.indexOf(prev);
+        out[k] = (m === "max") === later ? v : prev;
+      } else out[k] = v;
     }
   }
   return out;

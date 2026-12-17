@@ -25,8 +25,8 @@ Post hoc and observational within a randomized trial, so hemoconcentration is a 
 It is the clearest single piece of evidence that creatinine rising during successful decongestion carries a better prognosis, not a worse one.
 
 ## Teaching
-- Board pearl: hemoconcentration raised the odds of worsening renal function more than fivefold and cut 180 day mortality by about two thirds.
-- Misconception corrected: that a rising creatinine during diuresis means stop. In the patient who is genuinely decongesting, it often means keep going and watch.
+- Board pearl: hemoconcentration went with more than fivefold odds of worsening renal function and with a 180 day mortality hazard ratio of 0.31. Both are associations in a post hoc analysis, which is why the pearl is the tension between them and not an instruction.
+- Misconception corrected: that a rising creatinine during diuresis means stop. In the patient who is genuinely decongesting it is not by itself a reason to stop, and it is not a reason to press on either: the examination decides, as the limitations above say.
 - The question it leaves open: how to tell this patient apart from the one who is truly over-diuresed. The answer is not the creatinine, it is whether the patient is still congested.
 - Axes: volume, kidney.
 

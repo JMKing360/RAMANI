@@ -155,8 +155,13 @@ button { font-family: inherit; }
 .finding.unrecorded input[type="range"] { accent-color: var(--grey-light); opacity: 0.45; }
 .finding.unrecorded .label { color: var(--grey); }
 .unset { font-style: normal; font-size: 0.74rem; font-weight: 600; color: var(--grey-light); }
-.segmented { display: grid; gap: 0.2rem; margin-top: 0.25rem; }
-.segmented button { font: inherit; font-size: 0.76rem; font-weight: 600; text-align: left; padding: 0.3rem 0.5rem; border: 1px solid var(--line); border-radius: 0.35rem; background: var(--raised); color: var(--ink-soft); cursor: pointer; }
+/* Options share a line when they fit and take their own when they do not. As a
+   one-column grid every choice cost a row per option, which was tolerable while
+   choices were rare and stopped being once a bedside sign needed three states:
+   three signs came to nine rows in a rail the owner had already called
+   cluttered. A long option still gets a line to itself and wraps inside it. */
+.segmented { display: flex; flex-wrap: wrap; gap: 0.2rem; margin-top: 0.25rem; }
+.segmented button { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 0.76rem; font-weight: 600; text-align: center; padding: 0.3rem 0.45rem; border: 1px solid var(--line); border-radius: 0.35rem; background: var(--raised); color: var(--ink-soft); cursor: pointer; }
 .segmented button.on { background: var(--accent); border-color: var(--accent); color: #07100F; font-weight: 700; }
 
 /* Centre */

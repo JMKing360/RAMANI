@@ -292,7 +292,7 @@
     "col": "tubular",
     "name": "Hemoconcentration, prognosis preserved",
     "kind": "primary",
-    "teach": "The central teaching cell. Hemoconcentration raised the odds of worsening renal function more than fivefold and cut 180 day mortality by about two thirds. The creatinine moved the wrong way in a patient doing well.",
+    "teach": "The central teaching cell. Hemoconcentration went with more than fivefold odds of worsening renal function and with a 180 day mortality hazard ratio of 0.31. The creatinine moved the wrong way in a patient doing well, which is an association from a post hoc analysis and says nothing yet about the next diuretic dose: that turns on whether congestion remains.",
     "cards": [
      "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
     ],
@@ -627,6 +627,117 @@
  },
  "findings": [
   {
+   "id": "jvp",
+   "label": "JVP",
+   "group": "Exam",
+   "kind": "choice",
+   "initial": "not assessed",
+   "merge": "max",
+   "options": [
+    "not assessed",
+    "not elevated",
+    "elevated"
+   ]
+  },
+  {
+   "id": "edema",
+   "label": "Peripheral edema",
+   "group": "Exam",
+   "kind": "choice",
+   "initial": "not assessed",
+   "merge": "max",
+   "options": [
+    "not assessed",
+    "absent",
+    "present"
+   ]
+  },
+  {
+   "id": "cold",
+   "label": "Peripheries",
+   "group": "Exam",
+   "kind": "choice",
+   "initial": "not assessed",
+   "merge": "max",
+   "options": [
+    "not assessed",
+    "warm",
+    "cool"
+   ]
+  },
+  {
+   "id": "orthopnea",
+   "label": "Orthopnea",
+   "group": "Exam",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "tense_ascites",
+   "label": "Tense ascites",
+   "group": "Exam",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "bladder_residual",
+   "label": "Raised post-void residual",
+   "group": "Exam",
+   "kind": "toggle",
+   "initial": false,
+   "merge": "max"
+  },
+  {
+   "id": "sbp",
+   "label": "Systolic pressure",
+   "group": "Vitals",
+   "kind": "number",
+   "unit": "mmHg",
+   "min": 60,
+   "max": 200,
+   "step": 5,
+   "initial": 110,
+   "merge": "max"
+  },
+  {
+   "id": "dbp",
+   "label": "Diastolic pressure",
+   "group": "Vitals",
+   "kind": "number",
+   "unit": "mmHg",
+   "min": 30,
+   "max": 120,
+   "step": 5,
+   "initial": 70,
+   "merge": "max"
+  },
+  {
+   "id": "cvp",
+   "label": "Central venous pressure",
+   "group": "Vitals",
+   "kind": "number",
+   "unit": "mmHg",
+   "min": 0,
+   "max": 30,
+   "step": 1,
+   "initial": 6,
+   "merge": "max"
+  },
+  {
+   "id": "weight_delta",
+   "label": "Weight change since admission",
+   "group": "Vitals",
+   "kind": "number",
+   "unit": "kg",
+   "min": -12,
+   "max": 5,
+   "step": 0.1,
+   "initial": 0,
+   "merge": "max"
+  },
+  {
    "id": "creat_delta",
    "label": "Creatinine change from baseline",
    "group": "Labs",
@@ -723,39 +834,22 @@
    "merge": "max"
   },
   {
-   "id": "sbp",
-   "label": "Systolic pressure",
-   "group": "Vitals",
+   "id": "egfr",
+   "label": "Baseline eGFR",
+   "group": "Labs",
    "kind": "number",
-   "unit": "mmHg",
-   "min": 60,
-   "max": 200,
-   "step": 5,
-   "initial": 110,
-   "merge": "max"
-  },
-  {
-   "id": "dbp",
-   "label": "Diastolic pressure",
-   "group": "Vitals",
-   "kind": "number",
-   "unit": "mmHg",
-   "min": 30,
+   "unit": "mL/min/1.73 m2",
+   "min": 10,
    "max": 120,
    "step": 5,
-   "initial": 70,
-   "merge": "max"
+   "initial": 75
   },
   {
-   "id": "cvp",
-   "label": "Central venous pressure",
-   "group": "Vitals",
-   "kind": "number",
-   "unit": "mmHg",
-   "min": 0,
-   "max": 30,
-   "step": 1,
-   "initial": 6,
+   "id": "hct_rise",
+   "label": "Hematocrit and protein rising",
+   "group": "Labs",
+   "kind": "toggle",
+   "initial": false,
    "merge": "max"
   },
   {
@@ -768,77 +862,6 @@
    "max": 600,
    "step": 20,
    "initial": 80,
-   "merge": "max"
-  },
-  {
-   "id": "weight_delta",
-   "label": "Weight change since admission",
-   "group": "Vitals",
-   "kind": "number",
-   "unit": "kg",
-   "min": -12,
-   "max": 5,
-   "step": 0.1,
-   "initial": 0,
-   "merge": "max"
-  },
-  {
-   "id": "egfr",
-   "label": "Baseline eGFR",
-   "group": "Labs",
-   "kind": "number",
-   "unit": "mL/min/1.73 m2",
-   "min": 10,
-   "max": 120,
-   "step": 5,
-   "initial": 75
-  },
-  {
-   "id": "jvp",
-   "label": "Elevated JVP",
-   "group": "Exam",
-   "kind": "toggle",
-   "initial": false,
-   "merge": "max"
-  },
-  {
-   "id": "edema",
-   "label": "Peripheral edema",
-   "group": "Exam",
-   "kind": "toggle",
-   "initial": false,
-   "merge": "max"
-  },
-  {
-   "id": "orthopnea",
-   "label": "Orthopnea",
-   "group": "Exam",
-   "kind": "toggle",
-   "initial": false,
-   "merge": "max"
-  },
-  {
-   "id": "cold",
-   "label": "Cool peripheries",
-   "group": "Exam",
-   "kind": "toggle",
-   "initial": false,
-   "merge": "max"
-  },
-  {
-   "id": "tense_ascites",
-   "label": "Tense ascites",
-   "group": "Exam",
-   "kind": "toggle",
-   "initial": false,
-   "merge": "max"
-  },
-  {
-   "id": "hct_rise",
-   "label": "Hematocrit and protein rising",
-   "group": "Labs",
-   "kind": "toggle",
-   "initial": false,
    "merge": "max"
   },
   {
@@ -861,14 +884,6 @@
    "id": "nsaid",
    "label": "NSAID or calcineurin inhibitor",
    "group": "History",
-   "kind": "toggle",
-   "initial": false,
-   "merge": "max"
-  },
-  {
-   "id": "bladder_residual",
-   "label": "Raised post-void residual",
-   "group": "Exam",
    "kind": "toggle",
    "initial": false,
    "merge": "max"
@@ -985,7 +1000,7 @@
    "id": "r-jvp",
    "when": {
     "f": "jvp",
-    "is": true
+    "eq": "elevated"
    },
    "shift": [
     {
@@ -1017,11 +1032,11 @@
       "any": [
        {
         "f": "jvp",
-        "is": true
+        "eq": "elevated"
        },
        {
         "f": "edema",
-        "is": true
+        "eq": "present"
        }
       ]
      }
@@ -1147,11 +1162,11 @@
       "any": [
        {
         "f": "jvp",
-        "is": true
+        "eq": "elevated"
        },
        {
         "f": "edema",
-        "is": true
+        "eq": "present"
        }
       ]
      }
@@ -1187,16 +1202,17 @@
       "v": 32
      },
      {
-      "not": {
-       "f": "jvp",
-       "is": true
-      }
+      "f": "jvp",
+      "eq": "not elevated"
      },
      {
-      "not": {
-       "f": "edema",
-       "is": true
-      }
+      "f": "edema",
+      "eq": "absent"
+     },
+     {
+      "f": "cvp",
+      "op": "<",
+      "v": 8
      }
     ]
    },
@@ -1225,16 +1241,17 @@
       "v": 0.3
      },
      {
-      "not": {
-       "f": "jvp",
-       "is": true
-      }
+      "f": "jvp",
+      "eq": "not elevated"
      },
      {
-      "not": {
-       "f": "edema",
-       "is": true
-      }
+      "f": "edema",
+      "eq": "absent"
+     },
+     {
+      "f": "cvp",
+      "op": "<",
+      "v": 8
      }
     ]
    },
@@ -1245,12 +1262,66 @@
     }
    ],
    "grade": "E",
-   "because": "The same creatinine rise means something different once the congestion has gone, and whether the congestion has gone, not the creatinine, is what tells hemoconcentration from over-diuresis.",
+   "because": "The same creatinine rise means something different once the congestion has gone, and whether the congestion has gone, not the creatinine, is what tells hemoconcentration from over-diuresis. So the rule waits for a neck and legs that were examined and found clear, and a measured central venous pressure of 8 or more overrules both, 8 being the level below which worsening renal function was less frequent.",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
    ],
    "station": 4,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-congestion-unassessed",
+   "when": {
+    "all": [
+     {
+      "f": "creat_delta",
+      "op": ">=",
+      "v": 0.3
+     },
+     {
+      "any": [
+       {
+        "f": "jvp",
+        "eq": "not assessed"
+       },
+       {
+        "f": "edema",
+        "eq": "not assessed"
+       }
+      ]
+     },
+     {
+      "not": {
+       "any": [
+        {
+         "f": "jvp",
+         "eq": "elevated"
+        },
+        {
+         "f": "edema",
+         "eq": "present"
+        }
+       ]
+      }
+     },
+     {
+      "f": "cvp",
+      "op": "<",
+      "v": 8
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "P",
+   "because": "The venous congestion work and the hemoconcentration analysis agree that a creatinine rise cannot be read without knowing whether the patient is still congested, and a sign nobody looked for is not a sign that is absent, so the engine asks for the examination where it used to assume a normal one. A measured central venous pressure of 8 or more answers the question without it.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion",
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+   ],
+   "station": 3,
+   "priority": 5,
+   "alert": "Creatinine up by 0.3 or more and the congestion has not been examined. The same rise is back pressure in a congested patient and hemoconcentration or over-diuresis in a dry one, so the neck and the legs come before any reading of the creatinine.",
    "cutoffs": "V"
   },
   {
@@ -1279,7 +1350,7 @@
     }
    ],
    "grade": "E",
-   "because": "Hemoconcentration raised the odds of worsening renal function more than fivefold and yet cut 180 day mortality by about two thirds, so this creatinine rise is not a reason to stop.",
+   "because": "Hemoconcentration went with more than fivefold odds of worsening renal function and with a 180 day mortality hazard ratio of 0.31 in a post hoc analysis, so a creatinine that rises while the blood concentrates is not by itself a sign of harm. It marks a patient who could be decongested and is no proof that pressing on is safe, and what happens to the diuretic next is settled by whether congestion remains, which is the examination and not this marker.",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
    ],
@@ -1327,7 +1398,7 @@
    "id": "r-cold",
    "when": {
     "f": "cold",
-    "is": true
+    "eq": "cool"
    },
    "shift": [
     {
@@ -1381,13 +1452,22 @@
    "when": {
     "all": [
      {
-      "f": "cold",
-      "is": true
+      "f": "sbp",
+      "op": "<",
+      "v": 90
      },
      {
-      "f": "lactate",
-      "op": ">=",
-      "v": 2
+      "any": [
+       {
+        "f": "cold",
+        "eq": "cool"
+       },
+       {
+        "f": "lactate",
+        "op": ">",
+        "v": 2
+       }
+      ]
      }
     ]
    },
@@ -1406,7 +1486,7 @@
     }
    ],
    "grade": "E",
-   "because": "Cardiogenic shock was defined in the cohort that measured it as severe hypotension with clinical signs of hypoperfusion or a lactate above 2 despite fluid resuscitation, and in-hospital mortality there was 37 percent.",
+   "because": "CardShock enrolled on a systolic below 90 for at least 30 minutes after an adequate fluid challenge, or a vasopressor needed to hold the pressure, together with any one sign of hypoperfusion: confusion, a cold periphery, oliguria or a lactate above 2. In-hospital mortality was 37 percent. This pocket holds the systolic, the periphery and the lactate, so it reads those and cannot see the vasopressor, the urine output or how long the pressure has been down.",
    "cards": [
     "cardiorenal/03-perfusion-and-shock/2015-CardShock",
     "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF",
@@ -1414,7 +1494,76 @@
    ],
    "station": 2,
    "priority": 1,
-   "alert": "Cool peripheries with a lactate at or above 2 is the hypoperfusion in the prospective definition of cardiogenic shock, where in-hospital mortality was 37 percent. This has stopped being a diuretic problem.",
+   "alert": "Systolic below 90 with a cold periphery or a lactate above 2 meets the CardShock definition of cardiogenic shock once hypovolemia has been excluded, and in-hospital mortality in that cohort was 37 percent. This has stopped being a diuretic problem.",
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-hypoperfusion-signs",
+   "when": {
+    "all": [
+     {
+      "f": "cold",
+      "eq": "cool"
+     },
+     {
+      "f": "lactate",
+      "op": ">=",
+      "v": 2
+     },
+     {
+      "f": "sbp",
+      "op": ">=",
+      "v": 90
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "P",
+   "because": "A cold periphery and a raised lactate are two of the hypoperfusion signs CardShock enrolled on, and without a systolic below 90 or a vasopressor its definition is not met. That is no reassurance: in the SCAI staging hypoperfusion is what separates stage C from stage B, hospital mortality stepped from 7.1 to 12.4 percent across that line in 10,004 cardiac intensive care admissions, and a pressure held up by vasoconstriction is still a pressure. The lactate here is the 2 at which 43 percent of warm admissions already sat, so the pair is a reason to find the cause and not a diagnosis.",
+   "cards": [
+    "cardiorenal/03-perfusion-and-shock/2015-CardShock",
+    "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF"
+   ],
+   "station": 2,
+   "priority": 1,
+   "alert": "Cold periphery and a lactate at or above 2 with the systolic still 90 or more. The CardShock definition is not met, and hypoperfusion is what separates SCAI stage C from stage B whatever the pressure reads. Find the cause before the pressure settles the question.",
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-hypotension",
+   "when": {
+    "all": [
+     {
+      "f": "sbp",
+      "op": "<",
+      "v": 90
+     },
+     {
+      "not": {
+       "any": [
+        {
+         "f": "cold",
+         "eq": "cool"
+        },
+        {
+         "f": "lactate",
+         "op": ">",
+         "v": 2
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "P",
+   "because": "A systolic below 90 is the pressure half of the CardShock definition, and of its four hypoperfusion signs this pocket holds two, the periphery and the lactate, and cannot see the urine output or the mental state. So a patient at this pressure with neither sign on record has not been shown to be perfusing, only not shown to be underperfused by the two signs on screen, one of which may never have been examined, and the engine says what is missing where it used to say nothing at 60 over 40.",
+   "cards": [
+    "cardiorenal/03-perfusion-and-shock/2015-CardShock"
+   ],
+   "station": 2,
+   "priority": 2,
+   "alert": "Systolic below 90 without a cold periphery or a lactate above 2 on record. That is the pressure half of the CardShock definition, and urine output and mental state are hypoperfusion signs this pocket cannot see. Look for both before calling the pressure tolerated.",
    "cutoffs": "V"
   },
   {
@@ -1568,11 +1717,11 @@
       "any": [
        {
         "f": "jvp",
-        "is": true
+        "eq": "elevated"
        },
        {
         "f": "edema",
-        "is": true
+        "eq": "present"
        }
       ]
      }
@@ -1635,16 +1784,12 @@
       "v": 0.3
      },
      {
-      "not": {
-       "f": "jvp",
-       "is": true
-      }
+      "f": "jvp",
+      "eq": "not elevated"
      },
      {
-      "not": {
-       "f": "edema",
-       "is": true
-      }
+      "f": "edema",
+      "eq": "absent"
      },
      {
       "f": "potassium",
@@ -1655,6 +1800,16 @@
       "f": "egfr",
       "op": ">=",
       "v": 30
+     },
+     {
+      "f": "cvp",
+      "op": "<",
+      "v": 8
+     },
+     {
+      "f": "sbp",
+      "op": ">=",
+      "v": 95
      }
     ]
    },
@@ -1665,10 +1820,11 @@
     }
    ],
    "grade": "E",
-   "because": "STRONG-HF reached full doses within two weeks of discharge and cut the 180 day endpoint by 8.1 percent absolute, and its protocol held the up-titration of a renin angiotensin blocker or a mineralocorticoid receptor antagonist at an estimated glomerular filtration rate below 30, a potassium above 5.0 or a systolic below 95. This pocket holds no arterial pressure, no heart rate and no natriuretic peptide, so it checks the first two and reads worsening renal function as well through a creatinine rise of 0.3 mg/dL. The potassium here is the trial's 5.0 and not the 5.5 at which two heart failure cohorts set hyperkalemia, because those answer the level at which mortality rises and this one answers the level at which the trial stopped titrating.",
+   "because": "STRONG-HF reached full doses within two weeks of discharge and cut the 180 day endpoint by 8.1 percent absolute, and its protocol held the up-titration of a renin angiotensin blocker or a mineralocorticoid receptor antagonist at an estimated glomerular filtration rate below 30, a potassium above 5.0 or a systolic below 95, all three of which this pocket checks. It holds no heart rate and no natriuretic peptide, so those two indicators go unchecked and are named as such. Congestion is read from a neck and legs that were examined and found clear and from a central venous pressure under 8, and worsening renal function from a creatinine rise of 0.3 mg/dL. The potassium is the trial's 5.0 and not the 5.5 at which two heart failure cohorts set hyperkalemia, because those answer where mortality rises and this answers where the trial stopped titrating.",
    "cards": [
     "cardiorenal/01-decongestion-trials/2022-STRONG-HF",
-    "cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS"
+    "cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS",
+    "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
    ],
    "station": 6,
    "cutoffs": "V"
@@ -1747,11 +1903,11 @@
       "any": [
        {
         "f": "jvp",
-        "is": true
+        "eq": "elevated"
        },
        {
         "f": "edema",
-        "is": true
+        "eq": "present"
        }
       ]
      }
@@ -1777,8 +1933,8 @@
    "id": "ps-fresh",
    "label": "Fresh admission, congested",
    "values": {
-    "jvp": true,
-    "edema": true,
+    "jvp": "elevated",
+    "edema": "present",
     "orthopnea": true,
     "cvp": 16,
     "creat_delta": 0.3,
@@ -1790,8 +1946,8 @@
    "id": "ps-day3",
    "label": "Day three, not responding",
    "values": {
-    "jvp": true,
-    "edema": true,
+    "jvp": "elevated",
+    "edema": "present",
     "urine_na": 30,
     "loop_dose": 240,
     "chloride": 93,
@@ -1803,8 +1959,8 @@
    "id": "ps-day5",
    "label": "Day five, dry and creatinine up",
    "values": {
-    "jvp": false,
-    "edema": false,
+    "jvp": "not elevated",
+    "edema": "absent",
     "hct_rise": true,
     "creat_delta": 0.6,
     "weight_delta": -5.5,
@@ -1816,9 +1972,9 @@
    "id": "ps-cold",
    "label": "Cold, wet and falling",
    "values": {
-    "jvp": true,
-    "edema": true,
-    "cold": true,
+    "jvp": "elevated",
+    "edema": "present",
+    "cold": "cool",
     "lactate": 3.1,
     "sbp": 85,
     "dbp": 68,
@@ -1832,8 +1988,8 @@
    "id": "t-congested",
    "label": "Congested on arrival",
    "values": {
-    "jvp": true,
-    "edema": true,
+    "jvp": "elevated",
+    "edema": "present",
     "orthopnea": true,
     "cvp": 16,
     "creat_delta": 0.4
@@ -1850,8 +2006,8 @@
    "values": {
     "urine_na": 35,
     "loop_dose": 240,
-    "jvp": true,
-    "edema": true
+    "jvp": "elevated",
+    "edema": "present"
    },
    "boards": {
     "blueprint": "Heart failure and cardiomyopathy",
@@ -1882,8 +2038,8 @@
     "hct_rise": true,
     "creat_delta": 0.5,
     "weight_delta": -4.5,
-    "jvp": false,
-    "edema": false
+    "jvp": "not elevated",
+    "edema": "absent"
    },
    "boards": {
     "blueprint": "Heart failure and cardiomyopathy",
@@ -1896,7 +2052,7 @@
    "id": "t-lowoutput",
    "label": "Cold and underperfused",
    "values": {
-    "cold": true,
+    "cold": "cool",
     "lactate": 2.6,
     "sbp": 88,
     "dbp": 72,
@@ -1953,8 +2109,8 @@
    "label": "Oral diuretic only",
    "values": {
     "oral_only": true,
-    "jvp": true,
-    "edema": true,
+    "jvp": "elevated",
+    "edema": "present",
     "urine_na": 45
    },
    "boards": {
@@ -2445,9 +2601,11 @@
    "id": "cm-shock",
    "label": "Cardiogenic shock",
    "window": "Recognize within the hour and escalate; this is no longer a diuretic decision",
-   "cue": "Cool peripheries with a lactate at or above 2",
+   "cue": "Systolic below 90 with a cold periphery or a lactate above 2. Either half on its own is a reason to look for the other",
    "detectedBy": [
-    "r-shock"
+    "r-shock",
+    "r-hypoperfusion-signs",
+    "r-hypotension"
    ],
    "src": "V",
    "cards": [
@@ -2653,7 +2811,7 @@
      ],
      "node": "dr-tub",
      "station": 7,
-     "say": "Different patient, day five. The venous pressure has come down, the edema has gone, the hematocrit and the protein are climbing, and the creatinine is up by half a point. Every instinct says stop. Testani looked at exactly this group. Worsening renal function odds up more than fivefold, and a hundred and eighty day mortality cut by about two thirds. The creatinine moved the wrong way in a patient who was doing well."
+     "say": "Different patient, day five. The venous pressure has come down, the edema has gone, the hematocrit and the protein are climbing, and the creatinine is up by half a point. Every instinct says stop. Testani looked at exactly this group. The odds of worsening renal function were more than fivefold higher, and a hundred and eighty day mortality was about two thirds lower. The creatinine moved the wrong way in a patient who was doing well. That's an association, so it doesn't tell you what to do with the diuretic, and what does tell you is whether the neck and the legs are still wet."
     },
     {
      "id": "s13",

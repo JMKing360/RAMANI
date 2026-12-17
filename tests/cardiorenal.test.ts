@@ -7,8 +7,14 @@ import raw from "../pockets/cardiorenal/pocket.json";
 const pocket = loadPocket(raw);
 const root = join(__dirname, "..");
 const cardPath = (id: string) => join(root, "evidence", `${id}.md`);
-const top = (values: Record<string, unknown>) => computeProfile(pocket, values as never).top.map((c) => c.id);
-const byTopics = (ids: string[]) => computeProfile(pocket, combineTopics(pocket, ids)).top.map((c) => c.id);
+// The app never shows a patient with a finding missing: every preset, topic and
+// stop is laid over the pocket's defaults. A bare object here used to stand for
+// "everything else normal", which worked only while absent and normal were the
+// same thing, and the tests were measuring a patient no room could be shown.
+const base = Object.fromEntries(pocket.findings.map((f) => [f.id, f.initial]));
+const at = (values: Record<string, unknown>) => ({ ...base, ...values }) as never;
+const top = (values: Record<string, unknown>) => computeProfile(pocket, at(values)).top.map((c) => c.id);
+const byTopics = (ids: string[]) => computeProfile(pocket, at(combineTopics(pocket, ids))).top.map((c) => c.id);
 
 describe("cardiorenal pocket integrity", () => {
   it("fills the 4 x 6 map", () => {
@@ -29,32 +35,32 @@ describe("the reasoning the pocket has to teach", () => {
     // The whole point of Mullens 2009. Forward flow is what gets reached for and
     // it is the wrong end of the gradient, so it has to rank below, by column weight
     // and not merely by which cells happen to make the top three.
-    const p = computeProfile(pocket, { jvp: true, edema: true, cvp: 16, creat_delta: 0.4 } as never);
+    const p = computeProfile(pocket, at({ jvp: "elevated", edema: "present", cvp: 16, creat_delta: 0.4 }));
     expect(p.top[0].id).toBe("cr-back");
     expect(p.colWeight.back).toBeGreaterThan(p.colWeight.forward ?? 0);
   });
 
   it("reads the same creatinine rise differently once congestion has gone", () => {
-    const wet = top({ jvp: true, edema: true, cvp: 16, creat_delta: 0.5 });
-    const dry = top({ jvp: false, edema: false, hct_rise: true, creat_delta: 0.5, weight_delta: -4.5 });
+    const wet = top({ jvp: "elevated", edema: "present", cvp: 16, creat_delta: 0.5 });
+    const dry = top({ jvp: "not elevated", edema: "absent", hct_rise: true, creat_delta: 0.5, weight_delta: -4.5 });
     expect(wet[0]).toBe("cr-back");
     expect(dry[0]).toBe("dr-tub");
   });
 
   it("calls a patient resistant only once sodium is not leaving at a real dose", () => {
-    const lowDose = top({ jvp: true, edema: true, urine_na: 35, loop_dose: 40 });
-    const highDose = top({ jvp: true, edema: true, urine_na: 35, loop_dose: 240 });
+    const lowDose = top({ jvp: "elevated", edema: "present", urine_na: 35, loop_dose: 40 });
+    const highDose = top({ jvp: "elevated", edema: "present", urine_na: 35, loop_dose: 240 });
     expect(lowDose).not.toContain("rs-tub");
     expect(highDose).toContain("rs-tub");
   });
 
   it("puts the chloride in play when it is low", () => {
-    expect(top({ jvp: true, edema: true, chloride: 92 })).toContain("rs-lyte");
-    expect(top({ jvp: true, edema: true, chloride: 104 })).not.toContain("rs-lyte");
+    expect(top({ jvp: "elevated", edema: "present", chloride: 92 })).toContain("rs-lyte");
+    expect(top({ jvp: "elevated", edema: "present", chloride: 104 })).not.toContain("rs-lyte");
   });
 
   it("drops into the low output row on the examination alone, with no number needed", () => {
-    expect(top({ cold: true })).toContain("lo-fwd");
+    expect(top({ cold: "cool" })).toContain("lo-fwd");
   });
 
   it("combines topics into one patient rather than picking one", () => {
@@ -73,7 +79,7 @@ describe("present mode", () => {
   });
 
   it("still reaches the low output row without an uncarded number", () => {
-    const t = computeProfile(live, { cold: true } as never).top.map((c) => c.id);
+    const t = computeProfile(live, at({ cold: "cool" })).top.map((c) => c.id);
     expect(t).toContain("lo-fwd");
   });
 
@@ -114,8 +120,8 @@ describe("the talk", () => {
  * citing the trial that would have held them twice.
  */
 describe("up-titration holds on STRONG-HF's own indicators", () => {
-  const settled = { creat_delta: 0.1, jvp: false, edema: false, potassium: 4.0, egfr: 75 };
-  const fires = (v: Record<string, unknown>) => computeProfile(pocket, v as never).fired.map((r) => r.id);
+  const settled = { creat_delta: 0.1, jvp: "not elevated", edema: "absent", potassium: 4.0, egfr: 75 };
+  const fires = (v: Record<string, unknown>) => computeProfile(pocket, at(v)).fired.map((r) => r.id);
 
   it("up-titrates the patient the trial would have up-titrated", () => {
     expect(fires(settled)).toContain("r-uptitrate");
@@ -135,8 +141,8 @@ describe("up-titration holds on STRONG-HF's own indicators", () => {
 
   it("still holds on worsening renal function and on congestion", () => {
     expect(fires({ ...settled, creat_delta: 0.4 })).not.toContain("r-uptitrate");
-    expect(fires({ ...settled, jvp: true })).not.toContain("r-uptitrate");
-    expect(fires({ ...settled, edema: true })).not.toContain("r-uptitrate");
+    expect(fires({ ...settled, jvp: "elevated" })).not.toContain("r-uptitrate");
+    expect(fires({ ...settled, edema: "present" })).not.toContain("r-uptitrate");
   });
 
   /*
@@ -148,7 +154,7 @@ describe("up-titration holds on STRONG-HF's own indicators", () => {
    * the opposite of what its own cards hold.
    */
   it("says something at a potassium of 2.5", () => {
-    const p = computeProfile(pocket, { ...settled, potassium: 2.5 } as never);
+    const p = computeProfile(pocket, at({ ...settled, potassium: 2.5 }));
     expect(p.alerts.map((a) => a.alert ?? "").join(" | ")).toMatch(/2\.35/);
     expect(p.alerts.some((a) => (a.station ?? 9) <= 2)).toBe(true);
   });
@@ -159,5 +165,152 @@ describe("up-titration holds on STRONG-HF's own indicators", () => {
     expect(uptitrate.because).not.toMatch(/hypokal/i);
     expect(hypok.because).toMatch(/STRONG-HF/);
     expect(hypok.grade).toBe("P");
+  });
+});
+
+/*
+ * An examination nobody performed is not a normal examination.
+ *
+ * The neck and the legs were toggles, and a toggle has two states where the
+ * bedside has three: raised, not raised, and nobody looked. Three rules read
+ * the off position as a finding, so a creatinine rise in a patient no one had
+ * examined was filed under dry, the central teaching of this pocket, that the
+ * congestion and not the creatinine tells hemoconcentration from
+ * over-diuresis, was answered by default, and the same unexamined patient was
+ * offered up-titration. A measured central venous pressure of 16 changed
+ * nothing, because the dry rule never read it.
+ */
+describe("an examination nobody performed is not a normal examination", () => {
+  const profile = (v: Record<string, unknown>) => computeProfile(pocket, at(v));
+  const fired = (v: Record<string, unknown>) => profile(v).fired.map((r) => r.id);
+  const said = (v: Record<string, unknown>) => profile(v).alerts.map((a) => a.alert ?? "").join(" | ");
+  const dry = { jvp: "not elevated", edema: "absent" };
+
+  it("does not call an unexamined patient dry, and says what is missing", () => {
+    expect(fired({ creat_delta: 0.5 })).not.toContain("r-dry-rising");
+    expect(said({ creat_delta: 0.5 })).toMatch(/not been examined/i);
+  });
+
+  it("calls the patient dry once the neck and the legs are both documented", () => {
+    expect(fired({ creat_delta: 0.5, ...dry })).toContain("r-dry-rising");
+    expect(said({ creat_delta: 0.5, ...dry })).not.toMatch(/not been examined/i);
+  });
+
+  it("needs both, because half an examination is not a dry patient", () => {
+    expect(fired({ creat_delta: 0.5, jvp: "not elevated" })).not.toContain("r-dry-rising");
+  });
+
+  it("does not call a patient dry at a measured CVP of 16, whatever the examination says", () => {
+    expect(fired({ creat_delta: 0.5, cvp: 16, ...dry })).not.toContain("r-dry-rising");
+  });
+
+  it("reads a CVP of 16 as congestion when nobody examined, and does not ask for the examination", () => {
+    const p = profile({ creat_delta: 0.5, cvp: 16 });
+    const rowOf = (id: string) => (pocket.map as GridMap).cells.find((c) => c.id === id)!.row;
+    expect(rowOf(p.top[0].id)).toBe("congested-rising");
+    expect(said({ creat_delta: 0.5, cvp: 16 })).not.toMatch(/not been examined/i);
+  });
+
+  it("does not up-titrate a patient nobody examined", () => {
+    expect(fired({ creat_delta: 0.1, potassium: 4.0, egfr: 75 })).not.toContain("r-uptitrate");
+    expect(fired({ creat_delta: 0.1, potassium: 4.0, egfr: 75, ...dry })).toContain("r-uptitrate");
+  });
+
+  /*
+   * The pocket has held a systolic all along. The last correction to this rule
+   * said it held no arterial pressure, repeating the card instead of reading
+   * the findings, so the one STRONG-HF indicator it could have checked and did
+   * not was written down as one it could not.
+   */
+  it("holds the up-titration at a systolic below 95, the trial's third indicator", () => {
+    const settled = { creat_delta: 0.1, potassium: 4.0, egfr: 75, ...dry };
+    expect(fired({ ...settled, sbp: 90, dbp: 60 })).not.toContain("r-uptitrate");
+    expect(fired({ ...settled, sbp: 95, dbp: 60 })).toContain("r-uptitrate");
+    expect(pocket.rules.find((r) => r.id === "r-uptitrate")!.because).not.toMatch(/no arterial pressure/);
+  });
+
+  it("lets the more abnormal examination win when two topics meet", () => {
+    expect(combineTopics(pocket, ["t-congested", "t-hemoconcentrating"]).jvp).toBe("elevated");
+    expect(combineTopics(pocket, ["t-hemoconcentrating", "t-congested"]).jvp).toBe("elevated");
+  });
+
+  /*
+   * Hemoconcentration went with lower mortality in a post hoc analysis, and
+   * the card says in its own limitations that this marks a patient who could
+   * be decongested and is no proof that forcing it is safe. The rule and the
+   * cell said it cut mortality and that the creatinine was therefore not a
+   * reason to stop, which turns an association into an order.
+   */
+  it("reports hemoconcentration as an association and gives no diuretic order from it", () => {
+    const rule = pocket.rules.find((r) => r.id === "r-hemoconcentration")!;
+    const cell = (pocket.map as GridMap).cells.find((c) => c.id === "dr-tub")!;
+    for (const text of [rule.because, cell.teach]) {
+      expect(text).not.toMatch(/\bcut\b/);
+      expect(text).not.toMatch(/not a reason to stop/);
+      expect(text).toMatch(/went with|associated/);
+    }
+  });
+});
+
+/*
+ * Shock needs the pressure its own definition needs.
+ *
+ * The shock rule fired on cool peripheries with a lactate of 2, at any
+ * pressure, and quoted the 37 percent in-hospital mortality of a cohort whose
+ * mean systolic was 78. Its own reasoning said the syndrome was severe
+ * hypotension with hypoperfusion. A patient at 180 over 100, cold and clamped
+ * down with a lactate of 2.6, was given the name and the mortality of a
+ * syndrome whose first criterion they did not meet.
+ */
+describe("shock needs the pressure its own definition needs", () => {
+  const profile = (v: Record<string, unknown>) => computeProfile(pocket, at(v));
+  const fired = (v: Record<string, unknown>) => profile(v).fired.map((r) => r.id);
+  const said = (v: Record<string, unknown>) => profile(v).alerts.map((a) => a.alert ?? "").join(" | ");
+
+  it("does not give a hypertensive patient the shock syndrome or its mortality", () => {
+    const v = { cold: "cool", lactate: 2.6, sbp: 180, dbp: 100 };
+    expect(fired(v)).not.toContain("r-shock");
+    expect(said(v)).not.toMatch(/37 percent/);
+  });
+
+  it("still does not let that patient pass unremarked", () => {
+    const v = { cold: "cool", lactate: 2.6, sbp: 180, dbp: 100 };
+    expect(fired(v)).toContain("r-hypoperfusion-signs");
+    expect(said(v)).toMatch(/definition is not met/i);
+    const guarding = new Set(profile(v).cantMiss.flatMap((c) => c.detectedBy));
+    expect(guarding.has("r-hypoperfusion-signs")).toBe(true);
+  });
+
+  it("meets the definition at a systolic below 90 with either sign of hypoperfusion", () => {
+    expect(fired({ sbp: 85, dbp: 60, cold: "cool" })).toContain("r-shock");
+    expect(fired({ sbp: 85, dbp: 60, lactate: 2.4 })).toContain("r-shock");
+    expect(fired({ sbp: 85, dbp: 60 })).not.toContain("r-shock");
+    expect(fired({ sbp: 90, dbp: 60, cold: "cool", lactate: 3 })).not.toContain("r-shock");
+  });
+
+  it("reads the cohort's lactate as above 2 and not at 2", () => {
+    expect(fired({ sbp: 85, dbp: 60, lactate: 2.0 })).not.toContain("r-shock");
+    expect(fired({ sbp: 85, dbp: 60, lactate: 2.0 })).toContain("r-hypoperfusion");
+  });
+
+  it("says one thing at a time", () => {
+    const three = ["r-shock", "r-hypoperfusion-signs", "r-hypotension"];
+    for (const v of [
+      { sbp: 85, dbp: 60, cold: "cool", lactate: 3 },
+      { sbp: 180, dbp: 100, cold: "cool", lactate: 3 },
+      { sbp: 60, dbp: 40 },
+    ]) expect(fired(v).filter((id) => three.includes(id)), JSON.stringify(v)).toHaveLength(1);
+  });
+
+  /*
+   * The low-pressure route. At 60 over 40 with a warm periphery and a normal
+   * lactate nothing fired at all, and the perfusion index recorded that as a
+   * deliberate gap. Two of the definition's four hypoperfusion signs are ones
+   * this pocket cannot see, so the pressure alone is a reason to go and look.
+   */
+  it("does not pass a systolic of 60 in silence because the two signs it can see are clear", () => {
+    expect(fired({ sbp: 60, dbp: 40 })).toContain("r-hypotension");
+    expect(said({ sbp: 60, dbp: 40 })).toMatch(/urine output and mental state/);
+    expect(said({ sbp: 60, dbp: 40 })).not.toMatch(/37 percent/);
   });
 });
