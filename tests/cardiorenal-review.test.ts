@@ -136,14 +136,35 @@ describe("Present mode keeps every can't-miss item", () => {
   });
 
   /*
-   * Two rules are still tagged U on purpose: the weight fall in r-overdiuresed
-   * and the urine osmolality and sodium pair in r-water-retention have no card
-   * in this base. The list is asserted so that a new U tag has to be argued for
-   * rather than added quietly.
+   * Three rules are tagged U on purpose: the weight fall in r-overdiuresed and
+   * the urine osmolality and sodium pair in r-water-retention have no card in
+   * this base, and since the seat's ruling 8 (17 Dec 2026) neither has the
+   * loop dose of 160 mg a day in r-resistant, which was tagged verified with
+   * no card behind it. No trial the rule cites defines resistance by a daily
+   * dose, so the tag says so and Present mode strips the rule until the HFA
+   * 2019 position statement has been read in full. The list is asserted so
+   * that a new U tag has to be argued for rather than added quietly.
    */
   it("names exactly the rules whose cut-offs are still uncarded", () => {
     expect(pocket.rules.filter((r) => r.cutoffs === "U").map((r) => r.id).sort())
-      .toEqual(["r-overdiuresed", "r-water-retention"]);
+      .toEqual(["r-overdiuresed", "r-resistant", "r-water-retention"]);
+  });
+
+  it("finds the 160 mg of the resistance rule in no card, which is why it is not tagged verified", () => {
+    const { readdirSync, statSync } = require("node:fs") as typeof import("node:fs");
+    const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
+    const cards = walk(join(root, "evidence", "cardiorenal")).filter((f) => f.endsWith(".md") && !/00-INDEX|BRIEF/.test(f));
+    // A card that states 160 mg would be a reason to open it and retag; none does.
+    expect(cards.filter((f) => /\b160 mg/.test(readFileSync(f, "utf8"))).map((f) => f.slice(root.length + 1))).toEqual([]);
+    expect(JSON.stringify(rule("r-resistant").when)).toContain('"v":160');
+    expect(presentable(pocket).rules.some((r) => r.id === "r-resistant")).toBe(false);
+  });
+
+  it("wires the second study of treating the urine, and says it was not randomized", () => {
+    const r = rule("r-low-urine-na");
+    expect(r.cards).toContain("cardiorenal/01-decongestion-trials/2024-ENACT-HF");
+    expect(r.because).toMatch(/not randomized/);
+    expect(r.cutoffs).toBe("V");
   });
 });
 

@@ -1194,9 +1194,10 @@
     }
    ],
    "grade": "E",
-   "because": "PUSH-AHF escalated treatment when spot urinary sodium fell below 70 mmol/L, and acting on that threshold moved 409 against 345 mmol of sodium in 24 hours.",
+   "because": "PUSH-AHF escalated treatment when spot urinary sodium fell below 70 mmol/L, and acting on that threshold moved 409 against 345 mmol of sodium in 24 hours. A second study built a protocol on the same reading and moved more sodium on the first day, in two phases that were not randomized.",
    "cards": [
-    "cardiorenal/01-decongestion-trials/2023-PUSH-AHF"
+    "cardiorenal/01-decongestion-trials/2023-PUSH-AHF",
+    "cardiorenal/01-decongestion-trials/2024-ENACT-HF"
    ],
    "station": 5,
    "cutoffs": "V"
@@ -1236,7 +1237,7 @@
     "cardiorenal/01-decongestion-trials/2011-DOSE"
    ],
    "station": 8,
-   "cutoffs": "V"
+   "cutoffs": "U"
   },
   {
    "id": "r-hypochloremia",
