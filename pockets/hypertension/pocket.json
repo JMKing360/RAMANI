@@ -1961,7 +1961,8 @@
    "src": "V",
    "cards": [
     "hypertension/06-physiology/06-vessels-and-stiffness"
-   ]
+   ],
+   "readout": true
   },
   {
    "id": "map",
@@ -1978,21 +1979,8 @@
    "cards": [
     "hypertension/06-physiology/06-vessels-and-stiffness",
     "hypertension/06-physiology/09-clinical-reasoning-map"
-   ]
-  },
-  {
-   "id": "night_fall",
-   "label": "Night fall",
-   "unit": "mm Hg",
-   "op": "sub",
-   "args": [
-    "sbp",
-    "night_sbp"
    ],
-   "src": "S",
-   "cards": [
-    "hypertension/01-measurement/abpm"
-   ]
+   "readout": true
   },
   {
    "id": "sbp_range",
@@ -2007,7 +1995,8 @@
    "src": "S",
    "cards": [
     "hypertension/01-measurement/bp-variability"
-   ]
+   ],
+   "readout": true
   }
  ],
  "rules": [
@@ -4061,9 +4050,9 @@
     }
    ],
    "grade": "P",
-   "cutoffs": "U",
+   "cutoffs": "S",
    "station": 3,
-   "because": "Reduced longitudinal strain is hypertensive heart disease whether or not the wall is thick. The threshold is vendor-dependent and not carded, so this is taught as a state and never as a number.",
+   "because": "Reduced longitudinal strain is subclinical systolic dysfunction, and the field scores the hypertensive heart on it alongside mass and geometry. That it falls before the wall thickens is a pattern described in reviews and not shown in a primary cohort here, and the cut-off is the vendor's, so it is recorded as a state and never as a number.",
    "cards": [
     "hypertension/09-end-organ-damage/2019-hypertensive-heart-disease-imaging",
     "hypertension/09-end-organ-damage/2018-aldosterone-GLS"
@@ -4087,9 +4076,9 @@
     }
    ],
    "grade": "P",
-   "cutoffs": "U",
+   "cutoffs": "S",
    "station": 3,
-   "because": "A grade 2 or higher filling pattern is hypertensive heart disease reaching the point where it limits the patient. The individual cut-offs are not carded here.",
+   "because": "Pressure load and fibrosis raise diastolic stiffness, which raises filling pressure, and a grade 2 or higher pattern is that step reached, with or without a thick wall. The grading cut-offs belong to the echo report and are not carded here.",
    "cards": [
     "hypertension/09-end-organ-damage/2019-HFA-PEFF",
     "hypertension/06-physiology/08-target-organs"
@@ -4151,9 +4140,9 @@
     }
    ],
    "grade": "P",
-   "cutoffs": "U",
+   "cutoffs": "S",
    "station": 3,
-   "because": "Arteriolar narrowing and nicking are hypertensive damage. Interobserver agreement on mild signs is poor, which is why this is a state and carries no number.",
+   "because": "Retinal microvascular signs appear in response to raised pressure and predict stroke, heart failure and cardiovascular death independently of the usual risk factors. They are recorded as a state and carry no number.",
    "cards": [
     "hypertension/09-end-organ-damage/2007-eye-in-hypertension",
     "hypertension/06-physiology/08-target-organs"
@@ -5056,6 +5045,11 @@
      },
      {
       "f": "nadir_sbp",
+      "op": ">",
+      "v": 0
+     },
+     {
+      "f": "sbp_range",
       "op": ">",
       "v": 0
      }

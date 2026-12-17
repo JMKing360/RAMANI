@@ -94,7 +94,7 @@ describe("the pair cannot be put in an impossible place", () => {
 describe("what the constraint must not forbid", () => {
   it("still reaches a genuinely narrow pulse", () => {
     const cr = POCKETS[1];
-    const out = applyCouples(cr, { sbp: 85, dbp: 70 }, "dbp");
+    const out = applyCouples(cr, { ...initialValues(cr), lvef: "reduced", sbp: 85, dbp: 70 }, "dbp");
     const p = computeProfile(cr, out);
     expect(num(p.values.pp)).toBe(15);
     expect(num(p.values.pp_prop)).toBeLessThan(0.25);
@@ -125,8 +125,8 @@ describe("the threshold the engine reads out instead of capping", () => {
 
   it("fires at 25 percent, the one threshold with a sensitivity behind it", () => {
     const cr = POCKETS[1];
-    const below = computeProfile(cr, applyCouples(cr, { sbp: 100, dbp: 80 }, "dbp"));
-    const above = computeProfile(cr, applyCouples(cr, { sbp: 100, dbp: 60 }, "dbp"));
+    const below = computeProfile(cr, applyCouples(cr, { ...initialValues(cr), lvef: "reduced", sbp: 100, dbp: 80 }, "dbp"));
+    const above = computeProfile(cr, applyCouples(cr, { ...initialValues(cr), lvef: "reduced", sbp: 100, dbp: 60 }, "dbp"));
     expect(below.fired.map((r) => r.id)).toContain("r-low-pp");
     expect(above.fired.map((r) => r.id)).not.toContain("r-low-pp");
   });

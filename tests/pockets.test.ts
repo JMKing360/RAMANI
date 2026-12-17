@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COUPLING_SCALE, combineTopics, computeProfile, decisionItem, isGrid, mosaicActivity, presentable, type Pocket } from "../core";
+import { COUPLING_SCALE, combineTopics, computeProfile, decisionItem, isGrid, mosaicActivity, presentable, readouts, type Pocket } from "../core";
 import { POCKETS, initialValues } from "../ui/pockets";
 import CITATIONS from "../core/citations.json";
 
@@ -593,4 +593,69 @@ describe("every occupied cell has a mechanism on the mosaic", () => {
       expect(pocket.mosaic!.factors.some((f) => f.profiles.includes(cell)), key).toBe(false);
     }
   });
+});
+
+/*
+ * Nothing on a control panel is there for show. A derived value nothing read
+ * and nothing printed sat in both pockets, one of them under a rule whose
+ * reason said the engine reads it out, which it never had. A finding no rule
+ * reads tells the room it matters and then changes nothing: orthopnea was set
+ * by two teaching patients and read by no rule. And the readout itself named
+ * its values in the interface, sentence and figures included, so a number
+ * corrected in a card would have stayed wrong on screen.
+ */
+describe("nothing on the panel is there for show", () => {
+  for (const pocket of POCKETS) {
+    const reads = JSON.stringify([pocket.rules.map((r) => r.when), pocket.map, pocket.overlays ?? [], pocket.cantMiss]);
+    it(`${pocket.id}: every derived value is read by a rule, feeds another, or is printed`, () => {
+      const dead = pocket.derived
+        .filter((d) => !d.readout && !reads.includes(`"f":"${d.id}"`) && !pocket.derived.some((o) => o.args.includes(d.id)))
+        .map((d) => d.id);
+      expect(dead).toEqual([]);
+    });
+    it(`${pocket.id}: every finding is read by a rule or feeds a derived value`, () => {
+      const dead = pocket.findings
+        .filter((f) => !reads.includes(`"f":"${f.id}"`) && !pocket.derived.some((d) => d.args.includes(f.id)))
+        .map((f) => f.id);
+      expect(dead).toEqual([]);
+    });
+    it(`${pocket.id}: a printed value carries its unit or is a share, and prints nothing while an input is unrecorded`, () => {
+      for (const d of pocket.derived.filter((x) => x.readout)) expect(d.unit !== undefined || d.as === "percent", d.id).toBe(true);
+      const rest = readouts(pocket, computeProfile(pocket, initialValues(pocket) as never).values);
+      const sentinel = new Set(pocket.findings.filter((f) => f.kind === "number" && f.min === 0 && f.initial === 0).map((f) => f.id));
+      for (const r of rest) {
+        const d = pocket.derived.find((x) => x.id === r.id)!;
+        expect(d.args.some((a) => typeof a === "string" && sentinel.has(a)), `${r.id} printed from an unrecorded input`).toBe(false);
+      }
+    });
+  }
+  it("the interface names no value and quotes no figure of its own in the readout", () => {
+    const src = readFileSync(join(__dirname, "..", "ui", "App.tsx"), "utf8");
+    const fn = src.slice(src.indexOf("function Readout("), src.indexOf("function AxisBar("));
+    expect(fn.length).toBeGreaterThan(50);
+    expect(fn).not.toMatch(/\d/);
+    expect(fn).not.toMatch(/night_|pp_prop|"pp"|"map"/);
+  });
+});
+
+/*
+ * A source tag is the provenance of the numbers in a rule, and U is the tag
+ * that costs teaching, because Present mode strips the rule whole. A rule that
+ * reads a recorded state and holds no number has nothing for that tag to
+ * withhold except the teaching itself: three rules were tagged U for a cut-off
+ * they did not contain, and with them went hypertensive heart disease without
+ * hypertrophy, which is the point the lecture is built around. A U tag sits on
+ * a rule with a number in it, or the rule is named here with what is unverified.
+ */
+const UNVERIFIED_STATE: Record<string, string> = {};
+
+describe("a U tag withholds a number, not a state", () => {
+  for (const pocket of POCKETS) {
+    it(`${pocket.id}: every rule tagged U compares a number`, () => {
+      const loose = pocket.rules
+        .filter((r) => r.cutoffs === "U" && !/"op":/.test(JSON.stringify(r.when)) && !UNVERIFIED_STATE[`${pocket.id}/${r.id}`])
+        .map((r) => r.id);
+      expect(loose).toEqual([]);
+    });
+  }
 });

@@ -614,9 +614,17 @@ describe("the pressure picture", () => {
     expect(v.map).toBe(104); // (168 + 72 + 72) / 3
   });
 
-  it("computes the night fall only once a night mean exists", () => {
-    expect(run({ sbp: 150, dbp: 90 }).values.night_fall).toBeUndefined();
-    expect(run({ sbp: 150, dbp: 90, night_sbp: 126 }).values.night_fall).toBe(24);
+  /*
+   * Dipping is the night mean as a share of the daytime ambulatory mean. The
+   * pocket holds an office systolic, a 24-hour mean and a night mean and no
+   * daytime mean, so it cannot compute it, and it used to subtract the night
+   * mean from the office systolic and print the result as "Night fall from
+   * day". The ambulatory report states the pattern, and the engine takes it as
+   * a finding.
+   */
+  it("computes no night fall, because it holds no daytime mean to take it from", () => {
+    expect(pocket.derived.some((d) => d.id === "night_fall")).toBe(false);
+    expect(readouts(pocket, run({ ...initialValues(pocket), night_sbp: 126 }).values).map((r) => r.label).join(" ")).not.toMatch(/night/i);
   });
 
   it("reads the dipping pattern as a graded finding, not a toggle", () => {
@@ -662,6 +670,20 @@ describe("the pressure picture", () => {
     // The only numbers in the condition are the zero that means not recorded.
     expect(nums.every((n) => /:\s*0$/.test(n))).toBe(true);
     expect(pocket.derived?.some((d) => d.id === "sbp_range")).toBe(true);
+  });
+
+  it("prints the range it says it reads out, and only once both ends are on record", () => {
+    const shown = (v: Record<string, unknown>) => readouts(pocket, run({ ...initialValues(pocket), ...v }).values).find((r) => r.id === "sbp_range")?.text;
+    expect(shown({})).toBeUndefined();
+    expect(shown({ peak_sbp: 186 })).toBeUndefined();
+    expect(shown({ nadir_sbp: 128 })).toBeUndefined();
+    expect(shown({ peak_sbp: 186, nadir_sbp: 128 })).toBe("58 mm Hg");
+  });
+
+  it("says nothing about a range entered the wrong way round", () => {
+    const r = run({ ...initialValues(pocket), peak_sbp: 120, nadir_sbp: 150 });
+    expect(r.alerts.map((a) => a.id)).not.toContain("variability.range");
+    expect(readouts(pocket, r.values).some((x) => x.id === "sbp_range")).toBe(false);
   });
 });
 
@@ -738,7 +760,7 @@ describe("the accumulation beat accumulates on the map", () => {
  * declared in the pocket with its grade, its reason and its cards, and the
  * engine carries a factor's own share one hop along it.
  */
-import { COUPLING_SCALE, mosaicActivity } from "../core";
+import { COUPLING_SCALE, mosaicActivity, readouts } from "../core";
 
 describe("mosaic coupling", () => {
   const clone = () => JSON.parse(JSON.stringify(raw)) as { mosaic: { couplings: Record<string, unknown>[] } };

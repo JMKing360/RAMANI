@@ -247,9 +247,31 @@ describe("the pulse pressure reading is withdrawn where its card withdraws it", 
 
   it("stops firing once a preserved ejection fraction is on record", () => {
     const narrow = { sbp: 150, dbp: 115 };
-    expect(fired(narrow)).toContain("r-low-pp");
+    expect(fired({ ...narrow, lvef: "reduced" })).toContain("r-low-pp");
     expect(fired({ ...narrow, lvef: "preserved" })).not.toContain("r-low-pp");
     expect(weight({ ...narrow, lvef: "preserved", jvp: "elevated", edema: "present" }, "cr-fwd")).toBe(0);
+  });
+
+  /*
+   * An ejection fraction nobody recorded is not a reduced one. The rule read
+   * "not preserved", so the reduced option did exactly what leaving the control
+   * alone did, and the hypertensive at 150 over 115 this test was written about
+   * was still read as low output unless somebody thought to record a preserved
+   * ejection fraction. Unrecorded, the engine asks for it and moves nothing.
+   */
+  it("asks for the ejection fraction instead of assuming a reduced one", () => {
+    const narrow = { sbp: 150, dbp: 115 };
+    expect(fired(narrow)).not.toContain("r-low-pp");
+    expect(fired(narrow)).toContain("r-low-pp-ef-unrecorded");
+    expect(run(narrow).alerts.find((a) => a.id === "r-low-pp-ef-unrecorded")!.alert).toMatch(/ejection fraction/);
+    expect(rule("r-low-pp-ef-unrecorded").shift).toEqual([]);
+    expect(weight(narrow, "lo-fwd")).toBe(weight({ sbp: 150, dbp: 100 }, "lo-fwd"));
+  });
+
+  it("makes each of the three states of the control do something different", () => {
+    const narrow = { sbp: 85, dbp: 70 };
+    const ids = (v: Record<string, unknown>) => fired(v).filter((id) => id.startsWith("r-low-pp")).join();
+    expect(new Set([ids(narrow), ids({ ...narrow, lvef: "reduced" }), ids({ ...narrow, lvef: "preserved" })]).size).toBe(3);
   });
 
   it("keeps firing for the population the threshold came from", () => {

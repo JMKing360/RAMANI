@@ -41,6 +41,16 @@ export const Derived = z.object({
   round: z.number().int().min(0).max(3).optional(),
   src: Src.optional(),
   cards: z.array(z.string()).optional(),
+  /*
+   * Printed beside the pair it is derived from. The interface used to name the
+   * values it printed and carried the sentence and the figures for one of them
+   * itself, so a number corrected in a card would have stayed wrong on screen.
+   * What is printed, how, and what is said when it crosses a threshold now
+   * belong to the pocket, beside the card.
+   */
+  readout: z.boolean().optional(),
+  as: z.enum(["percent"]).optional(),
+  flag: z.object({ below: z.number(), text: z.string() }).optional(),
 }).refine((d) => d.op !== "clamp" || d.args.length === 3, { message: "clamp takes a value and two bounds" });
 
 // Conditions are plain JSON so pockets stay data.

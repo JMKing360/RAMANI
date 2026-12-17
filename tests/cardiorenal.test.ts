@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { computeProfile, combineTopics, loadPocket, presentable, type GridMap } from "../core";
+import { computeProfile, combineTopics, loadPocket, presentable, readouts, type GridMap } from "../core";
 import raw from "../pockets/cardiorenal/pocket.json";
 
 const pocket = loadPocket(raw);
@@ -333,5 +333,20 @@ describe("shock needs the pressure its own definition needs", () => {
     expect(fired({ sbp: 60, dbp: 40 })).toContain("r-hypotension");
     expect(said({ sbp: 60, dbp: 40 })).toMatch(/urine output and mental state/);
     expect(said({ sbp: 60, dbp: 40 })).not.toMatch(/37 percent/);
+  });
+});
+
+describe("the readout is the pocket's, figures included", () => {
+  it("prints the proportional pulse pressure as a share and flags it below the carded threshold, with its population", () => {
+    const at25 = readouts(pocket, computeProfile(pocket, at({ sbp: 100, dbp: 75 })).values).find((r) => r.id === "pp_prop")!;
+    expect(at25.text).toBe("25%");
+    expect(at25.flag).toBeUndefined();
+    const low = readouts(pocket, computeProfile(pocket, at({ sbp: 85, dbp: 70 })).values).find((r) => r.id === "pp_prop")!;
+    expect(low.text).toBe("18%");
+    expect(low.flag).toMatch(/ejection fraction/);
+  });
+  it("prints the renal perfusion pressure, which was computed and shown nowhere", () => {
+    const r = readouts(pocket, computeProfile(pocket, at({ sbp: 100, dbp: 70, cvp: 18 })).values).find((x) => x.id === "rpp")!;
+    expect(r.text).toBe("62 mmHg");
   });
 });

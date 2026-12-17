@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeProfile } from "../core";
+import { computeProfile, presentable } from "../core";
 import { POCKETS } from "../ui/pockets";
 import { initialValues } from "../ui/pockets";
 
@@ -70,6 +70,40 @@ describe("hypertensive heart disease without hypertrophy", () => {
     const p = computeProfile(pocket, v);
     expect(p.damage.map((d) => d.id)).toContain("dm-heart");
     expect(p.overlays.map((o) => o.id)).toContain("hhd");
+  });
+
+  /*
+   * The two tests above read the working pocket, and the room is shown the
+   * Present one. Both rules that reach the heart from a normal geometry were
+   * tagged U, so Present mode stripped them and the lecture surface could only
+   * reach hypertensive heart disease through hypertrophy: true in rehearsal,
+   * false in the room, with a green suite. Neither rule holds a number. What
+   * the cards leave unverified is a strain cut-off and the claim that strain
+   * falls before mass rises, and neither is in the rule.
+   */
+  it("still reaches the heart without hypertrophy on the surface the room sees", () => {
+    const room = presentable(pocket);
+    for (const finding of [{ gls: "reduced" }, { diastolic: "grade 2 or higher" }]) {
+      const p = computeProfile(room, { ...base, lvh: "normal geometry", sbp: 170, ...finding } as never);
+      expect(p.damage.map((d) => d.id), JSON.stringify(finding)).toContain("dm-heart");
+      expect(p.overlays.map((o) => o.id), JSON.stringify(finding)).toContain("hhd");
+    }
+  });
+
+  it("records a mild fundus as damage in the room as well", () => {
+    const p = computeProfile(presentable(pocket), { ...base, retinopathy: "arteriolar narrowing or AV nicking" } as never);
+    expect(p.damage.map((d) => d.id)).toContain("dm-retina");
+  });
+
+  it("says in the rule what the cards do not support, and puts no number near it", () => {
+    for (const id of ["dm.heart.strain", "dm.heart.diastolic", "dm.retina.mild"]) {
+      const r = pocket.rules.find((x) => x.id === id)!;
+      expect(r.cutoffs, id).toBe("S");
+      expect(JSON.stringify(r.when), id).not.toMatch(/"op":/);
+      // "Grade 2" is the name of a pattern on the echo report, not a threshold.
+      expect((r.because + (r.alert ?? "")).replace(/grade 2/g, ""), id).not.toMatch(/\d/);
+    }
+    expect(pocket.rules.find((x) => x.id === "dm.heart.strain")!.because).toMatch(/not .*shown|not a demonstrated/);
   });
 
   /*

@@ -1,6 +1,6 @@
 import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { AXES, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type Rule, type Values } from "../core";
+import { AXES, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
@@ -31,7 +31,6 @@ function mix(base: string, hue: string, t: number): string {
 // the widest pulse pressures are the patients it exists to teach. Not capping
 // means naming: the proportion is read out here, with the one threshold that has
 // a sensitivity and a specificity behind it.
-const LOW_PROPORTIONAL = 0.25;
 
 /*
  * A section that collapses without disappearing.
@@ -61,28 +60,15 @@ function Fold({ title, count, startOpen = true, children }: {
   );
 }
 
-function Readout({ values }: { values: Values }) {
-  const n = (k: string) => (typeof values[k] === "number" ? (values[k] as number) : undefined);
-  const fall = n("night_fall");
-  const night = n("night_sbp");
-  const prop = n("pp_prop");
-  const rows: [string, string][] = [
-    ["Pulse pressure", n("pp") !== undefined ? `${n("pp")} mm Hg` : ""],
-    ["Mean arterial pressure", n("map") !== undefined ? `${n("map")} mm Hg` : ""],
-    ["Proportional pulse pressure", prop !== undefined ? `${Math.round(prop * 100)}%` : ""],
-  ];
-  if (night) rows.push(["Night fall from day", fall !== undefined ? `${fall} mm Hg` : ""]);
-  const low = prop !== undefined && prop < LOW_PROPORTIONAL;
+function Readout({ lines }: { lines: ReadoutLine[] }) {
   return (
     <div className="readout">
-      {rows.filter(([, v]) => v).map(([k, v]) => (
-        <div key={k}><span>{k}</span><strong>{v}</strong></div>
+      {lines.map((l) => (
+        <div key={l.id}><span>{l.label}</span><strong>{l.text}</strong></div>
       ))}
-      {low && (
-        <p className="readout-note">
-          Below 25%, which carried 91% sensitivity and 83% specificity for a cardiac index under 2.2.
-        </p>
-      )}
+      {lines.filter((l) => l.flag).map((l) => (
+        <p key={l.id} className="readout-note">{l.flag}</p>
+      ))}
     </div>
   );
 }
@@ -706,7 +692,7 @@ export function App() {
           <Fold key={group} title={group} count={list.length} startOpen={i < 3}>
             {list.map((f) => <FindingInput key={f.id} f={f} value={values[f.id]} onChange={(v) => set(f.id, v)} />)}
             {(pocket.couples ?? []).some((c) => list.some((f) => f.id === c.lower)) && (
-              <Readout values={profile.values} />
+              <Readout lines={readouts(pocket, profile.values)} />
             )}
           </Fold>
         ))}

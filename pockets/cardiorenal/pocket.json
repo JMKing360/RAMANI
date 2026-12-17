@@ -672,14 +672,6 @@
    ]
   },
   {
-   "id": "orthopnea",
-   "label": "Orthopnea",
-   "group": "Exam",
-   "kind": "toggle",
-   "initial": false,
-   "merge": "max"
-  },
-  {
    "id": "tense_ascites",
    "label": "Tense ascites",
    "group": "Exam",
@@ -917,7 +909,8 @@
     "sbp",
     "dbp"
    ],
-   "round": 0
+   "round": 0,
+   "readout": true
   },
   {
    "id": "pp_prop",
@@ -931,18 +924,13 @@
    "src": "V",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/1989-proportional-pulse-pressure"
-   ]
-  },
-  {
-   "id": "na_cl_gap",
-   "label": "Sodium minus chloride",
-   "unit": "mmol/L",
-   "op": "sub",
-   "args": [
-    "sodium",
-    "chloride"
    ],
-   "round": 0
+   "readout": true,
+   "as": "percent",
+   "flag": {
+    "below": 0.25,
+    "text": "Below 25%. In advanced heart failure with a mean ejection fraction of 18%, that carried 91% sensitivity and 83% specificity for a cardiac index under 2.2."
+   }
   },
   {
    "id": "map",
@@ -958,7 +946,8 @@
    "src": "S",
    "cards": [
     "hypertension/06-physiology/06-vessels-and-stiffness"
-   ]
+   ],
+   "readout": true
   },
   {
    "id": "rpp",
@@ -973,7 +962,8 @@
    "src": "V",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
-   ]
+   ],
+   "readout": true
   }
  ],
  "rules": [
@@ -1847,10 +1837,8 @@
       "v": 0.25
      },
      {
-      "not": {
-       "f": "lvef",
-       "eq": "preserved"
-      }
+      "f": "lvef",
+      "eq": "reduced"
      }
     ]
    },
@@ -1865,7 +1853,32 @@
     }
    ],
    "grade": "E",
-   "because": "Proportional pulse pressure below 25 percent had 91 percent sensitivity and 83 percent specificity for a cardiac index below 2.2 in 50 patients whose mean ejection fraction was 18 percent, so the reading is withdrawn as soon as a preserved ejection fraction is on record.",
+   "because": "Proportional pulse pressure below 25 percent had 91 percent sensitivity and 83 percent specificity for a cardiac index below 2.2 in 50 patients whose mean ejection fraction was 18 percent, so it is read as low output only with a reduced ejection fraction on record and is withdrawn once a preserved one is.",
+   "cards": [
+    "cardiorenal/02-physiology-electrolytes/1989-proportional-pulse-pressure"
+   ],
+   "station": 3,
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-low-pp-ef-unrecorded",
+   "when": {
+    "all": [
+     {
+      "f": "pp_prop",
+      "op": "<",
+      "v": 0.25
+     },
+     {
+      "f": "lvef",
+      "eq": "not recorded"
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Proportional pulse pressure is below 25 percent and no ejection fraction is on record. The threshold was established at a mean ejection fraction of 18 percent, so record the ejection fraction before reading a narrow pulse as low output.",
+   "grade": "P",
+   "because": "An ejection fraction nobody recorded is not a reduced one. The threshold belongs to advanced systolic heart failure, and the same narrow pulse in a hypertensive patient with a preserved ejection fraction says nothing about the cardiac index.",
    "cards": [
     "cardiorenal/02-physiology-electrolytes/1989-proportional-pulse-pressure"
    ],
@@ -1943,7 +1956,6 @@
    "values": {
     "jvp": "elevated",
     "edema": "present",
-    "orthopnea": true,
     "cvp": 16,
     "creat_delta": 0.3,
     "urine_na": 55,
@@ -1998,7 +2010,6 @@
    "values": {
     "jvp": "elevated",
     "edema": "present",
-    "orthopnea": true,
     "cvp": 16,
     "creat_delta": 0.4
    },

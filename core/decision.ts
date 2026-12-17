@@ -229,6 +229,34 @@ export function mosaicActivity(pocket: Pocket, profile: Profile): FactorActivity
   });
 }
 
+export interface ReadoutLine { id: string; label: string; text: string; flag?: string }
+
+/*
+ * The derived values a pocket prints, for the patient in hand. A number slider
+ * that starts at its own floor of zero means not recorded, so a value derived
+ * from one is not printed until it is: the engine printed a night fall of 140
+ * from a night mean nobody had entered, held back only by a check in the
+ * interface that named that one finding. A difference that comes out below
+ * zero means its two ends were entered the wrong way round, and nothing is
+ * printed for that either.
+ */
+export function readouts(pocket: Pocket, values: Values): ReadoutLine[] {
+  const finding = new Map(pocket.findings.map((f) => [f.id, f]));
+  const derived = new Map(pocket.derived.map((d) => [d.id, d]));
+  const recorded = (id: string): boolean => {
+    const f = finding.get(id);
+    if (f) return !(f.kind === "number" && f.min === 0 && f.initial === 0 && values[id] === 0);
+    const d = derived.get(id);
+    return d ? d.args.every((a) => typeof a !== "string" || recorded(a)) : false;
+  };
+  return pocket.derived.flatMap((d) => {
+    const v = values[d.id];
+    if (!d.readout || typeof v !== "number" || v < 0 || !recorded(d.id)) return [];
+    const text = d.as === "percent" ? `${Math.round(v * 100)}%` : `${v}${d.unit ? ` ${d.unit}` : ""}`;
+    return [{ id: d.id, label: d.label, text, ...(d.flag && v < d.flag.below ? { flag: d.flag.text } : {}) }];
+  });
+}
+
 export interface PulledCoupling {
   from: string;
   to: string;
