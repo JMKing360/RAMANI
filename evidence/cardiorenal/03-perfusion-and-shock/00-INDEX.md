@@ -6,6 +6,7 @@ Three papers that say how the congested patient is told from the underperfused o
 |---|---|
 | 2003-Nohria-profiles.md | Wet and cold carried a multivariate hazard ratio of 2.73 for death or urgent transplantation, within class III and IV alone. |
 | 2015-CardShock.md | Shock was a systolic below 90 for 30 minutes, or a vasopressor, with any one of four hypoperfusion signs, and in-hospital mortality was 37 percent. |
+| topic-pressure-under-continuous-flow-LVAD.md | Under continuous flow a cuff systolic is not the measurement. Doppler opening pressure is the standard and reads near the systolic with a palpable pulse, near the mean without one. |
 | 2018-lactate-in-AHF.md | 43 percent of warm acute heart failure admissions had a lactate at or above 2; one-year mortality 36 against 21 percent. |
 
 ## What these three say together

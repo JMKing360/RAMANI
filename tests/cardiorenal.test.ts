@@ -308,6 +308,27 @@ describe("shock needs the pressure its own definition needs", () => {
    * deliberate gap. Two of the definition's four hypoperfusion signs are ones
    * this pocket cannot see, so the pressure alone is a reason to go and look.
    */
+  /*
+   * Owner ruling, 17 Dec 2026: it fires, in the can't-miss band, in every
+   * setting, and it carries its differential, the atypical ones included. The
+   * patient who lives at 85 is the reason for the caveat and not a reason to
+   * stay silent, and the one in whom the number is not the pressure at all is
+   * the patient on continuous-flow support.
+   */
+  it("fires for the patient who lives at 85, and says who that patient might be", () => {
+    const v = { sbp: 85, dbp: 60 };
+    const guarding = new Set(profile(v).cantMiss.flatMap((c) => c.detectedBy));
+    expect(guarding.has("r-hypotension")).toBe(true);
+    expect(said(v)).toMatch(/advanced heart failure/);
+    expect(said(v)).toMatch(/autonomic failure/);
+    expect(said(v)).toMatch(/LVAD/);
+    const rule = pocket.rules.find((r) => r.id === "r-hypotension")!;
+    expect(rule.because).toMatch(/baseline/);
+    expect(rule.because).toMatch(/cause to remove/);
+    expect(rule.because).toMatch(/Doppler opening pressure/);
+    expect(rule.cards).toContain("cardiorenal/03-perfusion-and-shock/topic-pressure-under-continuous-flow-LVAD");
+  });
+
   it("does not pass a systolic of 60 in silence because the two signs it can see are clear", () => {
     expect(fired({ sbp: 60, dbp: 40 })).toContain("r-hypotension");
     expect(said({ sbp: 60, dbp: 40 })).toMatch(/urine output and mental state/);

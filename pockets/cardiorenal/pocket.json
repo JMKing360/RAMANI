@@ -1557,13 +1557,15 @@
    },
    "shift": [],
    "grade": "P",
-   "because": "A systolic below 90 is the pressure half of the CardShock definition, and of its four hypoperfusion signs this pocket holds two, the periphery and the lactate, and cannot see the urine output or the mental state. So a patient at this pressure with neither sign on record has not been shown to be perfusing, only not shown to be underperfused by the two signs on screen, one of which may never have been examined, and the engine says what is missing where it used to say nothing at 60 over 40.",
+   "because": "A systolic below 90 is the pressure half of the CardShock definition, and of its four hypoperfusion signs this pocket holds two and cannot see the urine output or the mental state, so neither sign on record is not the same as perfusing, and the alert fires in every setting. What it means then has three answers and the engine cannot see which. It may be the patient's baseline: advanced heart failure on full therapy, where a systolic below 95 was a reason to hold a dose and not a diagnosis in STRONG-HF, or chronic autonomic failure. It may have a cause to remove: over-diuresis, a vasodilator or an antihypertensive, bleeding, sepsis before the periphery cools, an arrhythmia, tamponade, adrenal insufficiency. Or it may not be the pressure: under a continuous-flow LVAD the pulse can be too narrow for a cuff, Doppler opening pressure is the standard, and it reads near the systolic with a palpable pulse and near the mean without one. The baseline and the removable causes are clinical inference and carry no card here; the device reading does.",
    "cards": [
-    "cardiorenal/03-perfusion-and-shock/2015-CardShock"
+    "cardiorenal/03-perfusion-and-shock/2015-CardShock",
+    "cardiorenal/01-decongestion-trials/2023-STRONG-HF-SAFETY-INDICATORS",
+    "cardiorenal/03-perfusion-and-shock/topic-pressure-under-continuous-flow-LVAD"
    ],
    "station": 2,
    "priority": 2,
-   "alert": "Systolic below 90 without a cold periphery or a lactate above 2 on record. That is the pressure half of the CardShock definition, and urine output and mental state are hypoperfusion signs this pocket cannot see. Look for both before calling the pressure tolerated.",
+   "alert": "Systolic below 90 without a cold periphery or a lactate above 2 on record. That is the pressure half of the CardShock definition, so look for urine output and mental state, which this pocket cannot see, before calling it tolerated. Then ask whose pressure it is: advanced heart failure and chronic autonomic failure can live here, and under a continuous-flow LVAD a cuff systolic is not the measurement.",
    "cutoffs": "V"
   },
   {
