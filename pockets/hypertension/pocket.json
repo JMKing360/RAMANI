@@ -482,6 +482,17 @@
        "hypertension/05-secondary-other/topic-hypercortisolism",
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
       ]
+     },
+     {
+      "id": "hypothyroid",
+      "label": "Hypothyroidism",
+      "recordedBy": [
+       "thyroid.hypo"
+      ],
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+      ]
      }
     ]
    },
@@ -688,6 +699,9 @@
       "overlay": "osa",
       "recordedBy": [
        "osa"
+      ],
+      "suspectedBy": [
+       "osa.suspected"
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-obstructive-sleep-apnea"
@@ -1563,6 +1577,21 @@
        "hypertension/05-secondary-other/topic-pregnancy-secondary"
       ],
       "overlay": "pregnancy"
+     },
+     {
+      "label": "Glucocorticoid excess, endogenous or prescribed",
+      "grade": "E",
+      "src": "V",
+      "recordedBy": [
+       "drug.glucocorticoid"
+      ],
+      "suspectedBy": [
+       "cortisol.screen",
+       "adrenal.mass"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-hypercortisolism"
+      ]
      }
     ],
     "axes": [
@@ -1673,6 +1702,17 @@
       "recordedBy": [
        "obesity"
       ]
+     },
+     {
+      "label": "Diabetes",
+      "grade": "P",
+      "src": "V",
+      "recordedBy": [
+       "diabetes"
+      ],
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
      }
     ],
     "axes": [
@@ -1731,6 +1771,28 @@
       ],
       "suspectedBy": [
        "fh.pkd"
+      ]
+     },
+     {
+      "label": "Primary aldosteronism",
+      "grade": "E",
+      "src": "V",
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen"
+      ],
+      "cards": [
+       "hypertension/04-primary-aldosteronism/physiology"
+      ]
+     },
+     {
+      "label": "Hypothyroidism",
+      "grade": "P",
+      "recordedBy": [
+       "thyroid.hypo"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-thyroid-parathyroid"
       ]
      }
     ],
@@ -1864,7 +1926,8 @@
       "label": "Chronic kidney disease",
       "grade": "P",
       "cards": [
-       "hypertension/07-matrix-audit/cell-audit"
+       "hypertension/07-matrix-audit/cell-audit",
+       "hypertension/06-physiology/06-vessels-and-stiffness"
       ],
       "overlay": "ckd",
       "recordedBy": [
@@ -1881,6 +1944,18 @@
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-coarctation"
+      ]
+     },
+     {
+      "label": "Primary aldosteronism",
+      "grade": "C",
+      "src": "V",
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen"
+      ],
+      "cards": [
+       "hypertension/04-primary-aldosteronism/physiology"
       ]
      }
     ],
@@ -1912,6 +1987,9 @@
       "overlay": "osa",
       "recordedBy": [
        "osa"
+      ],
+      "suspectedBy": [
+       "osa.suspected"
       ]
      },
      {
@@ -2526,10 +2604,16 @@
   },
   {
    "id": "osa",
-   "label": "OSA, confirmed or suspected",
+   "label": "Obstructive sleep apnea",
    "group": "Past medical history",
-   "kind": "toggle",
-   "initial": false
+   "kind": "choice",
+   "options": [
+    "not assessed",
+    "suspected",
+    "confirmed on a sleep study"
+   ],
+   "initial": "not assessed",
+   "merge": "max"
   },
   {
    "id": "gout",
@@ -3482,6 +3566,37 @@
    "priority": 30
   },
   {
+   "id": "pa.heart.ask",
+   "about": [
+    "pa"
+   ],
+   "when": {
+    "all": [
+     {
+      "f": "renin",
+      "eq": "suppressed"
+     },
+     {
+      "f": "aldo",
+      "eq": "10 or more"
+     },
+     {
+      "f": "lvh",
+      "eq": "not imaged"
+     }
+    ]
+   },
+   "shift": [],
+   "alert": "Image the heart. Against essential hypertension matched for pressure, aldosteronism carried hypertrophy at an odds ratio of 2.29 and atrial fibrillation at 3.52 across 31 studies, so the echocardiogram is part of this work-up and no damage is recorded until it is read.",
+   "grade": "E",
+   "station": 6,
+   "because": "Aldosterone damages the heart beyond what the pressure explains, and recording the hormone records nothing about the ventricle. An unimaged heart is not a normal one, so the engine asks and moves no bed.",
+   "cards": [
+    "hypertension/04-primary-aldosteronism/2018-MONTICONE-META",
+    "hypertension/09-end-organ-damage/2018-aldosterone-GLS"
+   ]
+  },
+  {
    "id": "pa.in.resistant",
    "when": {
     "all": [
@@ -4120,7 +4235,7 @@
    "id": "osa",
    "when": {
     "f": "osa",
-    "is": true
+    "eq": "confirmed on a sleep study"
    },
    "shift": [
     {
@@ -4142,6 +4257,27 @@
    ],
    "alert": "Treat sleep apnea for sleep and symptoms; CPAP lowers pressure only modestly. Hypertension with sleep apnea is a COR 1 indication to screen for primary aldosteronism: 8.9 percent had it in one cohort, and 1.5 percent where apnea was the only reason to look.",
    "station": 6
+  },
+  {
+   "id": "osa.suspected",
+   "about": [
+    "osa"
+   ],
+   "when": {
+    "f": "osa",
+    "eq": "suspected"
+   },
+   "shift": [],
+   "alert": "Suspected apnea is a reason for a sleep study and for an aldosterone and renin, and nothing on the map moves until the study is read.",
+   "grade": "E",
+   "station": 5,
+   "because": "A suspicion of sleep apnea is an indication to test for it, and hypertension with sleep apnea is a COR 1 indication to screen for primary aldosteronism. An indication to look is not evidence of the disease, so the engine asks for the study and moves no cell.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/04-primary-aldosteronism/2019-BUFFOLO-OSA",
+    "hypertension/05-secondary-other/topic-obstructive-sleep-apnea",
+    "hypertension/07-matrix-audit/cell-audit"
+   ]
   },
   {
    "id": "ckd",
@@ -4445,6 +4581,10 @@
     {
      "node": "resistant.endocrine",
      "delta": 1
+    },
+    {
+     "node": "sdh.endocrine",
+     "delta": 2
     }
    ],
    "grade": "E",
@@ -5971,7 +6111,10 @@
    "grade": "E",
    "when": {
     "f": "osa",
-    "is": true
+    "in": [
+     "suspected",
+     "confirmed on a sleep study"
+    ]
    },
    "shift": [],
    "cards": [
@@ -7528,7 +7671,7 @@
     "bmi": 34,
     "drugs": 3,
     "diuretic": true,
-    "osa": true,
+    "osa": "confirmed on a sleep study",
     "renin": "suppressed",
     "aldo": "10 or more",
     "k": 3.8,
@@ -7626,7 +7769,7 @@
    "id": "osa",
    "label": "Sleep apnea",
    "values": {
-    "osa": true,
+    "osa": "confirmed on a sleep study",
     "bmi": 34,
     "dipping": "non-dipper, under 10%"
    },

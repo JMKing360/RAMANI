@@ -782,8 +782,8 @@ export function loadPocket(raw: unknown): Pocket {
           if (f.step && f.min !== undefined && Math.abs(((v - f.min) / f.step) % 1) > 1e-9)
             problems.push(`run ${r.id}: stop ${st.id} sets ${fid} to ${v}, which is off its step of ${f.step}`);
         }
-        if (f.kind === "choice" && typeof v === "string" && f.options && !f.options.includes(v))
-          problems.push(`run ${r.id}: stop ${st.id} sets ${fid} to "${v}", which is not one of its options`);
+        if (f.kind === "choice" && f.options && (typeof v !== "string" || !f.options.includes(v)))
+          problems.push(`run ${r.id}: stop ${st.id} sets ${fid} to ${typeof v === "string" ? `"${v}"` : String(v)}, which is not one of its options`);
         if (f.kind === "toggle" && typeof v !== "boolean")
           problems.push(`run ${r.id}: stop ${st.id} sets toggle ${fid} to a non-boolean`);
         if (f.kind === "multi")
@@ -1026,7 +1026,9 @@ export function loadPocket(raw: unknown): Pocket {
     for (const x of xs)
       for (const [k, v] of Object.entries(x.values)) {
         const f = findingOf.get(k);
-        if (f?.kind === "choice" && typeof v === "string" && !f.options!.includes(v)) problems.push(`${what} ${x.id}: "${v}" is not an option of ${k}`);
+        // A control converted in place leaves its old value behind in whoever set it: a toggle's `true` is
+        // not a string, so a check that read only strings let it through to a choice no rule could then read.
+        if (f?.kind === "choice" && (typeof v !== "string" || !f.options!.includes(v))) problems.push(`${what} ${x.id}: ${typeof v === "string" ? `"${v}"` : String(v)} is not an option of ${k}`);
         if (f?.kind === "multi") for (const o of chosen(v)) if (!f.options!.includes(o)) problems.push(`${what} ${x.id}: "${o}" is not an option of ${k}`);
       }
 

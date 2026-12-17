@@ -41,7 +41,7 @@ describe("hypertension reasoning", () => {
 
   it("moves the same resistant patient toward the OSA cell when sleep apnea is added", () => {
     const base = { age: 56, sbp: 152, dbp: 92, drugs: 3, diuretic: true };
-    expect(top({ ...base, osa: true })[0]).toBe("resistant.neuro");
+    expect(top({ ...base, osa: "confirmed on a sleep study" })[0]).toBe("resistant.neuro");
   });
 
   it("sends overt hypothyroidism with diastolic hypertension to the hypothyroid cell", () => {
@@ -60,7 +60,7 @@ describe("hypertension reasoning", () => {
 
 describe("state rows", () => {
   it("keeps crisis and resistant cells dark until a finding switches the row on", () => {
-    const r = computeProfile(pocket, { sbp: 150, dbp: 92, renin: "suppressed", aldo: "10 or more", osa: true } as never);
+    const r = computeProfile(pocket, { sbp: 150, dbp: 92, renin: "suppressed", aldo: "10 or more", osa: "confirmed on a sleep study" } as never);
     // Sleep apnea is a named cause and is carried to its own cell, marked as
     // outside the patient's row. Nothing else in a state row may hold weight.
     const state = r.cells.filter((c) => /^(crisis|resistant)\./.test(c.id) && c.weight > 0);
@@ -83,7 +83,7 @@ describe("secondary causes need a clue", () => {
 
 describe("pressure pattern rows", () => {
   it("lights only the measured pressure pattern", () => {
-    const r = computeProfile(pocket, { sbp: 152, dbp: 92, osa: true, bmi: 34 } as never);
+    const r = computeProfile(pocket, { sbp: 152, dbp: 92, osa: "confirmed on a sleep study", bmi: 34 } as never);
     expect(r.cells.filter((c) => c.weight > 0 && !c.offRow).every((c) => c.id.startsWith("sdh."))).toBe(true);
   });
   it("shows no profile when pressure is below threshold", () => {
@@ -116,7 +116,7 @@ describe("clinical review fixes", () => {
   });
 
   it("M3: sleep apnea outside resistant hypertension never lands on supine hypertension or stress cells", () => {
-    const r = run({ sbp: 168, dbp: 72, age: 74, osa: true });
+    const r = run({ sbp: 168, dbp: 72, age: 74, osa: "confirmed on a sleep study" });
     expect(clued(r, "ish.neuro")).toBe(false);
     expect(r.overlays.map((o) => o.id)).toContain("osa");
   });
@@ -397,7 +397,9 @@ describe("a pulled cause is marked on a fact that names it, never on its class",
     expect(here({ transplant: true }, "reactivity")).toEqual({ "Calcineurin inhibitors": "suspected" });
   });
   it("sleep apnea is recorded when it is recorded, and suspected on a non-dipping night", () => {
-    expect(here({ osa: true }, "neural")["Obstructive sleep apnea"]).toBe("recorded");
+    expect(here({ osa: "confirmed on a sleep study" }, "neural")["Obstructive sleep apnea"]).toBe("recorded");
+    // One position used to hold a result and an indication. A suspicion suspects, and no more.
+    expect(here({ osa: "suspected" }, "neural")["Obstructive sleep apnea"]).toBe("suspected");
     expect(here({ dipping: "non-dipper, under 10%" }, "neural")["Obstructive sleep apnea"]).toBe("suspected");
   });
   it("a screen that scores an entity suspects it and does not diagnose it", () => {
@@ -986,14 +988,19 @@ describe("evidence for a named entity is never thrown away by the row gate", () 
     expect(cellCauses(pocket, p, "sdh.endocrine").find((k) => k.id === "ppgl")!.here).toBe("suspected");
   });
   it("sleep apnea in a patient who is not resistant lights its cell", () => {
-    const p = at({ osa: true });
+    const p = at({ osa: "confirmed on a sleep study" });
     expect(cell(p, "resistant.neuro").weight).toBeGreaterThan(0);
     expect(cell(p, "resistant.neuro").offRow).toBe(true);
   });
-  it("hypothyroidism at a systolic and diastolic pressure lights its cell", () => {
+  // Rewritten for the mechanisms seat's BUILD 8a (17 Dec 2026). This used to expect the diastolic
+  // cell carried off its row, because the combined endocrine cell could not name hypothyroidism.
+  // It is filed there now, so the entity is lit in the patient's own row and nothing is carried.
+  it("hypothyroidism at a systolic and diastolic pressure lights the endocrine cell of its own row", () => {
     const p = at({ tsh: "overt hypothyroidism" });
-    expect(cell(p, "idh.endocrine").offRow).toBe(true);
-    expect(cell(p, "idh.endocrine").weight).toBeGreaterThan(0);
+    expect(cell(p, "sdh.endocrine").step).toBeDefined();
+    expect(cell(p, "sdh.endocrine").offRow).toBeFalsy();
+    expect(cell(p, "idh.endocrine").offRow).toBeFalsy();
+    expect(cell(p, "idh.endocrine").weight).toBe(0);
   });
   it("leaves a patient on the entity's own row exactly as it was: on the row, unmarked, nothing doubled", () => {
     const p = at({ renin: "suppressed", aldo: "10 or more" });
@@ -1007,7 +1014,7 @@ describe("evidence for a named entity is never thrown away by the row gate", () 
     expect(cell(p, "sdh.endocrine").weight).toBe(0);
   });
   it("keeps the patient's own rows as the active ones", () => {
-    expect(at({ osa: true }).activeRows).not.toContain("resistant");
+    expect(at({ osa: "confirmed on a sleep study" }).activeRows).not.toContain("resistant");
   });
 });
 
@@ -1212,7 +1219,7 @@ describe("panel, 17 Dec 2026: hypokalemia, sleep apnea, resistance and the fourt
     expect(osa.alert).not.toMatch(/not what earns/);
     expect(osa.alert).toMatch(/screen for primary aldosteronism/);
     // An indication to look is not evidence of the disease: it does not put the entity in play.
-    expect(at({ osa: true }).overlays.map((o) => o.id)).not.toContain("pa");
+    expect(at({ osa: "confirmed on a sleep study" }).overlays.map((o) => o.id)).not.toContain("pa");
   });
   it("tells a resistant patient with no renin on record to screen, before the MRA goes on", () => {
     const p = at(combineTopics(pocket, ["resistant"]));
@@ -1602,8 +1609,14 @@ describe("identifiable causes: coarctation, the resistant row's culprits and the
     expect(got(r, "resistant.endocrine").contributions.map((c) => c.rule.id)).toContain("thyroid.hypo");
     // The pattern cell is not carried off its row beside the resistant one.
     expect(got(r, "idh.endocrine").offRow).toBeUndefined();
-    // Off the resistant row the result still reaches its own pattern cell, carried.
-    expect(got(at({ tsh: "overt hypothyroidism", sbp: 150, dbp: 92 }), "idh.endocrine").offRow).toBe(true);
+    // Off the resistant row the result still reaches a cell. At a combined pressure that is the
+    // endocrine cell of the patient's own row, where hypothyroidism is filed now (mechanisms seat,
+    // BUILD 8a, 17 Dec 2026); this line used to expect the diastolic cell carried there instead.
+    const combined = at({ tsh: "overt hypothyroidism", sbp: 150, dbp: 92 });
+    expect(got(combined, "idh.endocrine").offRow).toBeUndefined();
+    expect(here(combined, "sdh.endocrine", "hypothyroid")).toBe("recorded");
+    // Where the patient's row has no cell that names it, the pattern cell is still carried.
+    expect(got(at({ tsh: "overt hypothyroidism", sbp: 150, dbp: 70 }), "idh.endocrine").offRow).toBe(true);
   });
 
   it("makes the resistant renal cell a secondary cause with three culprits, renovascular disease among them", () => {
@@ -2015,5 +2028,136 @@ describe("the owner's plates: content absorbed with attribution, and no plate in
       expect(row!, plate).toMatch(/primary/i);
       expect(row!, plate).toMatch(/Adapted from/);
     }
+  });
+});
+
+/*
+ * Each etiology across the map (mechanisms seat, 17 Dec 2026). Owner ruling: an
+ * etiology sits in as many cells as its physiology reaches. What lands before
+ * any reach is what is not one: an echocardiogram the engine asks for, an input
+ * that held a result and an indication in one position, a filing the combined
+ * endocrine cell lacked, and the causes the mosaic's factors have to name so
+ * that the map and the mosaic say the same thing.
+ */
+describe("each etiology across the map: what is not a reach", () => {
+  const at = (v: Record<string, unknown>) => computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+  const cell = (p: ReturnType<typeof at>, id: string) => p.cells.find((c) => c.id === id)!;
+  const rule = (id: string) => pocket.rules.find((r) => r.id === id)!;
+  const PA = { renin: "suppressed", aldo: "10 or more" };
+  const CONFIRMED = "confirmed on a sleep study";
+
+  it("asks for the echocardiogram in aldosteronism, and records no damage until it is read", () => {
+    const p = at(PA);
+    expect(p.alerts.map((a) => a.id)).toContain("pa.heart.ask");
+    expect(p.damage).toEqual([]);
+    const r = rule("pa.heart.ask");
+    expect(r.shift).toEqual([]);
+    expect(r.about).toEqual(["pa"]);
+    // Once the ventricle is imaged the question is answered, whatever it showed.
+    expect(at({ ...PA, lvh: "normal geometry" }).alerts.map((a) => a.id)).not.toContain("pa.heart.ask");
+    expect(at({ ...PA, lvh: "concentric hypertrophy" }).alerts.map((a) => a.id)).not.toContain("pa.heart.ask");
+    expect(at({ renin: "suppressed" }).alerts.map((a) => a.id)).not.toContain("pa.heart.ask");
+    expect(presentable(pocket).rules.some((x) => x.id === "pa.heart.ask")).toBe(true);
+  });
+
+  it("quotes for the heart only the two odds ratios its card holds", () => {
+    const card = readFileSync(cardPath("hypertension/04-primary-aldosteronism/2018-MONTICONE-META"), "utf8");
+    const r = rule("pa.heart.ask");
+    expect(r.cards).toContain("hypertension/04-primary-aldosteronism/2018-MONTICONE-META");
+    for (const n of ["2.29", "3.52"]) { expect(r.alert, n).toContain(n); expect(card, n).toContain(n); }
+    expect(r.alert).toMatch(/31 studies/);
+    expect(card).toMatch(/31 studies/);
+    expect(card).toMatch(/LVH OR 2\.29/);
+    expect(card).toMatch(/Atrial fibrillation OR 3\.52/);
+    expect((r.alert!.match(/\d+(\.\d+)?/g) ?? []).sort()).toEqual(["2.29", "3.52", "31"]);
+  });
+
+  it("splits sleep apnea in place: one row, three states, starting at not assessed", () => {
+    const f = pocket.findings.find((x) => x.id === "osa")!;
+    expect(f.kind).toBe("choice");
+    expect(f.options).toEqual(["not assessed", "suspected", CONFIRMED]);
+    expect(f.initial).toBe("not assessed");
+    expect(f.label).not.toMatch(/suspected/i);
+    expect(pocket.findings.filter((x) => /apnea|OSA/i.test(x.label))).toHaveLength(1);
+  });
+
+  it("a suspected apnea raises an alert and moves nothing on the map", () => {
+    const rest = at({});
+    const sus = at({ osa: "suspected" });
+    expect(sus.alerts.map((a) => a.id)).toEqual(expect.arrayContaining(["osa.suspected", "complaint.snoring"]));
+    expect(sus.fired.map((r) => r.id)).not.toContain("osa");
+    expect(sus.cells.map((c) => [c.id, c.raw, c.offRow])).toEqual(rest.cells.map((c) => [c.id, c.raw, c.offRow]));
+    expect(sus.overlays.map((o) => o.id)).not.toContain("osa");
+    expect(rule("osa.suspected").shift).toEqual([]);
+    expect(rule("osa.suspected").alert).toMatch(/sleep study/);
+    expect(rule("osa.suspected").alert).toMatch(/aldosterone and renin/);
+    // The culprit is marked suspected where it is filed, and present nowhere.
+    const p = at({ ...combineTopics(pocket, ["resistant"]), osa: "suspected" });
+    expect(cellCauses(pocket, p, "resistant.neuro").find((k) => k.id === "osa")!.here).toBe("suspected");
+  });
+
+  it("a sleep study records it: the cell, the overlay and the culprit", () => {
+    const conf = at({ osa: CONFIRMED });
+    expect(conf.fired.map((r) => r.id)).toEqual(expect.arrayContaining(["osa", "complaint.snoring"]));
+    expect(conf.fired.map((r) => r.id)).not.toContain("osa.suspected");
+    expect(cell(conf, "resistant.neuro").offRow).toBe(true);
+    expect(conf.overlays.map((o) => o.id)).toContain("osa");
+    const p = at({ ...combineTopics(pocket, ["resistant"]), osa: CONFIRMED });
+    expect(cellCauses(pocket, p, "resistant.neuro").find((k) => k.id === "osa")!.here).toBe("recorded");
+  });
+
+  it("keeps the erythrocytosis of apnea a suspicion, and only of an apnea that is on record", () => {
+    const mark = (v: Record<string, unknown>) => pullMosaic(pocket, ["viscosity"], at(v)).causes.find((c) => /erythrocytosis/i.test(c.label))!.here;
+    expect(mark({ osa: CONFIRMED })).toBe("suspected");
+    expect(mark({ osa: "suspected" })).toBeUndefined();
+  });
+
+  it("sets the declared sleep apnea patients to the confirmed state, and keeps the more abnormal state when topics combine", () => {
+    expect(pocket.topics!.find((t) => t.id === "osa")!.values.osa).toBe(CONFIRMED);
+    expect(pocket.presets.find((t) => t.id === "resistant-osa")!.values.osa).toBe(CONFIRMED);
+    expect(combineTopics(pocket, ["osa", "primary"]).osa).toBe(CONFIRMED);
+  });
+
+  it("refuses at load a declared patient still carrying the old toggle value", () => {
+    const stale = JSON.parse(JSON.stringify(raw)) as { topics: { id: string; values: Record<string, unknown> }[] };
+    stale.topics.find((t) => t.id === "osa")!.values.osa = true;
+    expect(() => loadPocket(stale)).toThrow(/topic osa: true is not an option of osa/);
+  });
+
+  it("files hypothyroidism in the combined endocrine cell, where it leads in its own row", () => {
+    const p = at({ sbp: 150, dbp: 100, tsh: "overt hypothyroidism" });
+    expect(cell(p, "sdh.endocrine").step).toBe("leading");
+    expect(p.top.map((c) => c.id)).toContain("sdh.endocrine");
+    expect(p.cells.filter((c) => c.offRow)).toEqual([]);
+    expect(cellCauses(pocket, p, "sdh.endocrine").find((k) => k.id === "hypothyroid")!.here).toBe("recorded");
+    // In its own diastolic pattern it still leads there, and is not also filed above it.
+    const idh = at({ age: 48, sbp: 128, dbp: 90, tsh: "overt hypothyroidism" });
+    expect(idh.top[0].id).toBe("idh.endocrine");
+    expect(cell(idh, "sdh.endocrine").weight).toBe(0);
+  });
+
+  it("names each etiology under the factor its physiology lands in, by the rule that records it", () => {
+    const cause = (factor: string, label: RegExp) => pocket.mosaic!.factors.find((f) => f.id === factor)!.causes.find((c) => label.test(c.label))!;
+    expect(cause("caliber", /^Primary aldosteronism$/)).toMatchObject({ grade: "E", overlay: "pa", recordedBy: ["pa.screen"] });
+    // The aorta in aldosteronism is taught as contested: the fall in velocity tracks the fall in pressure.
+    expect(cause("elasticity", /^Primary aldosteronism$/)).toMatchObject({ grade: "C", overlay: "pa", recordedBy: ["pa.screen"] });
+    expect(cause("reactivity", /^Glucocorticoid excess/)).toMatchObject({ grade: "E", recordedBy: ["drug.glucocorticoid"], suspectedBy: ["cortisol.screen", "adrenal.mass"] });
+    // Cortisol is a reactivity state; its volume entry stays contested.
+    expect(cause("volume", /^Glucocorticoids/).grade).toBe("C");
+    expect(cause("caliber", /^Hypothyroidism$/)).toMatchObject({ grade: "P", recordedBy: ["thyroid.hypo"] });
+    expect(cause("volume", /^Diabetes$/)).toMatchObject({ grade: "P", recordedBy: ["diabetes"] });
+    expect(cause("elasticity", /^Chronic kidney disease$/).cards).toContain("hypertension/06-physiology/06-vessels-and-stiffness");
+  });
+
+  it("marks those causes in the patient on the recorded fact, and not before it", () => {
+    const here = (v: Record<string, unknown>, factor: string) =>
+      Object.fromEntries(pullMosaic(pocket, [factor], at(v)).causes.filter((c) => c.here).map((c) => [c.label, c.here]));
+    expect(here(PA, "caliber")["Primary aldosteronism"]).toBe("recorded");
+    expect(here(PA, "elasticity")["Primary aldosteronism"]).toBe("recorded");
+    expect(here({ substances: "glucocorticoid" }, "reactivity")["Glucocorticoid excess, endogenous or prescribed"]).toBe("recorded");
+    expect(here({ endocrine_habitus: "cushingoid" }, "reactivity")["Glucocorticoid excess, endogenous or prescribed"]).toBe("suspected");
+    expect(here({ tsh: "overt hypothyroidism" }, "caliber").Hypothyroidism).toBe("recorded");
+    expect(here({ diabetes: true }, "volume").Diabetes).toBe("recorded");
+    expect(here({}, "caliber")).toEqual({});
   });
 });
