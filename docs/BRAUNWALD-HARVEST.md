@@ -2666,3 +2666,363 @@ Superseded:
 3. The pocket's map is declared heart to kidney, types 1 and 2 (ruling 3). Applied as one sentence. If the owner wants type 4 on the map and not only as an overlay, that is a new row and a different pocket conversation.
 
 Debts this file creates, each a full-text read before May: METRA12 (which group the hazard ratio belongs to), HFA19 (the thresholds and the definition of resistance, for `r-resistant`), KDIGO24 (the recommendation pages), the 2022 AHA/ACC/HFSA and 2021 ESC guidelines (daily laboratory monitoring, the shock criteria, the replacement of Figures 49.6 and 49.8), BRADLEY47 and FIRTH88 (the venous pressure and sodium line), and the levosimendan label.
+
+---
+
+# Seven figures: decisions and data (17 Dec 2026)
+
+The owner asked for the redraws. The evidence seat assembled each figure's content from primary sources and current guidelines, and the decisions on what is drawn from that data come first.
+
+## Seven figures: what is built, from what, and what waits (orchestrator, 17 Dec 2026)
+
+Read with `/home/claude/braunwald/out/figure-data.md`, the evidence seat's data. That file is the only source of numbers. Nothing is read off a textbook plate, no plate image enters the repository, and no number is filled from memory.
+
+Attribution, as CLAUDE.md now holds it: mainstream physiology drawn fresh needs no credit to a book; a drawing that follows a guideline's table or a paper's figure says "Adapted from" with the full citation; every number cites its primary source.
+
+### Decisions, figure by figure
+
+1. **RAAS cascade. BUILD.** Nodes, edges and drug sites as the data file lists them. Classical arm first, then the counter-regulatory arm, then drug sites, one arm per click. The counter-regulatory arm is drawn as mechanism and the key says its evidence is in mice (Mas) and in vitro (ACE2 kinetics), and that it has no approved drug. Left out because they are [U]: the bradykinin edge E16 and the reason for the ARNI and ARB pairing. No number on the drawing except, optionally, none. No book credit; each edge keeps its source in the figure's card list. Raised from the Chemical factor on the mosaic.
+
+2. **Achieved systolic and number of drugs. BUILD, as within-trial pairs, not a scatter of fourteen trials.** Only three trials have both coordinates for both arms: SPRINT (134.6 on 1.8, 121.5 on 2.8) and ACCORD BP (133.5 on 2.1, 119.3 on 3.4), both [V, PMC full text], and AASK (141 on 2.39, 128 on 3.04, counted as drug classes), [S] until its Table 2 is opened. Each trial is one line joining its two arms, which is a randomized comparison inside one trial and a stronger statement than a cross-trial scatter. The axis says how each trial counted (drugs at visit exit, drug classes). One caption line: ALLHAT, all arms combined, mean 2.0 drugs at 5 years with 63 percent on two or more. The other ten trials are not drawn; the ledger names the full texts that would place them. AASK is S, so it reaches Present mode marked as such in its source line.
+
+3. **Nonpharmacologic interventions. BUILD.** The eight rows the owner's plate had, from the 2025 AHA/ACC Table 12 as the data file gives it (weight loss, DASH, sodium, potassium, alcohol, aerobic, dynamic resistance, isometric resistance), dose and the two systolic ranges, one row per click. Caption: "Adapted from 2025 AHA/ACC guideline, Table 12" with the citation, and the guideline's own caution that the ranges do not rank the interventions. Two footnotes from the data file: the potassium divergence (the table gives a fall without hypertension, Aburto 2013 found none) and the potassium ceiling. The salt substitute and meditation rows are carded and not drawn. Raised from station 6 (Treat).
+
+4. **Usual pressure and vascular mortality. BUILD the doubling ladder only.** What the abstract states and nothing else: ages 40 to 69, from 115 over 75, each 20 mm Hg of usual systolic pressure (about 10 diastolic) goes with a twofold difference in death from ischaemic heart disease and other vascular causes and more than twofold for stroke, so 115, 135, 155, 175 read one, two, four and eight times for ischaemic heart disease. Text lines on the figure: usual pressure and not one office reading; about half as steep at 80 to 89, with larger absolute differences; observational, an association across people. No decade lines, no absolute rates: those are [U] until the Lancet full text is opened, and the ledger says so. New card `02-targets-outcomes/2002-PSC.md`.
+
+5. **Two-drug combinations. BUILD.** The grid as the data file gives it. The two RAS-blocker pairs (with a dihydropyridine CCB, with a thiazide-type diuretic) share the preferred tier, because both newest guidelines put them there; ACCOMPLISH is shown as the one outcome trial between them with its comparator named (hydrochlorothiazide). The divergence is recorded in the pocket's divergences. The CCB with thiazide cell carries no trial. The Wald line is the caption. New cards as the data file names them (ASCOT-BPLA; an ALTITUDE line). Raised from station 6.
+
+6. **KDIGO heat map. BUILD, once, for both pockets.** Axes and the 18 cells as the data file gives them, KDIGO's own boundary wording (A2 30 to 300, A3 above 300), the divergence with the 2026 CKM guideline's footnote recorded. The yellow and orange split is [S] and says so. The risk colours are this figure's own scale and must not reuse an axis hue of the state space in a way that reads as an axis (tests/legibility.test.ts holds that a hue never stands for two sets of forces): use a neutral-to-warning ramp from the tokens file and say in the key that it is risk of progression. One line under it: on the map a reduced eGFR is the kidney as a cause and albuminuria is damage, so the two axes are not the same kind of thing. Caption "Adapted from KDIGO" with the citation. Raised from the kidney bed in hypertension and from the CKD overlay in cardiorenal.
+
+7. **Renal denervation, sham-controlled trials. BUILD.** One row per trial with its difference and interval as the data file gives them, each row labelled with its endpoint (24-hour or daytime), its background (off or on drugs) and its time point. The SPYRAL ON MED pilot is not a row. Netrod is not a row ([U]). The pooled estimate is drawn apart from the rows, labelled as ten trials and 2478 patients, with the estimate without the two heterogeneous trials beside it. A line: no trial has cardiovascular outcomes; COR 2b. New cards REQUIRE and Iberis-HTN; the pooled row promoted from S to V in `renal-denervation.md` and everywhere it is quoted. Raised from the fourth-drug or device step of the resistant row.
+
+### What waits, as ledger rows
+
+- Figure 2, the other ten trials: full texts of HOT, ACCOMPLISH, ALLHAT, INVEST, IDNT, RENAAL, VA NEPHRON-D, ABCD, MDRD; AASK Table 2 by eye.
+- Figure 4, decade lines and absolute rates: the Lancet full text of the Prospective Studies Collaboration.
+- Figure 6: the KDIGO 2024 figure, to confirm the grid and settle yellow against orange.
+- Figure 7: the Netrod full text in PubMed Central.
+- The Figure 49.5 triangle (cardiorenal), already a ledger row from the cardiorenal seat.
+
+## Figure data for seven RAMANI teaching figures (evidence seat, 17 Dec 2026)
+
+Purpose: content and numbers for seven figures to be drawn fresh in RAMANI's own design. Nothing here was read off a textbook plate. Every number names its source, the level read, and the card that holds it or the card line it still needs.
+
+Tags: [V] verified against the primary source at the level stated. [S] secondary source, or a primary source read only through a summary. [U] not verified; the entry says what would settle it. [U] never reaches Present mode.
+
+Level read, as used below:
+- "abstract" = PubMed abstract (retrieved from PubMed on 17 Dec 2026).
+- "PMC full text" = full text in PubMed Central.
+- "guideline PDF" = the owner's own PDF of the guideline, text extracted and read locally (2025 AHA/ACC Circulation e114 to e218; 2024 ESC advance article; 2026 AHA/ACC/ADA/ASN CKM guideline).
+- "card" = an existing RAMANI evidence card, path given from `evidence/hypertension/`.
+- "page summary" = one publisher page read through an automated summary, not by eye. Treated as [S] until someone opens the table.
+
+Access note: the publisher pages of NEJM, Lancet and JAMA were not opened (one JAMA page was read through a page summary before web fetching was stopped; one fetch to the ALLHAT page was not completed). Where a number lives only in a full text behind those pages, it is marked "not reported in the abstract" with the place that would settle it. No number was filled from memory.
+
+---
+
+### Figure 1. The renin-angiotensin-aldosterone cascade, its counter-regulatory arm, and drug sites
+
+What it teaches: one substrate, two enzyme arms and four receptors, so that each drug class is read as the step it blocks and the feedback it releases.
+
+No numbers are needed on the drawing. Two numbers are available as optional annotations and are tagged in the edge list.
+
+#### Nodes
+
+| id | Node | Kind | Site or note |
+|---|---|---|---|
+| N1 | Angiotensinogen | substrate | Liver (also adipose; see card 06-physiology/04-raas-and-hormones.md line 64) |
+| N2 | Prorenin | proenzyme | Juxtaglomerular cells; circulates |
+| N3 | Renin | enzyme | Juxtaglomerular cells |
+| N4 | (Pro)renin receptor | receptor | Mesangium, subendothelium of coronary and renal arteries |
+| N5 | Angiotensin I (1-10) | peptide | Inactive decapeptide |
+| N6 | ACE | enzyme | Lung and vascular endothelium, tissue |
+| N7 | Angiotensin II (1-8) | peptide | Effector of the classical arm |
+| N8 | AT1 receptor | receptor | Vessel, kidney, adrenal, brain, heart |
+| N9 | AT2 receptor | receptor | Low in adult tissue, up-regulated in disease |
+| N10 | Aldosterone | hormone | Adrenal zona glomerulosa, made by aldosterone synthase (CYP11B2) |
+| N11 | Mineralocorticoid receptor | receptor | Distal nephron principal cell; also heart, vessel |
+| N12 | ACE2 | enzyme | Endothelium of coronary and intrarenal vessels, renal tubular epithelium |
+| N13 | Angiotensin 1-9 | peptide | Counter-regulatory arm |
+| N14 | Angiotensin 1-7 | peptide | Counter-regulatory arm |
+| N15 | Mas receptor | receptor | Counter-regulatory arm |
+| N16 | Neprilysin | enzyme | Degrades natriuretic peptides; also acts on angiotensin peptides |
+| N17 | Natriuretic peptides (ANP, BNP) | hormone | Side panel for the ARNI arm only |
+| N18 | Bradykinin | peptide | Side note on the ACE node only |
+
+#### Edges
+
+| id | From, to | Label | Source | Level and tag | Card |
+|---|---|---|---|---|---|
+| E1 | N1 to N5 | Cleaved by renin (N3); the rate-limiting step | te Riet L et al., Circ Res 2015;116:960-975, PMID 25767283, DOI 10.1161/CIRCRESAHA.116.303587 | review, [V as a review claim] per card | 06-physiology/04-raas-and-hormones.md section 1 |
+| E2 | N2 to N3 | Prorenin is the inactive precursor of renin | te Riet 2015 (as E1) | [S], standard physiology; not a card line | new card line needed: 06-physiology/04-raas-and-hormones.md section 1, "prorenin is the precursor; receptor-bound prorenin and renin, Nguyen 2002" |
+| E3 | N2 and N3 to N4 | Binding of renin to the receptor raises the catalytic efficiency of angiotensinogen conversion fourfold and starts ERK1/2 signalling independent of angiotensin II; binding is specific for renin and prorenin | Nguyen G et al., J Clin Invest 2002;109:1417-1427, PMID 12045255, DOI 10.1172/JCI14276, PMC150992 | abstract, [V] (cell expression system) | same new card line as E2 |
+| E4 | N5 to N7 | Converted by ACE (N6) | te Riet 2015 | [V as a review claim] per card | 06-physiology/04-raas-and-hormones.md section 1 |
+| E5 | N7 to N8 | Vasoconstriction; proximal and distal sodium retention; aldosterone release; sympathetic facilitation; thirst and vasopressin; growth and fibrosis | Card text; receptor pharmacology in de Gasparo M et al., Pharmacol Rev 2000;52:415-472, PMID 10977869 (AT1 mediates most known actions of angiotensin II); signalling in Forrester SJ et al., Physiol Rev 2018;98:1627-1738, PMID 29873596, DOI 10.1152/physrev.00038.2017 | abstracts, [V] for "AT1 mediates most actions"; the six-item effect list is [S] in the card | 06-physiology/04-raas-and-hormones.md section 1 and Figure spec line 139 |
+| E6 | N7 to N9 | Opposes AT1-driven growth; signals through phosphatases, nitric oxide and cGMP; contributes to pressure and renal regulation | de Gasparo 2000, PMID 10977869 | abstract, [V] | new card line needed: 06-physiology/04-raas-and-hormones.md section 1, "AT2 receptor, de Gasparo 2000" |
+| E7 | N8 to N10 | Angiotensin II through AT1 on zona glomerulosa cells (with potassium, and ACTH acutely) raises aldosterone; the shared signal is depolarization and calcium entry driving aldosterone synthase | Card | Angiotensin II as the stimulus is tagged [phys] in the card, so [S] here; the depolarization and calcium step is [V] per card, PMIDs 21311022, 23913001, 25907736, 29403011 | 04-primary-aldosteronism/physiology.md lines 11 to 14 |
+| E8 | N10 to N11 | Sodium retention through ENaC, potassium and hydrogen ion loss, fibrosis | Funder JW et al., Science 1988;242:583-585, PMID 2845584 (receptor selectivity); PATHWAY-2 mechanisms, PMID 29655877 | [V] per card | 06-physiology/04-raas-and-hormones.md section 3; 03-drugs-resistant/2018-PATHWAY-2-mechanisms.md |
+| E9 | N5 to N13 | ACE2 removes one residue from angiotensin I | Donoghue M et al., Circ Res 2000;87:E1-E9, PMID 10969042, DOI 10.1161/01.res.87.5.e1 | [V] per card | 06-physiology/04-raas-and-hormones.md section 1 |
+| E10 | N7 to N14 | ACE2 removes one residue from angiotensin II; this is the preferred reaction. Optional annotation: catalytic efficiency 400-fold higher with angiotensin II than with angiotensin I | Vickers C et al., J Biol Chem 2002;277:14838-14843, PMID 11815627, DOI 10.1074/jbc.M200581200 | abstract, [V] (purified enzyme, in vitro) | new card line needed: 06-physiology/04-raas-and-hormones.md section 1, after the sentence "cite it elsewhere": "Vickers 2002, ACE2 400-fold more efficient on Ang II than Ang I". This closes the card's own open citation |
+| E11 | N13 to N14 | Converted by ACE (and neprilysin acts on angiotensin I to give 1-7 directly) | Santos RAS et al., Physiol Rev 2018;98:505-553, PMID 29351514, DOI 10.1152/physrev.00023.2016, PMC7203574 | abstract supports "ACE2 and other enzymes form Ang 1-7 from Ang I or Ang II"; the named enzymes on this edge are [S], full text not opened | new card line needed, same section |
+| E12 | N14 to N15 | Vasodilation; opposes the classical arm | Santos RAS et al., Proc Natl Acad Sci U S A 2003;100:8258-8263, PMID 12829792, DOI 10.1073/pnas.1432869100 | [V, mouse] per card | 06-physiology/04-raas-and-hormones.md section 1 |
+| E13 | N13 to N9 | Angiotensin 1-9 is placed in the non-canonical axis with the AT2 receptor | Paz Ocaranza M et al., Nat Rev Cardiol 2020;17:116-129, PMID 31427727, DOI 10.1038/s41569-019-0244-8, PMC7097090 | abstract lists the axis members, [V] for membership; the specific ligand-receptor pairing is [S], full text not opened | new card line needed, same section |
+| E14 | N8 to N3 (feedback) | Angiotensin II suppresses renin release, so blocking the arm raises renin | Card drug table | [S] per card | 06-physiology/04-raas-and-hormones.md lines 84 to 95 |
+| E15 | inputs to N3 | Renal perfusion pressure, macula densa sodium chloride delivery, beta-1 stimulation | Card | [S] per card | 06-physiology/04-raas-and-hormones.md section 2 |
+| E16 | N6 to N18 | ACE also breaks down bradykinin | not carded | [U] in this base: no card and no source opened. What settles it: any pharmacology review of ACE as kininase II, carded | new card line needed: 03-drugs-resistant/drug-classes.md ACE inhibitor section |
+| E17 | N16 to N17 | Neprilysin degrades natriuretic peptides | Card | [S] per card | 06-physiology/04-raas-and-hormones.md section 5 |
+
+#### Drug sites
+
+| id | Class | Acts on | What the drawing should say | Source | Tag and card |
+|---|---|---|---|---|---|
+| D1 | Direct renin inhibitor (aliskiren) | N3, edge E1 | Plasma renin activity falls while renin concentration rises: name the assay | Card table; efficacy in Gradman AH et al., Circulation 2005;111:1012-1018, PMID 15723979, DOI 10.1161/01.CIR.0000156466.02908.ED | [S] for the assay line (card line 88); [V abstract] for efficacy. 06-physiology/04-raas-and-hormones.md; 03-drugs-resistant/drug-classes.md section 13 |
+| D2 | ACE inhibitor | N6, edge E4 (and E16) | Does not inhibit ACE2 | Donoghue 2000, PMID 10969042; Tipnis SR et al., J Biol Chem 2000;275:33238-33243, PMID 10924499, DOI 10.1074/jbc.M002615200 (not inhibited by captopril, lisinopril or enalaprilat) | [V] card for Donoghue; [V abstract] for Tipnis |
+| D3 | ARB | N8 | Blocks AT1; angiotensin II rises and still reaches AT2 | Card drug table; de Gasparo 2000 | [S] |
+| D4 | ARNI, neprilysin arm (sacubitril) | N16, edge E17 | Raises natriuretic peptides; paired with an ARB, never an ACE inhibitor | Ruilope LM et al., Lancet 2010;375:1255-1266, PMID 20236700, DOI 10.1016/S0140-6736(09)61966-8; McMurray JJV et al., N Engl J Med 2014;371:993-1004, PMID 25176015, DOI 10.1056/NEJMoa1409077; 2024 ESC notes it was first developed for hypertension | [V abstract] that LCZ696 lowered pressure beyond valsartan; the reason for the ARB pairing (angioedema with combined ACE and neprilysin inhibition) is [U] here, no source opened. New card line needed: 03-drugs-resistant/drug-classes.md, an ARNI entry |
+| D5 | MRA (spironolactone, eplerenone, finerenone) | N11, edge E8 | Aldosterone itself rises | PATHWAY-2, Lancet 2015;386:2059-2068, PMID 26414968 | [V] card 03-drugs-resistant/2015-PATHWAY-2.md; 06-physiology/04-raas-and-hormones.md |
+| D6 | Aldosterone synthase inhibitor (baxdrostat, lorundrostat) | synthesis of N10, edge E7 | Aldosterone falls, unlike an MRA; selectivity over cortisol synthesis is the design problem (93 percent sequence similarity) | Freeman MW et al., N Engl J Med 2023;388:395-405, PMID 36342143, DOI 10.1056/NEJMoa2213169 | [V] card 03-drugs-resistant/2023-BrigHTN.md; 06-physiology/04-raas-and-hormones.md section 3 |
+| D7 (optional) | Beta blocker | input to N3 (E15) | Lowers renin release | Card | [S] 06-physiology/04-raas-and-hormones.md section 2 |
+
+Builder notes: the card's own figure spec (06-physiology/04-raas-and-hormones.md lines 137 to 142) already lays this out and agrees with the list above. Evidence for Mas is in mice and for ACE2 kinetics in vitro; draw the counter-regulatory arm as mechanism and say so in the key. The counter-regulatory arm has no approved drug.
+
+---
+
+### Figure 2. Trials by achieved systolic pressure and average number of antihypertensive drugs
+
+What it teaches: reaching a lower systolic pressure takes more drugs, and most trial patients needed two or more.
+
+Rule applied: "not reported" means the place read does not give a mean number of drugs. Where only the abstract was read, the entry says so, because the full text may hold it. Nothing is estimated.
+
+| Trial, arm | Achieved SBP (mm Hg) | Mean number of drugs | Source | Where | Level, tag | Card |
+|---|---|---|---|---|---|---|
+| SPRINT, intensive | 121.5 over 3.26 y (121.4 at 1 y) | 2.8 | SPRINT Research Group, N Engl J Med 2015;373:2103-2116, PMID 26551272, DOI 10.1056/NEJMoa1511939, PMC4689591 | Results, blood pressure paragraph; Figure 2 legend defines the count as drugs at exit of each visit | PMC full text, [V] | 02-targets-outcomes/2015-SPRINT.md line 41 |
+| SPRINT, standard | 134.6 over 3.26 y (136.2 at 1 y) | 1.8 | same | same | PMC full text, [V] | same |
+| ACCORD BP, intensive | 119.3 after year 1 | 3.4 (95% CI 3.4 to 3.5) | ACCORD Study Group, N Engl J Med 2010;362:1575-1585, PMID 20228401, DOI 10.1056/NEJMoa1001286, PMC4123215 | Results, blood pressure paragraph | PMC full text, [V] | 02-targets-outcomes/2010-ACCORD-BP.md lines 34 to 35 |
+| ACCORD BP, standard | 133.5 after year 1 | 2.1 | same | same | PMC full text, [V] | same |
+| ALLHAT, all three arms combined | not reported by arm in the abstract; the abstract gives differences only (amlodipine 0.8 and lisinopril 2 mm Hg above chlorthalidone at 5 y) | 2.0 (SD 1.0) at 5 y, all arms combined; 63% on 2 or more | Outcome paper: JAMA 2002;288:2981-2997, PMID 12479763, DOI 10.1001/jama.288.23.2981. Drug count: Cushman WC et al., J Clin Hypertens 2002;4:393-404, PMID 12461301, DOI 10.1111/j.1524-6175.2002.02045.x | Abstracts | abstract, [V] for the drug count and the differences; arm-level 5-year SBP is [U]: settled by the blood pressure table of the JAMA paper | 02-targets-outcomes/2002-ALLHAT.md line 25. New card line needed: same file, "mean 2.0 (SD 1.0) drugs at 5 y, 63% on 2 or more, PMID 12461301" |
+| ACCOMPLISH, benazepril plus amlodipine | 131.6 | not reported in the abstract (every patient took two by design; add-on use is in the full text) | Jamerson K et al., N Engl J Med 2008;359:2417-2428, PMID 19052124, DOI 10.1056/NEJMoa0806182 | Abstract, Results | abstract, [V] for SBP; drug count [U], settled by the Results text on add-on agents | 02-targets-outcomes/2008-ACCOMPLISH.md line 22 |
+| ACCOMPLISH, benazepril plus HCTZ | 132.5 | not reported in the abstract | same | same | same | same |
+| HOT, three diastolic target groups | not reported in the abstract (abstract gives diastolic falls of 20.3, 22.3, 24.3 mm Hg) | not reported in the abstract | Hansson L et al., Lancet 1998;351:1755-1762, PMID 9635947, DOI 10.1016/S0140-6736(98)04311-6 | Abstract | abstract; achieved SBP and drug use [U], settled by the achieved-pressure table and the step-therapy paragraph of the Lancet paper | 02-targets-outcomes/1998-HOT.md line 24 |
+| INVEST, verapamil strategy | not reported in the abstract (abstract gives percent at goal: 65.0% systolic) | not reported as a mean. At 24 months 81.5% took verapamil SR, 62.9% trandolapril, 43.7% HCTZ | Pepine CJ et al., JAMA 2003;290:2805-2816, PMID 14657064, DOI 10.1001/jama.290.21.2805 | Abstract, Results | abstract, [V] for the percentages; achieved SBP and any mean count [U], settled by the full text. Do not sum the percentages into a mean: they omit non-study drugs | not carded. New card needed: 02-targets-outcomes/2003-INVEST.md |
+| INVEST, atenolol strategy | not reported in the abstract (64.0% at systolic goal) | not reported as a mean. 77.5% atenolol, 60.3% HCTZ, 52.4% trandolapril | same | same | same | same |
+| IDNT, three arms | not reported in the abstract | not reported in the abstract | Lewis EJ et al., N Engl J Med 2001;345:851-860, PMID 11565517, DOI 10.1056/NEJMoa011303 | Abstract | abstract; both [U], settled by the Results paragraph on blood pressure and non-study drugs | not carded. New card needed: 02-targets-outcomes/2001-IDNT.md |
+| RENAAL, two arms | not reported in the abstract | not reported in the abstract | Brenner BM et al., N Engl J Med 2001;345:861-869, PMID 11565518, DOI 10.1056/NEJMoa011161 | Abstract | abstract; both [U], settled by the full text | not carded. New card needed: 02-targets-outcomes/2001-RENAAL.md |
+| VA NEPHRON-D, two arms | not reported in the abstract | not reported in the abstract | Fried LF et al., N Engl J Med 2013;369:1892-1903, PMID 24206457, DOI 10.1056/NEJMoa1303154 | Abstract | abstract; both [U], settled by the full text | cited in DECK-CORRECTIONS.md line 39, no card. New card needed: 02-targets-outcomes/2013-VA-NEPHRON-D.md |
+| ABCD hypertensive cohort, intensive | 132 (132/78) | not reported in the abstract | Estacio RO et al., Diabetes Care 2000;23 Suppl 2:B54-B64, PMID 10860192 (no DOI in PubMed). Companion: N Engl J Med 1998;338:645-652, PMID 9486993, DOI 10.1056/NEJM199803053381003 | Abstract, Results | abstract, [V] for pressure; drug count [U] | not carded. New card needed: 02-targets-outcomes/1998-ABCD.md |
+| ABCD hypertensive cohort, moderate | 138 (138/86) | not reported in the abstract | same | same | same | same |
+| ABCD normotensive cohort, intensive vs moderate (if wanted) | 128 (128/75) vs 137 (137/81) | not reported in the abstract | Schrier RW et al., Kidney Int 2002;61:1086-1097, PMID 11849464, DOI 10.1046/j.1523-1755.2002.00213.x | Abstract | abstract, [V] for pressure | same new card |
+| UKPDS 38, tight | 144 (144/82) | mean not reported; 29% needed 3 or more drugs at 9 years | UKPDS Group, BMJ 1998;317:703-713, PMID 9732337, PMC28659 | per card | [V] per card | 02-targets-outcomes/1998-UKPDS-38.md lines 23 to 24 |
+| UKPDS 38, less tight | 154 (154/87) | not reported | same | same | [V] per card | same |
+| MDRD, low goal | SBP not reported; the trial reported mean arterial pressure: 93.0 (SD 7.3) during follow-up | not reported in the abstract | Outcome: Klahr S et al., N Engl J Med 1994;330:877-884, PMID 8114857, DOI 10.1056/NEJM199403313301301. Pressure: Lazarus JM et al., Hypertension 1997;29:641-650, PMID 9040451, DOI 10.1161/01.hyp.29.2.641 | Abstract of Lazarus 1997 | abstract, [V] for MAP. Any systolic value for MDRD is a conversion and must not be plotted as measured; drug count [U], settled by the Lazarus full text | not carded. New card needed: 02-targets-outcomes/1994-MDRD.md |
+| MDRD, usual goal | MAP 97.7 (SD 7.7) | not reported in the abstract | same | same | same | same |
+| AASK, lower goal | 128 (128/78, SD 12/8) | 3.04, reported as drug classes | Wright JT Jr et al., JAMA 2002;288:2421-2431, PMID 12435255, DOI 10.1001/jama.288.19.2421 | Pressure: abstract. Drug classes: Table 2, row "Total No. of drug classes, mean" | Pressure: abstract, [V]. Drug classes: page summary of the publisher's full text, [S] until Table 2 is opened by eye | not carded. New card needed: 02-targets-outcomes/2002-AASK.md |
+| AASK, usual goal | 141 (141/85, SD 12/7) | 2.39, reported as drug classes | same | same | same | same |
+
+State of the figure: only SPRINT, ACCORD BP and AASK have both coordinates for each arm; ALLHAT has a drug count pooled across arms and no arm-level systolic in what was read; UKPDS has systolic and a proportion, not a mean. Ten of the fourteen trials cannot be placed on a two-axis plot from what this pass could open. The widely reproduced version of this figure descends from a consensus report (Bakris GL et al., Am J Kidney Dis 2000;36:646-661, PMID 10977801, DOI 10.1053/ajkd.2000.16225), whose abstract states only that more than 65% of people with diabetes and hypertension need two or more drugs to reach 130/80. Its per-trial drug counts are a secondary compilation and were not used.
+
+Two cautions for the builder. A "number of drugs" is counted differently across trials (drugs at visit exit in SPRINT, drug classes in AASK, study drugs only in several others), so the axis needs that said. MDRD and AASK targeted mean arterial pressure and HOT and ABCD targeted diastolic pressure; a systolic axis is a re-reading of those trials.
+
+---
+
+### Figure 3. Nonpharmacologic interventions: dose and systolic effect with and without hypertension
+
+What it teaches: each lifestyle intervention has a dose and an expected systolic fall, larger in hypertension, and the largest ones are comparable to one drug.
+
+Guideline table: the 2025 AHA/ACC guideline has one. Table 12, "Lifestyle and Stress Reduction Interventions to Lower Blood Pressure", Circulation 2025;152:e142 (PMID 40811497, DOI 10.1161/CIR.0000000000001356), modified from the 2017 table (Whelton PK et al., Hypertension 2018;71:1269-1324, PMID 29133354). Read from the owner's guideline PDF, [V e142 Table 12]. It is newer than the 2017 table and addresses the question, so it governs. The engine's card holds only the potassium row and a mention of handgrip: new card lines needed in 00-guidelines/2025-AHA-ACC.md section 7, one per row below.
+
+Guideline's own caution, to be printed with the figure: inclusion criteria and comparators differ between interventions, so the ranges do not rank them against each other.
+
+| Intervention | Dose or goal (Table 12) | SBP change with hypertension (mm Hg) | SBP change without hypertension (mm Hg) | Guideline references for the row | Primary meta-analysis behind it, with its own numbers | Level, tag |
+|---|---|---|---|---|---|---|
+| Weight loss | Sustained loss of 5% or more of body weight, or BMI down by 3 kg/m2 or more; about 1 mm Hg per kg lost | -6 to -8 | -3 to -5 | Neter 2003; Yang 2023; Fu 2020; 2013 AHA/ACC/TOS obesity guideline | Neter JE et al., Hypertension 2003;42:878-884, PMID 12975389, DOI 10.1161/01.HYP.0000094221.86888.AE: 25 RCTs, 4874 participants; net loss 5.1 kg gave SBP -4.44 (95% CI -5.93 to -2.95) and DBP -3.57; per kg, SBP -1.05 (-1.43 to -0.66). Also Yang S et al., J Clin Hypertens 2023;25:404-415, PMID 37141231 (abstract not read) | Table [V guideline PDF]; Neter [V abstract] |
+| DASH eating pattern | Diet rich in fruit, vegetables, whole grains and low-fat dairy, with less saturated and total fat | -5 to -8 | -3 to -7 | Filippou 2020; Fu 2020; Schwingshackl 2019; Gay 2016; 2013 lifestyle guideline | Filippou CD et al., Adv Nutr 2020;11:1150-1160, PMID 32330233, DOI 10.1093/advances/nmaa041: 30 RCTs, 5545 participants; SBP -3.2 (-4.2 to -2.3), DBP -2.5 (-3.5 to -1.5); hypertension status did not modify the effect. Fu J et al., J Am Heart Assoc 2020;9:e016804, PMID 32975166, DOI 10.1161/JAHA.120.016804 (network meta-analysis, 120 articles, 14 923 participants): DASH against usual care, SBP 6.97 lower (95% credible interval 4.50 to 9.47). Trials: Appel LJ et al., N Engl J Med 1997;336:1117-1124, PMID 9099655; Sacks FM et al., N Engl J Med 2001;344:3-10, PMID 11136953 | Table [V guideline PDF]; Filippou and Fu [V abstract]. Note: Filippou's pooled estimate sits below the table's range |
+| Sodium reduction | Below 2300 mg/d as the optimal goal, aiming for an ideal below 1500 mg/d | -6 to -8 | -1 to -4 | Aburto 2013; Filippini 2021; Graudal 2020; Lai 2022; 2013 lifestyle guideline; Filippini 2022 | Aburto NJ et al., BMJ 2013;346:f1326, PMID 23558163, DOI 10.1136/bmj.f1326: adults, SBP -3.39 (2.46 to 4.31), DBP -1.54 (0.98 to 2.11). Filippini T et al., Circulation 2021;143:1542-1567, PMID 33586450, DOI 10.1161/CIRCULATIONAHA.120.050371: 85 trials, an approximately linear dose-response over 0.4 to 7.6 g/d with no flattening at either end, steeper in hypertension | Table [V guideline PDF]; both [V abstract]. DASH-Sodium is already cited at 07-matrix-audit/cell-audit.md line 144 |
+| Salt substitute (table row; not in the brief's list) | Replace sodium chloride with a substitute of 25 to 30% potassium chloride | -5 to -7 | -5 | Greenwood 2024; Neal 2021 (SSaSS); Aliasgharzadeh 2022; Tsai 2022 | Neal B et al., N Engl J Med 2021;385:1067-1077, PMID 34459569 (abstract not read in this pass) | Table [V guideline PDF]; no primary number given here |
+| Potassium | 3500 to 5000 mg/d, ideally from diet, or a moderate supplement below 80 mmol | -6 | -3 to -6 | Aburto 2013; Filippini 2020; Filippini 2017 | Aburto NJ et al., BMJ 2013;346:f1378, PMID 23558164, DOI 10.1136/bmj.f1378: 22 RCTs, 1606 participants; SBP -3.49 (1.82 to 5.15), DBP -1.96; the effect was seen in hypertension and not in those without it; SBP -7.16 (1.91 to 12.41) at an intake of 90 to 120 mmol/d. Filippini T et al., Int J Cardiol 2017;230:127-135, PMID 28024910, DOI 10.1016/j.ijcard.2016.12.048: in hypertension SBP -4.48 (3.07 to 5.90), DBP -2.96. Filippini T et al., J Am Heart Assoc 2020;9:e015719, PMID 32500831, DOI 10.1161/JAHA.119.015719: U-shaped relation, the fall weakening above a 30 mmol/d difference and pressure rising above about 80 mmol/d | Table [V guideline PDF, already in card line 86]; all three [V abstract] |
+| Alcohol moderation | Abstinence as the optimal goal; in drinkers, cut intake by more than half to at most 2 drinks/d in men or 1 in women | -4 to -6 | -3 | Roerecke 2017 | Roerecke M et al., Lancet Public Health 2017;2:e108-e120, PMID 29253389, DOI 10.1016/S2468-2667(17)30003-8: 36 trials, 2865 participants; no significant fall at 2 or fewer drinks/d at baseline; at 6 or more drinks/d with about a 50% cut, SBP -5.50 (-6.70 to -4.30), DBP -3.97 (-4.70 to -3.25) | Table [V guideline PDF]; Roerecke [V abstract] |
+| Aerobic exercise | 90 to 150 min/wk at 65 to 75% of heart rate reserve | -4 to -8 | -2 to -7 | Fu 2020; Cornelissen 2013; Edwards 2023; 2013 lifestyle guideline; Rijal 2024 | Cornelissen VA, Smart NA, J Am Heart Assoc 2013;2:e004473, PMID 23525435, DOI 10.1161/JAHA.112.004473 (93 trials, 5223 participants): endurance SBP -3.5 (-4.6 to -2.3) overall; -8.3 (-10.7 to -6.0) in hypertension, -2.1 (-3.3 to -0.83) in prehypertension, -0.75 (-2.2 to 0.69) with normal pressure. Edwards JJ et al., Br J Sports Med 2023;57:1317-1326, PMID 37491419, DOI 10.1136/bjsports-2022-106503 (270 trials, 15 827 participants): -4.49/-2.53 | Table [V guideline PDF]; both [V abstract] |
+| Dynamic resistance | 90 to 150 min/wk at 50 to 80% of 1-repetition maximum; 6 exercises, 3 sets each, 10 repetitions per set | -2 to -7 | -2 to -5 | Cornelissen 2013; Edwards 2023; Henkin 2023; MacDonald 2016 | MacDonald HV et al., J Am Heart Assoc 2016;5:e003231, PMID 27680663, DOI 10.1161/JAHA.116.003231 (64 studies, 2344 participants): SBP -3.0, DBP -2.1 overall; about 6/5 in hypertension, 3/3 in prehypertension, 0/1 with normal pressure. Cornelissen 2013: SBP -1.8 (-3.7 to -0.011). Edwards 2023: -4.55/-3.04 | Table [V guideline PDF]; all [V abstract] |
+| Isometric resistance | Handgrip 4 x 2 min with 1 min rest, at 30 to 40% of maximum voluntary contraction, 3 sessions/wk | -5 to -10 | -4 to -6 | Fu 2020; Carlson 2014; Cornelissen 2013; Edwards 2023; Edwards 2022; Hansford | Carlson DJ et al., Mayo Clin Proc 2014;89:327-334, PMID 24582191, DOI 10.1016/j.mayocp.2013.10.030 (9 trials, 223 participants): SBP -6.77 (-7.93 to -5.62), DBP -3.96. Cornelissen 2013 (5 groups): -10.9 (-14.5 to -7.4). Edwards 2023: -8.24/-4.00, ranked first for SBP (SUCRA 98.3%) | Table [V guideline PDF]; all [V abstract]. Small trials: say so on the figure |
+| Transcendental meditation, slow breathing (table rows; not in the brief's list) | 2 x 20 min/d; device-guided breathing below 10 breaths/min for 15 min/d | -5 to -7; -5 | -5; -5 | Fu 2020; Ooi 2017 | Fu 2020 as above | Table [V guideline PDF]. COR 2b for both, card line 89 |
+
+Three things the figure should carry. The table's ranges are the guideline's approximations and are wider than several of the pooled estimates behind them. Potassium "without hypertension" is given as -3 to -6 in the table, while Aburto 2013 found no effect in people without hypertension: a divergence between the table and one of its own references, worth a footnote. The potassium dose has a ceiling: Filippini 2020 found pressure rising at supplements above about 80 mmol/d, which is the reason for the table's "below 80 mmol".
+
+---
+
+### Figure 4. Usual blood pressure and vascular mortality by decade of age (Prospective Studies Collaboration)
+
+What it teaches: vascular mortality rises log-linearly with usual pressure from at least 115 over 75, with no threshold, at every age.
+
+Source: Lewington S, Clarke R, Qizilbash N, Peto R, Collins R; Prospective Studies Collaboration. Lancet 2002;360:1903-1913. PMID 12493255. DOI 10.1016/S0140-6736(02)11911-8. Correction: Lancet 2003;361:1060. Level read: abstract only. Not carded: new card needed, 02-targets-outcomes/2002-PSC.md.
+
+Claims and numbers exactly as the abstract gives them, all [V abstract]:
+
+| Item | Value |
+|---|---|
+| Design | Meta-analysis of individual participant data, 61 prospective observational studies |
+| Participants | One million adults with no vascular disease recorded at baseline |
+| Follow-up | 12.7 million person-years |
+| Deaths at ages 40 to 89 | About 56 000 vascular (12 000 stroke, 34 000 ischaemic heart disease, 10 000 other vascular) and 66 000 other |
+| Exposure | "Usual" pressure: corrected for regression dilution, related to mortality in each decade of age at death |
+| Lower limit of the relation | The proportional difference in risk per given absolute difference in usual pressure is about the same down to at least 115 systolic and 75 diastolic, below which there is little evidence |
+| Ages 40 to 69, per 20 mm Hg usual systolic (or about 10 mm Hg usual diastolic) | More than a twofold difference in stroke death rate; twofold differences in death rates from ischaemic heart disease and from other vascular causes |
+| Ages 80 to 89 against 40 to 49 | Proportional differences about half as extreme; annual absolute differences in risk greater in old age |
+| Sex and stroke type | Age-specific associations similar in men and women, and for cerebral haemorrhage and cerebral ischaemia |
+| Which index | For prediction from a single measurement, the mean of systolic and diastolic is slightly more informative than either alone; pulse pressure much less |
+| Conclusion | No evidence of a threshold down to at least 115/75 |
+
+Wording points for the builder, each a place the common slide goes wrong:
+1. The paper says "vascular mortality", by cause. "Cardiovascular mortality doubles" is a fair shorthand only for ischaemic heart disease and other vascular death; for stroke the abstract says more than twofold.
+2. The doubling statement is made for ages 40 to 69. At 80 to 89 the relative slope is about half as steep, so one doubling line across all decades misstates the paper.
+3. The 20 over 10 increment is of usual pressure, not of a single office reading.
+4. It is observational: an association across people, not the effect of lowering pressure in one of them. The engine's rule "an association is not an order" applies.
+
+Not available at the level read, all [U]: the age-specific hazard ratios per 20 mm Hg lower usual systolic for each decade and each cause (the numbers needed to draw five sloped lines to scale), and the absolute death rates on the vertical axis. What settles it: the paper's figures of stroke and ischaemic heart disease mortality by decade and their floating absolute risks, opened in the Lancet full text. Until then the figure can be drawn only as a schematic of the stated claims (parallel log-linear lines by decade, steeper relative slope at younger age, higher absolute level at older age), and should say it is a schematic.
+
+---
+
+### Figure 5. Two-drug combinations: preferred, acceptable, avoided
+
+What it teaches: combine across mechanisms, never within the renin-angiotensin system, and know which preferences rest on an outcome trial and which on pressure alone.
+
+Newest guidance that addresses it: 2025 AHA/ACC (Section 5.2.4, e149 to e153, guideline PDF) and 2024 ESC (Section 8.3 and Recommendation Table 16, advance article pages 49 to 51; McEvoy JW et al., Eur Heart J 2024;45(38):3912-4018, PMID 39210715, DOI 10.1093/eurheartj/ehae178, guideline PDF). The engine's ESC card says its recommendation tables did not come through automated extraction; Recommendation Table 16 was read here from the owner's PDF, so the Class and Level labels below can replace the card's [S] tags. Card paths: 00-guidelines/2025-AHA-ACC.md section 8; 00-guidelines/2024-ESC.md lines 45 to 46; 00-guidelines/2023-ESH.md line 55.
+
+#### What each guideline says
+
+| Statement | 2025 AHA/ACC | 2024 ESC | Tag |
+|---|---|---|---|
+| Start with two drugs | Stage 2: two first-line agents of different classes, ideally one pill, COR 1, LOE B-R. Stage 1: a single agent is reasonable, COR 2a, LOE C-EO | Combination for most with confirmed hypertension (140/90 or higher), Class I, Level B; single pill, Class I, Level B. Exceptions: age 85 or older, symptomatic orthostatic hypotension, moderate to severe frailty, elevated pressure with an indication | [V e149] and [V guideline PDF, Rec Table 16] |
+| Preferred pair | Supportive text: available trial evidence supports a RAS blocker with either a thiazide-type diuretic or a dihydropyridine CCB as initial therapy; few trials compare combinations head to head | A RAS blocker (ACE inhibitor or ARB) with a dihydropyridine CCB or a diuretic | [V e152] and [V guideline PDF] |
+| Three drugs | Preferred triple is ACE inhibitor or ARB, CCB and thiazide-like diuretic (Figure 8) | RAS blocker, dihydropyridine CCB and thiazide or thiazide-like diuretic, Class I, Level B | [V e178] and [V guideline PDF] |
+| Two RAS blockers | ACE inhibitor, ARB and/or renin inhibitor together: COR 3 Harm, LOE A | ACE inhibitor with ARB: Class III, Level A | [V e149] and [V guideline PDF] |
+| Same class or same system | Avoid two drugs of one class, or two that act on the same control system | not stated as a recommendation | [V e153] |
+| Stated exceptions | Thiazide-type with potassium-sparing diuretic; thiazide-type with loop diuretic; dihydropyridine with nondihydropyridine CCB in selected patients | not stated | [V e153] |
+| Beta blocker with nondihydropyridine CCB | Avoid routine use: bradycardia and heart block (Table 13 comment) | Should not be combined | [V e150 Table 13] and [V guideline PDF, Section 9] |
+| Beta blocker in a pair | Reserved for compelling indications | Combine with any other major class when there is a compelling indication (angina, post-infarction, HFrEF, rate control), Class I, Level A | [V e149] and [V guideline PDF] |
+
+#### The grid, as plain data
+
+| Pair | Standing | Trial or analysis behind it | Numbers | Level, tag | Card |
+|---|---|---|---|---|---|
+| ACE inhibitor or ARB + dihydropyridine CCB | Preferred (both guidelines) | ACCOMPLISH: Jamerson K et al., N Engl J Med 2008;359:2417-2428, PMID 19052124, DOI 10.1056/NEJMoa0806182 | 11 506 patients; primary outcome 9.6% vs 11.8%, HR 0.80 (0.72 to 0.90) for benazepril plus amlodipine against benazepril plus HCTZ; pressures 131.6/73.3 vs 132.5/74.4 | abstract, [V] | 02-targets-outcomes/2008-ACCOMPLISH.md |
+| ACE inhibitor or ARB + thiazide or thiazide-like diuretic | Preferred (both guidelines) | Guideline text; class rationale that the pair offsets potassium effects | none | [V e149 synopsis] | 00-guidelines/2025-AHA-ACC.md section 8 |
+| Dihydropyridine CCB + thiazide-type diuretic | Acceptable: two first-line classes of different mechanism; no head-to-head outcome trial in this base | none carded | none | [U]: no card and no trial opened. What settles it: a carded outcome trial of this pair | new card line needed if the cell is to carry a trial |
+| Beta blocker + another major class | Acceptable with a compelling indication | Guideline text | none | [V guideline PDF, ESC Rec Table 16] | 00-guidelines/2024-ESC.md line 45 |
+| Beta blocker + thiazide | Acceptable with a compelling indication; the older default, displaced | ASCOT-BPLA: Dahlof B et al., Lancet 2005;366:895-906, PMID 16154016, DOI 10.1016/S0140-6736(05)67185-1 | 19 257 patients; amlodipine adding perindopril against atenolol adding bendroflumethiazide: primary endpoint HR 0.90 (0.79 to 1.02), stroke 0.77 (0.66 to 0.89), all-cause death 0.89 (0.81 to 0.99), new diabetes 0.70 (0.63 to 0.78) | abstract, [V] | not carded. New card needed: 02-targets-outcomes/2005-ASCOT-BPLA.md |
+| Thiazide-type + potassium-sparing diuretic; thiazide-type + loop | Acceptable: named exceptions to the same-class rule | Guideline text | none | [V e153] | 03-drugs-resistant/diuretics-in-depth.md |
+| ACE inhibitor + ARB | Avoided: COR 3 Harm, LOE A; Class III, Level A | ONTARGET: N Engl J Med 2008;358:1547-1559, PMID 18378520, DOI 10.1056/NEJMoa0801317. VA NEPHRON-D: N Engl J Med 2013;369:1892-1903, PMID 24206457, DOI 10.1056/NEJMoa1303154 | ONTARGET: no benefit (RR 0.99), renal dysfunction 13.5% vs 10.2%, pressure 2.4/1.4 lower. VA NEPHRON-D: 1448 patients, stopped early; primary HR 0.88 (0.70 to 1.12); hyperkalemia 6.3 vs 2.6 and acute kidney injury 12.2 vs 6.7 events per 100 person-years | ONTARGET [V] per card; VA NEPHRON-D [V abstract] | 02-targets-outcomes/2008-ONTARGET.md; DECK-CORRECTIONS.md line 39 |
+| ACE inhibitor or ARB + direct renin inhibitor | Avoided: COR 3 Harm, LOE A | ALTITUDE: Parving HH et al., N Engl J Med 2012;367:2204-2213, PMID 23121378, DOI 10.1056/NEJMoa1208799 | 8561 patients, stopped early; primary HR 1.08 (0.98 to 1.20); potassium 6 mmol/L or higher 11.2% vs 7.2%; hypotension 12.1% vs 8.3% | abstract, [V] | not carded: 03-drugs-resistant/drug-classes.md line 69 tags ONTARGET and ALTITUDE "not opened". New card line needed there |
+| Beta blocker + nondihydropyridine CCB | Avoided: bradycardia and heart block | Guideline text | none | [V e150 Table 13; V ESC Section 9] | 00-guidelines/2024-ESC.md line 45 |
+| Two drugs of one class | Avoided | Guideline text | none | [V e153] | none |
+
+Why two drugs at all, as an optional caption line: in 42 factorial trials (10 968 participants), adding a drug of another class gave about five times the extra systolic fall of doubling the first drug's dose (ratio 0.22, 95% CI 0.19 to 0.25) (Wald DS et al., Am J Med 2009;122:290-300, PMID 19272490, DOI 10.1016/j.amjmed.2008.09.038; [V abstract]; cited by the 2025 guideline as its reference 2 for this section).
+
+Divergence to record, not to resolve silently: neither newest guideline ranks ACE inhibitor plus CCB above ACE inhibitor plus thiazide. The 2025 text does not cite ACCOMPLISH in this section and the 2024 ESC text does not cite it at all; both name the two pairs as equally preferred. A figure that draws CCB as "preferred" and thiazide as merely "acceptable" follows ACCOMPLISH and not the guidelines. Under the owner's rule that the newest guidance addressing the question wins, the two pairs share one tier and ACCOMPLISH is shown as the one outcome trial between them, with its comparator (hydrochlorothiazide, not chlorthalidone) named. ESH 2023 agrees with the shared tier (card 00-guidelines/2023-ESH.md line 55).
+
+---
+
+### Figure 6. The KDIGO CKD heat map: GFR and albuminuria categories and the risk colour of each cell
+
+What it teaches: prognosis in CKD is read from two axes at once, and albuminuria moves a patient across risk bands at any GFR.
+
+Which edition: the grid and its thresholds are those of KDIGO 2012. The KDIGO 2024 CKD guideline (Kidney Int 2024;105(4S):S117-S314, PMID 38490803, DOI 10.1016/j.kint.2023.10.018) has no abstract in PubMed and its text was not opened, so "unchanged in 2024" is [S]: it rests on the engine's card (00-guidelines/KDIGO-2021-BP-CKD.md line 80, itself [S]) and on the 2026 AHA/ACC/ADA/ASN guideline, which reproduces the KDIGO heat map as its Figure 2 and uses the same categories (owner's PDF; Ndumele CE et al., J Am Coll Cardiol 2026;87(22S), DOI 10.1016/j.jacc.2026.03.056). What settles it: Figure 1 or 2 of the KDIGO 2024 PDF.
+
+#### Axes
+
+| GFR category | eGFR (mL/min/1.73 m2) | Descriptor (KDIGO 2012) |
+|---|---|---|
+| G1 | 90 or higher | Normal or high |
+| G2 | 60 to 89 | Mildly decreased |
+| G3a | 45 to 59 | Mildly to moderately decreased |
+| G3b | 30 to 44 | Moderately to severely decreased |
+| G4 | 15 to 29 | Severely decreased |
+| G5 | below 15 | Kidney failure |
+
+| Albuminuria category | Urine ACR (mg/g) | Descriptor |
+|---|---|---|
+| A1 | below 30 | Normal to mildly increased |
+| A2 | 30 to 300 | Moderately increased |
+| A3 | above 300 | Severely increased |
+
+Thresholds: [V, PMC full text] from Chen TK, Knicely DH, Grams ME, JAMA 2019;322:1294-1304, PMID 31573641, DOI 10.1001/jama.2019.14745, PMC7015670, which states the six GFR categories and three ACR categories and attributes the figure to KDIGO 2012. The descriptors are [S] (standard KDIGO wording, not in the text read). In SI units the ACR boundaries are 3 and 30 mg/mmol [S].
+
+#### The 18 cells
+
+| | A1 | A2 | A3 |
+|---|---|---|---|
+| G1 | green | yellow | orange |
+| G2 | green | yellow | orange |
+| G3a | yellow | orange | red |
+| G3b | orange | red | red |
+| G4 | red | red | red |
+| G5 | red | red | red |
+
+Colour key, [V, PMC full text, Chen 2019 figure legend]: green, low risk (no CKD if there is no other marker of kidney disease); yellow, moderately increased risk; orange, high risk; red, very high risk. The risk is of CKD progression among other outcomes.
+
+Cell assignment, level and tag: the split between the non-red and red cells is [V, guideline PDF]: the 2026 AHA/ACC/ADA/ASN guideline's footnote names moderate to high risk as G1 to G2 with A2 to A3, G3a with A1 to A2 and G3b with A1, and very high risk as G3a with A3, G3b with A2 to A3 and G4 to G5. That matches the grid above cell for cell. Which of the non-red cells is yellow and which is orange is [S]: it is the standard KDIGO 2012 assignment and no text opened in this pass states it cell by cell. What settles it: the KDIGO figure itself.
+
+One boundary to rule on before drawing: KDIGO writes A2 as 30 to 300 and A3 as above 300 mg/g; the 2026 AHA/ACC/ADA/ASN footnote writes A2 as 30 to below 300 and A3 as 300 or higher. A value of exactly 300 falls in different cells. KDIGO owns the classification, so the grid uses KDIGO's wording and the divergence is recorded here.
+
+Card: new card needed, 00-guidelines/KDIGO-2024-CKD.md (or a section in KDIGO-2021-BP-CKD.md under its existing "CKD criteria" heading), holding the two axis tables, the 18 cells and the tags above. Engine note: this figure is a prognosis grid. Under the engine's rule a reduced eGFR is the kidney as a cause and albuminuria is damage, so the two axes of this figure are not the same kind of thing on the map.
+
+---
+
+### Figure 7. Renal denervation, sham-controlled trials: between-group difference in ambulatory systolic pressure
+
+What it teaches: against sham, second-generation renal denervation lowers ambulatory systolic pressure by a few mm Hg, about one drug's worth, and the on-drug trials are the least consistent.
+
+All differences are denervation minus sham, in mm Hg; negative favours denervation.
+
+| Trial | Device | Background | n (RDN/sham) | Ambulatory endpoint | Time point | Difference (interval) | Primary met | Source | Level, tag | Card |
+|---|---|---|---|---|---|---|---|---|---|---|
+| SPYRAL HTN-OFF MED Pivotal | RF, multi-electrode | Off drugs | 331 (166/165) | 24-h SBP | 3 months | -3.9 (Bayesian 95% credible interval -6.2 to -1.6) | Yes | Bohm M et al., Lancet 2020;395:1444-1451, PMID 32234534, DOI 10.1016/S0140-6736(20)30554-7 | abstract, [V] | 03-drugs-resistant/2020-SPYRAL-HTN-OFF-MED-Pivotal.md |
+| SPYRAL HTN-ON MED, full trial | RF, multi-electrode | On 1 to 3 drugs | 337 (206/131) | 24-h SBP | 6 months | -1.9 (95% CI -4.4 to 0.5), P=0.12 | No | Kandzari DE et al., J Am Coll Cardiol 2023;82:1809-1823, PMID 37914510, DOI 10.1016/j.jacc.2023.08.045 | abstract, [V] | 03-drugs-resistant/2023-SPYRAL-HTN-ON-MED.md |
+| SPYRAL HTN-ON MED, pilot (subset of the full trial; do not plot as a separate trial) | RF | On 1 to 3 drugs | 80 (38/42) | 24-h SBP | 6 months | -7.4 (-12.5 to -2.3) | n/a | Kandzari DE et al., Lancet 2018;391:2346-2355, PMID 29803589, DOI 10.1016/S0140-6736(18)30951-6 | abstract, [V] | same |
+| RADIANCE-HTN SOLO | Ultrasound | Off drugs | 146 (74/72) | Daytime ambulatory SBP | 2 months | -6.3 (95% CI -9.4 to -3.1) | Yes | Azizi M et al., Lancet 2018;391:2335-2345, PMID 29803590, DOI 10.1016/S0140-6736(18)31082-1 | abstract, [V] | 03-drugs-resistant/2018-RADIANCE-HTN-SOLO.md |
+| RADIANCE-HTN TRIO | Ultrasound | Resistant, on a triple single pill | 136 (69/67) | Daytime ambulatory SBP | 2 months | median difference -4.5 (95% CI -8.5 to -0.3) | Yes | Azizi M et al., Lancet 2021;397:2476-2486, PMID 34010611, DOI 10.1016/S0140-6736(21)00788-1 | abstract, [V] | 03-drugs-resistant/2021-RADIANCE-HTN-TRIO.md |
+| RADIANCE II | Ultrasound | Off drugs | 224 (150/74) | Daytime ambulatory SBP | 2 months | -6.3 (95% CI -9.3 to -3.2) | Yes | Azizi M et al., JAMA 2023;329:651-661, PMID 36853250, DOI 10.1001/jama.2023.0713, PMC9975904 | abstract, [V] | 03-drugs-resistant/2023-RADIANCE-II.md |
+| TARGET BP I | Alcohol | On 2 to 5 drugs | 301 (148/153) | 24-h SBP | 3 months | -3.2 (95% CI -6.3 to 0.0), P=0.0487 | Yes, marginal | Kandzari DE et al., Circulation 2024;149:1875-1884, PMID 38587557, DOI 10.1161/CIRCULATIONAHA.124.069291 | abstract, [V] | 03-drugs-resistant/2024-TARGET-BP-I.md |
+| SYMPLICITY HTN-3 (first generation) | RF, single electrode | Severe resistant | 535 (364/171) | 24-h SBP (secondary; primary was office) | 6 months | -1.96 (95% CI -4.97 to 1.06) | No | Bhatt DL et al., N Engl J Med 2014, PMID 24678939 | [V] per card | 03-drugs-resistant/renal-denervation.md section 2 |
+| REQUIRE | Ultrasound | Resistant, on drugs (Japan, South Korea) | 143 (72/71) | 24-h SBP | 3 months | -0.1 (95% CI -5.5 to 5.3), P=0.971 | No | Kario K et al., Hypertens Res 2022;45:221-231, PMID 34654905, DOI 10.1038/s41440-021-00754-7, PMC8766280 | abstract, [V] | not carded. New card needed: 03-drugs-resistant/2022-REQUIRE.md |
+| Iberis-HTN | RF, multi-electrode | On standardized triple therapy (China) | 217 (107/110) | 24-h SBP | 6 months | -9.4 (95% CI -12.8 to -5.9) | Yes | Jiang X et al., Circulation 2024;150:1588-1598, PMID 39229700, DOI 10.1161/CIRCULATIONAHA.124.069215, PMC11548818 | abstract, [V] | not carded. New card needed: 03-drugs-resistant/2024-Iberis-HTN.md |
+| Netrod RDN | RF, six-electrode | China | 205 (139/66) per the meta-analysis table | 24-h SBP | 6 months | not available: PubMed holds no abstract | n/a | Li Y et al., Eur Heart J 2024;45:4761-4764, PMID 39431289, DOI 10.1093/eurheartj/ehae703, PMC11578641 | [U]: settled by opening the PMC full text | not carded |
+
+#### The pooled estimate, checked
+
+The engine's card (03-drugs-resistant/renal-denervation.md section 4, last table row) holds "-4.4 (95% CI -6.1 to -2.7)" for 24-h systolic pressure across ten sham-controlled trials, tagged [S] with the original not opened, and notes that an audit corrected the sign of the interval.
+
+Checked against the original: Vukadinovic D, Lauder L, Kandzari DE, et al. Circulation 2024;150:1599-1611. PMID 39355923. DOI 10.1161/CIRCULATIONAHA.124.069709. PMC11560572 (abstract and PMC full text read).
+
+| Item | Value | Tag |
+|---|---|---|
+| Trials and patients | Ten trials graded high quality, 2478 patients, on or off drugs | [V] |
+| 24-h SBP, RDN minus sham | -4.4 (95% CI -6.1 to -2.7); the journal abstract prints it as a reduction of 4.4 (2.7 to 6.1) | [V] |
+| 24-h DBP | -2.6 (-3.6 to -1.5) | [V] |
+| Office SBP | -6.6 (-9.7 to -3.6) | [V] |
+| Daytime SBP | -5.2 (-7.6 to -2.8) | [V, PMC full text] |
+| Heterogeneity, 24-h SBP | I2 68%; sources named as Iberis-HTN and Netrod RDN | [V, PMC full text] |
+| 24-h SBP without those two | -3.3 (-4.3 to -2.2), I2 5% | [V, PMC full text] |
+| On-drug versus off-drug trials | No difference (P for interaction 0.62 for 24-h SBP) | [V] |
+| By modality, ambulatory SBP | RF -5.2; ultrasound -4.8; alcohol -2.4; P for interaction 0.18 | [V, PMC full text] |
+
+Verdict on the card: the sign and the interval are correct as the card now holds them. A negative point estimate with a negative interval, -6.1 to -2.7, is what the paper reports, and it is consistent with the individual trials above, whose estimates run from -0.1 to -9.4. The tag can be promoted from [S] to [V] with PMID 39355923: new card line needed in 03-drugs-resistant/renal-denervation.md section 4, replacing the secondary attribution, and adding the estimate without the two Chinese trials, -3.3 (-4.3 to -2.2), since that is the figure closest to the six trials the card lists. The same check should be repeated wherever the card's row is quoted (03-drugs-resistant/resistant-htn-algorithm.md), under the rule that a number corrected in a card is corrected everywhere.
+
+Cautions for the builder:
+1. The endpoints differ. RADIANCE trials report daytime ambulatory systolic pressure and the others 24-hour; TRIO reports a median difference; SPYRAL OFF MED reports a Bayesian credible interval. A single forest axis needs each row labelled, or two panels.
+2. SPYRAL ON MED's pilot is inside the full trial. Plot one of them.
+3. The trials in the pooled estimate are not the six in the card's table: the ten include first-generation and Chinese trials. Do not draw the pooled diamond under six rows as if it summarised them.
+4. No trial has cardiovascular outcomes; the 2025 guideline gives COR 2b, LOE B-R (card 00-guidelines/2025-AHA-ACC.md section 10).
+
+---
+
+### Sources opened in this pass
+
+PubMed abstracts (retrieved from PubMed, DOIs as given beside each entry above): 14657064, 11565517, 11565518, 24206457, 9486993, 10860192, 11849464, 8114857, 12435255, 12493255, 23121378, 10977801, 12461301, 9040451, 7574193, 12479763, 9635947, 19052124, 12975389, 32330233, 32975166, 23558163, 33586450, 23558164, 32500831, 29253389, 23525435, 37491419, 27680663, 24582191, 19272490, 28024910, 39355923, 38490803 (no abstract), 10924499, 11815627, 12045255, 29351514, 29873596, 31427727, 10977869, 20236700, 15723979, 25176015, 16154016, 34654905, 39229700, 39431289 (no abstract).
+
+PubMed Central full text: PMC4689591 (SPRINT), PMC4123215 (ACCORD BP), PMC28659 (UKPDS 38), PMC11560572 (renal denervation meta-analysis), PMC7015670 (CKD review holding the KDIGO 2012 categories and colour key).
+
+Owner's guideline PDFs, read locally: 2025 AHA/ACC (Table 12 at e142; Section 5.2.4 at e149 to e153; Table 13 at e150 to e152), 2024 ESC (Section 8.3 and Recommendation Table 16), 2026 AHA/ACC/ADA/ASN CKM guideline (Figure 2 legend and the risk-category footnote).
+
+Publisher page, through a page summary only: JAMA 2002;288:2421 (AASK Table 2).
+
+Not opened, and what each would settle: NEJM full texts of IDNT, RENAAL, VA NEPHRON-D, ACCOMPLISH, MDRD and ABCD and the Lancet full text of HOT (achieved systolic pressure and drug counts for Figure 2); JAMA full texts of ALLHAT and INVEST (arm-level systolic pressure; any mean drug count); the Lancet full text of the Prospective Studies Collaboration (age-specific hazard ratios and absolute rates for Figure 4); the KDIGO 2024 PDF (confirmation that the grid is unchanged, and the yellow and orange cells); the Netrod full text in PMC.
