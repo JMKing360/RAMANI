@@ -536,6 +536,17 @@
    "10.1210/clinem/dgaf472"
   ]
  },
+ "hypertension/00-guidelines/2026-AHA-ASA-AIS": {
+  "title": "2026 AHA/ASA Guideline for the Early Management of Acute Ischemic Stroke: blood pressure",
+  "pmids": [
+   "41582814",
+   "42507797",
+   "17157679"
+  ],
+  "dois": [
+   "10.1161/STR.0000000000000513"
+  ]
+ },
  "hypertension/00-guidelines/2026-ESC-CKD": {
   "title": "2026 ESC Guidelines: cardiovascular disease and chronic kidney disease",
   "pmids": [],
@@ -559,6 +570,7 @@
  "hypertension/00-guidelines/comparison-table": {
   "title": "Cross-guideline comparison: AHA/ACC 2025, ESC 2024, ESH 2023, KDIGO 2021, Endocrine Society 2025",
   "pmids": [
+   "36418425",
    "26414968",
    "40366680"
   ],
@@ -1378,6 +1390,9 @@
    "11937178",
    "19052124",
    "29463627",
+   "760743",
+   "4700009",
+   "6116286",
    "40888730",
    "41794437",
    "40587141",
@@ -1940,6 +1955,7 @@
   "title": "Topic: Drug- and Substance-Induced Hypertension",
   "pmids": [
    "40203844",
+   "36418425",
    "29253389",
    "11494093",
    "8759093",
@@ -2036,7 +2052,12 @@
   "title": "Topic: Renal Parenchymal Disease (CKD as a Cause and Consequence of Hypertension)",
   "pmids": [
    "19962808",
-   "19218474"
+   "19218474",
+   "19153263",
+   "28157814",
+   "17699236",
+   "32278617",
+   "24398888"
   ],
   "dois": []
  },
@@ -2358,7 +2379,9 @@
    "15564546",
    "23867200",
    "31408137",
-   "12642361"
+   "12642361",
+   "20435835",
+   "36418425"
   ],
   "dois": [
    "10.1016/S0140-6736(08)60655-8",
@@ -2376,7 +2399,8 @@
    "10.1056/NEJMra032865",
    "10.1016/S1474-4422(13)70124-8",
    "10.1001/jama.2019.10551",
-   "10.1161/01.cir.0000056521.67546.aa"
+   "10.1161/01.cir.0000056521.67546.aa",
+   "10.4065/mcp.2009.0590"
   ]
  },
  "hypertension/06-physiology/09-clinical-reasoning-map": {
@@ -2578,6 +2602,10 @@
    "31714582",
    "2382917",
    "35057750",
+   "39351849",
+   "41185998",
+   "36418425",
+   "35289189",
    "12618519",
    "35363951",
    "4355699",

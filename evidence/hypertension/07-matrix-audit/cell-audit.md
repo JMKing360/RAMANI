@@ -291,7 +291,11 @@ Context for the whole row: IDH prevalence in US adults was 6.5% by the 2017 ACC/
 - Entity: Established but rare. ACE inhibitors changed 1-year survival in scleroderma renal crisis from 15% to 76% (cohort of 108, before and after ACE inhibitor availability) [V] PMID 2382917.
 - Grade B (dramatic non-randomized effect). Specific beats generic: Yes.
 - Flag: too narrow for a whole column-row slot. The common renal hypertensive crisis is malignant hypertension with acute kidney injury or thrombotic microangiopathy; BP alone could not separate isolated malignant hypertension from malignant hypertension with atypical HUS [V] PMID 35057750.
-- Fix: retitle "Renal hypertensive crisis (malignant hypertension with TMA or AKI; scleroderma renal crisis)", keep the nickname for the scleroderma example.
+- Fix: retitle "Renal hypertensive crisis (malignant hypertension with TMA or AKI; scleroderma renal crisis)", keep the nickname for the scleroderma example. Done 17 Dec 2026 on the panel's ruling.
+- Pressure and thrombotic microangiopathy: of 563 adjudicated thrombotic microangiopathies 43.1% presented with a normal pressure; 17 of 18 patients with TTP were normotensive or grade 1; isolated malignant hypertension (median 220 over 132) could not be separated by pressure from malignant hypertension with atypical HUS (223 over 131) [V, abstract, Halimi 2022, BMC Nephrol 23:39, PMID 35057750].
+- Organs involved in malignant hypertension, first 302 patients of the HAMA cohort: eye 86.7%, kidney 58.6%, heart 50%, brain 32.8%, thrombotic microangiopathy 15.6% [V, abstract, Boulestreau 2024, J Hypertens 42:2131, PMID 39351849].
+- Renal histology in malignant hypertension, 1781 biopsied patients: nephrosclerosis 68.4%, IgA nephropathy 11.8%, focal segmental glomerulosclerosis 6.9%, atypical HUS 4.1% [V, abstract, Maisons 2026, Hypertension 83:177, PMID 41185998].
+- Term: malignant hypertension is kept by ESH 2023 Table 24, BIHS 2023 (Kulkarni 2023, PMID 36418425, full text) and ESC 2024; it is not used in AHA/ACC 2025; Braunwald 12e chapter 26 would retire it, and is overtaken [S for ESC 2024, V for the rest at the level read]. Definitions table: ISH 2020, NICE 2019 and ESC/ESH 2018 all define it by severe pressure with advanced retinopathy (Boulestreau 2022, J Am Heart Assoc 11:e023397, PMID 35289189, full text) [V].
 
 **30. Preeclampsia/HELLP (The Pregnancy Crisis)**
 - Entity: Established.

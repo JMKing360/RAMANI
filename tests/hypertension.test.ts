@@ -49,7 +49,7 @@ describe("hypertension reasoning", () => {
   });
 
   it("lets an acute aortic presentation dominate", () => {
-    expect(top({ age: 60, sbp: 190, dbp: 100, aortic_pain: true })[0]).toBe("crisis.vascular");
+    expect(top({ age: 60, sbp: 190, dbp: 100, chest_pain: "tearing or interscapular, with pulse deficit" })[0]).toBe("crisis.vascular");
   });
 
   it("raises the resistance check alert before calling it resistant", () => {
@@ -111,7 +111,7 @@ describe("clinical review fixes", () => {
   });
 
   it("M2: one crisis finding lights only its own crisis cell", () => {
-    expect(lit({ sbp: 200, dbp: 110, aortic_pain: true }).filter((id) => id.startsWith("crisis."))).toEqual(["crisis.vascular"]);
+    expect(lit({ sbp: 200, dbp: 110, chest_pain: "tearing or interscapular, with pulse deficit" }).filter((id) => id.startsWith("crisis."))).toEqual(["crisis.vascular"]);
     expect(lit({ sbp: 170, dbp: 100, pulm_edema: true }).filter((id) => id.startsWith("crisis."))).toEqual(["crisis.volume"]);
   });
 
@@ -426,9 +426,9 @@ describe("architecture rework, 14 Dec 2026", () => {
   });
 
   it("orders alerts by the journey, so a can't-miss leads", () => {
-    const ids = run({ sbp: 198, dbp: 104, aortic_pain: true, drugs: 4, egfr: 50 }).alerts.map((a) => a.id);
+    const ids = run({ sbp: 198, dbp: 104, chest_pain: "tearing or interscapular, with pulse deficit", drugs: 4, egfr: 50 }).alerts.map((a) => a.id);
     expect(ids[0]).toBe("crisis.aas");
-    const stations = run({ sbp: 198, dbp: 104, aortic_pain: true, drugs: 4, egfr: 50 }).alerts.map((a) => a.station ?? 9);
+    const stations = run({ sbp: 198, dbp: 104, chest_pain: "tearing or interscapular, with pulse deficit", drugs: 4, egfr: 50 }).alerts.map((a) => a.station ?? 9);
     expect(stations).toEqual([...stations].sort((a, b) => a - b));
   });
 
@@ -1060,7 +1060,7 @@ describe("the profile is a differential, not a verdict", () => {
     expect(p.top.every((c) => !c.open)).toBe(true);
   });
   it("holds no emergency open on suspicion: an emergency is defined by what it has injured", () => {
-    const p = at({ aortic_pain: true, sbp: 198, dbp: 104 });
+    const p = at({ chest_pain: "tearing or interscapular, with pulse deficit", sbp: 198, dbp: 104 });
     expect(p.cells.filter((c) => c.id.startsWith("crisis.") && c.weight > 0).map((c) => c.id)).toEqual(["crisis.vascular"]);
   });
   it("opens nothing in a row the patient is not in", () => {
@@ -1331,5 +1331,155 @@ describe("cells hold several named causes", () => {
         expect(c.causes!.length, c.id).toBeGreaterThanOrEqual(2);
         for (const id of [...(k.recordedBy ?? []), ...(k.suspectedBy ?? [])]) expect(ids.has(id), `${c.id} ${k.id} ${id}`).toBe(true);
       }
+  });
+});
+
+/*
+ * The crisis row, as the therapeutics seat ruled it on 17 Dec 2026. Every
+ * guideline that defines an emergency names the injured organ as what sets the
+ * pace and the agent, and the cells answer the other question, what drove the
+ * pressure. So an organ-defined emergency lives in the band and the can't-miss
+ * list and is never a cause inside a cell, and no two alerts give different
+ * first steps for one state.
+ */
+describe("the crisis row: the organ names the pace and the cell names the driver", () => {
+  const at = (v: Record<string, unknown>) => computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+  const cell = (id: string) => pocket.map.cells.find((c) => c.id === id)!;
+  const item = (id: string) => pocket.cantMiss.find((c) => c.id === id)!;
+  const ENC = "encephalopathic: confusion, seizure, visual loss";
+  const severe = { sbp: 204, dbp: 124 };
+
+  it("names no injured organ as a cause in any crisis cell", () => {
+    const organ = /encephalopath|stroke|hemorrhage|coronary|dissection|retin|papill|kidney injury/i;
+    for (const c of pocket.map.cells.filter((x) => x.row === "crisis"))
+      for (const k of c.causes ?? []) expect(k.label, `${c.id} ${k.id}`).not.toMatch(organ);
+  });
+
+  it("holds the organ emergencies as can't-miss items, each with a rule that can raise it", () => {
+    for (const id of ["ich", "ais", "enceph", "malignant", "acs", "tma"]) expect(item(id), id).toBeTruthy();
+    expect(at({ ...severe, retinopathy: "papilloedema" }).alerts.map((a) => a.id)).toContain("crisis.retina");
+    expect(item("malignant").detectedBy).toEqual(["crisis.retina"]);
+    expect(item("pheo").detectedBy).toEqual(["crisis.pheo", "crisis.toxic", "crisis.withdrawal"]);
+  });
+
+  it("lights no cell for an organ emergency: the row opens and the band says which", () => {
+    for (const v of [{ neuro_sx: ENC }, { neuro_sx: "focal deficit" }, { retinopathy: "papilloedema" }, { chest_pain: "ischemic pain or new ischemic ECG change" }]) {
+      const p = at({ ...severe, ...v });
+      expect(p.activeRows).toContain("crisis");
+      expect(p.cells.filter((c) => c.id.startsWith("crisis.") && c.weight > 0).map((c) => c.id)).toEqual([]);
+    }
+  });
+
+  it("puts imaging before any pace, in every alert a neurological feature can raise", () => {
+    for (const neuro_sx of [ENC, "focal deficit"])
+      for (const bp of [severe, { sbp: 170, dbp: 104 }]) {
+        const said = at({ ...bp, neuro_sx }).alerts.filter((a) => /neuro/.test(JSON.stringify(a.when))).map((a) => a.alert!);
+        expect(said.length).toBeGreaterThan(0);
+        for (const t of said) {
+          const image = t.search(/[Ii]mag/);
+          expect(image, t).toBeGreaterThan(-1);
+          // No pace, which is a number of mmHg or a percent, before the word.
+          expect(t.slice(0, image).replace(/180 over 120|2025/g, ""), t).not.toMatch(/\d/);
+        }
+      }
+  });
+
+  it("says the three paces in one sentence, wherever they are said", () => {
+    // One statement, one sentence: the two severe-range alerts share it word for word.
+    const pace = (id: string) => pocket.rules.find((r) => r.id === id)!.alert!.split(". ").slice(1).join(". ");
+    expect(pace("crisis.enceph")).toBe(pace("crisis.stroke"));
+    expect(pace("crisis.enceph")).toMatch(/^Image the brain before setting a pace/);
+    expect(pocket.rules.find((r) => r.id === "crisis.enceph")!.alert).not.toMatch(/25%/);
+  });
+
+  it("separates a focal deficit from encephalopathy, which is the diagnosis of exclusion", () => {
+    const focal = at({ ...severe, neuro_sx: "focal deficit" });
+    const enc = at({ ...severe, neuro_sx: ENC });
+    const detected = (p: ReturnType<typeof at>) => p.cantMiss.filter((c) => c.detectedBy.some((id) => p.fired.some((r) => r.id === id))).map((c) => c.id).sort();
+    expect(detected(focal)).toEqual(["ais", "ich"]);
+    expect(detected(enc)).toEqual(["ais", "enceph", "ich"]);
+    expect(item("enceph").window).toMatch(/^After imaging excludes stroke/);
+  });
+
+  it("makes imaging the first step in Test me when a neurological feature leads", () => {
+    for (const bp of [severe, { sbp: 168, dbp: 100 }]) {
+      const q = decisionItem(pocket, at({ ...bp, neuro_sx: "focal deficit" }))!;
+      expect(["crisis.stroke", "neuro.below.severe"]).toContain(q.answer.id);
+      expect(q.answer.alert).toMatch(/imag/i);
+    }
+  });
+
+  it("files clonidine withdrawal under Neurogenic, with the missed dose as the first step", () => {
+    expect(cell("crisis.neuro").name).toBe("Autonomic crisis");
+    expect(cell("crisis.neuro").causes!.map((k) => k.id)).toEqual(["baroreflex", "withdrawal"]);
+    // It left the toxic cell and its rule, where the builder had filed it on 17 Dec.
+    expect(JSON.stringify(cell("crisis.metabolic"))).not.toMatch(/clonidine|ReHOT/i);
+    expect(JSON.stringify(pocket.rules.find((r) => r.id === "crisis.toxic"))).not.toMatch(/clonidine/i);
+    expect(pocket.findings.find((f) => f.id === "intoxication")!.label).not.toMatch(/clonidine/i);
+
+    const p = at({ ...severe, central: true, adherence: "gaps reported" });
+    expect(p.alerts.map((a) => a.id)).toContain("crisis.withdrawal");
+    expect(p.cells.find((c) => c.id === "crisis.neuro")!.step).toBe("leading");
+    expect(cellCauses(pocket, p, "crisis.neuro").find((k) => k.id === "withdrawal")!.here).toBe("recorded");
+    expect(pocket.rules.find((r) => r.id === "crisis.withdrawal")!.alert).toMatch(/Give the missed dose back\./);
+    // Not at an ordinary pressure, and not in a patient taking the drug.
+    expect(at({ sbp: 150, dbp: 92, central: true, adherence: "gaps reported" }).fired.map((r) => r.id)).not.toContain("crisis.withdrawal");
+    expect(at({ ...severe, central: true, adherence: "taking as prescribed" }).fired.map((r) => r.id)).not.toContain("crisis.withdrawal");
+  });
+
+  it("gives one first step for a stimulant on either side of the threshold", () => {
+    const first = /a benzodiazepine first for a stimulant/;
+    const alone = /no beta blocker alone/;
+    for (const id of ["crisis.toxic", "toxic.below.severe"]) {
+      const alert = pocket.rules.find((r) => r.id === id)!.alert!;
+      expect(alert, id).toMatch(first);
+      expect(alert, id).toMatch(alone);
+      expect(alert, id).not.toMatch(/nitrate/);
+    }
+  });
+
+  it("renames the renal crisis cell for its class and keeps malignant hypertension as a live term", () => {
+    expect(cell("crisis.renal").name).toBe("Renal hypertensive crisis");
+    expect(cell("crisis.renal").causes!.map((k) => k.id)).toEqual(["malignant", "scleroderma", "glomerular", "ahus"]);
+    expect(pocket.rules.find((r) => r.id === "crisis.retina")!.alert).toMatch(/fundus definition of malignant hypertension/);
+    // The fundus defines it and the kidney is involved in about six in ten, so the eye lights no cell.
+    expect(pocket.rules.find((r) => r.id === "crisis.retina")!.shift.some((s) => s.node)).toBe(false);
+  });
+
+  it("lists drivers in the volume crisis cell and leaves the two single-entity cells single", () => {
+    expect(cell("crisis.volume").causes!.map((k) => k.id)).toEqual(["redistribution", "ras", "dialysis"]);
+    expect(cell("crisis.vascular").causes).toBeUndefined();
+    expect(cell("crisis.endocrine").causes).toBeUndefined();
+    expect(cell("crisis.endocrine").teach).not.toMatch(/not yet carded/);
+  });
+
+  it("reads acute coronary syndrome from the chest pain control, with no row of its own", () => {
+    expect(pocket.findings.some((f) => f.id === "ischemia")).toBe(false);
+    const p = at({ sbp: 168, dbp: 96, chest_pain: "ischemic pain or new ischemic ECG change" });
+    expect(p.alerts[0].id).toBe("crisis.acs");
+    expect(p.fired.map((r) => r.id)).not.toContain("bb.no.indication");
+    expect(at({ sbp: 168, dbp: 96, bb: true, chest_pain: "ischemic pain or new ischemic ECG change" }).alerts.map((a) => a.id)).not.toContain("bb.no.indication");
+    // A coronary syndrome at a normal pressure is not this pocket's emergency.
+    expect(at({ sbp: 124, dbp: 76, chest_pain: "ischemic pain or new ischemic ECG change" }).activeRows).not.toContain("crisis");
+  });
+
+  it("records dialysis as a fact an eGFR cannot carry", () => {
+    const off = at({ egfr: 12 });
+    expect(off.alerts.map((a) => a.id)).toContain("ckd.g5.ask");
+    const on = at({ egfr: 12, dialysis: true, sbp: 158, dbp: 92 });
+    expect(on.alerts.map((a) => a.id)).not.toContain("ckd.g5.ask");
+    expect(on.alerts.map((a) => a.id)).toContain("dialysis");
+    expect(on.cells.find((c) => c.id === "sdh.volume")!.step).toBeDefined();
+    expect(pocket.rules.find((r) => r.id === "dialysis")!.cutoffs).toBeUndefined();
+    const vol = pocket.mosaic!.factors.find((f) => f.id === "volume")!;
+    expect(vol.causes.find((c) => c.label === "Dialysis-dependent kidney failure")!.recordedBy).toEqual(["dialysis"]);
+  });
+
+  it("keeps every one of these in the room: nothing here is stripped by Present mode", () => {
+    const live = new Set(presentable(pocket).rules.map((r) => r.id));
+    for (const id of ["crisis.enceph", "crisis.stroke", "neuro.below.severe", "tma.below.severe", "toxic.below.severe", "crisis.withdrawal", "crisis.acs", "dialysis", "ckd.g5.ask"])
+      expect(live.has(id), id).toBe(true);
+    const items = new Set(presentable(pocket).cantMiss.map((c) => c.id));
+    for (const id of ["ich", "ais", "malignant", "acs", "tma"]) expect(items.has(id), id).toBe(true);
   });
 });

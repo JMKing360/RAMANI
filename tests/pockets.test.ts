@@ -692,7 +692,10 @@ describe("every topic leaves a trace on the surface the room sees", () => {
     const at = (v: Record<string, unknown>) => acrossMap(htn, computeProfile(htn, { ...initialValues(htn), ...v } as never));
     expect(at({}).cantMiss).toEqual([]);
     expect(at({ paroxysms: true }).causes.map((c) => c.id)).toEqual(["ppgl"]);
-    expect(at({ neuro_sx: true, sbp: 196, dbp: 124 }).cantMiss.map((c) => c.id)).toEqual(["enceph"]);
+    // Rewritten for the therapeutics seat's ruling 3 (17 Dec 2026): one presentation is three
+    // diagnoses until the scan, so encephalopathic features at a severe pressure detect
+    // hemorrhage and ischemic stroke beside encephalopathy, which this used to name alone.
+    expect(at({ neuro_sx: "encephalopathic: confusion, seizure, visual loss", sbp: 196, dbp: 124 }).cantMiss.map((c) => c.id).sort()).toEqual(["ais", "enceph", "ich"]);
     const hhd = at({ lvh: "normal geometry", gls: "reduced" });
     expect(hhd.damage.map((d) => d.label)).toEqual(["Heart"]);
     expect(hhd.bedsTotal).toBeGreaterThan(1);
@@ -848,4 +851,68 @@ describe("the prevalence table", () => {
     });
   }
   void prevalenceOf;
+});
+
+/*
+ * The silent zone (therapeutics seat, ruling 2, 17 Dec 2026). Five rules fired
+ * on a recorded organ injury above 180 over 120 and nothing at all fired on the
+ * same injury at 170 over 110: a toggle that changes nothing is the defect this
+ * file is written against, and a threshold that defines a word had been read as
+ * a threshold below which the injury needs no pace. So a presenting complaint
+ * that speaks at one pressure speaks at every pressure the sliders reach, or
+ * it is named here with the reason it falls silent.
+ *
+ * The pressure pair is the pocket's own couple, because the core knows no
+ * disease. A complaint that needs a second finding before anything reads it,
+ * weakness with its potassium, fires at no pressure here and is a different
+ * question, which the gate on inputs that do nothing already asks.
+ */
+const SILENT_BELOW: Record<string, string> = {
+  "hypertension/pulm_edema": "below a systolic of 140 pulmonary edema is not a hypertensive presentation: the rule's own reason says the floor only separates it from pulmonary edema of other causes",
+  "hypertension/chest_pain=ischemic pain or new ischemic ECG change": "below a systolic of 140 this is a coronary syndrome at a normal pressure, which belongs to another pocket; the floor is the European first-hour target",
+};
+
+describe("a presenting complaint that speaks at one pressure speaks at every pressure", () => {
+  const mentions = (c: unknown, id: string): boolean => JSON.stringify(c).includes(`"f":"${id}"`);
+  for (const pocket of POCKETS) {
+    const couple = (pocket.couples ?? [])[0];
+    const hi = pocket.findings.find((f) => f.id === couple?.upper);
+    const lo = pocket.findings.find((f) => f.id === couple?.lower);
+    const complaints = pocket.findings.filter((f) => /^presentation/i.test(f.group) && f.kind !== "number");
+    it(`${pocket.id}: across the range its pressure sliders reach`, () => {
+      if (!couple || !hi || !lo || !complaints.length) return;
+      const pressures: [number, number][] = [];
+      for (let s = hi.min!; s <= hi.max!; s += (hi.step ?? 1) * 6)
+        for (const d of [lo.min!, Math.round((lo.min! + lo.max!) / 2 / (lo.step ?? 1)) * (lo.step ?? 1), lo.max!])
+          if (s - d >= couple.gap) pressures.push([s, d]);
+      const silent: string[] = [];
+      for (const f of complaints) {
+        const states: [string, boolean | string][] = f.kind === "toggle" ? [[f.id, true]] : (f.options ?? []).filter((o) => o !== f.initial).map((o) => [`${f.id}=${o}`, o]);
+        for (const [name, value] of states) {
+          const speaks = pressures.map(([s, d]) => {
+            const p = computeProfile(pocket, { ...initialValues(pocket), [hi.id]: s, [lo.id]: d, [f.id]: value } as never);
+            return p.fired.some((r) => mentions(r.when, f.id) && (r.alert || r.shift.length > 0));
+          });
+          if (speaks.some(Boolean) && !speaks.every(Boolean) && !SILENT_BELOW[`${pocket.id}/${name}`]) {
+            const [s, d] = pressures[speaks.indexOf(false)];
+            silent.push(`${name} fires nothing at ${s} over ${d}`);
+          }
+        }
+      }
+      expect(silent).toEqual([]);
+    });
+  }
+  it("keeps the exceptions honest: every one named still falls silent somewhere", () => {
+    for (const key of Object.keys(SILENT_BELOW)) {
+      const [pid, name] = [key.slice(0, key.indexOf("/")), key.slice(key.indexOf("/") + 1)];
+      const pocket = POCKETS.find((p) => p.id === pid)!;
+      const [id, option] = name.split("=");
+      const f = pocket.findings.find((x) => x.id === id);
+      expect(f, key).toBeTruthy();
+      if (option) expect(f!.options, key).toContain(option);
+      const couple = pocket.couples![0];
+      const low = computeProfile(pocket, { ...initialValues(pocket), [couple.upper]: pocket.findings.find((x) => x.id === couple.upper)!.min, [couple.lower]: pocket.findings.find((x) => x.id === couple.lower)!.min, [id]: option ?? true } as never);
+      expect(low.fired.some((r) => mentions(r.when, id) && (r.alert || r.shift.length > 0)), `${key} is no longer silent at the floor`).toBe(false);
+    }
+  });
 });

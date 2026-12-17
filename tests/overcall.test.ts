@@ -38,7 +38,7 @@ describe("the engine does not contradict its own teaching", () => {
     ["thyrotoxicosis, where it treats the rate", { tsh: "overt hyperthyroidism", hr: 104 }],
     ["pregnancy, where this pocket tells you to give labetalol", { pregnant: true }],
     ["a catecholamine crisis, where it follows alpha blockade", { paroxysms: true, sbp: 214, dbp: 118 }],
-    ["an acute aortic syndrome, where it comes first", { aortic_pain: true, sbp: 198, dbp: 104 }],
+    ["an acute aortic syndrome, where it comes first", { chest_pain: "tearing or interscapular, with pulse deficit", sbp: 198, dbp: 104 }],
   ] as const)
     it(`but not in ${who}`, () => {
       expect(says({ ...onBb, ...v })).not.toMatch(q);
@@ -131,5 +131,42 @@ describe("supine hypertension does not assume the pattern", () => {
 
   it("still reaches it when the pattern really is isolated systolic", () => {
     expect(run({ sbp: 170, dbp: 85, supine_oh: true }).top[0]?.id).toBe("ish.neuro");
+  });
+});
+
+/*
+ * Therapeutics seat, ruling 2 (17 Dec 2026). The word emergency stays above
+ * 180 or 120, which is the newest definition that addresses it, and a recorded
+ * injury or intoxication below it still speaks. It speaks from the can't-miss
+ * band and lights nothing in the crisis row: over-calling the row was the
+ * defect this file opened with.
+ */
+describe("below 180 over 120 an injury is evaluated, and the crisis row stays closed", () => {
+  const below = { sbp: 170, dbp: 110 };
+  for (const [who, v, rule] of [
+    ["encephalopathic features", { neuro_sx: "encephalopathic: confusion, seizure, visual loss" }, "neuro.below.severe"],
+    ["a focal deficit", { neuro_sx: "focal deficit" }, "neuro.below.severe"],
+    ["AKI or hemolysis", { aki_hemolysis: true }, "tma.below.severe"],
+    ["an intoxication", { intoxication: true }, "toxic.below.severe"],
+  ] as const)
+    it(`${who}: the alert fires and no crisis cell is lit`, () => {
+      const p = run({ ...below, ...v });
+      expect(p.alerts.map((a) => a.id)).toContain(rule);
+      expect(p.activeRows).not.toContain("crisis");
+      expect(p.cells.filter((c) => c.id.startsWith("crisis.") && c.weight > 0)).toEqual([]);
+    });
+
+  it("falls silent above the threshold, where the emergency rule speaks in its place", () => {
+    const p = run({ sbp: 196, dbp: 124, neuro_sx: "focal deficit", aki_hemolysis: true, intoxication: true });
+    const ids = p.alerts.map((a) => a.id);
+    for (const id of ["neuro.below.severe", "tma.below.severe", "toxic.below.severe"]) expect(ids).not.toContain(id);
+    for (const id of ["crisis.stroke", "crisis.renal", "crisis.toxic"]) expect(ids).toContain(id);
+  });
+
+  it("does not read a systemic sclerosis crisis as a pressure that explains nothing", () => {
+    // Scleroderma renal crisis is an emergency at any pressure and has its own rule.
+    const p = run({ ...below, aki_hemolysis: true, scleroderma: true });
+    expect(p.alerts.map((a) => a.id)).toContain("crisis.renal");
+    expect(p.alerts.map((a) => a.id)).not.toContain("tma.below.severe");
   });
 });

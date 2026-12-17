@@ -113,7 +113,8 @@ Evidence anchors used repeatedly:
 - Note: can cause false-positive ARR [S: CCJM 2026].
 - Suits: methyldopa in pregnancy; transdermal clonidine for adherence-limited patients.
 - Fails: poor adherence (rebound), depression.
-- Matrix: sympathetic x late-line.
+- Withdrawal: pressure back to pretreatment within 24 to 48 h, symptoms from 18 to 20 h, noradrenaline up at 24 to 72 h [V abstract, Reid 1977, Lancet 1:1171, PMID 68274]; noradrenaline excretion tracks pressure and heart rate, renin falls, beta blockers do not prevent the rise, in 14 patients stopped abruptly [V abstract, Geyskes 1979, Br J Clin Pharmacol 7:55, PMID 760743]; controlled with phentolamine plus propranolol [V abstract, Hunyor 1973, Br Med J 2:209, PMID 4700009]; re-administration of the stopped drug is the treatment [S, Houston 1981 review, South Med J 74:1112, PMID 6116286]; phentolamine listed for clonidine withdrawal [V, AHA/ACC 2025 e182]; noradrenaline surge and tapering [V, AHA/ACC 2025 e184, Table 13].
+- Matrix: sympathetic x late-line; withdrawal at a severe pressure sits in Crisis by Neurogenic.
 
 ## 12. Direct vasodilators (hydralazine, minoxidil)
 - Site: arteriolar smooth muscle (hydralazine mechanism incompletely understood; minoxidil opens K-ATP channels).

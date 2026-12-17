@@ -82,6 +82,8 @@ Both halves must be taught together: intensive treatment slowed white matter les
 
 ---
 
+**PRES is not bounded by the emergency threshold.** In 120 cases of posterior reversible encephalopathy syndrome the peak systolic ranged from 160 to 268 and the peak diastolic from 60 to 144; hypertension was the etiology in 61 percent, cytotoxic drugs in 19, sepsis in 7 and preeclampsia or eclampsia in 6, and 45 percent had autoimmune disease [V, abstract] (Fugate JE et al., Mayo Clin Proc 2010;85:427. PMID 20435835. DOI 10.4065/mcp.2009.0590). Hypertensive encephalopathy is a diagnosis of exclusion, and focal signs are rare in it and should raise stroke [V for the first, BIHS 2023 full text, PMID 36418425; S for the second, ESC 2024 section 10.1.1 read through a summary].
+
 ## 7. What each finding changes in your inference
 
 | Finding | What it tells you about mechanism | What it changes in monitoring or treatment |

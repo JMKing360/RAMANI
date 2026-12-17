@@ -20,6 +20,16 @@
 - RAS blockade for albuminuria; SGLT2 inhibitors and finerenone where indicated [S].
 - KDIGO 2021 target SBP below 120 by standardized measurement when tolerated [S, see 00-guidelines].
 
+## 5. Dialysis
+- Volume is the pressure. DRIP: 150 hypertensive patients on long-term hemodialysis, 100 randomized to have the dry weight probed and 50 to control. Post-dialysis weight fell 0.9 kg at 4 weeks with interdialytic ambulatory pressure changing by -6.9 over -3.1 mmHg, and 1 kg at 8 weeks with a systolic change of -6.6 mmHg (95% CI -12.2 to -1.0) and a diastolic change of -3.3; odds ratio for a systolic fall of 10 or more 2.24 (1.32 to 3.81) [V, abstract, Agarwal 2009, Hypertension 53:500, PMID 19153263].
+- Sodium and volume excess is the prominent mechanism, treating it is fundamental, and drugs follow if pressure stays high; dialysability matters [V, abstract, Sarafidis 2017, ERA-EDTA and ESH consensus, J Hypertens 35:657, PMID 28157814].
+- The reading taken in the unit is not the pressure: pre-dialysis systolic overestimated ambulatory pressure with limits of agreement from 41.7 above to 25.2 below, and post-dialysis underestimated it with limits as wide [V, abstract, Agarwal 2006, Clin J Am Soc Nephrol 1:389, PMID 17699236].
+- Unit readings should not be used alone to diagnose or manage; 44-hour ambulatory pressure is the reference and home pressure the substitute; a definition of hypertension and a treatment target for dialysis have not been determined, with one pilot trial [V, full text of the measurement and target sections, Flythe 2020, KDIGO Controversies Conference, Kidney Int 97:861, PMID 32278617].
+- HDPAL: 200 patients, home pressure treated below 140 over 90 with drugs, dry weight and sodium; stopped early on safety; serious cardiovascular events 20 on atenolol against 43 on lisinopril, incidence rate ratio 2.36 (1.36 to 4.23); the primary outcome, LV mass index, did not differ [V, abstract, Agarwal 2014, Nephrol Dial Transplant 29:672, PMID 24398888]. Open label and stopped early: an association with a regimen and no class rule.
+- The 2025 AHA/ACC CKD recommendations refer to CKD not requiring dialysis [V e164], and the KDIGO 2021 targets do not apply on dialysis [V, see 00-guidelines].
+- Not carded, because no source read supports a number: a dialysis pressure target, a beta blocker preference, a dialysability rule.
+- Read at the level stated by the panel's therapeutics seat on 17 Dec 2026.
+
 ## Teaching
 - Pearl: in CKD, hypertension is mostly a sodium-excretion problem; diuretic dose and salt intake are the levers.
 - Misconception: "BP is uncontrolled in CKD because patients do not take pills." In CRIC nearly all were treated, a third on 4 or more drugs, and control below 130/80 was still under half.

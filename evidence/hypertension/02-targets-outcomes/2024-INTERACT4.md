@@ -34,7 +34,7 @@ Primary safety: any serious adverse event [V].
 - Supports the INTERACT2 and ATACH-2 era position that early moderate lowering is reasonable in ICH, and the ischemic-stroke caution from ENCHANTED2/MT and related trials [S: not opened].
 
 ## What it changed
-- Prehospital BP lowering for undifferentiated stroke is not recommended; BP management waits for imaging [S: guideline commentary; see 00-guidelines].
+- Prehospital BP lowering for undifferentiated stroke is not recommended; BP management waits for imaging [V]: 2026 AHA/ASA acute ischemic stroke guideline, section 2.3, field lowering to a systolic of 130 to 140, COR 3: No Benefit, LOE B-R (see `00-guidelines/2026-AHA-ASA-AIS.md`).
 
 ## Teaching
 - Board pearl: in INTERACT4 ambulance BP lowering helped hemorrhagic stroke (OR 0.75) and harmed ischemic stroke (OR 1.30), netting zero; treat BP after imaging, not before.

@@ -54,17 +54,18 @@ Row and column headings match. Nicknames in quotes are the deck's.
 | IDH | Metabolic | Obesity IDH, "The BMI Driver" | kept |
 | Resistant | all six | True Volume, Neurogenic, Atherosclerotic, Endocrine, CKD, Cardiometabolic | all six kept |
 | Crisis | Volume | Flash Pulmonary Edema | kept |
-| Crisis | Neurogenic | Autonomic Crisis, "The Sympathetic Surge": clonidine withdrawal, cocaine, amphetamines | REPLACED by Baroreflex failure |
+| Crisis | Neurogenic | Autonomic Crisis, "The Sympathetic Surge": clonidine withdrawal, cocaine, amphetamines | PARTLY RESTORED 17 Dec 2026 on the panel's ruling: the cell is Autonomic crisis again, holding baroreflex failure and abrupt withdrawal of a central alpha-2 agonist, with "give the missed dose back" as its first step. Cocaine and amphetamines stay in the toxic cell |
 | Crisis | Vascular | Aortic Dissection | kept as Acute aortic syndrome |
 | Crisis | Endocrine | Pheochromocytoma | kept as Catecholamine crisis |
-| Crisis | Renal | Scleroderma Renal Crisis | kept as Malignant hypertension |
-| Crisis | Metabolic | Preeclampsia, "The Placental Factor" | Pregnancy stays an overlay; the cell is FILLED 17 Dec 2026 with Toxic and drug-interaction crisis, which takes the substances the neurogenic crisis cell lost |
+| Crisis | Renal | Scleroderma Renal Crisis | RENAMED 17 Dec 2026 to Renal hypertensive crisis, a class cell: malignant hypertension with thrombotic microangiopathy, scleroderma renal crisis, glomerular disease behind the crisis, complement-mediated HUS. Malignant hypertension stays a live term, as a cause here and as the name the fundus alert uses |
+| Crisis | Metabolic | Preeclampsia, "The Placental Factor" | Pregnancy stays an overlay; the cell is FILLED 17 Dec 2026 with Toxic and drug-interaction crisis, which holds cocaine, amphetamines and the MAO inhibitor interaction; clonidine withdrawal left it for Crisis by Neurogenic on the panel's ruling |
 
 Six cells of the owner's own matrix are gone from the engine. Five were deliberate, and four of
 those are recorded in `07-matrix-audit/`. The sixth is not, and it is a regression worth his
 ruling: the deck's neurogenic crisis was sympathomimetic and withdrawal crisis, which is common,
 examinable and reachable from findings the engine already holds, and the engine replaced it with
-baroreflex failure, which is rare.
+baroreflex failure, which is rare. Partly restored 17 Dec 2026 on the panel's ruling: the cell is
+Autonomic crisis again and holds central-agent withdrawal beside baroreflex failure.
 
 ## Deck content the engine does not hold
 
@@ -83,7 +84,7 @@ baroreflex failure, which is rare.
 - **Therapeutic inertia** (slide 70), the A plus C plus D sequence (69), single-pill combinations
   and QUARTET (43), finerenone and FIDELITY (46), and the special-population slides on stroke
   phase targets, race-neutral prescribing and the elderly J-curve.
-- **The emergency agent table** (66): which IV drug for which damaged organ, with targets.
+- **The emergency agent table** (66): which IV drug for which damaged organ, with targets. Carded 17 Dec 2026 in `00-guidelines/2025-AHA-ACC.md` section 11 from the guideline's Tables 26 and 27.
 
 ## Deck claims the newest guidance has overtaken
 

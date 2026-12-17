@@ -137,6 +137,12 @@ export const BREAKS: Record<string, string> = {
   vasodilators: "vaso|di|la|tors",
   vasopressin: "vaso|pres|sin",
   ventricular: "ven|tric|u|lar",
+  redistribution: "re|dis|tri|bu|tion",
+  interdialytic: "inter|dia|lytic",
+  microangiopathy: "micro|an|gi|op|a|thy",
+  neurological: "neuro|log|i|cal",
+  maintenance: "main|te|nance",
+  intracerebral: "intra|cer|e|bral",
 };
 
 /** The break offsets a marked entry asks for, as character counts from the start. */

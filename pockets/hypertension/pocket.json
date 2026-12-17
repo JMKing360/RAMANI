@@ -274,7 +274,7 @@
       "src": "S",
       "cards": [
        "hypertension/00-guidelines/2025-AHA-ACC",
-       "hypertension/03-drugs-resistant/2018-ReHOT"
+       "hypertension/03-drugs-resistant/drug-classes"
       ]
      },
      {
@@ -658,20 +658,87 @@
     "teach": "Often fluid redistribution rather than retention: vasodilator first beat high-dose furosemide in a randomized trial. Bilateral renal artery stenosis predisposes.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit"
+    ],
+    "causes": [
+     {
+      "id": "redistribution",
+      "label": "Afterload rise with fluid redistribution",
+      "suspectedBy": [
+       "crisis.pe"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     },
+     {
+      "id": "ras",
+      "label": "Bilateral renal artery stenosis or stenosis to a solitary kidney",
+      "overlay": "renovascular",
+      "suspectedBy": [
+       "crisis.pe",
+       "exam.bruit"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     },
+     {
+      "id": "dialysis",
+      "label": "Interdialytic volume overload",
+      "overlay": "ckd",
+      "suspectedBy": [
+       "dialysis"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+      ]
+     }
     ]
    },
    {
     "id": "crisis.neuro",
     "row": "crisis",
     "col": "neuro",
-    "name": "Baroreflex failure",
+    "name": "Autonomic crisis",
     "entity": "C",
     "kind": "emergency",
-    "teach": "Baroreflex failure gives volatile pressure with hypotensive valleys and needs specific therapy, not escalating generic drugs. Autonomic dysreflexia follows a trigger below a spinal cord lesion; its management is not yet carded.",
+    "teach": "Pressure driven by autonomic outflow with the brake gone. Baroreflex failure gives volatile pressure with hypotensive valleys. Rebound after a central alpha-2 agonist is stopped comes with a noradrenaline surge, and its treatment is the missed dose. Neither answers to escalating generic drugs. Autonomic dysreflexia follows a trigger below a cord lesion; its management is not yet carded.",
     "cards": [
-     "hypertension/07-matrix-audit/cell-audit"
+     "hypertension/07-matrix-audit/cell-audit",
+     "hypertension/03-drugs-resistant/drug-classes",
+     "hypertension/00-guidelines/2025-AHA-ACC"
     ],
-    "note": "The Broken Brake"
+    "note": "The Broken Brake",
+    "causes": [
+     {
+      "id": "baroreflex",
+      "label": "Baroreflex failure after neck irradiation or carotid surgery",
+      "suspectedBy": [
+       "crisis.baroreflex"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit",
+       "hypertension/00-guidelines/2025-AHA-ACC"
+      ]
+     },
+     {
+      "id": "withdrawal",
+      "label": "Abrupt withdrawal of a central alpha-2 agonist",
+      "recordedBy": [
+       "crisis.withdrawal"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/03-drugs-resistant/drug-classes",
+       "hypertension/00-guidelines/2025-AHA-ACC"
+      ]
+     }
+    ]
    },
    {
     "id": "crisis.vascular",
@@ -692,11 +759,12 @@
     "name": "Catecholamine crisis",
     "entity": "B",
     "kind": "emergency",
-    "teach": "Pheochromocytoma or paraganglioma. A sympathomimetic or a drug interaction has the cell beside this one. Alpha before beta. For preoperative preparation, doxazosin and phenoxybenzamine gave similar time outside target (PRESCRIPT), with less instability on phenoxybenzamine. Acute crisis drugs are not yet carded.",
+    "teach": "Pheochromocytoma or paraganglioma. A sympathomimetic or a drug interaction has the cell beside this one. Alpha before beta. For preoperative preparation, doxazosin and phenoxybenzamine gave similar time outside target (PRESCRIPT), with less instability on phenoxybenzamine. For the crisis itself the 2025 guideline lists phentolamine, nicardipine or clevidipine, and does not make the tumour a reason for the first-hour targets.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/2020-PRESCRIPT",
-     "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+     "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma",
+     "hypertension/00-guidelines/2025-AHA-ACC"
     ],
     "note": "The Catecholamine Crisis"
    },
@@ -704,14 +772,64 @@
     "id": "crisis.renal",
     "row": "crisis",
     "col": "renal",
-    "name": "Malignant hypertension",
+    "name": "Renal hypertensive crisis",
     "entity": "B",
     "kind": "emergency",
-    "teach": "Malignant hypertension with thrombotic microangiopathy or acute kidney injury, and scleroderma renal crisis. ACE inhibitors transformed survival in scleroderma renal crisis. Malignant hypertension with thrombotic microangiopathy needs a hemolysis workup.",
+    "teach": "The kidney in a crisis is a class. Malignant hypertension with thrombotic microangiopathy needs a hemolysis work-up, and pressure does not separate it from complement-mediated HUS. A third of biopsied cases have a glomerular disease behind them. ACE inhibitors transformed survival in scleroderma renal crisis.",
     "cards": [
-     "hypertension/07-matrix-audit/cell-audit"
+     "hypertension/07-matrix-audit/cell-audit",
+     "hypertension/00-guidelines/2023-ESH"
     ],
-    "note": "The Scleroderma Storm"
+    "note": "The Scleroderma Storm",
+    "causes": [
+     {
+      "id": "malignant",
+      "label": "Malignant hypertension with thrombotic microangiopathy",
+      "note": "Term kept by ESH 2023 and ESC 2024 and absent from the 2025 AHA/ACC text",
+      "suspectedBy": [
+       "crisis.renal",
+       "crisis.retina"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/00-guidelines/2023-ESH",
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     },
+     {
+      "id": "scleroderma",
+      "label": "Scleroderma renal crisis",
+      "suspectedBy": [
+       "crisis.renal"
+      ],
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     },
+     {
+      "id": "glomerular",
+      "label": "Glomerular disease behind the crisis",
+      "suspectedBy": [
+       "crisis.renal",
+       "autoimmune.glomerular"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     },
+     {
+      "id": "ahus",
+      "label": "Complement-mediated HUS presenting as malignant hypertension",
+      "suspectedBy": [
+       "crisis.renal"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     }
+    ]
    },
    {
     "id": "crisis.metabolic",
@@ -719,10 +837,10 @@
     "col": "metabolic",
     "name": "Toxic and drug-interaction crisis",
     "kind": "emergency",
-    "teach": "A substance or an interaction and not a tumour. The classic teaching, secondary-sourced here and partly contested, is no beta-blocker alone in acute intoxication, with a benzodiazepine, a nitrate, a calcium channel blocker or phentolamine for the crisis.",
+    "teach": "A substance or an interaction and not a tumour. A benzodiazepine first for a stimulant, then phentolamine, nicardipine or clevidipine. No beta blocker alone is classic teaching and stays secondary-sourced.",
     "cards": [
      "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
-     "hypertension/03-drugs-resistant/2018-ReHOT"
+     "hypertension/00-guidelines/2025-AHA-ACC"
     ],
     "entity": "C",
     "causes": [
@@ -734,7 +852,8 @@
       ],
       "src": "S",
       "cards": [
-       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+       "hypertension/00-guidelines/2025-AHA-ACC"
       ]
      },
      {
@@ -745,7 +864,8 @@
       ],
       "src": "S",
       "cards": [
-       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+       "hypertension/00-guidelines/2025-AHA-ACC"
       ]
      },
      {
@@ -756,18 +876,8 @@
       ],
       "src": "S",
       "cards": [
-       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
-      ]
-     },
-     {
-      "id": "clonidine",
-      "label": "Abrupt clonidine withdrawal",
-      "suspectedBy": [
-       "crisis.toxic"
-      ],
-      "src": "S",
-      "cards": [
-       "hypertension/03-drugs-resistant/2018-ReHOT"
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+       "hypertension/00-guidelines/2025-AHA-ACC"
       ]
      }
     ]
@@ -836,7 +946,7 @@
     "kidney",
     "volume"
    ],
-   "teach": "One kidney concept at every pressure pattern. Drug choice follows albuminuria and stage, not the pattern: an ACE inhibitor or ARB for albuminuria, a thiazide-like diuretic that still works in stage 4, and sodium below 2 g a day. The systolic target below 120 applies only to standardized office readings.",
+   "teach": "One kidney concept at every pressure pattern. Drug choice follows albuminuria and stage, not the pattern: an ACE inhibitor or ARB for albuminuria, a thiazide-like diuretic that still works in stage 4, and sodium below 2 g a day. The systolic target below 120 applies only to standardized office readings. None of this carries to dialysis, where volume is the pressure and the target is undetermined.",
    "cards": [
     "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
     "hypertension/03-drugs-resistant/2021-CLICK",
@@ -1151,6 +1261,17 @@
       "grade": "E",
       "cards": [
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ]
+     },
+     {
+      "label": "Dialysis-dependent kidney failure",
+      "grade": "E",
+      "src": "V",
+      "cards": [
+       "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+      ],
+      "recordedBy": [
+       "dialysis"
       ]
      }
     ],
@@ -1626,17 +1747,23 @@
   },
   {
    "id": "intoxication",
-   "label": "Stimulant intoxication, MAOI interaction or clonidine withdrawal",
+   "label": "Stimulant intoxication or MAOI interaction",
    "group": "Presentation",
    "kind": "toggle",
    "initial": false
   },
   {
    "id": "neuro_sx",
-   "label": "Encephalopathic features: confusion, seizure, acute visual loss",
+   "label": "Acute neurological features",
    "group": "Presentation",
-   "kind": "toggle",
-   "initial": false
+   "kind": "choice",
+   "options": [
+    "none",
+    "encephalopathic: confusion, seizure, visual loss",
+    "focal deficit"
+   ],
+   "initial": "none",
+   "merge": "max"
   },
   {
    "id": "pulm_edema",
@@ -1646,11 +1773,17 @@
    "initial": false
   },
   {
-   "id": "aortic_pain",
-   "label": "Tearing chest or interscapular pain with pulse deficit",
+   "id": "chest_pain",
+   "label": "Chest pain",
    "group": "Presentation",
-   "kind": "toggle",
-   "initial": false
+   "kind": "choice",
+   "options": [
+    "none",
+    "ischemic pain or new ischemic ECG change",
+    "tearing or interscapular, with pulse deficit"
+   ],
+   "initial": "none",
+   "merge": "max"
   },
   {
    "id": "aki_hemolysis",
@@ -1878,6 +2011,13 @@
   {
    "id": "scleroderma",
    "label": "Systemic sclerosis",
+   "group": "Past medical history",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "dialysis",
+   "label": "Maintenance dialysis",
    "group": "Past medical history",
    "kind": "toggle",
    "initial": false
@@ -3495,6 +3635,69 @@
    "cutoffs": "S"
   },
   {
+   "id": "ckd.g5.ask",
+   "when": {
+    "all": [
+     {
+      "f": "egfr",
+      "op": "<",
+      "v": 15
+     },
+     {
+      "not": {
+       "f": "dialysis",
+       "is": true
+      }
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 4,
+   "because": "An eGFR below 15 holds two different patients. Off dialysis the CKD rules still apply; on dialysis the estimating equation is no measurement and the mechanism, the reading that counts and the target all change, so the engine asks which one this is.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+    "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
+    "hypertension/03-drugs-resistant/2021-CLICK"
+   ],
+   "alert": "eGFR below 15: record whether the patient is on dialysis. Off dialysis the CKD rules still apply, beyond the entry limits of SPRINT at 20 and of CLICK's stage 4; on dialysis the eGFR is not a measurement and the plan is a different one."
+  },
+  {
+   "id": "dialysis",
+   "when": {
+    "f": "dialysis",
+    "is": true
+   },
+   "shift": [
+    {
+     "overlay": "ckd",
+     "delta": 2
+    },
+    {
+     "node": "sdh.volume",
+     "delta": 2
+    },
+    {
+     "node": "ish.volume",
+     "delta": 2
+    },
+    {
+     "node": "resistant.volume",
+     "delta": 2
+    }
+   ],
+   "grade": "E",
+   "station": 6,
+   "because": "In DRIP lowering dry weight by about 1 kg lowered interdialytic ambulatory pressure by 6.6 over 3.3 mmHg at eight weeks in patients already on drugs. An eGFR is not a measurement on dialysis, and neither is the reading taken in the unit.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
+    "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
+    "hypertension/00-guidelines/2025-AHA-ACC"
+   ],
+   "alert": "On dialysis the pressure is volume first: probe the dry weight and the sodium before adding a drug. Judge control on home or 44-hour interdialytic readings, because readings in the unit agree poorly with them, and carry no CKD target across: KDIGO 2021 and the 2025 CKD recommendations exclude dialysis."
+  },
+  {
    "id": "thyroid.hyper",
    "when": {
     "f": "tsh",
@@ -3750,8 +3953,8 @@
   {
    "id": "crisis.aas",
    "when": {
-    "f": "aortic_pain",
-    "is": true
+    "f": "chest_pain",
+    "eq": "tearing or interscapular, with pulse deficit"
    },
    "shift": [
     {
@@ -3771,6 +3974,38 @@
    "alert": "Can't miss: acute aortic syndrome. Beta-blocker before vasodilator.",
    "station": 2,
    "priority": 1
+  },
+  {
+   "id": "crisis.acs",
+   "when": {
+    "all": [
+     {
+      "f": "chest_pain",
+      "eq": "ischemic pain or new ischemic ECG change"
+     },
+     {
+      "f": "sbp",
+      "op": ">=",
+      "v": 140
+     }
+    ]
+   },
+   "shift": [
+    {
+     "row": "crisis",
+     "delta": 2
+    }
+   ],
+   "grade": "E",
+   "cutoffs": "S",
+   "station": 2,
+   "priority": 1,
+   "because": "An acute coronary event with a raised pressure is acute target-organ injury, which makes it an emergency whatever the exact reading; 140 is the European first-hour target used as a floor, and it only separates this from a coronary syndrome at a normal pressure. It lights no cell, because the injured organ names the pace and not what drove the pressure.",
+   "cards": [
+    "hypertension/00-guidelines/2023-ESH",
+    "hypertension/00-guidelines/2025-AHA-ACC"
+   ],
+   "alert": "Can't miss: acute coronary syndrome with a raised pressure. Systolic below 140 in the first hour with nitroglycerin, esmolol or labetalol, and no beta blocker with pulmonary edema."
   },
   {
    "id": "crisis.pheo",
@@ -3904,13 +4139,108 @@
     }
    ],
    "grade": "C",
-   "because": "A stimulant, an MAO inhibitor interaction or clonidine withdrawal at a severe-range pressure is a catecholamine surge with a removable cause. The drug sequence is classic teaching and secondary-sourced here.",
-   "alert": "Sympathomimetic or drug-interaction crisis: no beta-blocker alone. A benzodiazepine, a nitrate, a calcium channel blocker or phentolamine first.",
+   "because": "A stimulant or an MAO inhibitor interaction at a severe-range pressure is a catecholamine surge with a removable cause. The benzodiazepine comes from the British and Irish position statement and the three agents from the 2025 tables for catecholamine excess; no beta blocker alone is classic teaching and secondary-sourced here.",
+   "alert": "Sympathomimetic or MAO inhibitor crisis: a benzodiazepine first for a stimulant, then phentolamine, nicardipine or clevidipine, and no beta blocker alone.",
    "cards": [
-    "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+    "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+    "hypertension/00-guidelines/2025-AHA-ACC"
    ],
    "station": 2,
    "cutoffs": "V"
+  },
+  {
+   "id": "toxic.below.severe",
+   "when": {
+    "all": [
+     {
+      "f": "intoxication",
+      "is": true
+     },
+     {
+      "not": {
+       "any": [
+        {
+         "f": "sbp",
+         "op": ">",
+         "v": 180
+        },
+        {
+         "f": "dbp",
+         "op": ">",
+         "v": 120
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "shift": [
+    {
+     "overlay": "drugs",
+     "delta": 2
+    }
+   ],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 3,
+   "because": "The 2025 definition keeps the emergency above 180 or 120, and an intoxication below it is still a syndrome to treat. The pressure follows the agent, so the first step is the same on either side of the threshold.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+    "hypertension/00-guidelines/2025-AHA-ACC"
+   ],
+   "alert": "Stimulant intoxication or an MAO inhibitor interaction below 180 over 120: treat the syndrome and not the number, a benzodiazepine first for a stimulant, and no beta blocker alone."
+  },
+  {
+   "id": "crisis.withdrawal",
+   "when": {
+    "all": [
+     {
+      "f": "central",
+      "is": true
+     },
+     {
+      "f": "adherence",
+      "in": [
+       "gaps reported",
+       "not taking"
+      ]
+     },
+     {
+      "any": [
+       {
+        "f": "sbp",
+        "op": ">",
+        "v": 180
+       },
+       {
+        "f": "dbp",
+        "op": ">",
+        "v": 120
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [
+    {
+     "row": "crisis",
+     "delta": 2
+    },
+    {
+     "node": "crisis.neuro",
+     "delta": 4
+    }
+   ],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 2,
+   "priority": 1,
+   "because": "Stopping a central alpha-2 agonist abruptly returns the pressure to pretreatment levels within one to two days with a noradrenaline surge, and beta blockers did not prevent the rise. Giving the stopped drug again is the treatment a review supports and the 2025 guideline's own approach to severe pressure without organ injury; no trial compares it with a parenteral agent.",
+   "cards": [
+    "hypertension/03-drugs-resistant/drug-classes",
+    "hypertension/00-guidelines/2025-AHA-ACC"
+   ],
+   "alert": "Central-agent withdrawal at a severe pressure: rebound sympathetic outflow. Give the missed dose back. With acute organ injury, phentolamine or labetalol, and never a beta blocker alone."
   },
   {
    "id": "pheo.screen",
@@ -4027,6 +4357,49 @@
    "cutoffs": "S"
   },
   {
+   "id": "tma.below.severe",
+   "when": {
+    "all": [
+     {
+      "f": "aki_hemolysis",
+      "is": true
+     },
+     {
+      "not": {
+       "f": "scleroderma",
+       "is": true
+      }
+     },
+     {
+      "not": {
+       "any": [
+        {
+         "f": "sbp",
+         "op": ">",
+         "v": 180
+        },
+        {
+         "f": "dbp",
+         "op": ">",
+         "v": 120
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 2,
+   "priority": 2,
+   "because": "Pressure could not separate isolated malignant hypertension from malignant hypertension with complement-mediated HUS in the adjudicated series, and nearly half of thrombotic microangiopathies presented normotensive, so below the threshold the pressure is not the explanation to settle for.",
+   "cards": [
+    "hypertension/07-matrix-audit/cell-audit"
+   ],
+   "alert": "AKI or microangiopathic hemolysis below 180 over 120: the pressure does not explain it. Of 563 adjudicated thrombotic microangiopathies 43 percent presented with a normal pressure, and 17 of 18 with TTP were normotensive or grade 1. Send ADAMTS13 with the smear, and think TTP, complement-mediated HUS, HELLP or a drug before malignant hypertension."
+  },
+  {
    "id": "crisis.baroreflex",
    "when": {
     "f": "baroreflex",
@@ -4075,7 +4448,7 @@
     "all": [
      {
       "f": "neuro_sx",
-      "is": true
+      "eq": "encephalopathic: confusion, seizure, visual loss"
      },
      {
       "any": [
@@ -4103,12 +4476,99 @@
    "cutoffs": "V",
    "station": 2,
    "priority": 1,
-   "because": "Confusion, seizure or acute visual loss with pressure above 180 or 120 is acute target-organ injury, which is what separates an emergency from severe hypertension.",
+   "because": "Confusion, seizure or acute visual loss with pressure above 180 or 120 is acute target-organ injury, which is what separates an emergency from severe hypertension. The same presentation is three diagnoses with three paces, and lowering before imaging helped hemorrhage and harmed ischemia in INTERACT4.",
    "cards": [
     "hypertension/00-guidelines/2025-AHA-ACC",
-    "hypertension/07-matrix-audit/cell-audit"
+    "hypertension/07-matrix-audit/cell-audit",
+    "hypertension/02-targets-outcomes/2024-INTERACT4",
+    "hypertension/00-guidelines/2026-AHA-ASA-AIS"
    ],
-   "alert": "Can't miss: hypertensive encephalopathy or PRES. Lower the pressure by no more than 25% in the first hour, and image the brain."
+   "alert": "Can't miss: acute neurological features at a severe pressure. Image the brain before setting a pace, because the scan chooses between three: hemorrhage with a systolic of 150 to 220, down to 130 to under 140; ischemic stroke, no lowering below 220 over 120 unless reperfusion is planned, then below 185 over 110; neither, hypertensive encephalopathy or PRES, no more than 25 percent in the first hour."
+  },
+  {
+   "id": "crisis.stroke",
+   "when": {
+    "all": [
+     {
+      "f": "neuro_sx",
+      "eq": "focal deficit"
+     },
+     {
+      "any": [
+       {
+        "f": "sbp",
+        "op": ">",
+        "v": 180
+       },
+       {
+        "f": "dbp",
+        "op": ">",
+        "v": 120
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [
+    {
+     "row": "crisis",
+     "delta": 2
+    }
+   ],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 2,
+   "priority": 1,
+   "because": "A focal deficit is rare in hypertensive encephalopathy and should raise stroke, and in more than six strokes in ten the systolic is raised on arrival, in part as the response to the stroke. The first-hour rule belongs to encephalopathy; in an infarct below 220 over 120 early lowering has shown no benefit, so the same instruction given to both is wrong for one of them.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/02-targets-outcomes/2024-INTERACT4",
+    "hypertension/00-guidelines/2026-AHA-ASA-AIS"
+   ],
+   "alert": "Can't miss: a focal deficit at a severe pressure is a stroke until imaging says otherwise. Image the brain before setting a pace, because the scan chooses between three: hemorrhage with a systolic of 150 to 220, down to 130 to under 140; ischemic stroke, no lowering below 220 over 120 unless reperfusion is planned, then below 185 over 110; neither, hypertensive encephalopathy or PRES, no more than 25 percent in the first hour."
+  },
+  {
+   "id": "neuro.below.severe",
+   "when": {
+    "all": [
+     {
+      "f": "neuro_sx",
+      "in": [
+       "encephalopathic: confusion, seizure, visual loss",
+       "focal deficit"
+      ]
+     },
+     {
+      "not": {
+       "any": [
+        {
+         "f": "sbp",
+         "op": ">",
+         "v": 180
+        },
+        {
+         "f": "dbp",
+         "op": ">",
+         "v": 120
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "E",
+   "cutoffs": "V",
+   "station": 2,
+   "priority": 2,
+   "because": "The 2025 definition puts the word emergency above 180 or 120, and its own stroke section starts treatment lower: the threshold defines a term and does not bound the injuries that need a pace. In 120 cases of PRES the peak systolic ran from 160 upward and hypertension was the etiology in about six in ten.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/02-targets-outcomes/2024-INTERACT4",
+    "hypertension/00-guidelines/2026-AHA-ASA-AIS",
+    "hypertension/06-physiology/08-target-organs"
+   ],
+   "alert": "Acute neurological features below 180 over 120: not a hypertensive emergency by the 2025 definition, and the brain still needs imaging now. Intracerebral hemorrhage is treated from a systolic of 150 and a thrombolysis candidate from 185 over 110, and PRES occurs below severe range with cytotoxic drugs, autoimmune disease, sepsis and eclampsia."
   },
   {
    "id": "resistance.idh",
@@ -4324,15 +4784,15 @@
      },
      {
       "f": "neuro_sx",
-      "is": false
+      "eq": "none"
      },
      {
       "f": "pulm_edema",
       "is": false
      },
      {
-      "f": "aortic_pain",
-      "is": false
+      "f": "chest_pain",
+      "eq": "none"
      },
      {
       "f": "orthostasis",
@@ -5135,8 +5595,11 @@
          "is": true
         },
         {
-         "f": "aortic_pain",
-         "is": true
+         "f": "chest_pain",
+         "in": [
+          "ischemic pain or new ischemic ECG change",
+          "tearing or interscapular, with pulse deficit"
+         ]
         }
        ]
       }
@@ -5694,9 +6157,11 @@
    "because": "Retinopathy of this grade with a pressure above 180 or 120 is acute target-organ injury, which is what separates an emergency from severe hypertension. It is the one route to that call that needs no symptom from the patient.",
    "cards": [
     "hypertension/09-end-organ-damage/2007-eye-in-hypertension",
-    "hypertension/06-physiology/08-target-organs"
+    "hypertension/06-physiology/08-target-organs",
+    "hypertension/00-guidelines/2023-ESH",
+    "hypertension/07-matrix-audit/cell-audit"
    ],
-   "alert": "Can't miss: look at the fundus. Hemorrhages, exudates or papilledema at this pressure is a hypertensive emergency, and the patient may have no symptoms at all."
+   "alert": "Can't miss: look at the fundus. Hemorrhages, exudates or papilledema at this pressure meet the fundus definition of malignant hypertension, a hypertensive emergency, and the patient may have no symptoms at all."
   },
   {
    "id": "variability.range",
@@ -5961,7 +6426,7 @@
    "id": "aortic",
    "label": "Tearing chest pain",
    "values": {
-    "aortic_pain": true,
+    "chest_pain": "tearing or interscapular, with pulse deficit",
     "sbp": 198,
     "dbp": 104
    },
@@ -6334,7 +6799,7 @@
    "topic": "Where an emergency starts",
    "values": {
     "us": "Above 180/120 with acute target-organ damage; urgency is retired in favour of severe hypertension",
-    "eu": "ESC: 180/110 or higher with acute target-organ damage"
+    "eu": "ESC: 180/110 or higher with acute target-organ damage; BIHS 2023 sets no cut-off, the organ injury defines it"
    },
    "src": "V",
    "cards": [
@@ -6347,7 +6812,10 @@
     "severe",
     "crisis.enceph",
     "crisis.aas",
-    "crisis.pe"
+    "crisis.pe",
+    "neuro.below.severe",
+    "tma.below.severe",
+    "toxic.below.severe"
    ]
   },
   {
@@ -6787,6 +7255,23 @@
     "pattern.ish",
     "ish.vascular",
     "stiffness"
+   ]
+  },
+  {
+   "id": "organ-pace-cell-driver",
+   "text": "In a hypertensive emergency the injured organ sets the pace and the agent, and what drove the pressure sets the specific treatment. The band names the first and the cell names the second.",
+   "why": "The 2025 guideline keeps the same two axes: its agent table has one row per injured organ and a separate row for a driver.",
+   "grade": "E",
+   "src": "V",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC"
+   ],
+   "links": [
+    "crisis",
+    "crisis.enceph",
+    "crisis.stroke",
+    "crisis.acs",
+    "crisis.withdrawal"
    ]
   }
  ],
@@ -7530,7 +8015,9 @@
    "window": "Hours",
    "cue": "Paroxysms, stimulant use, MAOI interaction",
    "detectedBy": [
-    "crisis.pheo"
+    "crisis.pheo",
+    "crisis.toxic",
+    "crisis.withdrawal"
    ],
    "src": "S",
    "cards": [
@@ -7554,14 +8041,91 @@
   {
    "id": "enceph",
    "label": "Hypertensive encephalopathy or PRES",
-   "window": "Lower by no more than 25% in the first hour",
-   "cue": "Confusion, seizure or acute visual loss with pressure above 180 or 120",
+   "window": "After imaging excludes stroke: no more than 25 percent in the first hour",
+   "cue": "Confusion, seizure or visual loss with pressure above 180 or 120, and no focal deficit. A diagnosis of exclusion",
    "detectedBy": [
-    "crisis.enceph"
+    "crisis.enceph",
+    "neuro.below.severe"
    ],
    "src": "S",
    "cards": [
     "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/07-matrix-audit/cell-audit",
+    "hypertension/06-physiology/08-target-organs"
+   ]
+  },
+  {
+   "id": "ich",
+   "label": "Intracerebral hemorrhage",
+   "window": "After imaging: a systolic of 150 to 220 comes to 130 to under 140 and is held for 7 days",
+   "cue": "Focal deficit, headache, vomiting or a falling level of consciousness. Only the scan separates it from an ischemic stroke",
+   "detectedBy": [
+    "crisis.enceph",
+    "crisis.stroke",
+    "neuro.below.severe"
+   ],
+   "src": "V",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/02-targets-outcomes/2024-INTERACT4"
+   ]
+  },
+  {
+   "id": "ais",
+   "label": "Acute ischemic stroke",
+   "window": "After imaging: no acute lowering below 220 over 120 unless reperfusion is planned, and below 185 over 110 before thrombolysis",
+   "cue": "Focal deficit. The pressure is in part the response to the stroke and falls on its own over days",
+   "detectedBy": [
+    "crisis.enceph",
+    "crisis.stroke",
+    "neuro.below.severe"
+   ],
+   "src": "V",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC",
+    "hypertension/02-targets-outcomes/2024-INTERACT4",
+    "hypertension/00-guidelines/2026-AHA-ASA-AIS"
+   ]
+  },
+  {
+   "id": "malignant",
+   "label": "Malignant hypertension",
+   "window": "Several hours: mean pressure down 20 to 25 percent",
+   "cue": "Hemorrhages, exudates or papilledema at a severe pressure, often with no symptoms. Look for hemolysis and acute kidney injury",
+   "detectedBy": [
+    "crisis.retina"
+   ],
+   "src": "S",
+   "cards": [
+    "hypertension/00-guidelines/2023-ESH",
+    "hypertension/07-matrix-audit/cell-audit"
+   ]
+  },
+  {
+   "id": "acs",
+   "label": "Acute coronary syndrome",
+   "window": "First hour: systolic below 140",
+   "cue": "Ischemic chest pain or a new ischemic ECG change with a raised pressure",
+   "detectedBy": [
+    "crisis.acs"
+   ],
+   "src": "S",
+   "cards": [
+    "hypertension/00-guidelines/2023-ESH",
+    "hypertension/00-guidelines/2025-AHA-ACC"
+   ]
+  },
+  {
+   "id": "tma",
+   "label": "Primary thrombotic microangiopathy",
+   "window": "Hours",
+   "cue": "AKI or microangiopathic hemolysis, at any pressure. Pressure does not separate malignant hypertension from complement-mediated HUS",
+   "detectedBy": [
+    "tma.below.severe",
+    "crisis.renal"
+   ],
+   "src": "V",
+   "cards": [
     "hypertension/07-matrix-audit/cell-audit"
    ]
   }

@@ -20,7 +20,7 @@ Each row: mechanism, size of effect with tag, and what to do. Mechanisms are pha
 ## 4. Cocaine
 - Mechanism: blocks NET, dopamine and serotonin reuptake; direct vasoconstriction; increases endothelin; coronary vasospasm and thrombosis [S].
 - Size: acute pressor effect; magnitude in mm Hg [U].
-- Action: avoid beta-blocker monotherapy in acute intoxication (classic teaching, partly contested) [S]; benzodiazepines, nitrates, CCB, phentolamine for crises [S].
+- Action: avoid beta-blocker monotherapy in acute intoxication (classic teaching, partly contested) [S]; a benzodiazepine first for a stimulant crisis [V, BIHS 2023 position statement on hypertensive crisis, Table 13, full text read by the panel's therapeutics seat; Kulkarni 2023, J Hum Hypertens 37:863, PMID 36418425]; then phentolamine, nicardipine or clevidipine, the agents the 2025 AHA/ACC guideline lists for catecholamine excess and acute sympathetic discharge [V, Tables 26 and 27, e182 to e183].
 
 ## 5. Alcohol
 - Mechanism: sympathetic activation, cortisol and RAAS stimulation, impaired baroreflex, withdrawal surges [S].

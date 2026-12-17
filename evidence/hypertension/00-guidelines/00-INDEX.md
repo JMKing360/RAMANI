@@ -10,6 +10,7 @@ Folder scope: recommendations a cardiology fellow must know from the five anchor
 | 2023-ESH.md | Grades 1-3, high-normal 130-139/85-89; age-banded targets; never aim below 120/70 (III C); five first-line classes incl BBs (I A); resistant HTN add-ons II B; RDN II B eGFR above 40 | [V-am] from full accepted-manuscript PDF |
 | 2025-EndoSoc-PA.md | Screen ALL hypertension for PA; positive = suppressed renin + aldo 10+ (IA) + ARR above 20 (PRA) or 70 (DRC); screen on drugs; selective confirmatory testing; CT+AVS only for surgical candidates; titrate MRA to raise renin; 10 conditional recs | [V] full text via automated extraction (tables partly captured) |
 | KDIGO-2021-BP-CKD.md | Standardized office BP (1B); SBP below 120 if tolerated (2B) only with standardized measurement; RASi for albuminuric CKD (1B/2C); no dual RAS (1B); transplant below 130/80, CCB or ARB (1C) | [V] full PDF from kdigo.org |
+| 2026-AHA-ASA-AIS.md | Acute ischemic stroke pressure: no field lowering before imaging (3: No Benefit); 185/110 before thrombolysis; below 220/120 with no reperfusion, acute lowering is No Benefit; 15% if treated at 220/120 or higher (2b C-EO) | [V] sections 2.3 and 4.3 of the ahead-of-print PDF, read by the panel's therapeutics seat; the published correction not reviewed |
 | comparison-table.md | One table across all five plus explicit verdicts on the two deck claims | Inherits tags |
 
 ## The two deck flags (summary)
