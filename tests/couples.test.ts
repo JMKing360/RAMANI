@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { applyCouples, computeProfile, type Pocket } from "../core";
-import { POCKETS } from "../ui/pockets";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { applyCouples, combineTopics, computeProfile, loadPocket, type Pocket } from "../core";
+import { POCKETS, initialValues } from "../ui/pockets";
+import rawHtn from "../pockets/hypertension/pocket.json";
 
 /*
  * Two numbers that must stay apart.
@@ -126,5 +129,66 @@ describe("the threshold the engine reads out instead of capping", () => {
     const above = computeProfile(cr, applyCouples(cr, { sbp: 100, dbp: 60 }, "dbp"));
     expect(below.fired.map((r) => r.id)).toContain("r-low-pp");
     expect(above.fired.map((r) => r.id)).not.toContain("r-low-pp");
+  });
+});
+
+/*
+ * The couple was enforced where a hand moves a slider and on a run's stops, and
+ * on nothing else. A preset, a topic and a link each set the patient directly,
+ * so the guarantee held for one of four ways in, and the one way that was
+ * public, a link, was among the three it did not cover. Two things close it.
+ * Every path lays the patient through the same function, and the content is
+ * legal as written, so that function never has anything to correct: a value
+ * rewritten on the way in with nothing said is a patient the author did not
+ * write.
+ */
+describe("no way in sets an impossible pair", () => {
+  const legal = (p: Pocket, v: Record<string, unknown>) => JSON.stringify(applyCouples(p, v as never)) === JSON.stringify(v);
+
+  it("every preset and every topic is legal as written, over the defaults", () => {
+    for (const p of withCouples) {
+      expect(legal(p, initialValues(p)), `${p.id} defaults`).toBe(true);
+      for (const x of p.presets ?? []) expect(legal(p, { ...initialValues(p), ...x.values }), `${p.id} preset ${x.id}`).toBe(true);
+      for (const t of p.topics ?? []) expect(legal(p, { ...initialValues(p), ...t.values }), `${p.id} topic ${t.id}`).toBe(true);
+    }
+  });
+
+  it("every pair of topics combines into a legal patient, with nothing corrected", () => {
+    for (const p of withCouples) {
+      const ids = (p.topics ?? []).map((t) => t.id);
+      for (const a of ids) for (const b of ids) {
+        if (a >= b) continue;
+        expect(legal(p, { ...initialValues(p), ...combineTopics(p, [a, b]) }), `${p.id} ${a} + ${b}`).toBe(true);
+      }
+    }
+  });
+
+  it("every run walks legal patients, stop by stop, with nothing corrected", () => {
+    for (const p of withCouples) {
+      for (const run of p.runs ?? []) {
+        let v: Record<string, unknown> = initialValues(p);
+        for (const [i, s] of run.stops.entries()) {
+          if (s.topics) v = { ...initialValues(p), ...combineTopics(p, s.topics), ...(s.values ?? {}) };
+          else if (s.values) v = { ...v, ...s.values };
+          expect(legal(p, v), `${p.id} run ${run.id} stop ${i + 1}`).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("refuses at load a topic that sets one of the pair past the other's default", () => {
+    const r = JSON.parse(JSON.stringify(rawHtn)) as { topics: { values: Record<string, unknown> }[]; findings: { id: string; initial: unknown }[] };
+    const sbp = r.findings.find((f) => f.id === "sbp")!.initial as number;
+    delete r.topics[0].values.sbp;
+    r.topics[0].values.dbp = sbp + 10;
+    expect(() => loadPocket(r)).toThrow(/break bp-apart/);
+  });
+
+  it("App sets the patient through the couple on every path, not on the two someone thought of", () => {
+    const src = readFileSync(join(__dirname, "..", "ui", "App.tsx"), "utf8");
+    const calls = src.split("\n").filter((l) => /\bsetValues\(/.test(l) && !/useState/.test(l));
+    expect(calls.length).toBeGreaterThan(4);
+    const bare = calls.filter((l) => !/setValues\((\(\w+\) => )?(applyCouples|lay)\(/.test(l)).map((l) => l.trim());
+    expect(bare).toEqual([]);
   });
 });

@@ -157,6 +157,16 @@ function PearlCard({ pearl }: { pearl: Pearl }) {
   );
 }
 
+/*
+ * The one way a patient is set whole: over the pocket's defaults and through
+ * its couples. A preset, a topic and a link each used to build the patient
+ * themselves and skip the couple, so the pair was guarded where a hand moves a
+ * slider and nowhere a link could reach. The content is legal as written and
+ * tests/couples.test.ts holds it so, which means this never has anything to
+ * correct today; it is here so that the next topic cannot find the gap.
+ */
+const lay = (p: Parameters<typeof initialValues>[0], patch: Values): Values => applyCouples(p, { ...initialValues(p), ...patch });
+
 export function App() {
   const [values, setValues] = useState<Values>(() => initialValues(pocketById(DEFAULT_POCKET)));
   const [selected, setSelected] = useState<string | null>(null);
@@ -204,7 +214,7 @@ export function App() {
   const switchPocket = useCallback((id: string) => {
     const next = pocketById(id);
     setPocketId(id);
-    setValues(initialValues(next));
+    setValues(lay(next, {}));
     setTopics([]);
     setSelected(null);
     setRaised(null);
@@ -309,14 +319,14 @@ export function App() {
     setSelected(null);
     setTopics([]);
     setPicked(null);
-    setValues({ ...initialValues(base), ...pv });
+    setValues(lay(base, pv));
   };
   const toggleTopic = (id: string) => {
     const next = topics.includes(id) ? topics.filter((t) => t !== id) : [...topics, id];
     setTopics(next);
     setSelected(null);
     setPicked(null);
-    setValues({ ...initialValues(base), ...combineTopics(pocket, next) });
+    setValues(lay(base, combineTopics(pocket, next)));
   };
   // The engine state lives in the URL, so a slide, a message or a bookmark can open it
   // at an exact place: #run=htn-2027&stop=6, or #view=timeline&point=evans-1948.
@@ -347,7 +357,7 @@ export function App() {
       setView(v === "mosaic" || v === "timeline" ? v : "grid");
       const ids = (q.get("topics") ?? "").split(",").filter((id) => (p.topics ?? []).some((x) => x.id === id));
       setTopics(ids);
-      setValues({ ...initialValues(p), ...combineTopics(p, ids) });
+      setValues(lay(p, combineTopics(p, ids)));
       setEra(q.get("point"));
       setSelected(q.get("node"));
     };
@@ -398,7 +408,7 @@ export function App() {
     setPulled(s.factors ?? []);
     if (s.topics) {
       setTopics(s.topics);
-      setValues(applyCouples(base, { ...initialValues(base), ...combineTopics(base, s.topics), ...(s.values ?? {}) }));
+      setValues(lay(base, { ...combineTopics(base, s.topics), ...(s.values ?? {}) }));
     } else if (s.values) {
       /*
        * A stop with a patch and no topics walks the patient already on screen

@@ -551,3 +551,46 @@ describe("mosaic couplings", () => {
     });
   }
 });
+
+/*
+ * A patient who sits in a cell no factor drives shows a mosaic at rest, which
+ * reads as a patient with no mechanism. Seven hypertension cells and nine
+ * cardiorenal ones were like that, and five of them were entities the factors
+ * already named among their own causes: chloride depletion under tubular
+ * handling with neither chloride cell in it, raised intra-abdominal pressure
+ * under venous outflow without its cell. A cell is driven by a factor, or it is
+ * named here with the reason it is not, and a reason that says the owner has
+ * to rule is a debt and is written as one.
+ */
+const UNDRIVEN: Record<string, string> = {
+  "hypertension/sdh.metabolic": "owner to rule: the base reads obesity as renal, neural and hormonal at once, and which of Page's factors carries it is the framework's call",
+  "hypertension/idh.metabolic": "owner to rule, with sdh.metabolic",
+  "hypertension/resistant.metabolic": "owner to rule, with sdh.metabolic",
+  "hypertension/crisis.volume": "owner to rule: the cell sits in the volume column and its own teaching says redistribution more often than retention",
+  "hypertension/crisis.renal": "owner to rule: no card in the base says which regulator a malignant phase belongs to",
+  "hypertension/crisis.vascular": "an acute aortic syndrome is a consequence of the pressure and not a regulator of it",
+  "cardiorenal/cr-intr": "a nephrotoxin injures the kidney and is not a regulator of its perfusion",
+  "cardiorenal/dr-intr": "chronic kidney disease that was always there is not a regulator of perfusion",
+  "cardiorenal/lo-intr": "ischemic tubular injury is what sustained hypoperfusion leaves behind, a consequence and not a regulator",
+};
+
+describe("every occupied cell has a mechanism on the mosaic", () => {
+  for (const pocket of POCKETS) {
+    if (!pocket.mosaic) continue;
+    const driven = new Set(pocket.mosaic.factors.flatMap((f) => f.profiles));
+    it(`${pocket.id}: a cell is driven by a factor or says why not`, () => {
+      const loose = pocket.map.cells
+        .filter((c) => !c.vacant && !driven.has(c.id) && !UNDRIVEN[`${pocket.id}/${c.id}`])
+        .map((c) => `${c.id} (${c.name})`);
+      expect(loose).toEqual([]);
+    });
+  }
+  it("keeps the exceptions honest: every cell named is still undriven", () => {
+    for (const key of Object.keys(UNDRIVEN)) {
+      const [pid, cell] = key.split("/");
+      const pocket = POCKETS.find((p) => p.id === pid)!;
+      expect(pocket.map.cells.some((c) => c.id === cell && !c.vacant), key).toBe(true);
+      expect(pocket.mosaic!.factors.some((f) => f.profiles.includes(cell)), key).toBe(false);
+    }
+  });
+});

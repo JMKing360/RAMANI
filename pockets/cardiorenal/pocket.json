@@ -493,7 +493,8 @@
     "profiles": [
      "cr-back",
      "rs-back",
-     "lo-back"
+     "lo-back",
+     "rs-intr"
     ],
     "causes": [
      {
@@ -526,7 +527,9 @@
     "profiles": [
      "cr-fwd",
      "rs-fwd",
-     "lo-fwd"
+     "lo-fwd",
+     "dr-fwd",
+     "lo-lyte"
     ],
     "causes": [
      {
@@ -559,7 +562,10 @@
     "profiles": [
      "cr-tub",
      "rs-tub",
-     "dr-tub"
+     "dr-tub",
+     "cr-lyte",
+     "rs-lyte",
+     "dr-lyte"
     ],
     "causes": [
      {

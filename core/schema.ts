@@ -839,18 +839,23 @@ export function loadPocket(raw: unknown): Pocket {
       if ((hi.max ?? 0) - (lo.min ?? 0) < c.gap) problems.push(`couple ${c.id}: the ranges cannot hold a gap of ${c.gap}`);
     }
   }
-  for (const pr of p.presets) {
+  /*
+   * A preset or a topic is laid over the defaults, so it is checked over them.
+   * The pair used to be compared only where a patch set both numbers, and a
+   * topic that set the diastolic alone, above the default systolic, passed: the
+   * one it did not mention was the one it broke.
+   */
+  const initial = new Map(p.findings.map((f) => [f.id, f.initial]));
+  const laid = (patch: Values, id: string) => (patch[id] !== undefined ? patch[id] : initial.get(id));
+  const patients: [string, Values][] = [
+    ...p.presets.map((pr): [string, Values] => [`preset ${pr.id}`, pr.values]),
+    ...(p.topics ?? []).map((t): [string, Values] => [`topic ${t.id}`, t.values]),
+  ];
+  for (const [name, patch] of patients) {
     for (const c of p.couples ?? []) {
-      const hi = pr.values[c.upper], lo = pr.values[c.lower];
+      const hi = laid(patch, c.upper), lo = laid(patch, c.lower);
       if (typeof hi === "number" && typeof lo === "number" && hi - lo < c.gap)
-        problems.push(`preset ${pr.id}: ${c.upper} ${hi} and ${c.lower} ${lo} break ${c.id}`);
-    }
-  }
-  for (const t of p.topics ?? []) {
-    for (const c of p.couples ?? []) {
-      const hi = t.values[c.upper], lo = t.values[c.lower];
-      if (typeof hi === "number" && typeof lo === "number" && hi - lo < c.gap)
-        problems.push(`topic ${t.id}: ${c.upper} ${hi} and ${c.lower} ${lo} break ${c.id}`);
+        problems.push(`${name}: ${c.upper} ${hi} and ${c.lower} ${lo} break ${c.id}`);
     }
   }
 
