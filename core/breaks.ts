@@ -97,6 +97,7 @@ export const BREAKS: Record<string, string> = {
   hypochloremic: "hypo|chlo|re|mic",
   hypoperfused: "hypo|per|fused",
   hypoperfusion: "hypo|per|fu|sion",
+  determinant: "de|ter|mi|nant",
   hypotension: "hypo|ten|sion",
   hypothyroid: "hypo|thy|roid",
   hypothyroidism: "hypo|thy|roid|ism",

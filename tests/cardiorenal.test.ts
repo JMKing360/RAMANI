@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { acrossMap, cellCauses, computeProfile, combineTopics, loadPocket, presentable, readouts, type GridMap } from "../core";
@@ -593,5 +593,61 @@ describe("shock is named by its definition, and the cell names the mechanism", (
     expect(p.cells.find((c) => c.id === "rs-lyte")!.offRow).toBe(true);
     expect(cell("rs-lyte").kind).toBe("secondary");
     expect(profile({ ...{ jvp: "elevated", edema: "present" }, urine_na: 35, loop_dose: 240, chloride: 92 }).cells.find((c) => c.id === "rs-lyte")!.offRow).toBeUndefined();
+  });
+});
+
+/*
+ * Couplings between the factors of the mosaic (renal and cardiorenal seat, P22,
+ * 17 Dec 2026). Three, all conditional and all graded P: small human studies
+ * read at abstract level carry them, and none is obligate. Venous congestion
+ * lowering the GFR is not a coupling, it is the Venous outflow factor's own
+ * claim on the hub. Venous outflow to Neurohormonal drive is declined, because
+ * nerve activity tracked pulmonary pressures and stroke volume in the same 29
+ * people. And nothing rests on the one experiment whose preparation its
+ * abstract does not name.
+ */
+describe("the mosaic's couplings carry what human evidence carries, and no more", () => {
+  const couplings = pocket.mosaic?.couplings ?? [];
+  const by = (from: string, to: string) => couplings.find((c) => c.from === from && c.to === to)!;
+
+  it("declares three, each conditional, graded P, through named cells, with its cards", () => {
+    expect(couplings.map((c) => `${c.from}>${c.to}`).sort()).toEqual(["mf-back>mf-tubule", "mf-forward>mf-neuro", "mf-neuro>mf-tubule"]);
+    for (const c of couplings) {
+      expect(c.tier, `${c.from}>${c.to}`).toBe("conditional");
+      expect(c.grade, `${c.from}>${c.to}`).toBe("P");
+      expect(c.through?.length, `${c.from}>${c.to}`).toBeGreaterThan(0);
+      for (const card of c.cards) expect(existsSync(cardPath(card)), card).toBe(true);
+    }
+    expect(by("mf-forward", "mf-neuro").through).toEqual(["lo-fwd", "cr-fwd", "dr-fwd"]);
+    expect(by("mf-neuro", "mf-tubule").through).toEqual(["cr-nh", "dr-nh"]);
+    expect(by("mf-back", "mf-tubule").through).toEqual(["cr-back", "rs-back", "rs-intr"]);
+  });
+
+  it("says of the neurohormonal coupling that it is a mechanism and not a promise, and cards the null beside it", () => {
+    const c = by("mf-neuro", "mf-tubule");
+    expect(c.because).toMatch(/not a promise/);
+    expect(c.cards).toContain("cardiorenal/02-physiology-electrolytes/2017-ATHENA-HF");
+    expect(c.cards).toContain("cardiorenal/02-physiology-electrolytes/1991-aldosterone-and-sodium-retention");
+  });
+
+  it("declines venous outflow to neurohormonal drive, and draws no line on an experiment nobody has read", () => {
+    expect(couplings.some((c) => c.from === "mf-back" && c.to === "mf-neuro")).toBe(false);
+    const card = readFileSync(cardPath("cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"), "utf8");
+    expect(card).toMatch(/Mechanism only, and not a line on the mosaic/);
+    expect(card).toMatch(/2896877/);
+    for (const c of couplings) expect(c.because, `${c.from}>${c.to}`).not.toMatch(/sodium retention directly/);
+  });
+
+  it("corrects what the forward factor says about flow: it sets the GFR, and is still the wrong thing to blame in a congested patient", () => {
+    const forward = pocket.mosaic!.factors.find((f) => f.id === "mf-forward")!;
+    expect(forward.note).toMatch(/main determinant of GFR/);
+    expect(forward.note).not.toMatch(/Invoked far more often/);
+    const pearl = (pocket.pearls ?? []).find((x) => x.id === "pl-cvp")!;
+    expect(pearl.text).toMatch(/in decompensated heart failure/);
+    expect(pearl.text).toMatch(/51 patients/);
+  });
+
+  it("keeps the chloride and renin relation in the rules and out of the ring", () => {
+    for (const c of couplings) expect(c.cards.join(" ")).not.toMatch(/hypochloremia/);
   });
 });

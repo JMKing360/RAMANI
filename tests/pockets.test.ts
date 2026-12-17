@@ -514,9 +514,28 @@ describe("a mosaic cause is marked by a fact that names it", () => {
  * A pocket whose mosaic declares no coupling says why here. Declaring one to
  * have one is the thing this project is written against.
  */
-const NO_COUPLINGS: Record<string, string> = {
-  cardiorenal:
-    "its one carded coupling, renin tracking chloride, is already written into the rules that move the neurohormonal cells, so a ring would say it twice; low output driving neurohormonal activation and neurohormonal drive holding congestion have no card in this base",
+const NO_COUPLINGS: Record<string, string> = {};
+
+/*
+ * Cardiorenal stood in the list above with the reason that the two couplings a
+ * cardiologist expects had no card in the base. That was a statement about the
+ * base and not about the literature, and a search is what found them (renal
+ * and cardiorenal seat, P22, 17 Dec 2026): three couplings, all conditional,
+ * all graded P, each on small human studies read at abstract level. The reason
+ * is replaced by the three, each with the declared patient in whom it is the
+ * visible one, lent more than the factor holds itself. Renin tracking chloride
+ * stays in the rules and out of the ring, as already ruled. Hypertension names
+ * its own reaching patients in its own file.
+ */
+const VISIBLE_IN: Record<string, Record<string, { patient: string; values: (p: Pocket) => Record<string, unknown> }>> = {
+  cardiorenal: {
+    "mf-forward>mf-neuro": { patient: "Cold and underperfused: forward disc, neurohormonal ring", values: (p) => combineTopics(p, ["t-lowoutput"]) },
+    "mf-back>mf-tubule": { patient: "Congested on arrival with no urine sodium measured: venous disc, tubular ring", values: (p) => combineTopics(p, ["t-congested"]) },
+    "mf-neuro>mf-tubule": {
+      patient: "the decongested patient the up-titration rule lights: neurohormonal disc, tubular ring",
+      values: () => ({ jvp: "not elevated", edema: "absent", creat_delta: 0.1, potassium: 4.0, egfr: 75, sbp: 110, dbp: 70 }),
+    },
+  },
 };
 
 describe("mosaic couplings", () => {
@@ -541,6 +560,19 @@ describe("mosaic couplings", () => {
           expect(f.indirect).toBeLessThanOrEqual(top * COUPLING_SCALE.obligate + 1e-12);
           expect(f.direct).toBeGreaterThanOrEqual(0);
         }
+      }
+    });
+    it(`${pocket.id}: every coupling it names a patient for is the visible one in that patient, and is conditional and inferred where it says so`, () => {
+      const named = VISIBLE_IN[pocket.id];
+      if (!named) return;
+      expect(Object.keys(named).sort()).toEqual(couplings.map((c) => `${c.from}>${c.to}`).sort());
+      for (const [key, { patient, values }] of Object.entries(named)) {
+        const [from, to] = key.split(">");
+        const p = computeProfile(pocket, { ...initialValues(pocket), ...values(pocket) } as never);
+        const f = mosaicActivity(pocket, p).find((x) => x.id === to)!;
+        expect(f.via[0]?.from, `${key} in ${patient}`).toBe(from);
+        expect(f.indirect, `${key} in ${patient}: the ring does not stand clear of the disc`).toBeGreaterThan(f.direct);
+        expect(mosaicActivity(pocket, p).find((x) => x.id === from)!.direct, `${key}: the source holds nothing`).toBeGreaterThan(0);
       }
     });
     it(`${pocket.id}: some declared patient makes a coupling visible, or the wiring is decoration`, () => {

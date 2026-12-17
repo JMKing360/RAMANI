@@ -610,7 +610,7 @@
       ]
      }
     ],
-    "note": "Invoked far more often than the data support as the cause of a rising creatinine."
+    "note": "Renal blood flow is the main determinant of GFR; what the data do not support is blaming it for a creatinine that rises in a congested patient."
    },
    {
     "id": "mf-tubule",
@@ -686,6 +686,53 @@
      }
     ],
     "note": "The system that makes the kidney hold on, and the system the long term drugs are aimed at."
+   }
+  ],
+  "couplings": [
+   {
+    "from": "mf-forward",
+    "to": "mf-neuro",
+    "tier": "conditional",
+    "through": [
+     "lo-fwd",
+     "cr-fwd",
+     "dr-fwd"
+    ],
+    "grade": "P",
+    "because": "Sympathetic outflow rose as stroke volume fell in a small series with direct nerve recordings, and renin rose with the diuretic and not with the ventricle, so a low output lends the sympathetic arm and an over-diuresed patient lends the renin arm.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/1990-sympathetic-activity-and-stroke-volume"
+    ]
+   },
+   {
+    "from": "mf-neuro",
+    "to": "mf-tubule",
+    "tier": "conditional",
+    "through": [
+     "cr-nh",
+     "dr-nh"
+    ],
+    "grade": "P",
+    "because": "Blocking aldosterone reversed sodium retention in six patients and a trace of ACE inhibition augmented loop natriuresis in ten, while a high dose of spironolactone over four days changed nothing in a randomized trial of several hundred, so this is how the kidney holds sodium and not a promise that a drug will release it.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/1991-aldosterone-and-sodium-retention",
+     "cardiorenal/02-physiology-electrolytes/2017-ATHENA-HF"
+    ]
+   },
+   {
+    "from": "mf-back",
+    "to": "mf-tubule",
+    "tier": "conditional",
+    "through": [
+     "cr-back",
+     "rs-back",
+     "rs-intr"
+    ],
+    "grade": "P",
+    "because": "A litre of volume blunted renal venous flow before filling pressures moved, and the blunting tracked a poorer diuretic response.",
+    "cards": [
+     "cardiorenal/02-physiology-electrolytes/2017-renal-venous-flow-volume-expansion"
+    ]
    }
   ]
  },
@@ -2469,7 +2516,7 @@
  "pearls": [
   {
    "id": "pl-cvp",
-   "text": "Central venous pressure separated who lost renal function at every level of cardiac index. The congested kidney is obstructed from behind more often than it is starved from in front.",
+   "text": "Central venous pressure separated who lost renal function at every level of cardiac index in decompensated heart failure; across 51 patients with measured flow, renal blood flow still set most of the GFR. The congested kidney is obstructed from behind more often than it is starved from in front.",
    "why": "It reverses the reflex that a rising creatinine means the kidney needs more flow.",
    "grade": "E",
    "src": "V",
