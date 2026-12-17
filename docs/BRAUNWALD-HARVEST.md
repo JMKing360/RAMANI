@@ -1438,3 +1438,336 @@ Braunwald 12e Figure 26.8 (chapter 26, print 477) draws seven inputs into raised
 
 Nothing in this seat's brief is a tie, so nothing here is escalated. Two items carried over from the earlier report are decided above (animal evidence under ruling 2, obesity under Chemical under ruling 6) and one is explicitly not this seat's: isolated systolic hypertension before 60 has no cell, and naming one is a matter for the matrix, not for the mosaic. The night-threshold divergence (earlier report row 13) belongs to the diagnosis seat and the standing newest-guidance ruling already settles it at 110 over 65.
 
+# Plate catalogue: the owner's 246 teaching plates (17 Dec 2026)
+
+The owner supplied a document of 246 page crops from Braunwald's Heart Disease, 12th edition (133 figures, 113 tables and boxes, 20 chapters). It is an index of what he regards as canonical, and it is kept here as an index only: number, short title, printed page, and the pocket each chapter serves. No crop is in this repository, and none goes into the engine, a slide or a recording built here. The document says of itself that each image is a page crop and not a redraw, and that the publisher's permissions policy is to be checked before any publication or CME use; this project's rule is the same one from the other side, redraw from the primary source and caption "Adapted from". Six chapters serve pockets that do not exist yet, and the index is where each of those pockets starts.
+
+## Chapter 26, plate by plate
+
+| Plate | Short title | What became of it |
+|---|---|---|
+| Figure 26.2 | Natural history of over a million people demonstrates that CV risk | Redraw from the primary meta-analysis once carded. Ledger Q24. |
+| Table 26.1 | Guidelines Comparison | Not adopted: it compares the 2017 and 2018 guidelines. The engine carries 2025 and 2024 with their divergences. |
+| Table 26.2 | Drug Combinations in Hypertension | Redraw from primary sources. Ledger Q24. |
+| Figure 26.5 | Summary of clinical trials with blood pressure | Build spec in ledger Q20. |
+| Figure 26.7 | Factors involved in the renin- angiotensin- aldosterone system | Build spec in ledger Q19. |
+| Figure 26.9 | Overview of how the immune system modulates blood pressure levels through changes in the | Not drawn: the mechanisms seat found no human evidence for a coupling. Stays a card paragraph. |
+| Table 26.3 | Genetic Causes of Hypertension | Absorbed: family history input, hyperkalemic acidosis rule, monogenic causes. Its 21-hydroxylase entry is not adopted. |
+| Table 26.4 | Key Steps for Proper Blood Pressure Measurement | Already carded in 01-measurement and read by the technique input. |
+| Table 26.5 | Drug- Induced Hypertension | Absorbed: the substances control by mechanism. |
+| Figure 26.10 | Trends in end-stage kidney disease development around the world | Not adopted: epidemiology of kidney failure, outside the map. |
+| Figure 26.11 | The "heat map" staging system for chronic kidney disease developed by the International Guideline | Redraw from KDIGO with its own credit; the engine already holds eGFR and UACR. Ledger Q24. |
+| Table 26.6 | Best Proven Nonpharmacologic Interventions for Prevention and Treatment of Hypertension | Build spec in ledger Q21. |
+| Figure 26.12 | Meta- analysis of clinical trials demonstrating 5- year risk of heart failure and other | The meta-analysis is carded; wiring heart failure prevention by class is ledger Q14. |
+| Figure 26.13 | Summary of three randomized trials of renal denervation demonstrating the differences from placebo in | The three trials and the pooled estimate are carded; a redraw is ledger Q24. |
+
+Figure 26.8, which the owner sent separately, is what the mosaic draws: nine of its eleven arrows on human evidence, two refused.
+
+## All plates by chapter
+
+
+### Chapter 48. Approach to the Patient with Heart Failure (8 plates; pocket: heart failure)
+
+- Figure 48.2, p. 934: Changes in left ventricular
+- Table 48.1, p. 935: American College of Cardiology/American Heart
+- Table 48.2, p. 935: Using the Medical History to Assess the Heart
+- Figure 48.3, p. 936: Flow chart for the evaluation of
+- Table 48.3, p. 936: Physical Findings of Heart Failure
+- Table 48.4, p. 937: Sensitivity and Speciﬁcity of History and Physical Exam Components for the Diagnosis of Elevated
+- Table 48.5, p. 939: Biomarkers Used in Assessing Patients with Heart
+- Figure 48.5, p. 941: Indications for the use of biomarkers in heart failure
+
+### Chapter 49. Diagnosis and Management of Acute Heart Failure (17 plates; pocket: cardiorenal (live) and heart failure)
+
+- Table 49.1, p. 948: Demographics and Comorbidities of Patients Hospitalized with Acute Heart Failure from Selected Studies
+- Figure 49.3, p. 949: Schematic of the pathophysiology of acute heart failure
+- Figure 49.4, p. 950: Incidence of elevated
+- Figure 49.5, p. 951: Schematic of changes in renal function within different clinical context in acute heart fail
+- Figure 49.6, p. 952: Algorithm for initial stabilization and management of patients with acute heart failure
+- Figure 49.7, p. 952: Systematic approach to classiﬁcation of patients with acute heart failure
+- Table 49.2, p. 953: Common Presenting Symptoms and Signs of
+- Table 49.3, p. 954: Selected Risk Prediction Models in Acute Heart Failure
+- Figure 49.8, p. 955: Algorithm for management of patients admitted with acute heart failure
+- Figure 49.9, p. 957: Various clinical trajectories of patients with acute heart failure during inpatient management
+- Table 49.4, p. 958: Considerations Prior to Discharge after Acute
+- Figure 49.10, p. 959: Effects of IV vasodilators on in-hospital mortality of patients with various levels of systolic
+- Table 49.5, p. 960: Outcomes in Acute Heart Failure Patients from Selected Trials and Registries
+- Table 49.6, p. 961: Therapeutic Approaches for Volume Management in Acute Heart Failure
+- Table 49.7, p. 962: Intravenous Vasoactive Agents for the Treatment of Acute Heart Failure
+- Table 49.8, p. 966: Selected Clinical Trials for Acute Heart Failure
+- Figure 49.11, p. 971: Overview of study population and primary results from TRUE-HF
+
+### Chapter 50. Management of Heart Failure with Reduced Ejection Fraction (19 plates; pocket: heart failure)
+
+- Table 50.1, p. 976: Risk Factors for Cardiac Failure
+- Table 50.2, p. 977: Etiology of Chronic Heart Failure
+- Table 50.3, p. 977: Prognostic Variable in Heart Failure Patients
+- Figure 50.3, p. 979: Stages in the development of heart failure and recommended therapy by stage
+- Table 50.4, p. 980: Diagnostic Criteria for Heart Failure in Population-Based Studies
+- Table 50.5, p. 981: Factors That May Precipitate Acute
+- Figure 50.5, p. 982: Potential beneﬁcial effects of diuretics on myocardial function
+- Table 50.6, p. 983: Diuretics for Treating Fluid Retention in Chronic Heart Failure
+- Figure 50.8, p. 986: Selected physiologic mechanisms associated with cardiovascular and renal protection with sodium- glucose trans…
+- Figure 50.9, p. 987: Pharmacokinetic and pharmacodynamic properties of loop diuretics
+- Figure 50.10, p. 990: Treatment algorithm Stage C and D heart failure with a reduced ejection fraction
+- Figure 50.11, p. 991: Meta- analysis of angiotensin- converting enzyme inhibitors
+- Table 50.7, p. 991: Drugs for the Prevention and Treatment for
+- Table 50.8, p. 992: Mortality Rates in Placebo- Controlled Trials Conducted in Patients with Chronic Heart Failure
+- Figure 50.16, p. 997: Kaplan-Meier Analysis of SGLT2 inhibitors in HFrEF patients
+- Figure 50.17, p. 999: Pathophysiology of central sleep apnea and Cheyne- Stokes respiration in heart failure
+- Figure 50.18, p. 1004: Integrated disease management program in heart failure
+- Table 50.9, p. 1004: Key Messages for Managing Patients with
+- Figure 50.19, p. 1005: Components of palliative care for end- stage heart failure
+
+### Chapter 51. Heart Failure with Preserved and Mildly Reduced Ejection Fraction (12 plates; pocket: heart failure)
+
+- Table 51.1, p. 1008: Risk Factors for Heart Failure
+- Table 51.2, p. 1011: Noncardiac Etiologies That Can Mimic the HFpEF
+- Figure 51.3, p. 1012: HFpEF scores
+- Figure 51.4, p. 1013: A, Hypertrophy subtypes
+- Table 51.3, p. 1017: Cardiopulmonary Exercise Testing in HFpEF and
+- Figure 51.7, p. 1018: Etiologic and pathophysiologic model of HFpEF
+- Figure 51.9, p. 1021: Proposed molecular mechanisms underlying HFpEF
+- Table 51.4, p. 1022: Classiﬁcation Schemes for HFpEF
+- Table 51.5, p. 1022: Differential Diagnosis of HFpEF
+- Table 51.6, p. 1023: Clues to Atypical Causes of HFpEF
+- Table 51.7, p. 1025: Comparison of HFpEF Trials
+- Figure 51.10, p. 1026: Phase III randomized controlled trials in HFpEF and HFmrEF
+
+### Chapter 58. Devices for Monitoring and Managing Heart Failure (4 plates; pocket: heart failure)
+
+- Table 58.1, p. 1108: Pivotal Trials for Cardiac Resynchronization Therapy
+- Table 58.2, p. 1112: Pivotal Trials for ICDs for Primary Prevention of SCD
+- Figure 58.4, p. 1113: Kaplan-Meier estimates of survival in patients randomized to an ICD compared to conventional medical
+- Table 58.3, p. 1115: Pivotal Trials of New Therapeutic Devices for Heart Failure
+
+### Chapter 35. Approach to the Patient with Chest Pain (7 plates; pocket: chest pain and coronary disease)
+
+- Table 35.1, p. 600: Common Causes of Acute Chest Pain
+- Table 35.2, p. 602: Value of Elements of the Chest Pain History for
+- Table 35.3, p. 602: Value of Electrocardiogram Findings for the
+- Table 35.4, p. 605: Thrombolysis in Myocardial Infarction Risk
+- Table 35.5, p. 605: The HEART Score
+- Figure 35.2, p. 606: Algorithm for the evaluation and management of patients suspected of having ACS
+- Table 35.6, p. 606: Indications and Contraindications for Exercise
+
+### Chapter 38. STEMI: Management (35 plates; pocket: coronary disease and shock)
+
+- Figure 38.1, p. 663: Early mortality rates have declined in major randomized trials of STEMI patients from 1986
+- Table 38.1, p. 663: Criteria for a System of Care for ST- Elevation
+- Table 38.2, p. 663: Interventions to Improve Door- to- Device Times
+- Figure 38.2, p. 664: System goals and initial reperfusion treatment of patients with STEMI
+- Figure 38.3, p. 665: The STREAM
+- Table 38.3, p. 665: Contraindications to and Cautions in the Use of
+- Figure 38.4, p. 667: Importance of time to reperfusion in patients undergoing ﬁbrinolysis
+- Figure 38.5, p. 667: The reduction in mortality as a beneﬁt of reperfusion therapy is
+- Figure 38.6, p. 669: Multiple mechanisms involved in the pathogenesis of no- reﬂow that might be targeted by
+- Table 38.4, p. 670: Comparison of Approved Fibrinolytic Agents
+- Figure 38.7, p. 671: Estimation of risk for intracranial hemorrhage
+- Figure 38.9, p. 673: Comparison of radial versus femoral access for PCI in STEMI in
+- Table 38.5, p. 674: Indications for Coronary Angiography in Patients
+- Figure 38.12, p. 676: Meta-analysis of 33,958 patients from 16 randomized trials of bivalirudin versus heparin during PCI
+- Figure 38.13, p. 677: Comparison of enoxaparin with unfractionated heparin
+- Figure 38.16, p. 681: Meta- analysis of the effects of intravenous and then oral beta
+- Table 38.6, p. 681: Recommendations for Beta- Blocker Therapy for ST- Elevation Myocardial Infarction
+- Figure 38.17, p. 682: Effect of ACE inhibitors on mortality after MI
+- Figure 38.18, p. 682: Effects of ACE inhibitors on mortality after MI, results from short
+- Figure 38.19, p. 683: Mineralocorticoid receptor antagonism
+- Table 38.7, p. 685: Indications for Hemodynamic Monitoring in
+- Table 38.8, p. 685: Hemodynamic Classiﬁcation of Patients with
+- Table 38.9, p. 686: Hemodynamic Patterns for Common Clinical Conditions
+- Table 38.10, p. 688: Inotropic and Vasopressor Agents
+- Table 38.10, p. 689: Inotropic and Vasopressor Agents
+- Figure 38.22, p. 692: Schematic representation of examples of major categories of nonsurgical mechanical circulatory support
+- Figure 38.25, p. 695: Randomized comparison of immediate multivessel versus culprit vessel- only PCI in patients with cardiogenic
+- Figure 38.26, p. 696: Right ventricular
+- Table 38.11, p. 697: Characteristics of Ventricular Septal Rupture, Rupture of the Ventricular Free Wall, and Papillary Muscle
+- Figure 38.29, p. 698: Schematic of a percutaneous, transcatheter closure of an ischemic
+- Figure 38.31, p. 699: Surgical management of mitral regurgitation
+- Table 38.12, p. 700: Cardiac Arrhythmias and Management During Acute Myocardial Infarction
+- Table 38.13, p. 702: Atrioventricular Conduction Disturbances in Acute Myocardial Infarction
+- Figure 38.33, p. 708: A, DINAMIT trial and algorithm for placement of an implantable
+- Figure 38.34, p. 709: Comparison of wearable cardioverter- deﬁbrillator versus guidelines- directed medical
+
+### Chapter 39. NSTE-ACS: Non-ST Elevation Acute Coronary Syndromes (14 plates; pocket: coronary disease)
+
+- Table 39.1, p. 716: Main Characteristics of Plaque Rupture and
+- Figure 39.4, p. 717: Multimarker approach for risk stratiﬁcation in ACSs
+- Table 39.2, p. 719: Reasons for the Elevation of Cardiac Troponin
+- Table 39.3, p. 720: Summary of hsTn Rapid Rule- Out and Rule- In Accelerated Diagnostic Panels
+- Table 39.4, p. 721: Appropriateness of Coronary Computed
+- Figure 39.6, p. 722: A, TIMI risk score for NSTE- ACS
+- Figure 39.7, p. 723: Antithrombotic treatments in non to ST- segment elevation acute coronary syndrome patients
+- Table 39.5, p. 723: Pharmacologic Anti- Ischemic Therapies in Non to ST Elevation Acute Coronary Syndromes
+- Table 39.6, p. 724: Antithrombotic Therapy in Patients on Chronic
+- Figure 39.8, p. 725: Comparison of newer ADP inhibitors with clopidogrel
+- Figure 39.10, p. 730: Selection of non to ST- segment elevation acute coronary syndrome treatment strategy and timing according to
+- Figure 39.9, p. 730: A, Algorithm for antithrombotic therapy in non to ST- segment elevation acute coronary syndrome patients without…
+- Figure 39.11, p. 732: PCSK9 inhibitors in patients with recent MI
+- Table 39.7, p. 735: Key Unanswered Questions in Non to ST Elevation
+
+### Chapter 40. Stable Ischemic Heart Disease (18 plates; pocket: coronary disease)
+
+- Figure 40.1, p. 740: Pathophysiology of ischemic heart disease
+- Figure 40.4, p. 744: Relative and absolute risk reductions of lipid lowering agents stratiﬁed by genetic risk scores
+- Table 40.1, p. 745: Pretest Likelihood of Coronary Artery Disease in Symptomatic Patients According to Age, Sex, and
+- Table 40.2, p. 746: Selected Sensitivities and Speciﬁcities of
+- Table 40.3, p. 746: Risk Stratiﬁcation Based on Noninvasive Testing
+- Figure 40.6, p. 750: The TIMI Risk Score for Secondary Prevention
+- Figure 40.9, p. 756: Meta-analysis of the results for the endpoint of all-cause death from randomized trials of
+- Figure 40.10, p. 757: Effects of beta blockade on an ischemic heart
+- Table 40.4, p. 757: Effects of Antianginal Agents on Indices of Myocardial Oxygen Supply and Demand
+- Table 40.5, p. 757: Physiologic Actions of Beta- Adrenergic Receptors
+- Table 40.6, p. 758: Pharmacokinetics and Pharmacology of Some Beta Adrenoceptor to Blocking Agents
+- Table 40.7, p. 760: Candidates for Use of Beta- Blocking Agents for
+- Table 40.8, p. 761: Pharmacokinetics of Some Calcium Antagonists Used for Angina Pectoris
+- Table 40.9, p. 762: Recommended Dosing Regimens for Long- Term
+- Table 40.10, p. 763: Recommended Use of Beta- Blocking Agents
+- Figure 40.14, p. 773: The Surgical Treatment for Ischemic Heart Failure
+- Table 40.11, p. 773: Markers of Viable Myocardium
+- Table 40.12, p. 779: Techniques for Functional Assessment of
+
+### Chapter 61. Approach to the Patient with Cardiac Arrhythmias (9 plates; pocket: arrhythmia)
+
+- Figure 61.3, p. 1148: 12-Lead electrocardiogram from a patient with Brugada syndrome with V ′ and V ′
+- Figure 61.5, p. 1150: Stepwise approach to diagnosis of the type of tachycardia based on a 12-lead electrocardiogram
+- Table 61.1, p. 1151: Electrocardiographic Distinctions for Diagnosis of
+- Figure 61.7, p. 1152: Differential diagnosis of types
+- Figure 61.8, p. 1152: Intracardiac signals and ladder diagrams
+- Figure 61.11, p. 1154: Electrocardiographic events and artifacts
+- Figure 61.12, p. 1154: Long- term electrocardiographic recording in a patient with palpitations
+- Figure 61.13, p. 1155: Continuous electrocardiographic recording from a patient- activated event monitor during an episode of
+- Figure 61.18, p. 1159: Surface ECG and intracardiac recordings in a patient with prior myocardial infarction and syncope
+
+### Chapter 65. Supraventricular Tachycardias (16 plates; pocket: arrhythmia)
+
+- Figure 65.1, p. 1246: A, Continuous 12-lead ECG with frequent atrial ectopics
+- Figure 65.3, p. 1249: A, This rhythm strip resembles atrial ﬂutter with continuous P wave undulation
+- Figure 65.4, p. 1249: Continuous 12- lead ECG indicating short bursts of atrial tachycardia from the region of
+- Figure 65.5, p. 1250: A, A 12- lead ECG of an incessant tachycardia originating in the right atrial
+- Figure 65.6, p. 1250: A, Continuous ECG at a sweep speed of 25 mm/sec
+- Table 65.1, p. 1254: Classiﬁcation of Supraventricular Tachycardias
+- Figure 65.13, p. : Variants of atrial ﬂutter
+- Figure 65.18, p. 1258: A, Initial ECG demonstrates characteristic appearance of a regular tachycardia, which is relatively narrow
+- Figure 65.20, p. 1259: A, Sinus rhythm ECG demonstrating a right bundle branch block pattern with right axis
+- Figure 65.24, p. 1262: Holter monitor trace of a long R-P tachycardia with inverted P waves in Ch1
+- Figure 65.25, p. 1263: ECGs recorded in a 12- yr- old boy with incessant tachycardia refractory to medical
+- Figure 65.26, p. 1264: Patient with Ebstein anomaly and three accessory pathways around the tricuspid annulus
+- Figure 65.27, p. 1265: A, Sinus rhythm ECG showing a short PR interval and delta wave classic for
+- Figure 65.29, p. 1266: Continuous 12- lead ECG during atrial programmed stimulation at electrophysiology
+- Figure 65.33, p. 1269: Recordings made during electrophysiology study and ablation procedure for patient with
+- Table 65.2, p. 1270: Regular Wide- Complex Tachycardia
+
+### Chapter 66. Atrial Fibrillation: Clinical Features, Mechanisms, and Management (7 plates; pocket: arrhythmia)
+
+- Figure 66.1, p. 1273: Comparison between the f waves of AF
+- Figure 66.2, p. 1273: An example of AF with prominent f waves in V 1 that mimic atrial
+- Figure 66.3, p. 1273: A 12- lead electrocardiogram of AF in which f waves are not discernible
+- Figure 66.5, p. 1274: A 12- lead electrocardiogram of AF and a regular junctional rhythm at a rate
+- Figure 66.6, p. 1275: The annual risk of stroke
+- Figure 66.7, p. 1277: WATCHMAN device positioned in the left atrial appendage
+- Figure 66.8, p. 1278: Steps involved in deploying the LARIAT catheter for occlusion of the left atrial appendage
+
+### Chapter 67. Ventricular Arrhythmias (8 plates; pocket: arrhythmia)
+
+- Figure 67.4, p. 1291: Polymorphic ventricular tachycardias
+- Table 67.1, p. 1293: Etiologic Considerations
+- Figure 67.8, p. 1295: Flow diagram for distinguishing VT from SVT with aberrancy
+- Figure 67.12, p. 1298: Management of the patient with a wide QRS tachycardia
+- Figure 67.13, p. 1299: ICD treatment of ventricular tachycardias
+- Table 67.2, p. 1300: Clinical Trials on Treatment to Reduce Ventricular Tachycardia Recurrences in Patients with ICDs
+- Figure 67.15, p. 1302: Arrhythmogenic RV cardiomyopathy
+- Figure 67.18, p. 1307: A, Type 1 ECG pattern of Brugada syndrome with J- point elevation greater than
+
+### Chapter 68. Bradyarrhythmias and Atrioventricular Block (3 plates; pocket: arrhythmia)
+
+- Figure 68.2, p. 1313: Continuous recording from an implanted loop recorder in a patient with syncope
+- Figure 68.7, p. 1315: A, Ladder diagram of typical 4
+- Figure 68.11, p. 1318: Electrocardiogram showing high- grade heart block
+
+### Chapter 70. Cardiac Arrest and Sudden Cardiac Death (13 plates; pocket: cardiac arrest)
+
+- Table 70.1, p. 1350: Pathophysiologic Epidemiology and Utility for Indicators of Risk for Sudden Cardiac Arrest
+- Figure 70.3, p. 1352: Stratiﬁcation of risk as a continuum across the population as
+- Figure 70.4, p. 1353: Age- and sex- speciﬁc risks for SCD
+- Table 70.2, p. 1354: Genetic Contributors to Risk for Sudden Cardiac
+- Figure 70.5, p. 1355: Coronary atherosclerosis cascade and genetic imprints on the progression to SCD
+- Figure 70.6, p. 1355: Risk for sudden death by decile of a multivariate risk score derived in the
+- Table 70.3, p. : Causes of and Contributing Factors in Sudden Cardiac Death
+- Figure 70.7, p. 1359: Pathophysiology of ventricular tachyarrhythmias in coronary heart disease
+- Figure 70.9, p. 1362: Electrocardiographic and clinical ﬁndings in a 37-year-old man with Brugada syndrome
+- Table 70.4, p. 1371: Tachyarrhythmic and Nontachyarrhythmic Cardiac
+- Table 70.5, p. 1377: Selected Indications for Implantable Cardioverter-Deﬁbrillators in Genetic Disorders Associated with Risk for…
+- Figure 70.14, p. 1378: Prevention of cardiac arrest is an important element of addressing the public health burden
+- Figure 70.16, p. 1382: A, Relative and absolute beneﬁts of ICDs in three ICD trials
+
+### Chapter 71. Hypotension and Syncope (8 plates; pocket: syncope)
+
+- Table 71.1, p. 1388: Causes of Real or Apparent Transient Loss of
+- Table 71.2, p. 1388: Causes of Syncope
+- Table 71.3, p. 1389: Causes of Orthostatic Hypotension
+- Table 71.4, p. 1391: Differentiation of Syncope Caused by Neurally Mediated Hypotension, Arrhythmias, Seizures, and Psychogenic
+- Table 71.5, p. 1393: Indications for and Diagnostic Findings of Electrophysiologic Testing in Evaluation of Patients with Syncope
+- Figure 71.1, p. 1395: Diagnostic approach to the evaluation of patients with syncope
+- Table 71.6, p. 1395: Clinical Variables for Identiﬁcation of High- Risk
+- Table 71.7, p. 1396: Treatment of Neurally Mediated and Reﬂex- Mediated Syncope
+
+### Chapter 26. Systemic Hypertension: Mechanisms, Diagnosis, and Treatment (14 plates; pocket: hypertension (live))
+
+- Figure 26.2, p. 472: Natural history of over a million people demonstrates that CV risk
+- Table 26.1, p. 472: Guidelines Comparison
+- Table 26.2, p. 473: Drug Combinations in Hypertension
+- Figure 26.5, p. 474: Summary of clinical trials with blood pressure
+- Figure 26.7, p. 476: Factors involved in the renin- angiotensin- aldosterone system
+- Figure 26.9, p. 479: Overview of how the immune system modulates blood pressure levels through changes in the
+- Table 26.3, p. 479: Genetic Causes of Hypertension
+- Table 26.4, p. 481: Key Steps for Proper Blood Pressure Measurement
+- Table 26.5, p. 484: Drug- Induced Hypertension
+- Figure 26.10, p. 488: Trends in end-stage kidney disease development around the world
+- Figure 26.11, p. 489: The "heat map" staging system for chronic kidney disease developed by the International Guideline
+- Table 26.6, p. 491: Best Proven Nonpharmacologic Interventions for Prevention and Treatment of Hypertension
+- Figure 26.12, p. 495: Meta- analysis of clinical trials demonstrating 5- year risk of heart failure and other
+- Figure 26.13, p. 496: Summary of three randomized trials of renal denervation demonstrating the differences from placebo in
+
+### Chapter 101. Interface Between Renal Disease and Cardiovascular Illness (15 plates; pocket: cardiorenal (live))
+
+- Figure 101.2, p. 1875: APOL1 killing mechanisms applied to trypanosomes and normal human kidney cells by intracellular, membrane-
+- Figure 101.3, p. 1876: Relative risks of heart and kidney outcomes in cohorts where eGFR and ACR where
+- Figure 101.4, p. 1877: Cumulative incidence of all- cause mortality
+- Figure 101.7, p. 1879: Algorithm for management of patients receiving iodinated contrast media
+- Figure 101.8, p. 1879: Stages of acute kidney injury according to the KDIGO
+- Table 101.1, p. 1880: Acute and Chronic Treatments for Coronary Artery Disease in Patients with Chronic Kidney Disease
+- Table 101.2, p. 1882: beta - Adrenergic Receptor Blockers in Patients with Chronic Kidney Disease *
+- Table 101.3, p. 1883: Lipid- Lowering Therapy for Primary and Secondary Prevention in Patients with Chronic Kidney Disease
+- Table 101.4, p. 1884: Intravenous Glycoprotein IIb/IIIa Inhibitors for Unstable Angina/NSTEMI, STEMI, PCI
+- Table 101.5, p. 1885: Antithrombotic Agents for Acute Coronary Syndromes and Other Thrombotic Indications in Patients with Chronic
+- Figure 101.12, p. 1887: Pathophysiology of heart failure
+- Figure 101.13, p. 1888: Pathophysiology of type 1 cardiorenal syndrome or worsening renal function after hospitalization for acutely
+- Table 101.6, p. 1889: Selected Therapies for Heart Failure in Patients with Chronic Kidney Disease
+- Table 101.7, p. 1890: Selected Anti- Arrhythmics in Patients with Chronic Kidney Disease
+- Figure 101.14, p. 1891: Pharmacotherapy for
+
+### Chapter 27. Lipoprotein Disorders and Cardiovascular Disease (9 plates; pocket: cardiometabolic)
+
+- Table 27.1, p. 503: Plasma Lipoprotein Composition and Apolipoproteins
+- Table 27.2, p. 503: Apolipoproteins
+- Table 27.3, p. 504: Lipoprotein Processing Enzymes, Receptors, Modulating Proteins
+- Figure 27.3, p. 507: Schematic diagram of the lipid transport system
+- Figure 27.4, p. 508: Diagram of a hepatocyte express
+- Table 27.4, p. 509: Genetic Lipoprotein Disorders
+- Table 27.5, p. 511: Primary Causes of Hypertriglyceridemia
+- Table 27.6, p. 514: Secondary Causes of Dyslipoproteinemias
+- Table 27.7, p. 515: A Current Lipid- Lowering Medications
+
+### Chapter 31. Diabetes and the Cardiovascular System (10 plates; pocket: cardiometabolic)
+
+- Table 31.1, p. : American Diabetes Association Diagnostic Criteria
+- Table 31.2, p. 559: Examples of Mechanisms Implicated in Diabetic
+- Figure 31.6, p. 560: Hazard ratios
+- Table 31.3, p. 562: Characteristics of Glucose- Lowering Medications for Type 2 Diabetes Mellitus
+- Table 31.3, p. 563: Characteristics of Glucose- Lowering Medications for Type 2 Diabetes Mellitus, cont’d
+- Table 31.4, p. 564: Summary of Completed Cardiovascular Outcomes Trials of Medications for Type 2 Diabetes
+- Figure 31.7, p. 565: Summary results of the comparative incident rates
+- Figure 31.9, p. 570: Meta- analysis of SGLT2 inhibitor cardiovascular
+- Figure 31.12, p. 576: Meta- analysis of SGLT2 inhibitor cardiovascular
+- Figure 31.13, p. 576: Effect of antidiabetic drugs on heart failure
