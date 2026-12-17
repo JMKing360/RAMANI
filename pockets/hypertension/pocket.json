@@ -1452,11 +1452,12 @@
    "group": "Pressure",
    "kind": "number",
    "unit": "mm Hg",
-   "min": 80,
+   "min": 86,
    "max": 260,
    "step": 2,
    "initial": 140,
-   "merge": "max"
+   "merge": "max",
+   "atFloor": "The slider stops at 86, the first recorded value at or above 85. A lower systolic is not a position on this map: it is a patient to evaluate for shock."
   },
   {
    "id": "dbp",
@@ -1464,11 +1465,12 @@
    "group": "Pressure",
    "kind": "number",
    "unit": "mm Hg",
-   "min": 40,
+   "min": 50,
    "max": 150,
    "step": 2,
    "initial": 90,
-   "merge": "max"
+   "merge": "max",
+   "atFloor": "The slider stops at 50. A lower diastolic needs its own evaluation: aortic regurgitation, a stiff aorta under treatment, or a low-output state."
   },
   {
    "id": "technique",
@@ -1493,7 +1495,8 @@
    "max": 220,
    "step": 2,
    "initial": 0,
-   "merge": "max"
+   "merge": "max",
+   "floor": 86
   },
   {
    "id": "abpm_sbp",
@@ -1505,7 +1508,8 @@
    "max": 220,
    "step": 2,
    "initial": 0,
-   "merge": "max"
+   "merge": "max",
+   "floor": 86
   },
   {
    "id": "night_sbp",
@@ -1517,7 +1521,8 @@
    "max": 220,
    "step": 2,
    "initial": 0,
-   "merge": "max"
+   "merge": "max",
+   "floor": 86
   },
   {
    "id": "dipping",
@@ -1543,7 +1548,8 @@
    "max": 200,
    "step": 2,
    "initial": 0,
-   "merge": "min"
+   "merge": "min",
+   "floor": 86
   },
   {
    "id": "peak_sbp",
@@ -1555,7 +1561,8 @@
    "max": 280,
    "step": 2,
    "initial": 0,
-   "merge": "max"
+   "merge": "max",
+   "floor": 86
   },
   {
    "id": "hr",
@@ -2369,13 +2376,13 @@
     }
    ],
    "grade": "E",
-   "because": "Excess weight drives renal sodium retention and RAAS and sympathetic activation.",
+   "because": "Obesity, a BMI of 30 or more in the WHO classification, drives renal sodium retention and RAAS and sympathetic activation. Overweight, 25 to under 30, holds the cell open and does not light it.",
    "cards": [
     "hypertension/07-matrix-audit/cell-audit",
     "hypertension/06-physiology/07-autonomic-and-airflow"
    ],
    "station": 4,
-   "cutoffs": "S"
+   "cutoffs": "V"
   },
   {
    "id": "diabetes",

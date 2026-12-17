@@ -154,3 +154,5 @@ Below the kidney, a glomerulus with a visibly dilated afferent arteriole and a n
 - PMID 14769680, DOI 10.1161/01.CIR.0000112582.16683.EA (Wang, Circulation 2004)
 - PMID 16105818 (DiBona, AJP Regul 2005) and PMID 19332353 (Krum, Lancet 2009): identified by citation lookup, abstracts not retrieved. Claims attributed to these are [U].
 Retrieved via PubMed.
+
+**BMI classes used by the engine.** For adults the WHO defines overweight as a BMI of 25 or more and obesity as a BMI of 30 or more [V, WHO fact sheet "Obesity and overweight", 8 December 2025, https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight, opened 17 Dec 2026]. The obesity rule lights its cells at 30; from 25 to under 30 the cells are held open and not lit; below 25 they are not held open. Population-specific action points are not carded here.

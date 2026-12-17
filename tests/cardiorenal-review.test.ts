@@ -53,7 +53,7 @@ const reads = (r: Rule): string[] => {
  * low output row, and put "Loop ceiling not reached" at the top of the profile.
  */
 describe("hypoperfusion is reachable without the cold toggle", () => {
-  const sick = { sbp: 60, dbp: 40, lactate: 6.0, jvp: "elevated", creat_delta: 0.5 };
+  const sick = { sbp: 85, dbp: 50, lactate: 6.0, jvp: "elevated", creat_delta: 0.5 };
 
   it("activates the low output row on the lactate alone", () => {
     const p = run(sick);

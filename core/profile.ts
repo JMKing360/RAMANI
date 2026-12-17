@@ -23,6 +23,14 @@ export function applyCouples(pocket: Pocket, values: Values, moved?: string): Va
     return Math.min(hi, Math.max(lo, Math.round(v / step) * step));
   };
 
+  // No recorded value lies between "not recorded" and the floor. Below the
+  // halfway point the slider is still not recorded; above it, it is the floor.
+  for (const f of pocket.findings) {
+    if (f.kind !== "number" || f.floor === undefined || f.min === undefined) continue;
+    const v = Number(out[f.id]);
+    if (Number.isFinite(v) && v > f.min && v < f.floor) out[f.id] = v < (f.min + f.floor) / 2 ? f.min : f.floor;
+  }
+
   for (const c of pocket.couples ?? []) {
     const hi = Number(out[c.upper]);
     const lo = Number(out[c.lower]);

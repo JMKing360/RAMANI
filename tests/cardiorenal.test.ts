@@ -298,7 +298,7 @@ describe("shock needs the pressure its own definition needs", () => {
     for (const v of [
       { sbp: 85, dbp: 60, cold: "cool", lactate: 3 },
       { sbp: 180, dbp: 100, cold: "cool", lactate: 3 },
-      { sbp: 60, dbp: 40 },
+      { sbp: 85, dbp: 50 },
     ]) expect(fired(v).filter((id) => three.includes(id)), JSON.stringify(v)).toHaveLength(1);
   });
 
@@ -330,9 +330,9 @@ describe("shock needs the pressure its own definition needs", () => {
   });
 
   it("does not pass a systolic of 60 in silence because the two signs it can see are clear", () => {
-    expect(fired({ sbp: 60, dbp: 40 })).toContain("r-hypotension");
-    expect(said({ sbp: 60, dbp: 40 })).toMatch(/urine output and mental state/);
-    expect(said({ sbp: 60, dbp: 40 })).not.toMatch(/37 percent/);
+    expect(fired({ sbp: 85, dbp: 50 })).toContain("r-hypotension");
+    expect(said({ sbp: 85, dbp: 50 })).toMatch(/urine output and mental state/);
+    expect(said({ sbp: 85, dbp: 50 })).not.toMatch(/37 percent/);
   });
 });
 

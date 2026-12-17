@@ -693,11 +693,12 @@
    "group": "Vitals",
    "kind": "number",
    "unit": "mmHg",
-   "min": 60,
+   "min": 85,
    "max": 200,
    "step": 5,
    "initial": 110,
-   "merge": "max"
+   "merge": "max",
+   "atFloor": "The slider stops at 85. A lower systolic is not a position on this map: it is shock to be evaluated at the bedside."
   },
   {
    "id": "dbp",
@@ -705,11 +706,12 @@
    "group": "Vitals",
    "kind": "number",
    "unit": "mmHg",
-   "min": 30,
+   "min": 50,
    "max": 120,
    "step": 5,
    "initial": 70,
-   "merge": "max"
+   "merge": "max",
+   "atFloor": "The slider stops at 50. A lower diastolic needs its own evaluation."
   },
   {
    "id": "cvp",

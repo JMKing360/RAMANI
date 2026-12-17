@@ -19,6 +19,17 @@ export const Finding = z.object({
   label: z.string(),
   group: z.string(),
   kind: z.enum(["toggle", "number", "choice"]),
+  /*
+   * Where a slider stops, and why (owner ruling, 17 Dec 2026: a systolic that
+   * slides to 20 is a black hole, not a patient; hold the systolic at 85 and
+   * the diastolic at 50, and anything lower needs explicit evaluation). The
+   * floor of a pressure is its `min`, and `atFloor` is what the panel says when
+   * the hand reaches it. A slider whose minimum means "not recorded" cannot use
+   * `min` for that, so it declares `floor`: no recorded value lies between the
+   * sentinel and the floor, on any way in.
+   */
+  floor: z.number().optional(),
+  atFloor: z.string().optional(),
   unit: z.string().optional(),
   min: z.number().optional(),
   max: z.number().optional(),
@@ -770,6 +781,17 @@ export function loadPocket(raw: unknown): Pocket {
   };
 
   for (const c of map.cells) if (c.openWhen) walk(c.openWhen, `node ${c.id}, openWhen`);
+
+  for (const f of p.findings) {
+    if (f.floor === undefined) continue;
+    if (f.kind !== "number" || f.min === undefined) problems.push(`finding ${f.id}: a floor belongs to a number with a minimum`);
+    else {
+      if (!(f.floor > f.min)) problems.push(`finding ${f.id}: the floor sits above the minimum, which is the not-recorded position`);
+      if (f.initial !== f.min) problems.push(`finding ${f.id}: a slider with a floor starts not recorded`);
+      const step = f.step ?? 1;
+      if (Math.abs((f.floor - f.min) / step - Math.round((f.floor - f.min) / step)) > 1e-9) problems.push(`finding ${f.id}: the floor is off the slider's own step grid`);
+    }
+  }
 
   for (const f of p.findings)
     for (const c of f.confoundedBy ?? []) {

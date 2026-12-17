@@ -1402,6 +1402,7 @@ function FindingInput({ f, value, onChange }: { f: Finding; value: Values[string
       <span className="num">
         {Number(value) === 0 && f.min === 0 ? <em className="unset">not recorded</em> : <>{String(value ?? "")}<small>{f.unit ? ` ${f.unit}` : ""}</small></>}
       </span>
+      {f.atFloor && Number(value) <= f.min! && <span className="at-floor">{f.atFloor}</span>}
     </div>
   );
 }

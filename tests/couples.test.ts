@@ -62,9 +62,9 @@ describe("the pair cannot be put in an impossible place", () => {
     expect(up.dbp).toBe(150);
     expect(up.sbp).toBe(152);
     // Dragging the systolic down: the systolic lands where it was put.
-    const down = applyCouples(htn, { sbp: 80, dbp: 90 }, "sbp");
-    expect(down.sbp).toBe(80);
-    expect(down.dbp).toBe(78);
+    const down = applyCouples(htn, { sbp: 86, dbp: 90 }, "sbp");
+    expect(down.sbp).toBe(86);
+    expect(down.dbp).toBe(84);
   });
 
   it("keeps both numbers on the step grid their sliders use", () => {
@@ -83,9 +83,9 @@ describe("the pair cannot be put in an impossible place", () => {
 
   it("never produces a negative or zero pulse pressure, which is what broke the profile", () => {
     const cr = POCKETS[1];
-    const bad = computeProfile(cr, { sbp: 60, dbp: 120 });
+    const bad = computeProfile(cr, { sbp: 85, dbp: 120 });
     expect(num(bad.values.pp), "the unguarded pair is still negative when nothing guards it").toBeLessThan(0);
-    const fixed = computeProfile(cr, applyCouples(cr, { sbp: 60, dbp: 120 }, "dbp"));
+    const fixed = computeProfile(cr, applyCouples(cr, { sbp: 85, dbp: 120 }, "dbp"));
     expect(num(fixed.values.pp)).toBeGreaterThan(0);
     expect(num(fixed.values.pp_prop)).toBeGreaterThan(0);
   });
@@ -190,5 +190,50 @@ describe("no way in sets an impossible pair", () => {
     expect(calls.length).toBeGreaterThan(4);
     const bare = calls.filter((l) => !/setValues\((\(\w+\) => )?(applyCouples|lay)\(/.test(l)).map((l) => l.trim());
     expect(bare).toEqual([]);
+  });
+});
+
+/*
+ * A slider stops where a patient stops (owner ruling, 17 Dec 2026: a systolic
+ * sliding to 20 is a black hole; hold the systolic at 85 and the diastolic at
+ * 50, and anything lower needs explicit evaluation). The hypertension sliders
+ * step in twos, so its floor is 86, the first recorded value at or above 85.
+ */
+describe("a pressure has a floor on every way in", () => {
+  const htn = POCKETS.find((p) => p.id === "hypertension")!;
+  const cr = POCKETS.find((p) => p.id === "cardiorenal")!;
+  const pockets = [htn, cr];
+  it("holds the systolic at 85 or above and the diastolic at 50 or above, and says so at the floor", () => {
+    for (const p of pockets) {
+      const f = new Map(p.findings.map((x) => [x.id, x]));
+      expect(f.get("sbp")!.min, p.id).toBeGreaterThanOrEqual(85);
+      expect(f.get("sbp")!.min, p.id).toBeLessThanOrEqual(86);
+      expect(f.get("dbp")!.min, p.id).toBe(50);
+      expect(f.get("sbp")!.atFloor, p.id).toMatch(/evaluat/);
+      expect(f.get("dbp")!.atFloor, p.id).toMatch(/evaluat/);
+    }
+  });
+
+  it("declares no patient below a floor, in any preset, topic or stop", () => {
+    for (const p of pockets) {
+      const f = new Map(p.findings.map((x) => [x.id, x]));
+      const patches = [...p.presets.map((x) => x.values), ...(p.topics ?? []).map((x) => x.values), ...(p.runs ?? []).flatMap((r) => r.stops.map((s) => s.values ?? {}))];
+      for (const patch of patches)
+        for (const [id, v] of Object.entries(patch ?? {})) {
+          const x = f.get(id);
+          if (!x || x.kind !== "number" || typeof v !== "number") continue;
+          expect(v, `${p.id} ${id}`).toBeGreaterThanOrEqual(x.min!);
+          if (x.floor !== undefined && v !== x.min) expect(v, `${p.id} ${id}`).toBeGreaterThanOrEqual(x.floor);
+        }
+    }
+  });
+
+  it("lets no ambulatory pressure sit between not recorded and its floor", () => {
+    for (const id of ["home_sbp", "abpm_sbp", "night_sbp", "nadir_sbp", "peak_sbp"]) {
+      expect(applyCouples(htn, { [id]: 20 }, id)[id], id).toBe(0);
+      expect(applyCouples(htn, { [id]: 60 }, id)[id], id).toBe(86);
+      expect(applyCouples(htn, { [id]: 124 }, id)[id], id).toBe(124);
+      expect(applyCouples(htn, { [id]: 0 }, id)[id], id).toBe(0);
+    }
   });
 });
