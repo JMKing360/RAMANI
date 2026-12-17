@@ -1948,3 +1948,72 @@ describe("the mosaic: couplings on human evidence, and the causes the factors la
     expect(card).toMatch(/a coupling is declared on human evidence only/);
   });
 });
+
+/*
+ * The owner marked six Braunwald 12e plates as canonical and wants them
+ * captured with attribution. The project rule is redraw, never copy: a plate's
+ * content is absorbed where the panel's rulings place it, the card it lands in
+ * says so in an "Adapted from" line that names the plate, and no plate image
+ * enters the repository. Three are absorbed; three wait on primary sources and
+ * are ledger rows with a build spec.
+ */
+describe("the owner's plates: content absorbed with attribution, and no plate in the repository", () => {
+  const card = (id: string) => readFileSync(cardPath(`hypertension/${id}`), "utf8");
+  const credit = "Adapted from Bakris and Sorrentino, Braunwald's Heart Disease, 12th edition";
+
+  it("names each absorbed plate in the card its content landed in", () => {
+    for (const [id, plate] of [
+      ["05-secondary-other/topic-drug-substance-induced-hypertension", "Table 26.5"],
+      ["05-secondary-other/topic-monogenic-hypertension", "Table 26.3"],
+      ["06-physiology/07-autonomic-and-airflow", "Figure 26.8"],
+    ] as const) {
+      const line = card(id).split("\n").find((l) => l.includes(credit));
+      expect(line, id).toBeTruthy();
+      expect(line!, id).toContain(plate);
+      expect(line!, id).toMatch(/not in the repository/);
+    }
+  });
+
+  it("holds no image nobody has accounted for", () => {
+    const images = (dir: string): string[] =>
+      readdirSync(dir).flatMap((name) => {
+        const p = join(dir, name);
+        if (["node_modules", "dist", "artifacts", ".git"].includes(name)) return [];
+        return statSync(p).isDirectory() ? images(p) : /\.(png|jpe?g|webp|gif|pdf|tiff?|bmp)$/i.test(name) ? [p.slice(root.length + 1)] : [];
+      });
+    // Page's 1949 mosaic is shown in its published form by owner ruling; the palette is the engine's own.
+    expect(images(root).sort()).toEqual([
+      "docs/palette.png",
+      "pockets/hypertension/figures/page-1949-original.png",
+      "pockets/hypertension/figures/page-mosaic-16x9.png",
+      "pockets/hypertension/figures/page-mosaic-compare.png",
+      "pockets/hypertension/figures/page-mosaic-square.png",
+    ]);
+  });
+
+  it("corrects the plate where the engine's own card is right: 21-hydroxylase deficiency wastes salt", () => {
+    const mono = card("05-secondary-other/topic-monogenic-hypertension");
+    expect(mono).toMatch(/21-hydroxylase deficiency causes salt wasting, not hypertension/);
+    const note = pocket.map.cells.find((c) => c.id === "sdh.endocrine")!.causes!.find((k) => k.id === "nonaldo")!.note!;
+    expect(note).toMatch(/11-beta-hydroxylase or 17-alpha-hydroxylase/);
+    expect(JSON.stringify(raw)).not.toMatch(/21-hydroxylase/);
+  });
+
+  it("carries the monogenic entries in the endocrine and renal cause lists, each from a card", () => {
+    const causes = (cell: string) => pocket.map.cells.find((c) => c.id === cell)!.causes!;
+    expect(causes("sdh.endocrine").find((k) => k.id === "pa")!.note).toMatch(/germline/);
+    expect(causes("sdh.endocrine").find((k) => k.id === "ppgl")!.note).toMatch(/MEN2, VHL, NF1, SDHx/);
+    expect(causes("sdh.renal").find((k) => k.id === "parenchymal")!.note).toMatch(/polycystic/);
+    expect(pocket.mosaic!.factors.find((x) => x.id === "volume")!.causes.some((c) => /^Gordon syndrome/.test(c.label))).toBe(true);
+  });
+
+  it("keeps a ledger row with a build spec for each plate that waits on its primary sources", () => {
+    const ledger = readFileSync(join(root, "docs", "REQUESTS.md"), "utf8");
+    for (const plate of ["Figure 26.7", "Figure 26.5", "Table 26.6"]) {
+      const row = ledger.split("\n").find((l) => l.startsWith("| Q") && l.includes(plate) && /BUILD SPEC/.test(l));
+      expect(row, plate).toBeTruthy();
+      expect(row!, plate).toMatch(/primary/i);
+      expect(row!, plate).toMatch(/Adapted from/);
+    }
+  });
+});

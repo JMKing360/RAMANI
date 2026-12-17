@@ -149,6 +149,7 @@ export const BREAKS: Record<string, string> = {
   hypertensives: "hyper|ten|sives",
   contraceptive: "con|tra|cep|tive",
   glucocorticoid: "gluco|corti|coid",
+  hydroxylase: "hy|drox|yl|ase",
 };
 
 /** The break offsets a marked entry asks for, as character counts from the start. */

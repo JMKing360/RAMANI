@@ -86,7 +86,7 @@ interface Cell {
 interface Finding {      // an input the learner can set
   id: string;            // e.g. "osa.ahi", "lab.renin", "drug.nsaid"
   label: string;
-  kind: "toggle" | "number" | "choice";
+  kind: "toggle" | "number" | "choice" | "multi"; // multi: several of its options at once, read with `has`
   unit?: string;
   options?: string[];
 }

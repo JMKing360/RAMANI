@@ -110,6 +110,7 @@ Owner: Job Mogire, MD, FACP, FACC. Read README.md for the architecture before ch
 - Clinical text is neutral and precise. Spoken scripts are written for the ear: full flowing sentences, contractions, plain words, no melodrama.
 - Paraphrase sources. At most one quote per source, under 15 words.
 - Figures: redraw rather than copy, and caption every redraw "Adapted from" with the full citation, never "original". Page's 1949 mosaic is shown in its published form alongside the adaptation, with its citation, because the history is the teaching point (owner ruling, 14 Dec 2026).
+- A plate the owner marks canonical is captured by its content, never as an image (17 Dec 2026, six Braunwald 12e plates). The content is absorbed where a ruling already places it, an input, a rule, a cause list, a coupling, and the card it lands in carries an "Adapted from" line that names the plate and says what was not adopted and why. A plate that needs a drawing of its own waits as a ledger row with a build spec, and is drawn from the primary sources' numbers once they are carded: no number is read off a plate. `tests/hypertension.test.ts` lists every image the repository holds, so a plate cannot arrive unannounced.
 
 ## Design
 - RAMANI has a design system of its own and is not bound to the House of Mastery palette (owner ruling, 14 Dec 2026). House surfaces stay navy and white; this product has colour freedom.

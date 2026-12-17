@@ -378,6 +378,7 @@
      {
       "id": "pa",
       "label": "Primary aldosteronism",
+      "note": "Familial forms exist: test for a germline cause when it is confirmed before 20 or runs in the family",
       "overlay": "pa",
       "recordedBy": [
        "pa.screen"
@@ -390,7 +391,8 @@
        "fh.aldosteronism"
       ],
       "cards": [
-       "hypertension/04-primary-aldosteronism/diagnosis-pathway"
+       "hypertension/04-primary-aldosteronism/diagnosis-pathway",
+       "hypertension/04-primary-aldosteronism/familial-and-variants"
       ]
      },
      {
@@ -400,9 +402,10 @@
       "recordedBy": [
        "nonaldo.mineralocorticoid"
       ],
-      "note": "Licorice, Liddle, apparent mineralocorticoid excess, DOC excess",
+      "note": "Licorice, Liddle, apparent mineralocorticoid excess, DOC excess from 11-beta-hydroxylase or 17-alpha-hydroxylase deficiency",
       "cards": [
-       "hypertension/06-physiology/04-raas-and-hormones"
+       "hypertension/06-physiology/04-raas-and-hormones",
+       "hypertension/05-secondary-other/topic-monogenic-hypertension"
       ],
       "suspectedBy": [
        "fh.aldosteronism"
@@ -424,6 +427,7 @@
      {
       "id": "ppgl",
       "label": "Pheochromocytoma or paraganglioma",
+      "note": "Up to 40% carry a germline variant: MEN2, VHL, NF1, SDHx",
       "overlay": "ppgl",
       "suspectedBy": [
        "pheo.screen",
@@ -511,7 +515,7 @@
        "autoimmune.glomerular",
        "fh.pkd"
       ],
-      "note": "Polycystic and glomerular disease raise pressure before the eGFR falls"
+      "note": "Autosomal dominant polycystic disease and glomerular disease raise pressure before the eGFR falls"
      },
      {
       "id": "ras",
@@ -779,6 +783,7 @@
      {
       "id": "pa",
       "label": "Primary aldosteronism",
+      "note": "Familial forms exist: test for a germline cause when it is confirmed before 20 or runs in the family",
       "overlay": "pa",
       "recordedBy": [
        "pa.screen",
@@ -794,7 +799,8 @@
       ],
       "cards": [
        "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN",
-       "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM"
+       "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM",
+       "hypertension/04-primary-aldosteronism/familial-and-variants"
       ]
      },
      {
@@ -804,9 +810,10 @@
       "recordedBy": [
        "nonaldo.mineralocorticoid"
       ],
-      "note": "Licorice, Liddle, apparent mineralocorticoid excess, DOC excess",
+      "note": "Licorice, Liddle, apparent mineralocorticoid excess, DOC excess from 11-beta-hydroxylase or 17-alpha-hydroxylase deficiency",
       "cards": [
-       "hypertension/06-physiology/04-raas-and-hormones"
+       "hypertension/06-physiology/04-raas-and-hormones",
+       "hypertension/05-secondary-other/topic-monogenic-hypertension"
       ],
       "suspectedBy": [
        "fh.aldosteronism"
@@ -4353,7 +4360,8 @@
    "cards": [
     "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
     "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
-    "hypertension/03-drugs-resistant/2021-CLICK"
+    "hypertension/03-drugs-resistant/2021-CLICK",
+    "hypertension/02-targets-outcomes/2015-SPRINT"
    ],
    "alert": "eGFR below 15: record whether the patient is on dialysis. Off dialysis the CKD rules still apply, beyond the entry limits of SPRINT at 20 and of CLICK's stage 4; on dialysis the eGFR is not a measurement and the plan is a different one."
   },
