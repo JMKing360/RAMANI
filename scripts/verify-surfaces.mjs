@@ -522,7 +522,23 @@ for (const id of REGISTRY) {
       await page.waitForTimeout(120);
       const still = await settle(page);
       if (still < 0) bad.push(`stop ${i} never stopped moving (${-still}ms of travel)`);
-      const r = await page.evaluate(() => {
+      const r = await page.evaluate(async () => {
+        /*
+         * The headline rides in on an ease whose tail moves less than a pixel a
+         * frame, so two frames agree to the whole pixel while it is still a
+         * pixel or two from rest, and the settle above reads that as still.
+         * This check then failed about one run in several on a stop nobody had
+         * changed, by a pixel. The box is asked directly, to a hundredth of a
+         * pixel, before it is measured: a measurement taken while something is
+         * still animating is not a measurement.
+         */
+        for (let n = 0, same = 0, last = ""; n < 180 && same < 3; n++) {
+          await new Promise((f) => requestAnimationFrame(f));
+          const q = document.querySelector(".stage-beat")?.getBoundingClientRect();
+          const now = q ? `${q.top.toFixed(2)},${q.bottom.toFixed(2)},${q.right.toFixed(2)}` : "";
+          same = now === last ? same + 1 : 0;
+          last = now;
+        }
         const beat = document.querySelector(".stage-beat");
         const head = beat?.parentElement;
         const node = beat?.firstChild;
