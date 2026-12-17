@@ -1,6 +1,6 @@
 import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { AXES, acrossMap, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, closingTests, standing, stillOpen, STEP_WORD, TIER_WORD, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type CellResult, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
+import { AXES, acrossMap, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, cellCauses, closingTests, standing, stillOpen, STEP_WORD, TIER_WORD, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type CellCause, type CellResult, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
@@ -573,6 +573,10 @@ export function App() {
                         : withBreaks(cell.name, fit.needs)}
                     </span>
                     {showNicknames && cell.note && <span className="cell-note">{withBreaks(cell.note, fit.needs)}</span>}
+                    {/* A class cell names the culprit the record points at, and stays a class when it points at none. */}
+                    {(lit || res.offRow) && cellCauses(pocket, profile, cell.id).filter((k) => k.here === "recorded" || k.here === "suspected").slice(0, 2).map((k) => (
+                      <span key={k.id} className="cell-cause">{k.label}{k.here === "suspected" ? "?" : ""}</span>
+                    ))}
                     <span className="cell-meta">
                       {res.offRow && <span className="badge offrow" title="This cause is in play. The patient is not in the row the matrix files it in.">Off its row</span>}
                       {cell.kind === "secondary" && !cell.vacant && <span className="badge">Secondary</span>}
@@ -1021,7 +1025,7 @@ export function App() {
       {slideCell && isGrid(pocket.map) && (() => {
         const c = pocket.map.cells.find((x) => x.id === slideCell);
         return c ? (
-          <CellSlide cell={c} grid={pocket.map} result={resultById.get(c.id)} closes={closingTests(pocket, c.id)}
+          <CellSlide cell={c} grid={pocket.map} result={resultById.get(c.id)} closes={closingTests(pocket, c.id)} causes={cellCauses(pocket, profile, c.id)}
             onClose={() => setSlideCell(null)} />
         ) : null;
       })()}
@@ -1238,8 +1242,8 @@ function Why({ contributions }: { contributions: { rule: Rule; delta: number; vi
  * click anywhere: no close button in a corner.
  */
 
-function CellSlide({ cell, result, closes, grid, onClose }: {
-  cell: Cell; result?: CellResult; closes: string[];
+function CellSlide({ cell, result, closes, causes, grid, onClose }: {
+  cell: Cell; result?: CellResult; closes: string[]; causes: CellCause[];
   grid: GridMap; onClose: () => void;
 }) {
   useEffect(() => {
@@ -1269,7 +1273,7 @@ function CellSlide({ cell, result, closes, grid, onClose }: {
   }
   const hidden = moved.length - shownReasons.length;
   const alerts = moved.map((c) => c.rule).filter((r) => r.alert);
-  const cites = [...new Set([...cell.cards, ...(result?.prevalence?.cards ?? [])])]
+  const cites = [...new Set([...cell.cards, ...(result?.prevalence?.cards ?? []), ...causes.filter((k) => k.here === "recorded" || k.here === "suspected").flatMap((k) => k.cards)])].slice(0, 8)
     .map((id) => ({ id, ...(CITATIONS as Record<string, { title: string; pmids: string[]; dois: string[] }>)[id] }))
     .filter((c) => c.title);
 
@@ -1291,6 +1295,16 @@ function CellSlide({ cell, result, closes, grid, onClose }: {
             {cell.note && <p className="muted">Nickname: {cell.note}</p>}
             {result?.prevalence && (
               <p className="prevalence"><strong>How often, in {result.prevalence.population}.</strong> {result.prevalence.text}</p>
+            )}
+            {causes.length > 0 && (
+              <ul className="cell-causes">
+                {causes.map((k) => (
+                  <li key={k.id} className={k.here === "recorded" ? "live" : k.here === "ruled out" ? "out" : ""}>
+                    <span>{k.label}</span>
+                    {k.here && <em>{k.here === "recorded" ? "In this patient" : k.here === "suspected" ? "Suspected here" : "Ruled out"}</em>}
+                  </li>
+                ))}
+              </ul>
             )}
           </section>
 

@@ -441,3 +441,19 @@ export function stillOpen(pocket: Pocket, profile: Profile): OpenGroup[] {
     }))
     .filter((g) => g.cells.length > 0);
 }
+
+export interface CellCause { id: string; label: string; note?: string; here?: "recorded" | "suspected" | "ruled out"; cards: string[] }
+
+/** The culprits a class cell holds, each marked by what the record says about it in this patient. */
+export function cellCauses(pocket: Pocket, profile: Profile, cellId: string): CellCause[] {
+  const cell = pocket.map.cells.find((c) => c.id === cellId);
+  const fired = new Set(profile.fired.map((r) => r.id));
+  const out = new Set(profile.ruledOut.map((r) => r.id));
+  return (cell?.causes ?? []).map((k) => ({
+    id: k.id, label: k.label, note: k.note, cards: k.cards,
+    here: k.overlay && out.has(k.overlay) ? "ruled out"
+      : (k.recordedBy ?? []).some((id) => fired.has(id)) ? "recorded"
+      : (k.suspectedBy ?? []).some((id) => fired.has(id)) ? "suspected"
+      : undefined,
+  }));
+}

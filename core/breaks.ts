@@ -31,6 +31,15 @@ export const SHY = "­";
  * punctuation inside a drug or disease name.
  */
 export const BREAKS: Record<string, string> = {
+  association: "as|so|ci|ation",
+  hypercortisolism: "hyper|cor|ti|sol|ism",
+  parathyroidectomy: "para|thy|roid|ec|tomy",
+  indications: "in|di|ca|tions",
+  parenchymal: "par|en|chy|mal",
+  interaction: "inter|ac|tion",
+  amphetamines: "am|phet|amines",
+  sympathomimetic: "sym|patho|mi|metic",
+  intoxication: "in|tox|ica|tion",
   encephalopathic: "en|ceph|a|lo|pathic",
   interscapular: "in|ter|scap|u|lar",
   diaphoresis: "di|a|pho|re|sis",

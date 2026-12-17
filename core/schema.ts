@@ -112,6 +112,15 @@ export const Shift = z
     node: z.string().optional(),
     overlay: z.string().optional(),
     /*
+     * Which culprit of a class cell this shift speaks for. A class cell is not
+     * ruled out when one of its causes is, so the shift a rule makes on that
+     * cause's behalf has to go with the cause: a low potassium went on lighting
+     * the endocrine cell as aldosteronism after a renin had ruled it out. The
+     * id is an overlay or a node, and the shift counts for nothing while that
+     * entity is impossible.
+     */
+    cause: z.string().optional(),
+    /*
      * A bed of end-organ damage. Damage is a consequence of the exposure and
      * not a driver of which cell the patient sits in, and until this existed
      * the only vessels available were a node, which teaches a consequence as a
@@ -218,6 +227,26 @@ export const Cell = z.object({
    * "ruled out", and that word stays with `impossibleWhen`.
    */
   openWhen: Condition.optional(),
+  /*
+   * A cell is a location, and a location holds more than one culprit (owner,
+   * 17 Dec 2026: primary aldosteronism had hoarded a whole cell). Where a cell
+   * is a class, its name is the class and its causes are named here, each
+   * marked in the patient the way a mosaic cause is: present on a recorded
+   * fact that names it (`recordedBy`, rule ids), suspected on anything wider
+   * (`suspectedBy`), and withdrawn with its own overlay when that is ruled
+   * out. A cause with neither is a culprit the engine has no input for yet,
+   * and the slide lists it as one to think of.
+   */
+  causes: z.array(z.object({
+    id: z.string(),
+    label: z.string(),
+    note: z.string().optional(),
+    overlay: z.string().optional(),
+    recordedBy: z.array(z.string()).optional(),
+    suspectedBy: z.array(z.string()).optional(),
+    src: Src.optional(),
+    cards: z.array(z.string()).min(1),
+  })).min(2).optional(),
   src: Src.optional(),
   cards: z.array(z.string()),
 }).refine((c) => !c.vacant || c.teach.length > 20, { message: "a vacant slot must say why" })
@@ -781,6 +810,21 @@ export function loadPocket(raw: unknown): Pocket {
   };
 
   for (const c of map.cells) if (c.openWhen) walk(c.openWhen, `node ${c.id}, openWhen`);
+  {
+    const ruleIds = new Set(p.rules.map((r) => r.id));
+    const overlayIds = new Set((p.overlays ?? []).map((o) => o.id));
+    for (const c of map.cells) {
+      const seen = new Set<string>();
+      for (const k of c.causes ?? []) {
+        if (seen.has(k.id)) problems.push(`node ${c.id}: cause ${k.id} declared twice`);
+        seen.add(k.id);
+        if (c.vacant) problems.push(`node ${c.id}: a vacant slot has no causes`);
+        if (k.overlay && !overlayIds.has(k.overlay)) problems.push(`node ${c.id}, cause ${k.id}: unknown overlay ${k.overlay}`);
+        for (const id of [...(k.recordedBy ?? []), ...(k.suspectedBy ?? [])])
+          if (!ruleIds.has(id)) problems.push(`node ${c.id}, cause ${k.id}: unknown rule ${id}`);
+      }
+    }
+  }
 
   for (const f of p.findings) {
     if (f.floor === undefined) continue;
@@ -1034,6 +1078,8 @@ export function presentable(p: Pocket): Pocket {
     pearls: keep(p.pearls),
     divergences: keep(p.divergences),
     prevalence: p.prevalence ? keep(p.prevalence) : p.prevalence,
+    // A cause tagged U goes and the cell stays: the map must be full, its list of culprits need not be.
+    map: { ...p.map, cells: p.map.cells.map((c) => (c.causes ? { ...c, causes: keep(c.causes).map((k) => ({ ...k, recordedBy: k.recordedBy?.filter((id) => live.has(id)), suspectedBy: k.suspectedBy?.filter((id) => live.has(id)) })) } : c)) } as PocketMap,
     mosaic: p.mosaic
       ? { ...p.mosaic, factors: p.mosaic.factors.map((f) => ({ ...f, causes: keep(f.causes) })) }
       : p.mosaic,

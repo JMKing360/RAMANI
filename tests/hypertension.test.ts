@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { combineTopics, computeProfile, decisionItem, inventory, loadPocket, presentable, type GridMap } from "../core";
+import { cellCauses, combineTopics, computeProfile, decisionItem, inventory, loadPocket, presentable, type GridMap } from "../core";
 import raw from "../pockets/hypertension/pocket.json";
 import { initialValues } from "../ui/pockets";
 
@@ -22,7 +22,8 @@ describe("hypertension pocket integrity", () => {
     expect(names).not.toMatch(/Athletic|Cushing IDH|Syndrome X|Sympathetic Storm|Rigid Vessel/);
     expect(pocket.map.cells.find((c) => c.id === "resistant.neuro")!.name).toMatch(/OSA/);
     expect(pocket.map.cells.find((c) => c.id === "idh.endocrine")!.name).toMatch(/Hypothyroid/);
-    expect(pocket.map.cells.find((c) => c.id === "crisis.metabolic")!.vacant).toBe(true);
+    // The owner's matrix filled this cell and the engine had emptied it (17 Dec 2026).
+    expect(pocket.map.cells.find((c) => c.id === "crisis.metabolic")!.name).toMatch(/Toxic/);
   });
 
 });
@@ -121,8 +122,11 @@ describe("clinical review fixes", () => {
   });
 
   it("M4: CKD with combined hypertension does not land on renovascular disease", () => {
+    // The renal cell is a class now: a low eGFR lights it as parenchymal disease and never as a stenosis.
     const r = run({ sbp: 150, dbp: 92, egfr: 40 });
-    expect(clued(r, "sdh.renal")).toBe(false);
+    const causes = cellCauses(pocket, r, "sdh.renal");
+    expect(causes.find((k) => k.id === "parenchymal")!.here).toBe("recorded");
+    expect(causes.find((k) => k.id === "ras")!.here).toBeUndefined();
     expect(r.overlays.map((o) => o.id)).toContain("ckd");
   });
 
@@ -283,17 +287,20 @@ describe("topics, practice changes and decision items", () => {
 describe("panel rulings, 14 Dec 2026", () => {
   const run = (v: Record<string, unknown>, p = pocket) => computeProfile(p, v as never);
 
-  it("CKD is one concept: no CKD cell outside the resistant row, the overlay at every pattern", () => {
+  it("CKD lights the renal cell of the row the patient is in, and the overlay at every pattern (owner's matrix, restored 17 Dec 2026)", () => {
     for (const bp of [{ sbp: 158, dbp: 72, age: 72 }, { sbp: 126, dbp: 88, age: 34 }, { sbp: 158, dbp: 86, age: 72 }]) {
       const r = run({ ...bp, egfr: 25, uacr: 600 });
-      expect(["ish.renal", "idh.renal", "sdh.renal"].filter((id) => clued(r, id))).toEqual([]);
+      const row = r.activeRows.find((x) => ["ish", "idh", "sdh"].includes(x))!;
+      expect(clued(r, `${row}.renal`), row).toBe(true);
+      expect(["ish.renal", "idh.renal", "sdh.renal"].filter((id) => clued(r, id) && !id.startsWith(row))).toEqual([]);
       expect(r.overlays[0].id).toBe("ckd");
     }
   });
 
   it("vacant slots are declared, never undecided", () => {
     const empty = pocket.map.cells.filter((c) => c.vacant);
-    expect(empty.map((c) => c.id).sort()).toEqual(["crisis.metabolic", "idh.renal", "ish.renal", "sdh.neuro"]);
+    // None is left: every slot the engine had emptied held an entity in the owner's matrix.
+    expect(empty.map((c) => c.id).sort()).toEqual([]);
     expect(empty.every((c) => c.entity === undefined && c.teach.length > 20)).toBe(true);
   });
 
@@ -935,9 +942,10 @@ describe("evidence for a named entity is never thrown away by the row gate", () 
     expect(cell(p, "resistant.endocrine").weight).toBe(0);
   });
   it("paroxysms alone light the cell their rule names", () => {
+    // The endocrine cell of the patient's own row is a class, so the screen lands there and names its culprit.
     const p = at({ paroxysms: true });
-    expect(cell(p, "resistant.endocrine").weight).toBeGreaterThan(0);
-    expect(cell(p, "resistant.endocrine").offRow).toBe(true);
+    expect(cell(p, "sdh.endocrine").step).toBeDefined();
+    expect(cellCauses(pocket, p, "sdh.endocrine").find((k) => k.id === "ppgl")!.here).toBe("suspected");
   });
   it("sleep apnea in a patient who is not resistant lights its cell", () => {
     const p = at({ osa: true });
@@ -1031,9 +1039,11 @@ describe("the profile is a differential, not a verdict", () => {
   it("closes a possibility when the result that rules it out is on record, and the rest gain", () => {
     const before = at({});
     const after = at({ renin: "not suppressed" });
-    expect(w(after, "sdh.endocrine")).toBe(0);
-    expect(after.ruledOut.map((r) => r.id)).toContain("sdh.endocrine");
-    expect(w(after, "sdh.vascular")).toBeGreaterThan(w(before, "sdh.vascular"));
+    // The renin rules out aldosteronism and not the cell: cortisol and catecholamine excess do not turn on renin.
+    expect(after.ruledOut.map((r) => r.id)).toContain("pa");
+    expect(cellCauses(pocket, after, "sdh.endocrine").find((k) => k.id === "pa")!.here).toBe("ruled out");
+    expect(after.cells.find((c) => c.id === "sdh.endocrine")!.open).toBe(true);
+    void before;
   });
   it("closes the thyroid cells on a normal TSH and keeps them open while it is unmeasured", () => {
     const ish = { age: 74, sbp: 168, dbp: 72 };
@@ -1276,5 +1286,47 @@ describe("the open cells follow the prevalence table", () => {
         if (!(r.id === "primary.share" && (n === "65" || n === "90")))
           expect(cards.includes(n), `${r.id}: ${n} is not in its cards`).toBe(true);
     }
+  });
+});
+
+/*
+ * A cell is a location and holds more than one culprit (owner, 17 Dec 2026:
+ * primary aldosteronism had hoarded a whole cell; and the four cells the engine
+ * had emptied each held an entity in the owner's own matrix).
+ */
+describe("cells hold several named causes", () => {
+  const at = (v: Record<string, unknown>) => computeProfile(pocket, { ...initialValues(pocket), ...v } as never);
+  const here = (r: ReturnType<typeof computeProfile>, cell: string, cause: string) => cellCauses(pocket, r, cell).find((k) => k.id === cause)!.here;
+
+  it("lets every endocrine culprit reach the combined endocrine cell", () => {
+    expect(here(at({ renin: "suppressed", aldo: "10 or more" }), "sdh.endocrine", "pa")).toBe("recorded");
+    expect(here(at({ cushingoid: true }), "sdh.endocrine", "cortisol")).toBe("suspected");
+    expect(here(at({ paroxysms: true }), "sdh.endocrine", "ppgl")).toBe("suspected");
+    expect(here(at({ renin: "suppressed", aldo: "below 10", k: 3.1 }), "sdh.endocrine", "nonaldo")).toBe("recorded");
+  });
+
+  it("withdraws the evidence a ruled-out culprit brought, and leaves the cell to the others", () => {
+    const r = at({ k: 3.1, renin: "high", cushingoid: true });
+    expect(here(r, "sdh.endocrine", "pa")).toBe("ruled out");
+    expect(here(r, "sdh.endocrine", "cortisol")).toBe("suspected");
+    expect(r.cells.find((c) => c.id === "sdh.endocrine")!.contributions.map((c) => c.rule.id)).not.toContain("hypok.alkalosis");
+  });
+
+  it("lights the sympathetic and toxic cells only from their own inputs", () => {
+    expect(at({}).cells.find((c) => c.id === "sdh.neuro")!.step).toBeUndefined();
+    expect(at({ stressor: true }).cells.find((c) => c.id === "sdh.neuro")!.step).toBeDefined();
+    expect(at({ intoxication: true }).fired.map((r) => r.id)).not.toContain("crisis.toxic");
+    const crisis = at({ intoxication: true, sbp: 210, dbp: 124 });
+    expect(crisis.activeRows).toContain("crisis");
+    expect(crisis.cells.find((c) => c.id === "crisis.metabolic")!.step).toBeDefined();
+  });
+
+  it("gives a class cell at least two culprits and every marked one a rule that exists", () => {
+    const ids = new Set(pocket.rules.map((r) => r.id));
+    for (const c of pocket.map.cells)
+      for (const k of c.causes ?? []) {
+        expect(c.causes!.length, c.id).toBeGreaterThanOrEqual(2);
+        for (const id of [...(k.recordedBy ?? []), ...(k.suspectedBy ?? [])]) expect(ids.has(id), `${c.id} ${k.id} ${id}`).toBe(true);
+      }
   });
 });

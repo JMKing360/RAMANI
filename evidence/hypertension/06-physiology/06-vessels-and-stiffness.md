@@ -103,3 +103,6 @@ Two paired vertical bars. Pair 1, "brachial systolic": two bars of visibly equal
 - PMID 26927007, DOI 10.1161/CIRCULATIONAHA.115.018526 (Hall, Circulation 2016)
 - PMID 17000623 (Laurent, Eur Heart J 2006), PMID 11489784 (Levy, Circulation 2001), PMID 12796414 (Safar, Circulation 2003): identified by citation lookup, abstracts unavailable or not retrieved. Claims attributed to these are [U].
 Retrieved via PubMed.
+
+
+**Aortic stiffness in chronic kidney disease.** In 2,564 participants of the Chronic Renal Insufficiency Cohort the mean aortic pulse wave velocity was 9.48 m/s, and in multivariable regression it rose with age, glucose, waist circumference, mean arterial pressure and diabetes and fell with the level of kidney function: a lower eGFR went with a stiffer aorta, independently [V, abstract; Townsend 2010, Am J Hypertens, PMID 20019670, DOI 10.1038/ajh.2009.240]. Cross-sectional, so it shows the association and not its direction. This is the source the matrix audit could not find for the CKD-ISH cell.

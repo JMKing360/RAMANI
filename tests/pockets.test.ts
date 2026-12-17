@@ -42,6 +42,7 @@ const citedCards = (p: Pocket): string[] => [
   ...(p.mosaic?.couplings ?? []).flatMap((c) => c.cards),
   ...p.findings.flatMap((f) => (f.confoundedBy ?? []).flatMap((c) => c.cards)),
   ...(p.prevalence ?? []).flatMap((x) => x.cards),
+  ...p.map.cells.flatMap((c) => (c.causes ?? []).flatMap((k) => k.cards)),
 ];
 
 describe("the registry", () => {

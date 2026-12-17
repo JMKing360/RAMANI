@@ -156,3 +156,6 @@ Below the kidney, a glomerulus with a visibly dilated afferent arteriole and a n
 Retrieved via PubMed.
 
 **BMI classes used by the engine.** For adults the WHO defines overweight as a BMI of 25 or more and obesity as a BMI of 30 or more [V, WHO fact sheet "Obesity and overweight", 8 December 2025, https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight, opened 17 Dec 2026]. The obesity rule lights its cells at 30; from 25 to under 30 the cells are held open and not lit; below 25 they are not held open. Population-specific action points are not carded here.
+
+
+**Post-traumatic stress disorder.** In 1,109 participants of the Women Veterans Cohort Study, mean age 43.8 years and 52 percent women, PTSD symptom severity was associated with treated hypertension (r = 0.09), and insomnia symptoms mediated 9 percent of that association [V, abstract; J Hypertens 2020, PMID 31725076, DOI 10.1097/HJH.0000000000002311]. Cross-sectional and weak: it supports naming PTSD among sympathetic drivers as an association, graded C, and not as a shown cause. No incident-hypertension cohort is carded yet.

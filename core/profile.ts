@@ -314,9 +314,11 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     const c = cellById.get(id);
     return c !== undefined && c.vacant !== true && cannot.get(id) !== true;
   };
+  // A shift made on behalf of a culprit goes when the culprit is ruled out.
+  const gone = (s: { cause?: string }) => s.cause !== undefined && cannot.get(s.cause) === true;
   const carried = new Set<string>();
   for (const rule of fired) {
-    const named = rule.shift.filter((s) => s.node !== undefined && s.delta > 0 && open(s.node) && cellById.get(s.node)!.kind === "secondary");
+    const named = rule.shift.filter((s) => s.node !== undefined && s.delta > 0 && !gone(s) && open(s.node) && cellById.get(s.node)!.kind === "secondary");
     if (!named.length || named.some((s) => !dark(s.node!))) continue;
     carried.add(named.reduce((best, s) => (s.delta > best.delta ? s : best)).node!);
   }
@@ -325,6 +327,7 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     const contributions: Contribution[] = [];
     for (const rule of fired)
       for (const s of rule.shift) {
+        if (gone(s)) continue;
         if (s.node === cell.id) contributions.push({ rule, delta: counted(rule, s.delta), via: "node" });
         else if (s.row && s.row === cell.row) contributions.push({ rule, delta: counted(rule, s.delta), via: "row" });
         else if (s.col && s.col === cell.col) contributions.push({ rule, delta: counted(rule, s.delta), via: "col" });

@@ -38,10 +38,10 @@ Row and column headings match. Nicknames in quotes are the deck's.
 | ISH | Neurogenic | Sympathetic ISH, "The Stressed Elder" | replaced by Supine hypertension, on the matrix audit's recommendation |
 | ISH | Vascular | Arteriosclerotic ISH, "The Stiff Pipe" | kept |
 | ISH | Endocrine | Thyrotoxic ISH, "The Hyperthyroid" | kept, renamed "The Overclocked Heart" |
-| ISH | Renal | CKD-ISH, "The Filtered Failure" | DROPPED, now vacant as a cause flag |
+| ISH | Renal | CKD-ISH, "The Filtered Failure" | RESTORED 17 Dec 2026 as CKD-related ISH, grade B, on the owner's question; lit by a reduced eGFR |
 | ISH | Metabolic | Metabolic ISH, "The Sweet Stiffness" | kept |
 | Combined | Volume | Salt-Sensitive, "The Standard Volume" | kept |
-| Combined | Neurogenic | Stress HTN, "The Type A" | DROPPED, vacant: stress is not testable |
+| Combined | Neurogenic | Stress HTN, "The Type A" | RESTORED 17 Dec 2026 as Sympathetic drivers (pain, anxiety, withdrawal, PTSD, job strain), grade C |
 | Combined | Vascular | Vascular HTN, "The Endothelial Defect" | kept as High-resistance hypertension |
 | Combined | Endocrine | Primary Aldo, "The Conn Artist" | kept |
 | Combined | Renal | Renovascular, "The Bruit" | kept |
@@ -50,7 +50,7 @@ Row and column headings match. Nicknames in quotes are the deck's.
 | IDH | Neurogenic | Hyperadrenergic, "The Tense Young Adult" | kept as Hyperkinetic young hypertension |
 | IDH | Vascular | Athletic IDH, "The Lifter" | DROPPED, replaced by Resistance-artery IDH |
 | IDH | Endocrine | Cushing IDH, "The Cortisol Excess" | REPLACED by Hypothyroid diastolic hypertension |
-| IDH | Renal | Early CKD IDH, "The Silent Nephron" | DROPPED, vacant: a step, not a cell |
+| IDH | Renal | Early CKD IDH, "The Silent Nephron" | RESTORED 17 Dec 2026 as Early CKD IDH, grade C, with the reversed arrow stated |
 | IDH | Metabolic | Obesity IDH, "The BMI Driver" | kept |
 | Resistant | all six | True Volume, Neurogenic, Atherosclerotic, Endocrine, CKD, Cardiometabolic | all six kept |
 | Crisis | Volume | Flash Pulmonary Edema | kept |
@@ -58,7 +58,7 @@ Row and column headings match. Nicknames in quotes are the deck's.
 | Crisis | Vascular | Aortic Dissection | kept as Acute aortic syndrome |
 | Crisis | Endocrine | Pheochromocytoma | kept as Catecholamine crisis |
 | Crisis | Renal | Scleroderma Renal Crisis | kept as Malignant hypertension |
-| Crisis | Metabolic | Preeclampsia, "The Placental Factor" | MOVED OUT to the pregnancy overlay, cell left vacant |
+| Crisis | Metabolic | Preeclampsia, "The Placental Factor" | Pregnancy stays an overlay; the cell is FILLED 17 Dec 2026 with Toxic and drug-interaction crisis, which takes the substances the neurogenic crisis cell lost |
 
 Six cells of the owner's own matrix are gone from the engine. Five were deliberate, and four of
 those are recorded in `07-matrix-audit/`. The sixth is not, and it is a regression worth his

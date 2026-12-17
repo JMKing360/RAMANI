@@ -186,14 +186,17 @@
     "id": "ish.renal",
     "row": "ish",
     "col": "renal",
-    "name": "Vacant: CKD is a cause flag",
-    "kind": "primary",
-    "teach": "CKD changes drug choice by albuminuria and stage, not by the systolic pattern, so it is shown as a cause flag at every pattern. See the CKD overlay.",
+    "name": "CKD-related ISH",
+    "kind": "secondary",
+    "teach": "A falling eGFR goes with a stiffer aorta and with sodium retention, so the kidney patient's pressure is largely systolic. Drug choice still follows albuminuria and stage and not the pattern: RAS blockade for albuminuria, a thiazide-like diuretic for volume.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
-     "hypertension/00-guidelines/KDIGO-2021-BP-CKD"
+     "hypertension/06-physiology/06-vessels-and-stiffness",
+     "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
+     "hypertension/03-drugs-resistant/2021-CLICK"
     ],
-    "vacant": true
+    "entity": "B",
+    "note": "The Filtered Failure"
    },
    {
     "id": "ish.metabolic",
@@ -230,13 +233,68 @@
     "id": "sdh.neuro",
     "row": "sdh",
     "col": "neuro",
-    "name": "Vacant: stress is not testable",
-    "kind": "primary",
-    "teach": "Stress-associated hypertension is a contested entity and no bedside finding identifies it. The neurogenic drivers you can actually measure, sleep apnea, substances, baroreflex failure and autonomic failure, live in the other cells of this column.",
+    "name": "Sympathetic drivers",
+    "kind": "secondary",
+    "teach": "Pain, anxiety, withdrawal and a missed dose raise both pressures through sympathetic outflow, and the treatment is the driver and not the number. Chronic psychosocial stress is graded C: job strain went with hypertension in one case-control study, odds ratio 3.1, and that design does not establish cause.",
     "cards": [
-     "hypertension/07-matrix-audit/cell-audit"
+     "hypertension/07-matrix-audit/cell-audit",
+     "hypertension/00-guidelines/2025-AHA-ACC",
+     "hypertension/06-physiology/07-autonomic-and-airflow"
     ],
-    "vacant": true
+    "entity": "C",
+    "causes": [
+     {
+      "id": "pain",
+      "label": "Acute pain",
+      "suspectedBy": [
+       "sympathetic.driver"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/00-guidelines/2025-AHA-ACC"
+      ]
+     },
+     {
+      "id": "anxiety",
+      "label": "Anxiety or panic",
+      "suspectedBy": [
+       "sympathetic.driver"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/00-guidelines/2025-AHA-ACC"
+      ]
+     },
+     {
+      "id": "withdrawal",
+      "label": "Alcohol, sedative or clonidine withdrawal",
+      "suspectedBy": [
+       "sympathetic.driver"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/00-guidelines/2025-AHA-ACC",
+       "hypertension/03-drugs-resistant/2018-ReHOT"
+      ]
+     },
+     {
+      "id": "ptsd",
+      "label": "Post-traumatic stress disorder",
+      "note": "An association in a veterans cohort, not a shown cause",
+      "src": "S",
+      "cards": [
+       "hypertension/06-physiology/07-autonomic-and-airflow"
+      ]
+     },
+     {
+      "id": "strain",
+      "label": "Chronic job strain",
+      "note": "One case-control study",
+      "cards": [
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     }
+    ]
    },
    {
     "id": "sdh.vascular",
@@ -255,10 +313,10 @@
     "id": "sdh.endocrine",
     "row": "sdh",
     "col": "endocrine",
-    "name": "Primary aldosteronism",
+    "name": "Endocrine hypertension",
     "entity": "B",
     "kind": "secondary",
-    "teach": "The most common curable endocrine cause of hypertension. Screen with aldosterone, renin and potassium on current drugs except an MRA or amiloride; dose the MRA until renin rises, or remove a unilateral source.",
+    "teach": "Hormone excess behind a combined pressure. Primary aldosteronism is the commonest and is not the only one. The most common curable endocrine cause of hypertension. Screen with aldosterone, renin and potassium on current drugs except an MRA or amiloride; dose the MRA until renin rises, or remove a unilateral source.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/04-primary-aldosteronism/diagnosis-pathway",
@@ -266,34 +324,128 @@
      "hypertension/00-guidelines/2025-EndoSoc-PA"
     ],
     "note": "The Conn Artist",
-    "impossibleWhen": {
-     "any": [
-      {
-       "f": "renin",
-       "eq": "not suppressed"
-      },
-      {
-       "f": "renin",
-       "eq": "high"
-      }
-     ]
-    }
+    "causes": [
+     {
+      "id": "pa",
+      "label": "Primary aldosteronism",
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen"
+      ],
+      "suspectedBy": [
+       "hypok.alkalosis",
+       "complaint.weakness",
+       "af.unexplained"
+      ],
+      "cards": [
+       "hypertension/04-primary-aldosteronism/diagnosis-pathway"
+      ]
+     },
+     {
+      "id": "nonaldo",
+      "label": "Non-aldosterone mineralocorticoid excess",
+      "overlay": "nonaldo",
+      "recordedBy": [
+       "nonaldo.mineralocorticoid"
+      ],
+      "note": "Licorice, Liddle, apparent mineralocorticoid excess, DOC excess",
+      "cards": [
+       "hypertension/06-physiology/04-raas-and-hormones"
+      ]
+     },
+     {
+      "id": "cortisol",
+      "label": "Hypercortisolism",
+      "suspectedBy": [
+       "cortisol.screen"
+      ],
+      "note": "Cushing syndrome and mild autonomous cortisol secretion",
+      "cards": [
+       "hypertension/05-secondary-other/screening-grid",
+       "hypertension/05-secondary-other/2025-CATALYST"
+      ]
+     },
+     {
+      "id": "ppgl",
+      "label": "Pheochromocytoma or paraganglioma",
+      "overlay": "ppgl",
+      "suspectedBy": [
+       "pheo.screen"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
+      ]
+     },
+     {
+      "id": "acromegaly",
+      "label": "Acromegaly",
+      "src": "S",
+      "cards": [
+       "hypertension/05-secondary-other/screening-grid"
+      ]
+     },
+     {
+      "id": "hyperpara",
+      "label": "Primary hyperparathyroidism",
+      "note": "Parathyroidectomy is for its own indications, not for the pressure",
+      "cards": [
+       "hypertension/05-secondary-other/screening-grid"
+      ]
+     }
+    ]
    },
    {
     "id": "sdh.renal",
     "row": "sdh",
     "col": "renal",
-    "name": "Renovascular hypertension",
+    "name": "Renal hypertension",
     "entity": "A",
     "kind": "secondary",
-    "teach": "Grade A, negative: routine stenting failed in CORAL. Recognize it and treat medically; intervene for flash pulmonary edema, or progressive kidney loss with bilateral stenosis or stenosis to a solitary kidney. FMD is a different disease.",
+    "teach": "The kidney as a cause of a combined pressure: parenchymal disease, which is the commoner, and renovascular disease. Grade A, negative: routine stenting failed in CORAL. Recognize it and treat medically; intervene for flash pulmonary edema, or progressive kidney loss with bilateral stenosis or stenosis to a solitary kidney. FMD is a different disease.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/2014-CORAL",
      "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
      "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
     ],
-    "note": "The Stenotic System"
+    "note": "The Stenotic System",
+    "causes": [
+     {
+      "id": "parenchymal",
+      "label": "Renal parenchymal disease",
+      "overlay": "ckd",
+      "recordedBy": [
+       "ckd"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
+      ]
+     },
+     {
+      "id": "ras",
+      "label": "Atherosclerotic renal artery stenosis",
+      "overlay": "renovascular",
+      "suspectedBy": [
+       "secondary.aldosteronism",
+       "exam.bruit"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+       "hypertension/05-secondary-other/2014-CORAL"
+      ]
+     },
+     {
+      "id": "fmd",
+      "label": "Fibromuscular dysplasia",
+      "overlay": "renovascular",
+      "suspectedBy": [
+       "exam.bruit"
+      ],
+      "cards": [
+       "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
+      ]
+     }
+    ]
    },
    {
     "id": "sdh.metabolic",
@@ -371,14 +523,15 @@
     "id": "idh.renal",
     "row": "idh",
     "col": "renal",
-    "name": "Vacant: a step, not a cell",
-    "kind": "primary",
-    "teach": "Every young hypertensive gets urinalysis, albumin-to-creatinine ratio and eGFR. No verified evidence here has kidney disease driving isolated diastolic hypertension. The association that is verified runs forward: diastolic hypertension in young adults predicted later CKD.",
+    "name": "Early CKD IDH",
+    "kind": "secondary",
+    "teach": "Diastolic hypertension in a young adult predicts later CKD: stage 2 IDH carried a hazard ratio of 1.88 in Korean adults aged 20 to 39. No source here shows IDH to be the signature of early CKD, so the cell is graded C. It is the reason every young hypertensive gets a urinalysis, an albumin-to-creatinine ratio and an eGFR.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/topic-renal-parenchymal-disease"
     ],
-    "vacant": true
+    "entity": "C",
+    "note": "The Silent Nephron"
    },
    {
     "id": "idh.metabolic",
@@ -539,7 +692,7 @@
     "name": "Catecholamine crisis",
     "entity": "B",
     "kind": "emergency",
-    "teach": "Pheochromocytoma, paraganglioma or a sympathomimetic. Alpha before beta. For preoperative preparation, doxazosin and phenoxybenzamine gave similar time outside target (PRESCRIPT), with less instability on phenoxybenzamine. Acute crisis drugs are not yet carded.",
+    "teach": "Pheochromocytoma or paraganglioma. A sympathomimetic or a drug interaction has the cell beside this one. Alpha before beta. For preoperative preparation, doxazosin and phenoxybenzamine gave similar time outside target (PRESCRIPT), with less instability on phenoxybenzamine. Acute crisis drugs are not yet carded.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/05-secondary-other/2020-PRESCRIPT",
@@ -564,13 +717,60 @@
     "id": "crisis.metabolic",
     "row": "crisis",
     "col": "metabolic",
-    "name": "Vacant: no metabolic emergency",
-    "kind": "primary",
-    "teach": "The evidence base holds no hypertensive emergency driven by obesity, insulin resistance or diabetes, so this slot is left empty on purpose. The metabolic axis acts over years and produces the rows above; when a metabolically driven patient does crash, the crash runs through another column. The emergencies people reach for here each have a home already: thyroid storm and catecholamine crisis are endocrine, scleroderma renal crisis and malignant hypertension are renal, flash pulmonary edema is volume. Preeclampsia moved out because its mechanism is placental antiangiogenic imbalance, a vascular process; pregnancy is a modifier because it changes drug choice in every cell.",
+    "name": "Toxic and drug-interaction crisis",
+    "kind": "emergency",
+    "teach": "A substance or an interaction and not a tumour. The classic teaching, secondary-sourced here and partly contested, is no beta-blocker alone in acute intoxication, with a benzodiazepine, a nitrate, a calcium channel blocker or phentolamine for the crisis.",
     "cards": [
-     "hypertension/07-matrix-audit/cell-audit"
+     "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension",
+     "hypertension/03-drugs-resistant/2018-ReHOT"
     ],
-    "vacant": true
+    "entity": "C",
+    "causes": [
+     {
+      "id": "cocaine",
+      "label": "Cocaine",
+      "suspectedBy": [
+       "crisis.toxic"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ]
+     },
+     {
+      "id": "amphetamine",
+      "label": "Amphetamines",
+      "suspectedBy": [
+       "crisis.toxic"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ]
+     },
+     {
+      "id": "maoi",
+      "label": "MAO inhibitor with tyramine or a sympathomimetic",
+      "suspectedBy": [
+       "crisis.toxic"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ]
+     },
+     {
+      "id": "clonidine",
+      "label": "Abrupt clonidine withdrawal",
+      "suspectedBy": [
+       "crisis.toxic"
+      ],
+      "src": "S",
+      "cards": [
+       "hypertension/03-drugs-resistant/2018-ReHOT"
+      ]
+     }
+    ]
    }
   ],
   "prior": 0.15,
@@ -890,7 +1090,10 @@
      "resistant.renal",
      "sdh.metabolic",
      "idh.metabolic",
-     "resistant.metabolic"
+     "resistant.metabolic",
+     "ish.renal",
+     "idh.renal",
+     "sdh.renal"
     ],
     "causes": [
      {
@@ -1098,7 +1301,8 @@
     "profiles": [
      "ish.vascular",
      "ish.metabolic",
-     "resistant.vascular"
+     "resistant.vascular",
+     "ish.renal"
     ],
     "causes": [
      {
@@ -1148,7 +1352,9 @@
      "crisis.neuro",
      "sdh.metabolic",
      "idh.metabolic",
-     "resistant.metabolic"
+     "resistant.metabolic",
+     "sdh.neuro",
+     "crisis.metabolic"
     ],
     "causes": [
      {
@@ -1407,6 +1613,20 @@
   {
    "id": "paroxysms",
    "label": "Paroxysmal headache, diaphoresis, palpitations",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "stressor",
+   "label": "Acute pain, anxiety or withdrawal",
+   "group": "Presentation",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "intoxication",
+   "label": "Stimulant intoxication, MAOI interaction or clonidine withdrawal",
    "group": "Presentation",
    "kind": "toggle",
    "initial": false
@@ -1816,6 +2036,13 @@
   {
    "id": "bruit",
    "label": "Abdominal bruit",
+   "group": "Examination",
+   "kind": "toggle",
+   "initial": false
+  },
+  {
+   "id": "cushingoid",
+   "label": "Cushingoid features: violaceous striae, proximal myopathy, bruising",
    "group": "Examination",
    "kind": "toggle",
    "initial": false
@@ -2413,7 +2640,9 @@
   },
   {
    "id": "pa.screen",
-   "about": ["pa", "sdh.endocrine"],
+   "about": [
+    "pa"
+   ],
    "when": {
     "all": [
      {
@@ -2429,11 +2658,13 @@
    "shift": [
     {
      "delta": 3,
-     "node": "sdh.endocrine"
+     "node": "sdh.endocrine",
+     "cause": "pa"
     },
     {
      "delta": 2,
-     "node": "resistant.endocrine"
+     "node": "resistant.endocrine",
+     "cause": "pa"
     },
     {
      "overlay": "pa",
@@ -2503,7 +2734,8 @@
    "shift": [
     {
      "delta": 1.5,
-     "node": "resistant.endocrine"
+     "node": "resistant.endocrine",
+     "cause": "pa"
     }
    ],
    "grade": "E",
@@ -2542,11 +2774,13 @@
    "shift": [
     {
      "delta": 1,
-     "node": "sdh.endocrine"
+     "node": "sdh.endocrine",
+     "cause": "pa"
     },
     {
      "delta": 0.5,
-     "node": "resistant.endocrine"
+     "node": "resistant.endocrine",
+     "cause": "pa"
     },
     {
      "overlay": "pa",
@@ -2664,6 +2898,10 @@
     {
      "delta": 1,
      "node": "resistant.endocrine"
+    },
+    {
+     "node": "sdh.endocrine",
+     "delta": 1
     }
    ],
    "grade": "P",
@@ -3123,10 +3361,22 @@
     {
      "overlay": "ckd",
      "delta": 3
+    },
+    {
+     "node": "ish.renal",
+     "delta": 2
+    },
+    {
+     "node": "idh.renal",
+     "delta": 2
+    },
+    {
+     "node": "sdh.renal",
+     "delta": 2
     }
    ],
    "grade": "E",
-   "because": "Reduced eGFR impairs pressure natriuresis, so kidney-driven sodium retention is likely at any pressure pattern, and it changes drug choice.",
+   "because": "Reduced eGFR impairs pressure natriuresis, so kidney-driven sodium retention is likely at any pressure pattern, and it changes drug choice. A reduced eGFR is the kidney as a cause, and it lights the renal cell of the row the patient is in; albuminuria alone is damage and does not.",
    "cards": [
     "hypertension/00-guidelines/KDIGO-2021-BP-CKD",
     "hypertension/05-secondary-other/topic-renal-parenchymal-disease",
@@ -3572,6 +3822,97 @@
    "cutoffs": "S"
   },
   {
+   "id": "cortisol.screen",
+   "when": {
+    "f": "cushingoid",
+    "is": true
+   },
+   "shift": [
+    {
+     "node": "sdh.endocrine",
+     "delta": 1
+    },
+    {
+     "node": "resistant.endocrine",
+     "delta": 1
+    }
+   ],
+   "grade": "E",
+   "because": "Wide violaceous striae, proximal myopathy and easy bruising are the bedside signs of cortisol excess, and they are a reason to test and not a diagnosis.",
+   "alert": "Screen for hypercortisolism with a 1 mg overnight dexamethasone suppression test.",
+   "cards": [
+    "hypertension/05-secondary-other/screening-grid"
+   ],
+   "station": 5
+  },
+  {
+   "id": "sympathetic.driver",
+   "when": {
+    "f": "stressor",
+    "is": true
+   },
+   "shift": [
+    {
+     "node": "sdh.neuro",
+     "delta": 2
+    }
+   ],
+   "grade": "E",
+   "because": "Pain, anxiety and withdrawal raise pressure through sympathetic outflow, and the pressure follows the driver down.",
+   "alert": "Treat the driver first: pain, anxiety, withdrawal or a missed dose. In a hospitalized adult with a severe pressure and no acute organ damage, extra doses to lower it acutely are not recommended.",
+   "cards": [
+    "hypertension/00-guidelines/2025-AHA-ACC"
+   ],
+   "station": 3
+  },
+  {
+   "id": "crisis.toxic",
+   "when": {
+    "all": [
+     {
+      "f": "intoxication",
+      "is": true
+     },
+     {
+      "any": [
+       {
+        "f": "sbp",
+        "op": ">",
+        "v": 180
+       },
+       {
+        "f": "dbp",
+        "op": ">",
+        "v": 120
+       }
+      ]
+     }
+    ]
+   },
+   "shift": [
+    {
+     "row": "crisis",
+     "delta": 2
+    },
+    {
+     "node": "crisis.metabolic",
+     "delta": 4
+    },
+    {
+     "overlay": "drugs",
+     "delta": 2
+    }
+   ],
+   "grade": "C",
+   "because": "A stimulant, an MAO inhibitor interaction or clonidine withdrawal at a severe-range pressure is a catecholamine surge with a removable cause. The drug sequence is classic teaching and secondary-sourced here.",
+   "alert": "Sympathomimetic or drug-interaction crisis: no beta-blocker alone. A benzodiazepine, a nitrate, a calcium channel blocker or phentolamine first.",
+   "cards": [
+    "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+   ],
+   "station": 2,
+   "cutoffs": "V"
+  },
+  {
    "id": "pheo.screen",
    "when": {
     "all": [
@@ -3609,6 +3950,10 @@
     {
      "delta": 1,
      "node": "resistant.endocrine"
+    },
+    {
+     "node": "sdh.endocrine",
+     "delta": 1
     }
    ],
    "grade": "E",
@@ -4028,7 +4373,8 @@
     },
     {
      "node": "sdh.endocrine",
-     "delta": 0.4
+     "delta": 0.4,
+     "cause": "pa"
     }
    ],
    "cards": [
@@ -4929,7 +5275,9 @@
   },
   {
    "id": "af.unexplained",
-   "about": ["pa", "sdh.endocrine"],
+   "about": [
+    "pa"
+   ],
    "when": {
     "f": "af",
     "eq": "AF, no other cause identified"
@@ -4937,11 +5285,13 @@
    "shift": [
     {
      "node": "sdh.endocrine",
-     "delta": 1
+     "delta": 1,
+     "cause": "pa"
     },
     {
      "node": "resistant.endocrine",
-     "delta": 1
+     "delta": 1,
+     "cause": "pa"
     },
     {
      "overlay": "pa",
@@ -5287,6 +5637,10 @@
     {
      "overlay": "renovascular",
      "delta": 1.5
+    },
+    {
+     "node": "sdh.renal",
+     "delta": 1
     }
    ],
    "alert": "An abdominal bruit, systolic-diastolic in the atherosclerotic form, raises renovascular disease. Fibromuscular dysplasia is the one worth finding: 91 percent women, mean age 52 in the US registry, and balloon angioplasty without a stent cured 36 percent strictly defined. Stenting the image helped nobody in ASTRAL, STAR or CORAL.",

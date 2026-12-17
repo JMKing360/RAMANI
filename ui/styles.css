@@ -228,6 +228,13 @@ button { font-family: inherit; }
 .still-open .tier { font-weight: 700; color: var(--ink); }
 .prevalence { font-size: 0.86em; line-height: 1.45; margin: 0.5rem 0 0; color: var(--ink-soft); }
 .prevalence strong { color: var(--ink); }
+/* The culprit a class cell is pointing at, and the list of them on its slide. */
+.cell-cause { display: block; font-size: 0.74rem; font-weight: 700; line-height: 1.25; margin-top: 0.2rem; color: var(--ink); }
+.cell-causes { list-style: none; padding: 0; margin: 0.55rem 0 0; display: grid; gap: 0.18rem; font-size: 0.86em; }
+.cell-causes li { display: flex; justify-content: space-between; gap: 0.6rem; color: var(--ink-soft); }
+.cell-causes li.live { color: var(--ink); font-weight: 700; }
+.cell-causes li.out span { text-decoration: line-through; }
+.cell-causes em { font-style: normal; font-weight: 700; color: var(--accent); white-space: nowrap; }
 /* What the panel says when a pressure reaches the floor of its slider. */
 .at-floor { display: block; grid-column: 1 / -1; font-size: 0.74rem; line-height: 1.4; font-weight: 700; color: var(--ink-soft); margin-top: 0.2rem; }
 .offrow-note { font-size: 0.8rem; line-height: 1.45; font-weight: 700; color: var(--ink-soft); margin: 0.3rem 0 0; }
