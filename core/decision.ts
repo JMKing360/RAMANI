@@ -1,7 +1,7 @@
 // Topics, practice changes and decision items. Like the rest of the core, this file knows no disease:
 // everything it reasons about comes from the pocket.
 import { isGrid, type AxisId, type Change, type Divergence, type HistoryPoint, type MosaicCoupling, type Pocket, type Rule, type Values } from "./schema";
-import type { Profile } from "./profile";
+import type { CellResult, Profile, Step, Tier } from "./profile";
 
 // Combine topic bundles into one composite patient. When two topics set the same finding,
 // the finding's merge mode decides (max or min keeps the more abnormal value; default: last wins).
@@ -393,4 +393,51 @@ export function inventory(pocket: Pocket): { classes: string[]; agents: string[]
     agents: [...new Set(points.filter((p) => p.kind === "drug" && p.agent).map((p) => p.agent!))],
     trials: points.filter((p) => p.kind === "trial").length,
   };
+}
+
+/*
+ * What the map says about a cell, in words. The map prints no figure (owner
+ * ruling, 17 Dec 2026): a share was an authoring weight normalised, a flat one
+ * spread over the open cells read as guesswork, and a percent claims a
+ * calculation the engine cannot make. A lit cell has a step, an open cell a
+ * tier from the prevalence table, and a cell the table has no row for says so.
+ */
+export const STEP_WORD: Record<Step, string> = { leading: "Leading", supported: "Supported", weak: "Weak" };
+export const TIER_WORD: Record<Tier | "uncarded", string> = { common: "Common", uncommon: "Uncommon", rare: "Rare", uncarded: "Not carded" };
+export const standing = (c: Pick<CellResult, "step" | "open" | "impossible" | "capped"> | undefined): string =>
+  !c ? "" : c.impossible ? "Ruled out" : c.step ? STEP_WORD[c.step] : c.open ? "Open" : c.capped ? "Below the seventh" : "";
+
+/** The results that close a cell: the findings its own `impossibleWhen` reads. */
+export function closingTests(pocket: Pocket, cellId: string): string[] {
+  const cell = pocket.map.cells.find((c) => c.id === cellId);
+  const out: string[] = [];
+  const walk = (c: unknown): void => {
+    if (!c || typeof c !== "object") return;
+    const o = c as Record<string, unknown>;
+    if (Array.isArray(o.all)) o.all.forEach(walk);
+    else if (Array.isArray(o.any)) o.any.forEach(walk);
+    else if (o.not) walk(o.not);
+    else if (typeof o.f === "string") {
+      const label = pocket.findings.find((f) => f.id === o.f)?.label ?? o.f;
+      if (!out.includes(label)) out.push(label);
+    }
+  };
+  walk(cell?.impossibleWhen);
+  return out;
+}
+
+export interface OpenGroup { tier: Tier | "uncarded"; cells: { id: string; name: string; closes: string[] }[] }
+
+/** The cells held open, commonest tier first, each with the result that would close it. */
+export function stillOpen(pocket: Pocket, profile: Profile): OpenGroup[] {
+  const order: (Tier | "uncarded")[] = ["common", "uncommon", "rare", "uncarded"];
+  const name = new Map(pocket.map.cells.map((c) => [c.id, c.name]));
+  return order
+    .map((tier) => ({
+      tier,
+      cells: profile.cells
+        .filter((c) => c.open && (c.prevalence?.tier ?? "uncarded") === tier)
+        .map((c) => ({ id: c.id, name: name.get(c.id) ?? c.id, closes: closingTests(pocket, c.id) })),
+    }))
+    .filter((g) => g.cells.length > 0);
 }

@@ -202,6 +202,10 @@
     "name": "Diabetes-related stiffness",
     "entity": "C",
     "kind": "primary",
+    "openWhen": {
+     "f": "diabetes",
+     "is": true
+    },
     "teach": "A mechanism-teaching cell: diabetes and insulin resistance stiffen arteries. No diabetes-specific strategy has been shown to beat generic therapy for ISH.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit"
@@ -383,6 +387,11 @@
     "name": "Obesity-related IDH",
     "entity": "B",
     "kind": "primary",
+    "openWhen": {
+     "f": "bmi",
+     "op": ">=",
+     "v": 25
+    },
     "teach": "The strongest cell in the row. IDH by the ACC/AHA definition carried no excess ASCVD risk in ARIC, so act on the trajectory and the weight.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit"
@@ -474,6 +483,11 @@
     "name": "Obesity-related resistance",
     "entity": "B",
     "kind": "primary",
+    "openWhen": {
+     "f": "bmi",
+     "op": ">=",
+     "v": 25
+    },
     "teach": "Weight-directed therapy adds to drug therapy: tirzepatide lowered 24-hour systolic pressure against placebo in obesity. A GLP-1 receptor agonist as an adjunct is a weak (2b) recommendation.",
     "cards": [
      "hypertension/07-matrix-audit/cell-audit",
@@ -7689,6 +7703,127 @@
    "teach": "White matter hyperintensities and lacunes are hypertensive small vessel disease, and neither the patient nor the chart usually reports them.",
    "cards": [
     "hypertension/06-physiology/08-target-organs"
+   ]
+  }
+ ],
+ "prevalence": [
+  {
+   "id": "primary.share",
+   "cells": [
+    "ish.volume",
+    "ish.vascular",
+    "ish.metabolic",
+    "sdh.volume",
+    "sdh.vascular",
+    "sdh.metabolic",
+    "idh.volume",
+    "idh.neuro",
+    "idh.vascular",
+    "idh.metabolic"
+   ],
+   "population": "all hypertension",
+   "low": 65,
+   "high": 90,
+   "shared": true,
+   "text": "Secondary causes account for 10 to 35% of all hypertension in the ESC's reading, so 65 to 90% is primary. How that share divides between the archetypes on this map has not been measured.",
+   "src": "V",
+   "cards": [
+    "hypertension/00-guidelines/2024-ESC-verification"
+   ]
+  },
+  {
+   "id": "pa.all",
+   "cells": [
+    "sdh.endocrine"
+   ],
+   "population": "all hypertension",
+   "low": 3.2,
+   "high": 12.7,
+   "text": "Primary aldosteronism: 3.2 to 12.7% of hypertensives in primary care across series, and 6.0% of 1020 unselected outpatients. With suppression testing in everyone it was 15.7% in stage 1 and 21.6% in stage 2, so the method sets the figure.",
+   "src": "V",
+   "cards": [
+    "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN",
+    "hypertension/05-secondary-other/screening-grid",
+    "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM"
+   ]
+  },
+  {
+   "id": "renovascular.all",
+   "cells": [
+    "sdh.renal"
+   ],
+   "population": "all hypertension",
+   "low": 0.5,
+   "high": 0.5,
+   "text": "Renovascular hypertension: 0.5% of 1020 unselected hypertensive outpatients, confirmed on angiography.",
+   "src": "V",
+   "cards": [
+    "hypertension/05-secondary-other/screening-grid"
+   ]
+  },
+  {
+   "id": "renovascular.older",
+   "cells": [
+    "sdh.renal"
+   ],
+   "population": "adults of 65 and over",
+   "when": {
+    "f": "age",
+    "op": ">=",
+    "v": 65
+   },
+   "low": 0.5,
+   "high": 6.8,
+   "text": "Renal artery stenosis of 60% or more on duplex in 6.8% of adults over 65 in a population cohort, against 0.5% of unselected hypertensives with renovascular hypertension. The first figure is anatomy, and most of it is not the cause of the pressure.",
+   "src": "V",
+   "cards": [
+    "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
+    "hypertension/05-secondary-other/screening-grid"
+   ]
+  },
+  {
+   "id": "hypothyroid.referred",
+   "cells": [
+    "idh.endocrine"
+   ],
+   "population": "referred hypertension",
+   "low": 1.2,
+   "high": 3.6,
+   "text": "Hypothyroidism in 3.6% of 688 consecutive referred hypertensives. Replacement alone normalised the diastolic pressure in 1.2% of the cohort.",
+   "src": "V",
+   "cards": [
+    "hypertension/05-secondary-other/topic-thyroid-parathyroid"
+   ]
+  },
+  {
+   "id": "osa.resistant",
+   "cells": [
+    "resistant.neuro"
+   ],
+   "population": "resistant hypertension",
+   "low": 64,
+   "high": 83,
+   "text": "Obstructive sleep apnea in 64% of 125 patients with resistant hypertension at an AHI above 15, and in 83% of a smaller series at an AHI of 10 or more.",
+   "src": "V",
+   "cards": [
+    "hypertension/05-secondary-other/screening-grid",
+    "hypertension/06-physiology/07-autonomic-and-airflow"
+   ]
+  },
+  {
+   "id": "endocrine.resistant",
+   "cells": [
+    "resistant.endocrine"
+   ],
+   "population": "resistant hypertension",
+   "low": 5.6,
+   "high": 22,
+   "text": "Primary aldosteronism in resistant hypertension: 5.6 to 22% across series, 11.3% behind a ratio and aldosterone gate and 20 to 22% with suppression testing in everyone. No pheochromocytoma was found among 125 patients screened systematically.",
+   "src": "V",
+   "cards": [
+    "hypertension/04-primary-aldosteronism/2008-DOUMA-RESISTANT-HTN",
+    "hypertension/04-primary-aldosteronism/2020-BROWN-PA-CONTINUUM",
+    "hypertension/05-secondary-other/screening-grid"
    ]
   }
  ]

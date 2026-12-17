@@ -198,6 +198,15 @@ export const Cell = z.object({
    * because women conceive at every age the slider reaches.
    */
   impossibleWhen: Condition.optional(),
+  /*
+   * An archetype defined by a recorded state is a possibility only where the
+   * state is. Diabetes-related stiffness was held open in a patient with no
+   * diabetes and obesity-related hypertension at a BMI of 22, each as a common
+   * possibility, which is a differential nobody would write. Without the
+   * state the cell is simply not held open: nothing was tested, so nothing is
+   * "ruled out", and that word stays with `impossibleWhen`.
+   */
+  openWhen: Condition.optional(),
   src: Src.optional(),
   cards: z.array(z.string()),
 }).refine((c) => !c.vacant || c.teach.length > 20, { message: "a vacant slot must say why" })
@@ -493,6 +502,35 @@ export const CantMiss = z.object({
   cards: z.array(z.string()).min(1),
 });
 
+/*
+ * How often an entity is found, in a named population, from a card (owner
+ * instruction, 17 Dec 2026: a flat share spread over every open cell is as good
+ * as zero and reads as guesswork; the weighting is central and it follows
+ * epidemiology in the context of the patient). One table per pocket. A row
+ * names its cells, the population the figure was measured in, the condition
+ * that puts the patient on screen in that population, and the range the cards
+ * give. The engine reads the last row whose condition holds, so the table is
+ * written general first and specific last.
+ *
+ * The range is what was published, with its denominator in `text`. It is never
+ * turned into a probability for the patient: the engine takes an ordinal tier
+ * from it and nothing else, and no figure is printed on the map. `shared`
+ * says the figure belongs to the cells together and has not been divided
+ * between them.
+ */
+export const Prevalence = z.object({
+  id: z.string(),
+  cells: z.array(z.string()).min(1),
+  population: z.string(),
+  when: Condition.optional(),
+  low: z.number().min(0).max(100),
+  high: z.number().min(0).max(100),
+  shared: z.boolean().optional(),
+  text: z.string().min(20),
+  src: Src,
+  cards: z.array(z.string()).min(1),
+}).refine((r) => r.low <= r.high, { message: "a prevalence range runs low to high" });
+
 // A map is how a pocket projects the shared axis space for the learner.
 // "grid" is rows by columns of named nodes. "field" is a continuous plane with named regions.
 export const GridMap = z.object({
@@ -508,9 +546,11 @@ export const GridMap = z.object({
    * What a possibility nobody has evaluated yet holds (owner ruling, 17 Dec
    * 2026: 100 percent is almost always an overstatement, and the others are
    * open until the work-up closes them). A cell in a row the patient is in,
-   * with no clue for it and nothing on record against it, is held at this
-   * weight where it used to be held at zero. It is an authoring weight like
-   * every delta, not a prevalence, and it is deliberately small against a clue.
+   * with no clue for it and nothing on record against it, is held open where
+   * it used to be held at zero. This is the weight of an uncommon cause; the
+   * pocket's prevalence table moves a cell up or down a tier from it, so the
+   * open cells are never one flat share. It is an authoring weight like every
+   * delta and is deliberately small against a clue.
    */
   open: z.number().min(0).optional(),
 });
@@ -582,6 +622,8 @@ export const Pocket = z.object({
   cantMiss: z.array(CantMiss),
   /** The organ beds this pocket can record damage in. */
   damage: z.array(Damage).optional(),
+  /** How often each entity is found, by population. See Prevalence. */
+  prevalence: z.array(Prevalence).optional(),
 });
 
 export type Src = z.infer<typeof Src>;
@@ -598,6 +640,7 @@ export type FieldMap = z.infer<typeof FieldMap>;
 export type Preset = z.infer<typeof Preset>;
 export type Couple = z.infer<typeof Couple>;
 export type Overlay = z.infer<typeof Overlay>;
+export type Prevalence = z.infer<typeof Prevalence>;
 export type Topic = z.infer<typeof Topic>;
 export type Change = z.infer<typeof Change>;
 export type Pearl = z.infer<typeof Pearl>;
@@ -726,6 +769,8 @@ export function loadPocket(raw: unknown): Pocket {
     else if (!inputIds.has(c.f)) problems.push(`rule ${ruleId}: unknown finding ${c.f}`);
   };
 
+  for (const c of map.cells) if (c.openWhen) walk(c.openWhen, `node ${c.id}, openWhen`);
+
   for (const f of p.findings)
     for (const c of f.confoundedBy ?? []) {
       walk(c.when, `finding ${f.id}, confounder ${c.id}`);
@@ -733,6 +778,27 @@ export function loadPocket(raw: unknown): Pocket {
         if (!(f.options ?? []).includes(v)) problems.push(`finding ${f.id}, confounder ${c.id}: ${v} is not a value this test has`);
       if (/"op":/.test(JSON.stringify(c.when))) problems.push(`finding ${f.id}, confounder ${c.id}: a confounder is a recorded fact, not a number`);
     }
+
+  /*
+   * A prevalence row names cells that can hold one. A vacant slot has no
+   * entity, and an emergency is never held open, so a figure filed against
+   * either would be a number nothing reads.
+   */
+  {
+    const seen = new Set<string>();
+    const cellOf = new Map(map.cells.map((c) => [c.id, c]));
+    for (const r of p.prevalence ?? []) {
+      if (seen.has(r.id)) problems.push(`prevalence ${r.id}: declared twice`);
+      seen.add(r.id);
+      if (r.when) walk(r.when, `prevalence ${r.id}`);
+      for (const id of r.cells) {
+        const c = cellOf.get(id);
+        if (!c) problems.push(`prevalence ${r.id}: unknown node ${id}`);
+        else if (c.vacant) problems.push(`prevalence ${r.id}: ${id} is vacant and has no entity to count`);
+        else if (c.kind === "emergency") problems.push(`prevalence ${r.id}: ${id} is an emergency, which is never held open`);
+      }
+    }
+  }
 
   for (const r of p.rules) {
     walk(r.when, r.id);
@@ -945,6 +1011,7 @@ export function presentable(p: Pocket): Pocket {
     history: keep(p.history),
     pearls: keep(p.pearls),
     divergences: keep(p.divergences),
+    prevalence: p.prevalence ? keep(p.prevalence) : p.prevalence,
     mosaic: p.mosaic
       ? { ...p.mosaic, factors: p.mosaic.factors.map((f) => ({ ...f, causes: keep(f.causes) })) }
       : p.mosaic,

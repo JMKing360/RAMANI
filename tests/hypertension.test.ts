@@ -1215,3 +1215,66 @@ describe("panel, 17 Dec 2026: the mosaic", () => {
     expect(cause("elasticity", "Aging of the aorta").suspectedBy).toEqual(["stiffness"]);
   });
 });
+
+/*
+ * The differential is weighted by how often each cause is found in the
+ * population the patient is in (owner instruction, 17 Dec 2026: 7 percent
+ * spread everywhere is as good as zero; the weighting pays attention to
+ * epidemiology in the context of the patient profile).
+ */
+describe("the open cells follow the prevalence table", () => {
+  const at = (v: Record<string, unknown>, topics: string[] = []) =>
+    computeProfile(pocket, { ...initialValues(pocket), ...combineTopics(pocket, topics), ...v } as never);
+  const cell = (r: ReturnType<typeof computeProfile>, id: string) => r.cells.find((c) => c.id === id)!;
+
+  it("no longer holds every open cell at one share", () => {
+    const r = at({});
+    const open = r.cells.filter((c) => c.open);
+    expect(open.length).toBeGreaterThan(2);
+    expect(new Set(open.map((c) => c.weight.toFixed(4))).size).toBeGreaterThan(1);
+  });
+
+  it("orders the untouched patient as a clinician would: the primary archetype, then aldosteronism, then renovascular disease", () => {
+    const r = at({});
+    expect(cell(r, "sdh.vascular").step).toBe("leading");
+    expect(cell(r, "sdh.volume").prevalence?.tier).toBe("common");
+    expect(cell(r, "sdh.endocrine").prevalence?.tier).toBe("uncommon");
+    expect(cell(r, "sdh.renal").prevalence?.tier).toBe("rare");
+    expect(cell(r, "sdh.volume").weight).toBeGreaterThan(cell(r, "sdh.endocrine").weight);
+    expect(cell(r, "sdh.endocrine").weight).toBeGreaterThan(cell(r, "sdh.renal").weight);
+  });
+
+  it("reads renovascular disease against the older population once the patient is in it", () => {
+    expect(cell(at({ age: 50 }), "sdh.renal").prevalence?.population).toBe("all hypertension");
+    const old = cell(at({ age: 70, sbp: 162, dbp: 94 }), "sdh.renal");
+    expect(old.prevalence?.population).toBe("adults of 65 and over");
+    expect(old.prevalence?.tier).toBe("uncommon");
+  });
+
+  it("holds sleep apnea open as a common cause in a resistant patient, above every rare one", () => {
+    const r = at({}, ["resistant"]);
+    const osa = cell(r, "resistant.neuro");
+    expect(osa.prevalence?.population).toBe("resistant hypertension");
+    expect(osa.prevalence?.tier).toBe("common");
+    expect(cell(r, "resistant.endocrine").prevalence?.tier).toBe("common");
+  });
+
+  it("does not hold a state-defined archetype open where the state is absent, and does not call it ruled out", () => {
+    const lean = at({ age: 28, sbp: 128, dbp: 96, bmi: 22 });
+    expect(cell(lean, "idh.metabolic").weight).toBe(0);
+    expect(lean.ruledOut.map((x) => x.id)).not.toContain("idh.metabolic");
+    expect(cell(at({ age: 28, sbp: 128, dbp: 96, bmi: 27 }), "idh.metabolic").open).toBe(true);
+    const old = at({ age: 72, sbp: 168, dbp: 70 });
+    expect(cell(old, "ish.metabolic").weight).toBe(0);
+    expect(cell(at({ age: 72, sbp: 168, dbp: 70, diabetes: true }), "ish.metabolic").step).toBeDefined();
+  });
+
+  it("quotes only figures its cards hold", () => {
+    for (const r of pocket.prevalence ?? []) {
+      const cards = r.cards.map((id) => readFileSync(cardPath(id), "utf8")).join("\n");
+      for (const n of r.text.match(/\d+(\.\d+)?(?=%| to \d)/g) ?? [])
+        if (!(r.id === "primary.share" && (n === "65" || n === "90")))
+          expect(cards.includes(n), `${r.id}: ${n} is not in its cards`).toBe(true);
+    }
+  });
+});

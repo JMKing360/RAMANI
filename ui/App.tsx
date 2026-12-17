@@ -1,6 +1,6 @@
 import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { AXES, acrossMap, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
+import { AXES, acrossMap, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, closingTests, standing, stillOpen, STEP_WORD, TIER_WORD, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type CellResult, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
@@ -15,7 +15,41 @@ import { HoverSlide } from "./HoverSlide";
 
 const ease = tokens.motion.ease;
 
-const pct = (x: number) => `${Math.round(x * 100)}%`;
+/*
+ * A step's fill and its rail. A drawing convention, held where the cell is
+ * drawn: the fill is the share of the hue mixed into the ground and the rail
+ * is how far it runs, and the steps are far enough apart to survive a camera.
+ */
+type ColState = "normal" | "wide" | "collapsed";
+
+/*
+ * The column controls are marks, not words (owner instruction, 17 Dec 2026).
+ * Drawn here in one bold outline so they ship inside the single file and need
+ * no icon font: arrows apart to widen, arrows together to narrow, an arrow
+ * into a bar to fold a column against its edge, and the diagonal pair for the
+ * map taking the frame. The label is carried by aria-label and the title.
+ */
+function Icon({ name }: { name: "widen" | "narrow" | "open-left" | "open-right" | "expand" | "contract" }) {
+  const d: Record<typeof name, string> = {
+    widen: "M9 6 3 12l6 6M15 6l6 6-6 6M3 12h18",
+    narrow: "M4 6l6 6-6 6M20 6l-6 6 6 6M2 12h8M14 12h8",
+    "open-left": "M4 4v16M20 12H9M14 7l-5 5 5 5",
+    "open-right": "M20 4v16M4 12h11M10 7l5 5-5 5",
+    expand: "M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7",
+    contract: "M20 10h-6V4M4 14h6v6M14 10l7-7M10 14l-7 7",
+  };
+  return (
+    <svg className="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={d[name]} />
+    </svg>
+  );
+}
+
+/* An open cell says so, and says how common the cause is where the table has a row for it. */
+const openWord = (c: CellResult) => (c.prevalence ? `Open, ${TIER_WORD[c.prevalence.tier].toLowerCase()}` : "Open");
+
+const STEP_FILL = { leading: 1, supported: 0.55, weak: 0.26 } as const;
+const STEP_RAIL = { leading: 1, supported: 0.6, weak: 0.3 } as const;
 
 // Blend a hue towards the dark ground, so weight reads as light rather than as paint.
 function mix(base: string, hue: string, t: number): string {
@@ -267,14 +301,51 @@ export function App() {
    * closing the slide here must not reach into the room.
    */
   const [slideCell, setSlideCell] = useState<string | null>(null);
-  const widen = (area: "findings" | "map" | "reasoning") => (
-    <button className={`widen${wide === area ? " on" : ""}`}
-      aria-pressed={wide === area}
-      title={wide === area ? "Back to three columns" : "Give this the whole screen"}
-      onClick={() => setWide(wide === area ? null : area)}>
-      {wide === area ? "RESTORE" : "WIDEN"}
-    </button>
-  );
+  /*
+   * The two rails widen and fold away on their own, and neither takes the
+   * frame (owner instruction, 17 Dec 2026: widen should not take over the
+   * entire screen, and a button beside it collapses the column). Only the
+   * map takes the whole frame, because the map is what is taught from.
+   */
+  const [cols, setCols] = useState<{ findings: ColState; reasoning: ColState }>({ findings: "normal", reasoning: "normal" });
+  const setCol = (side: "findings" | "reasoning", to: ColState) => setCols((c) => ({ ...c, [side]: c[side] === to ? "normal" : to }));
+  const widen = (area: "findings" | "map" | "reasoning") => {
+    if (area === "map")
+      return (
+        <div className="colbar">
+          <button className={`widen${wide === area ? " on" : ""}`}
+            aria-pressed={wide === area}
+            aria-label={wide === area ? "Back to three columns" : "Give the map the whole screen"}
+            title={wide === area ? "Back to three columns" : "Give the map the whole screen"}
+            onClick={() => setWide(wide === area ? null : area)}>
+            <Icon name={wide === area ? "contract" : "expand"} />
+          </button>
+        </div>
+      );
+    const state = cols[area];
+    const edge = area === "findings" ? "left" : "right";
+    const what = area === "findings" ? "the patient panel" : "the reading panel";
+    if (state === "collapsed")
+      return (
+        <div className="colbar">
+          <button className="widen on" aria-pressed="true" aria-label={`Show ${what}`} title={`Show ${what}`} onClick={() => setCol(area, "collapsed")}>
+            <Icon name={edge === "left" ? "open-right" : "open-left"} />
+          </button>
+        </div>
+      );
+    return (
+      <div className="colbar">
+        <button className={`widen${state === "wide" ? " on" : ""}`} aria-pressed={state === "wide"}
+          aria-label={state === "wide" ? `Narrow ${what}` : `Widen ${what}`} title={state === "wide" ? `Narrow ${what}` : `Widen ${what}`}
+          onClick={() => setCol(area, "wide")}>
+          <Icon name={state === "wide" ? "narrow" : "widen"} />
+        </button>
+        <button className="widen" aria-label={`Collapse ${what}`} title={`Collapse ${what}`} onClick={() => setCol(area, "collapsed")}>
+          <Icon name={edge === "left" ? "open-left" : "open-right"} />
+        </button>
+      </div>
+    );
+  };
   /*
    * Only factors this pocket actually has. A pulled id belongs to one pocket,
    * and a link can carry one in from anywhere, so filtering here is the one
@@ -292,9 +363,9 @@ export function App() {
   const togglePull = (id: string) =>
     setPulled((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]).sort((a, b) => factorOrder.indexOf(a) - factorOrder.indexOf(b)));
   const profile = useMemo(() => computeProfile(pocket, values), [pocket, values]);
-  const maxWeight = Math.max(...profile.cells.map((c) => c.weight), 0.0001);
   const cellById = useMemo(() => new Map(pocket.map.cells.map((c) => [c.id, c])), [pocket]);
   const resultById = new Map(profile.cells.map((c) => [c.id, c]));
+  const open = stillOpen(pocket, profile);
 
   // Setting one finding may move another: the diastolic cannot pass the systolic.
   // The finding the hand is on is passed through, so it holds still and its
@@ -454,16 +525,18 @@ export function App() {
               {grid!.cols.map((c) => {
                 const cell = pocket.map.cells.find((x) => x.row === r.id && x.col === c.id)!;
                 const res = resultById.get(cell.id)!;
-                const t = Math.pow(res.weight / maxWeight, 1.6); // display contrast only; shares stay linear
+                // Three steps and no figure: the map shows an order, never a quantity.
+                const t = res.step ? STEP_FILL[res.step] : 0;
                 const hue = blend([...(grid!.rows.find((x) => x.id === cell.row)!.axes), ...c.axes]);
-                const lit = t > 0.08;
-                const dark = t > 0.5;
+                const lit = res.step !== undefined;
+                const held = res.open === true;
                 const pearls = pearlsFor(cell.id);
                 return (
                   <motion.button
                     data-raise={cell.vacant ? undefined : cell.id}
                     key={cell.id}
-                    className={`cell kind-${cell.kind}${cell.vacant ? " vacant" : ""}${lit ? " lit" : ""}${selected === cell.id ? " selected" : ""}`}
+                    className={`cell kind-${cell.kind}${cell.vacant ? " vacant" : ""}${lit ? " lit" : ""}${held ? " held" : ""}${selected === cell.id ? " selected" : ""}`}
+                    data-standing={standing(res) || undefined}
                     onClick={() => {
                       if (cell.vacant) return;
                       // The right rail fills and the slide rises together: the
@@ -473,9 +546,9 @@ export function App() {
                     }}
                     animate={{
                       // The fill is capped well short of the hue so body text never loses contrast.
-                      // Weight is read from the rail and the ghosted figure, not from how dark the text gets.
+                      // Standing is read from the rail and the fill's step, not from how dark the text gets.
                       backgroundColor: cell.vacant ? "rgba(0,0,0,0)" : mix(tokens.color.raised, hue, 0.26 * t),
-                      borderColor: lit ? hue : tokens.color.line,
+                      borderColor: lit || held ? hue : tokens.color.line,
                     }}
                     transition={{ duration: tokens.motion.duration, ease }}
                   >
@@ -483,7 +556,7 @@ export function App() {
                       className="cell-rail"
                       aria-hidden="true"
                       initial={false}
-                      animate={{ scaleX: cell.vacant ? 0 : Math.max(0.02, res.weight / maxWeight), backgroundColor: hue }}
+                      animate={{ scaleX: cell.vacant || !lit ? 0 : STEP_RAIL[res.step!], backgroundColor: hue }}
                       transition={{ duration: tokens.motion.duration, ease }}
                     />
                     {/*
@@ -505,8 +578,8 @@ export function App() {
                       {cell.kind === "secondary" && !cell.vacant && <span className="badge">Secondary</span>}
                       {cell.kind === "emergency" && !cell.vacant && <span className="badge">Emergency</span>}
                       {pearls.length > 0 && <span className="pearlmark" title={`${pearls.length} pearl${pearls.length > 1 ? "s" : ""}`} />}
-                      {res.weight > 0.005 && (
-                        <span className="cell-ghost" style={{ color: ghost(hue, mix(tokens.color.raised, hue, 0.26 * t)) }}><Tween value={res.weight} /></span>
+                      {held && (
+                        <span className="cell-ghost word" style={{ color: ghost(hue, tokens.color.raised) }}>{openWord(res)}</span>
                       )}
                     </span>
                   </motion.button>
@@ -574,7 +647,7 @@ export function App() {
   }
 
   return (
-    <div className={`app${wide ? ` focus-${wide}` : ""}`}>
+    <div className={`app${wide ? ` focus-${wide}` : ""} l-${cols.findings} r-${cols.reasoning}`}>
       <header className="top">
         <div className="brand">
           <span className="wordmark">RAMANI</span>
@@ -650,7 +723,7 @@ export function App() {
         </div>
       </header>
 
-      <aside className="findings">
+      <aside className={`findings col-${cols.findings}`}>
         {widen("findings")}
         {!run && <RunPicker pocket={pocket} onStart={(id) => { setRunId(id); setStopAt(0); }} />}
         <section>
@@ -734,7 +807,7 @@ export function App() {
         </p>}
       </main>
 
-      <aside className="reasoning">
+      <aside className={`reasoning col-${cols.reasoning}`}>
         {widen("reasoning")}
         <AnimatePresence mode="wait">
           {view === "timeline" && era ? (
@@ -750,7 +823,7 @@ export function App() {
                 couplings={pulledCouplings(pocket, pulled, mosaicActivity(pocket, profile))}
                 notes={pocket.mosaic.factors.filter((f) => pulled.includes(f.id) && f.note).map((f) => f.note!)}
                 cellName={(id) => cellById.get(id)!.name}
-                weightOf={(id) => resultById.get(id)?.weight ?? 0}
+                standingOf={(id) => standing(resultById.get(id))}
                 onCell={(id) => { setView("grid"); setSelected(id); }}
                 onClear={() => setPulled([])}
               />
@@ -790,7 +863,7 @@ export function App() {
                     <div className="lead-head">
                       <span className="rank">{i + 1}</span>
                       <button className="lead-name" onClick={() => setSelected(r.id)}>{cell.name}</button>
-                      <span className="share">{pct(r.weight)}</span>
+                      <span className="share">{r.step ? STEP_WORD[r.step] : ""}</span>
                     </div>
                     {r.offRow && (
                       <p className="offrow-note">
@@ -809,11 +882,16 @@ export function App() {
                 * work-up, and what fell below the seventh cell is counted, so
                 * the list is never read as complete when it is not.
                 */}
-              {profile.cells.some((c) => c.open) && (
-                <p className="still-open">
-                  <strong>Still open until the work-up closes them:</strong>{" "}
-                  {profile.cells.filter((c) => c.open).map((c) => cellById.get(c.id)!.name).join(", ")}, {pct(profile.cells.filter((c) => c.open).reduce((t, c) => t + c.weight, 0))} between them.
-                </p>
+              {open.length > 0 && (
+                <div className="still-open">
+                  <strong>Still open until the work-up closes them</strong>
+                  {open.map((g) => (
+                    <p key={g.tier} className="open-tier">
+                      <span className="tier">{TIER_WORD[g.tier]}</span>
+                      {g.cells.map((c) => c.closes.length ? `${c.name} (closes on ${c.closes.join(", ")})` : c.name).join(", ")}
+                    </p>
+                  ))}
+                </div>
               )}
               {profile.cells.some((c) => c.capped) && (
                 <p className="still-open">
@@ -943,7 +1021,7 @@ export function App() {
       {slideCell && isGrid(pocket.map) && (() => {
         const c = pocket.map.cells.find((x) => x.id === slideCell);
         return c ? (
-          <CellSlide cell={c} grid={pocket.map} result={resultById.get(c.id)}
+          <CellSlide cell={c} grid={pocket.map} result={resultById.get(c.id)} closes={closingTests(pocket, c.id)}
             onClose={() => setSlideCell(null)} />
         ) : null;
       })()}
@@ -951,9 +1029,9 @@ export function App() {
   );
 }
 
-function PullDetail({ pulled, labelOf, pull, couplings, notes, cellName, weightOf, onCell, onClear }: {
+function PullDetail({ pulled, labelOf, pull, couplings, notes, cellName, standingOf, onCell, onClear }: {
   pulled: string[]; labelOf: (id: string) => string; pull: ReturnType<typeof pullMosaic>; couplings: PulledCoupling[]; notes: string[];
-  cellName: (id: string) => string; weightOf: (id: string) => number;
+  cellName: (id: string) => string; standingOf: (id: string) => string;
   onCell: (id: string) => void; onClear: () => void;
 }) {
   const many = pulled.length > 1;
@@ -1000,7 +1078,7 @@ function PullDetail({ pulled, labelOf, pull, couplings, notes, cellName, weightO
           {(many ? pull.profiles.filter((p, i) => p.by.length > 1 || i < 3) : pull.profiles).map((p) => (
             <button key={p.id} className={`profile-link${many && p.by.length > 1 ? " shared" : ""}`} onClick={() => onCell(p.id)}>
               <span>{cellName(p.id)}{tag(p.by)}</span>
-              {weightOf(p.id) > 0.005 && <span className="share">{pct(weightOf(p.id))}</span>}
+              {standingOf(p.id) && <span className="share">{standingOf(p.id)}</span>}
             </button>
           ))}
           {many && pull.profiles.length > Math.max(3, pull.profiles.filter((p) => p.by.length > 1).length) && (
@@ -1159,29 +1237,9 @@ function Why({ contributions }: { contributions: { rule: Rule; delta: number; vi
  * build time so they cannot drift from the cards. Dismissal is Escape or a
  * click anywhere: no close button in a corner.
  */
-/*
- * A number that travels with the thing it describes.
- *
- * The rules name two carriers of weight, the rail and the ghosted figure. The
- * rail tweens over the shared duration and the figure was plain text, so it
- * jumped from 16 to 24 in a single frame while the bar beside it was still
- * moving: on camera the two carriers disagreed for 420ms, and the argument the
- * lecture is making is precisely that the weight moves. So the figure moves
- * too, on the same duration and the same ease.
- */
-function Tween({ value }: { value: number }) {
-  const mv = useMotionValue(value);
-  const [shown, setShown] = useState(value);
-  useEffect(() => {
-    const controls = animate(mv, value, { duration: tokens.motion.duration, ease });
-    const stop = mv.on("change", (v) => setShown(v));
-    return () => { controls.stop(); stop(); };
-  }, [value, mv]);
-  return <>{pct(shown)}</>;
-}
 
-function CellSlide({ cell, result, grid, onClose }: {
-  cell: Cell; result?: { weight: number; contributions: { rule: Rule; delta: number }[] };
+function CellSlide({ cell, result, closes, grid, onClose }: {
+  cell: Cell; result?: CellResult; closes: string[];
   grid: GridMap; onClose: () => void;
 }) {
   useEffect(() => {
@@ -1211,7 +1269,7 @@ function CellSlide({ cell, result, grid, onClose }: {
   }
   const hidden = moved.length - shownReasons.length;
   const alerts = moved.map((c) => c.rule).filter((r) => r.alert);
-  const cites = cell.cards
+  const cites = [...new Set([...cell.cards, ...(result?.prevalence?.cards ?? [])])]
     .map((id) => ({ id, ...(CITATIONS as Record<string, { title: string; pmids: string[]; dois: string[] }>)[id] }))
     .filter((c) => c.title);
 
@@ -1223,7 +1281,7 @@ function CellSlide({ cell, result, grid, onClose }: {
         <header>
           <p className="eyebrow">{row} by {col}</p>
           <h2>{cell.name}</h2>
-          {result && result.weight > 0 && <span className="cellslide-share">{pct(result.weight)}</span>}
+          {standing(result) && <span className="cellslide-share">{result?.open ? openWord(result) : standing(result)}</span>}
         </header>
 
         <div className="cellslide-body">
@@ -1231,6 +1289,9 @@ function CellSlide({ cell, result, grid, onClose }: {
             <h3>Who sits here</h3>
             <p>{cell.teach}</p>
             {cell.note && <p className="muted">Nickname: {cell.note}</p>}
+            {result?.prevalence && (
+              <p className="prevalence"><strong>How often, in {result.prevalence.population}.</strong> {result.prevalence.text}</p>
+            )}
           </section>
 
           <section>
@@ -1249,9 +1310,12 @@ function CellSlide({ cell, result, grid, onClose }: {
 
           <section>
             <h3>{cell.kind === "emergency" ? "Do not miss" : "What settles it"}</h3>
+            {result?.open && closes.length > 0 && (
+              <p>Open until a result closes it: {closes.join(", ")}.</p>
+            )}
             {alerts.length > 0 ? (
               <ul>{alerts.slice(0, 4).map((r) => <li key={r.id}>{r.alert}</li>)}</ul>
-            ) : (
+            ) : result?.open && closes.length > 0 ? null : (
               <p className="muted">
                 {cell.kind === "emergency"
                   ? "Time-critical. Treat as an emergency until proven otherwise."
@@ -1278,7 +1342,7 @@ function CellSlide({ cell, result, grid, onClose }: {
   );
 }
 
-function CellDetail({ cell, result, onClose, grid }: { cell: Cell; result: { weight: number; contributions: { rule: Rule; delta: number }[] }; onClose: () => void; grid: GridMap }) {
+function CellDetail({ cell, result, onClose, grid }: { cell: Cell; result: CellResult; onClose: () => void; grid: GridMap }) {
   const rows = grid.rows.find((r) => r.id === cell.row)!.label;
   const cols = grid.cols.find((c) => c.id === cell.col)!.label;
   return (
@@ -1289,7 +1353,8 @@ function CellDetail({ cell, result, onClose, grid }: { cell: Cell; result: { wei
       {cell.note && <p className="muted">Teaching nickname: {cell.note}</p>}
       <p className="teach">{cell.teach}</p>
       <dl className="facts">
-        <dt>Share of profile</dt><dd>{pct(result.weight)}</dd>
+        <dt>Standing</dt><dd>{standing(result) || "Not in this patient's rows"}</dd>
+        {result.prevalence && <><dt>How often</dt><dd>{result.prevalence.text}</dd></>}
         <dt>Entity grade</dt><dd>{cell.vacant ? "Vacant by design" : cell.entity}</dd>
         <dt>Kind</dt><dd>{cell.kind}</dd>
       </dl>

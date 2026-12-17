@@ -887,6 +887,55 @@ for (const id of REGISTRY) {
 }
 
 /*
+ * The map prints no figure, and a rail folds away without taking the frame
+ * (owner rulings, 17 Dec 2026). A share was an authoring weight normalised, and
+ * a percent in a box claims a calculation the engine cannot make, so no cell,
+ * no leading profile and no open list may carry one, in any topic of any
+ * pocket. Widening a rail must leave the map on screen, which is the fault the
+ * owner photographed: the control gave a rail the whole frame.
+ */
+{
+  const bad = [];
+  for (const hash of ["", "#topics=resistant", "#topics=pa", "#topics=stiff,osa", "#topics=thyroid", "#pocket=cardiorenal"]) {
+    const [page, errs] = await open(dist + hash, 1440, 900);
+    const r = await page.evaluate(() => ({
+      percent: [...document.querySelectorAll(".grid .cell, .lead-head, .still-open, .profile-link")]
+        .map((e) => e.textContent ?? "").filter((t) => /\d\s?%/.test(t)),
+      held: document.querySelectorAll(".grid .cell.held").length,
+      heldWordless: [...document.querySelectorAll(".grid .cell.held")].filter((e) => !/Open/.test(e.textContent ?? "")).length,
+    }));
+    if (errs.length) bad.push(`${hash || "rest"}: ${errs[0]}`);
+    if (r.percent.length) bad.push(`${hash || "rest"}: a percent is printed in "${r.percent[0].slice(0, 50)}"`);
+    if (r.heldWordless) bad.push(`${hash || "rest"}: ${r.heldWordless} open cells do not say they are open`);
+    await page.close();
+  }
+  const [page, errs] = await open(dist + "#topics=resistant", 1440, 900);
+  const box = (sel) => page.evaluate((q) => { const e = document.querySelector(q); if (!e) return null; const b = e.getBoundingClientRect(); return { w: b.width, shown: b.width > 0 && b.height > 0 }; }, sel);
+  const rest = { l: await box(".findings"), m: await box(".map"), r: await box(".reasoning") };
+  for (const [side, name] of [["findings", "patient"], ["reasoning", "reading"]]) {
+    await page.getByRole("button", { name: `Widen the ${name} panel` }).click(); await settle(page);
+    const wide = { s: await box(`.${side}`), m: await box(".map") };
+    if (!wide.m?.shown || wide.m.w < 420) bad.push(`widening the ${name} panel took the map off the screen`);
+    if (!(wide.s.w > rest[side === "findings" ? "l" : "r"].w + 80)) bad.push(`widening the ${name} panel did not widen it`);
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) bad.push(`the page scrolls sideways with the ${name} panel widened`);
+    await page.getByRole("button", { name: `Narrow the ${name} panel` }).click(); await settle(page);
+    await page.getByRole("button", { name: `Collapse the ${name} panel` }).click(); await settle(page);
+    const folded = { s: await box(`.${side}`), m: await box(".map") };
+    if (!(folded.s.w < 60)) bad.push(`the ${name} panel did not fold away: ${Math.round(folded.s.w)}px`);
+    if (!(folded.m.w > rest.m.w + 100)) bad.push(`folding the ${name} panel gave the map no room`);
+    const leftover = await page.evaluate((q) => [...document.querySelectorAll(`${q} > :not(.colbar)`)].filter((e) => e.getBoundingClientRect().width > 0).length, `.${side}`);
+    if (leftover) bad.push(`the folded ${name} panel still shows ${leftover} of its contents`);
+    await page.getByRole("button", { name: `Show the ${name} panel` }).click(); await settle(page);
+    const back = await box(`.${side}`);
+    if (Math.abs(back.w - rest[side === "findings" ? "l" : "r"].w) > 2) bad.push(`the ${name} panel did not come back to its own width`);
+  }
+  if (errs.length) bad.push(errs[0]);
+  if (bad.length) fail(`figures and rails: ${bad.join(" | ")}`, page);
+  else ok("no percent on the map or rail; a rail widens beside the map and folds away");
+  await page.close();
+}
+
+/*
  * A folded section keeps its heading and says how much is inside it. A heading
  * alone is a dead end: the clinician cannot tell whether opening it is worth
  * the click, which is the whole reason the count is there.

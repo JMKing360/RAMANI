@@ -99,6 +99,10 @@ export interface CellResult {
   open?: boolean;
   /** Would have held a share and fell below the seventh cell. */
   capped?: boolean;
+  /** How firmly the record points here, among the cells a clue has lit. Ordinal, and the only reading of weight the map shows. */
+  step?: Step;
+  /** How often this entity is found in the population the patient is in, from the pocket's table. */
+  prevalence?: PrevalenceRead;
   contributions: Contribution[];
   /** The patient cannot have this at all, as distinct from carrying no weight today. */
   impossible: boolean;
@@ -143,6 +147,53 @@ export interface Profile {
 
 /** The most cells one patient's profile may carry (owner ruling, 17 Dec 2026). */
 export const PROFILE_CELLS = 7;
+
+/*
+ * A published range becomes a tier and nothing finer. The engine holds no
+ * likelihood ratios, so it cannot turn a prevalence and a finding into a
+ * probability for the patient, and the map prints no figure at all (owner
+ * ruling, 17 Dec 2026). The floors are a drawing convention read at the middle
+ * of the range, in percent. They are never shown.
+ */
+export type Tier = "common" | "uncommon" | "rare";
+export const TIER_FLOOR: Record<Exclude<Tier, "rare">, number> = { common: 10, uncommon: 1 };
+export const tierOf = (low: number, high: number): Tier => {
+  const mid = (low + high) / 2;
+  return mid >= TIER_FLOOR.common ? "common" : mid >= TIER_FLOOR.uncommon ? "uncommon" : "rare";
+};
+/** What a tier does to the pocket's open weight. A cell with no row in the table is held as a rare one. */
+export const OPEN_SCALE: Record<Tier, number> = { common: 1.5, uncommon: 1, rare: 0.25 };
+
+export interface PrevalenceRead {
+  id: string;
+  population: string;
+  low: number;
+  high: number;
+  shared: boolean;
+  text: string;
+  src: "V" | "S" | "U";
+  cards: string[];
+  tier: Tier;
+}
+
+/** The last row of the table that names the cell and whose population the patient is in. */
+export function prevalenceOf(pocket: Pocket, cellId: string, values: Values): PrevalenceRead | undefined {
+  let hit: PrevalenceRead | undefined;
+  for (const r of pocket.prevalence ?? []) {
+    if (!r.cells.includes(cellId)) continue;
+    if (r.when && !evaluate(r.when, values)) continue;
+    hit = { id: r.id, population: r.population, low: r.low, high: r.high, shared: r.shared === true, text: r.text, src: r.src, cards: r.cards, tier: tierOf(r.low, r.high) };
+  }
+  return hit;
+}
+
+/*
+ * Among the cells a clue has lit, how firmly the record points at each, read
+ * against the strongest of them. Three steps, because the map shows an order
+ * and not a quantity. The floors are a drawing convention.
+ */
+export type Step = "leading" | "supported" | "weak";
+export const STEP_FLOOR: Record<Exclude<Step, "weak">, number> = { leading: 0.6, supported: 0.25 };
 
 export function computeProfile(pocket: Pocket, input: Values): Profile {
   const values = deriveValues(pocket, input);
@@ -283,24 +334,26 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
     const impossible = cannot.get(cell.id) === true;
     if (carried.has(cell.id)) {
       const said = contributions.filter((c) => c.via === "node");
-      return { id: cell.id, raw: Math.max(0, said.reduce((t, c) => t + c.delta, 0)), weight: 0, contributions: said, impossible, offRow: true };
+      return { id: cell.id, raw: Math.max(0, said.reduce((t, c) => t + c.delta, 0)), weight: 0, contributions: said, impossible, offRow: true, prevalence: impossible ? undefined : prevalenceOf(pocket, cell.id, values) };
     }
     /*
      * A possibility nobody has evaluated is still a possibility. The clue rule
      * used to hold it at zero, so the untouched patient read one cell at 100
      * percent with no renin, no aldosterone and no thyroid test on record. In
      * a row the patient is in, a cell with no clue and nothing against it is
-     * held open at the pocket's own small weight, and it closes when the
-     * result that rules it out is recorded. An emergency is never held open:
+     * held open, at a weight its tier in the prevalence table sets, and it
+     * closes when the result that rules it out is recorded. An emergency is never held open:
      * it is defined by what it has injured, not by not having been excluded.
      */
-    const openWeight = isGrid(pocket.map) ? pocket.map.open ?? 0 : 0;
+    const prevalence = cell.vacant === true || impossible ? undefined : prevalenceOf(pocket, cell.id, values);
+    const openWeight = (isGrid(pocket.map) ? pocket.map.open ?? 0 : 0) * OPEN_SCALE[prevalence?.tier ?? "rare"];
     const heldOpen =
       openWeight > 0 && needsClue && !clue && cell.kind !== "emergency" && cell.vacant !== true && !impossible &&
+      (cell.openWhen === undefined || evaluate(cell.openWhen, values)) &&
       !(cell.row !== undefined && gated.has(cell.row) && !activeRows.has(cell.row));
-    if (heldOpen) return { id: cell.id, raw: openWeight, weight: 0, contributions, impossible, open: true };
+    if (heldOpen) return { id: cell.id, raw: openWeight, weight: 0, contributions, impossible, open: true, prevalence };
     const raw = off ? 0 : Math.max(0, pocket.map.prior + contributions.reduce((t, c) => t + c.delta, 0));
-    return { id: cell.id, raw, weight: 0, contributions, impossible };
+    return { id: cell.id, raw, weight: 0, contributions, impossible, prevalence };
   });
 
   /*
@@ -308,10 +361,11 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
    * The likeliest seven keep their weight and the shares are taken over them.
    * A cell with a clue outranks one held open at the same weight.
    */
+  const mid = (c: CellResult) => (c.prevalence ? (c.prevalence.low + c.prevalence.high) / 2 : -1);
   const kept = new Set(
     cells
       .filter((c) => c.raw > 0)
-      .sort((a, b) => b.raw - a.raw || Number(a.open ?? false) - Number(b.open ?? false) || a.id.localeCompare(b.id))
+      .sort((a, b) => b.raw - a.raw || Number(a.open ?? false) - Number(b.open ?? false) || mid(b) - mid(a) || a.id.localeCompare(b.id))
       .slice(0, PROFILE_CELLS)
       .map((c) => c.id),
   );
@@ -325,6 +379,11 @@ export function computeProfile(pocket: Pocket, input: Values): Profile {
 
   const total = cells.reduce((t, c) => t + c.raw, 0);
   for (const c of cells) c.weight = total > 0 ? c.raw / total : 0;
+
+  const strongest = Math.max(0, ...cells.filter((c) => !c.open).map((c) => c.raw));
+  for (const c of cells)
+    if (!c.open && c.raw > 0)
+      c.step = c.raw >= strongest * STEP_FLOOR.leading ? "leading" : c.raw >= strongest * STEP_FLOOR.supported ? "supported" : "weak";
 
   const rowWeight: Record<string, number> = {};
   const colWeight: Record<string, number> = {};

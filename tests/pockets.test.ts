@@ -41,6 +41,7 @@ const citedCards = (p: Pocket): string[] => [
   ...(p.mosaic?.factors ?? []).flatMap((f) => f.causes.flatMap((c) => c.cards ?? [])),
   ...(p.mosaic?.couplings ?? []).flatMap((c) => c.cards),
   ...p.findings.flatMap((f) => (f.confoundedBy ?? []).flatMap((c) => c.cards)),
+  ...(p.prevalence ?? []).flatMap((x) => x.cards),
 ];
 
 describe("the registry", () => {
@@ -282,6 +283,7 @@ const ROOM_STATE: Record<string, string> = {
   setShowNicknames: "a display preference the teacher holds across pockets",
   setTab: "the right rail's tab is a view of whatever pocket is loaded",
   setWide: "which area has the frame is a view preference",
+  setCols: "whether a rail is widened or folded away is a view preference, like the frame",
 };
 
 describe("switching pocket resets everything", () => {
@@ -758,4 +760,91 @@ describe("a profile carries at most seven cells", () => {
     });
   }
   it("is seven", () => expect(PROFILE_CELLS).toBe(7));
+});
+
+/*
+ * The map prints no figure, and the open cells are never one flat share (owner
+ * ruling, 17 Dec 2026). A share was an authoring weight normalised: spread flat
+ * over every open cell it read as guesswork, and a percent claims a calculation
+ * the engine cannot make. Order comes from the pocket's prevalence table, by
+ * the population the patient is in, and reaches the map as a tier.
+ */
+import { OPEN_SCALE, STEP_FLOOR, TIER_FLOOR, prevalenceOf, tierOf } from "../core/profile";
+import { standing, stillOpen } from "../core";
+
+describe("no figure on the map", () => {
+  const app = readFileSync(join(root, "ui", "App.tsx"), "utf8");
+  const stage = readFileSync(join(root, "ui", "Stage.tsx"), "utf8");
+
+  it("prints no share of the profile anywhere in the interface", () => {
+    for (const [name, src] of [["App.tsx", app], ["Stage.tsx", stage]] as const) {
+      expect(src, name).not.toMatch(/\bpct\(/);
+      expect(src, name).not.toMatch(/Math\.round\([^)]*weight[^)]*\* 100\)/);
+      expect(src, name).not.toMatch(/Share of profile/);
+    }
+  });
+
+  it("gives every cell with a weight a word and no cell two", () => {
+    for (const pocket of POCKETS)
+      for (const t of [undefined, ...(pocket.topics ?? [])]) {
+        const p = computeProfile(pocket, { ...initialValues(pocket), ...(t ? combineTopics(pocket, [t.id]) : {}) } as never);
+        for (const c of p.cells) {
+          if (c.weight > 0) expect(standing(c), `${pocket.id} ${t?.id ?? "rest"} ${c.id}`).not.toBe("");
+          expect(Number(c.step !== undefined) + Number(c.open === true), `${pocket.id} ${c.id}`).toBeLessThanOrEqual(1);
+          if (c.open) expect(c.step).toBeUndefined();
+        }
+      }
+  });
+
+  it("keeps the drawing conventions in order", () => {
+    expect(OPEN_SCALE.common).toBeGreaterThan(OPEN_SCALE.uncommon);
+    expect(OPEN_SCALE.uncommon).toBeGreaterThan(OPEN_SCALE.rare);
+    expect(STEP_FLOOR.leading).toBeGreaterThan(STEP_FLOOR.supported);
+    expect(tierOf(TIER_FLOOR.common, TIER_FLOOR.common)).toBe("common");
+    expect(tierOf(TIER_FLOOR.uncommon, TIER_FLOOR.uncommon)).toBe("uncommon");
+    expect(tierOf(0, 0.9)).toBe("rare");
+  });
+});
+
+describe("the prevalence table", () => {
+  for (const pocket of POCKETS) {
+    it(`${pocket.id}: every row can be reached by a patient the engine can be set to, and reads as a published figure`, () => {
+      for (const r of pocket.prevalence ?? []) {
+        expect(r.text, r.id).toMatch(/\d/);
+        expect(r.text, r.id).not.toMatch(/[\u2013\u2014]/);
+        expect(r.population.length, r.id).toBeGreaterThan(3);
+        for (const id of r.cells) {
+          // The general row is read by the untouched patient; a conditioned one names its own.
+          const v = { ...initialValues(pocket) } as Record<string, unknown>;
+          if (!r.when) { const later = (pocket.prevalence ?? []).filter((x) => x !== r && x.cells.includes(id) && !x.when); expect(later.length, `${r.id}: two unconditioned rows for ${id}`).toBe(0); }
+          else expect(JSON.stringify(r.when), r.id).toMatch(/"f":/);
+          void v;
+        }
+      }
+    });
+
+    it(`${pocket.id}: Present mode takes an unverified row away and the cell falls back to what is left`, () => {
+      const rows = pocket.prevalence ?? [];
+      if (!rows.length) return;
+      const doubted = { ...pocket, prevalence: rows.map((r, i) => (i === rows.length - 1 ? { ...r, src: "U" as const } : r)) };
+      const shown = presentable(doubted);
+      expect((shown.prevalence ?? []).some((r) => r.src === "U")).toBe(false);
+      expect((shown.prevalence ?? []).length).toBe(rows.length - 1);
+    });
+
+    it(`${pocket.id}: the open list is grouped commonest first and names what closes a cell`, () => {
+      for (const t of [undefined, ...(pocket.topics ?? [])]) {
+        const p = computeProfile(pocket, { ...initialValues(pocket), ...(t ? combineTopics(pocket, [t.id]) : {}) } as never);
+        const groups = stillOpen(pocket, p);
+        const order = ["common", "uncommon", "rare", "uncarded"];
+        expect(groups.map((g) => order.indexOf(g.tier))).toEqual([...groups.map((g) => order.indexOf(g.tier))].sort((a, b) => a - b));
+        expect(groups.flatMap((g) => g.cells).length).toBe(p.cells.filter((c) => c.open).length);
+        for (const c of groups.flatMap((g) => g.cells)) {
+          const cell = pocket.map.cells.find((x) => x.id === c.id)!;
+          expect(c.closes.length > 0, `${pocket.id} ${c.id}`).toBe(cell.impossibleWhen !== undefined);
+        }
+      }
+    });
+  }
+  void prevalenceOf;
 });

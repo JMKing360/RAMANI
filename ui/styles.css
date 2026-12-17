@@ -7,7 +7,8 @@ button { font-family: inherit; }
 
 .app {
   display: grid;
-  grid-template-columns: 19rem minmax(0, 1fr) 23rem;
+  --col-l: 19rem; --col-r: 23rem;
+  grid-template-columns: var(--col-l) minmax(0, 1fr) var(--col-r);
   grid-template-rows: auto minmax(0, 1fr);
   grid-template-areas: "top top top" "findings map reasoning";
   min-height: 100vh;
@@ -45,16 +46,36 @@ button { font-family: inherit; }
 .app.focus-reasoning > .findings, .app.focus-reasoning > .map { display: none; }
 .app[class*="focus-"] > .findings, .app[class*="focus-"] > .reasoning { border: 0; }
 
-/* The control that does it. One per area, in the area's own corner. */
+/*
+ * A rail widens and folds away on its own and never takes the frame. Widened
+ * it is still a rail beside the map; folded it is a strip that holds the one
+ * control that brings it back. Below the width where the reading rail drops
+ * under the map there is no column to fold, so the controls are not offered.
+ */
+.app.l-wide { --col-l: min(34rem, 36vw); }
+.app.r-wide { --col-r: min(40rem, 40vw); }
+.app.l-collapsed { --col-l: 2.6rem; }
+.app.r-collapsed { --col-r: 2.6rem; }
+.findings.col-collapsed, .reasoning.col-collapsed { padding: 0.5rem 0.35rem; overflow: hidden; }
+.findings.col-collapsed > :not(.colbar), .reasoning.col-collapsed > :not(.colbar) { display: none; }
+
+/* The controls that do it, in the area's own corner. Marks, not words. */
+.colbar { position: sticky; top: 0; z-index: 3; float: right; display: flex; gap: 0.25rem; margin-left: 0.5rem; }
+.col-collapsed > .colbar { float: none; margin: 0; justify-content: center; }
 .widen {
-  position: sticky; top: 0; z-index: 3; float: right;
-  font: inherit; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em;
-  padding: 0.15rem 0.45rem; margin-left: 0.5rem; cursor: pointer;
+  display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; cursor: pointer;
   border: 1px solid var(--line); border-radius: 0.3rem;
   background: var(--raised); color: var(--grey);
 }
+.widen .icon { display: block; }
 .widen:hover { color: var(--ink); border-color: var(--accent); }
 .widen.on { color: var(--accent); border-color: var(--accent); }
+@media (max-width: 1180px) {
+  .findings > .colbar, .reasoning > .colbar { display: none; }
+  .app.l-wide, .app.l-collapsed { --col-l: 17rem; }
+  .findings.col-collapsed > :not(.colbar), .reasoning.col-collapsed > :not(.colbar) { display: revert; }
+  .findings.col-collapsed, .reasoning.col-collapsed { padding: revert; overflow: revert; }
+}
 
 /* Header */
 .top {
@@ -203,6 +224,10 @@ button { font-family: inherit; }
 .caveat { font-size: 0.82rem; line-height: 1.5; color: var(--ink); margin: 0.4rem 0 0; padding-left: 0.7rem; border-left: 3px solid var(--ink-soft); }
 .still-open { font-size: 0.8rem; line-height: 1.5; color: var(--ink-soft); margin: 0.6rem 0 0; }
 .still-open strong { color: var(--ink); font-weight: 700; }
+.still-open .open-tier { margin: 0.3rem 0 0; display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: 0 0.5rem; }
+.still-open .tier { font-weight: 700; color: var(--ink); }
+.prevalence { font-size: 0.86em; line-height: 1.45; margin: 0.5rem 0 0; color: var(--ink-soft); }
+.prevalence strong { color: var(--ink); }
 .offrow-note { font-size: 0.8rem; line-height: 1.45; font-weight: 700; color: var(--ink-soft); margin: 0.3rem 0 0; }
 .across-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex: none; }
 .grid { display: grid; gap: 0.45rem; align-items: stretch; }
@@ -271,6 +296,10 @@ button { font-family: inherit; }
  */
 .cell-meta { margin-top: auto; padding-top: 0.35rem; color: var(--ink); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.2rem 0.35rem; z-index: 1; }
 .cell-ghost { max-width: 100%; }
+/* The map prints no figure. A cell held open says so in a word, and its edge
+   is dashed: an outline is a possibility, a fill is something on record. */
+.cell-ghost.word { font-family: var(--font-body); font-size: 0.82rem; line-height: 1.1; letter-spacing: 0.02em; }
+.cell.held { border-style: dashed; }
 .badge { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 0.1rem 0.35rem; border: 1.3px solid currentColor; border-radius: 0.25rem; opacity: 0.8; }
 .share { font-size: 0.8rem; font-weight: 700; margin-left: auto; color: var(--ink); }
 .pearlmark { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--pearl); flex: none; }
@@ -839,8 +868,8 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
 }
 .cellslide-share {
   position: absolute; right: 0; top: 0;
-  font-family: var(--font-display); font-weight: 700; font-size: 2.1rem;
-  color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1;
+  font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em;
+  color: var(--accent); line-height: 1.2;
 }
 /* Three columns, so no line runs long. The owner asked for pertinent text and
    no long lines; a measure is the way to guarantee it, not an instruction. */

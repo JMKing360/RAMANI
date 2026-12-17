@@ -127,7 +127,7 @@ describe("the ghosted figure cannot land on anything", () => {
   it("is rendered inside the meta row", () => {
     const meta = app.slice(app.indexOf('<span className="cell-meta">'));
     const close = meta.indexOf("</span>\n                  ");
-    expect(meta.slice(0, close)).toMatch(/className="cell-ghost"/);
+    expect(meta.slice(0, close)).toMatch(/className="cell-ghost[ "]/);
   });
 });
 
