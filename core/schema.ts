@@ -316,7 +316,13 @@ export const Cell = z.object({
   src: Src.optional(),
   cards: z.array(z.string()),
 }).refine((c) => !c.vacant || c.teach.length > 20, { message: "a vacant slot must say why" })
-  .refine((c) => c.vacant || c.entity !== undefined, { message: "a node that is not vacant needs an entity grade" });
+  .refine((c) => c.vacant || c.entity !== undefined, { message: "a node that is not vacant needs an entity grade" })
+  // A vacancy has no gist, so it can have no second name. The cardiorenal
+  // vacancy for a vasoactive input printed "Not renal dose dopamine" to the
+  // room for weeks: a negation, in the name slot, on a cell holding nothing.
+  // What the base knows about low dose dopamine is in the vacancy's own teach,
+  // at length and with its numbers, which is where it belongs.
+  .refine((c) => !c.vacant || c.note === undefined, { message: "a vacant slot has no gist, so it can carry no note" });
 
 // A lane on a grid map: a row or a column. `axes` projects it onto the shared state space.
 // A gated lane is a state (resistant, crisis): its nodes carry weight only once a rule switches it on.

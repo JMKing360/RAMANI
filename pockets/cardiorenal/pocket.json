@@ -107,8 +107,7 @@
      "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
     ],
     "src": "V",
-    "entity": "A",
-    "note": "CVP is the lever"
+    "entity": "A"
    },
    {
     "id": "cr-fwd",
@@ -149,8 +148,7 @@
      "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
     ],
     "src": "V",
-    "entity": "B",
-    "note": "Check the chloride"
+    "entity": "B"
    },
    {
     "id": "cr-nh",
@@ -190,8 +188,7 @@
      "cardiorenal/01-decongestion-trials/2011-DOSE"
     ],
     "src": "V",
-    "entity": "C",
-    "note": "Oral absorption fails"
+    "entity": "C"
    },
    {
     "id": "rs-fwd",
@@ -220,7 +217,7 @@
     ],
     "src": "V",
     "entity": "A",
-    "note": "The braking phenomenon"
+    "note": "The Braking Phenomenon"
    },
    {
     "id": "rs-lyte",
@@ -259,8 +256,7 @@
      "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure"
     ],
     "src": "V",
-    "entity": "C",
-    "note": "Mechanical and reversible"
+    "entity": "C"
    },
    {
     "id": "dr-back",
@@ -301,8 +297,7 @@
      "cardiorenal/02-physiology-electrolytes/2018-WRF-tubular-injury-ROSE-AHF"
     ],
     "src": "V",
-    "entity": "A",
-    "note": "Keep going, watch daily"
+    "entity": "A"
    },
    {
     "id": "dr-lyte",
@@ -426,8 +421,7 @@
      }
     ],
     "src": "V",
-    "entity": "A",
-    "note": "Shock is named in the band, by its definition"
+    "entity": "A"
    },
    {
     "id": "lo-tub",
@@ -468,8 +462,7 @@
      "cardiorenal/03-low-output-inotropes/2002-OPTIME-CHF"
     ],
     "src": "V",
-    "note": "Not renal dose dopamine",
-    "vacant": true
+        "vacant": true
    },
    {
     "id": "lo-intr",
