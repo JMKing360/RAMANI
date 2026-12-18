@@ -410,8 +410,12 @@ describe("a pulled cause is marked on a fact that names it, never on its class",
     expect(here({ egfr: 45 }, "elasticity")["Chronic kidney disease"]).toBe("recorded");
     expect(here({ dipping: "riser, night above day" }, "elasticity")["Chronic kidney disease"]).toBe("suspected");
   });
-  it("marks nothing in a patient with nothing recorded", () => {
-    for (const f of pocket.mosaic!.factors) expect(here({}, f.id), f.id).toEqual({});
+  it("marks nothing in the starting patient but the resistance that pressure itself records", () => {
+    // This pocket declares a starting patient, 140 over 90 at 52, so a pressure is on
+    // record before anything is touched and the resistance rules read it. Every other
+    // factor marks nothing, because nothing else has been recorded.
+    for (const f of pocket.mosaic!.factors)
+      expect(here({}, f.id), f.id).toEqual(f.id === "caliber" ? { "Small-artery remodeling": "suspected" } : {});
   });
 });
 
@@ -2164,9 +2168,9 @@ describe("each etiology across the map: what is not a reach", () => {
 
   it("names each etiology under the factor its physiology lands in, by the rule that records it", () => {
     const cause = (factor: string, label: RegExp) => pocket.mosaic!.factors.find((f) => f.id === factor)!.causes.find((c) => label.test(c.label))!;
-    expect(cause("caliber", /^Primary aldosteronism$/)).toMatchObject({ grade: "E", overlay: "pa", recordedBy: ["pa.screen"] });
+    expect(cause("caliber", /^Primary aldosteronism$/)).toMatchObject({ grade: "E", overlay: "pa", recordedBy: ["pa.screen", "pa.in.resistant"] });
     // The aorta in aldosteronism is taught as contested: the fall in velocity tracks the fall in pressure.
-    expect(cause("elasticity", /^Primary aldosteronism$/)).toMatchObject({ grade: "C", overlay: "pa", recordedBy: ["pa.screen"] });
+    expect(cause("elasticity", /^Primary aldosteronism$/)).toMatchObject({ grade: "C", overlay: "pa", recordedBy: ["pa.screen", "pa.in.resistant"] });
     expect(cause("reactivity", /^Glucocorticoid excess/)).toMatchObject({ grade: "E", recordedBy: ["drug.glucocorticoid"], suspectedBy: ["cortisol.screen", "adrenal.mass"] });
     // Cortisol is a reactivity state; its volume entry stays contested.
     expect(cause("volume", /^Glucocorticoids/).grade).toBe("C");
@@ -2184,7 +2188,10 @@ describe("each etiology across the map: what is not a reach", () => {
     expect(here({ endocrine_habitus: "cushingoid" }, "reactivity")["Glucocorticoid excess, endogenous or prescribed"]).toBe("suspected");
     expect(here({ tsh: "overt hypothyroidism" }, "caliber").Hypothyroidism).toBe("recorded");
     expect(here({ diabetes: true }, "volume").Diabetes).toBe("recorded");
-    expect(here({}, "caliber")).toEqual({});
+    // The starting patient has a pressure on record, and 140 over 90 at 52 is what the
+    // resistance rules read, so the remodeling cause is suspected here exactly as the
+    // combined vascular cell already marks it. Nothing else in the factor is marked.
+    expect(here({}, "caliber")).toEqual({ "Small-artery remodeling": "suspected" });
   });
 });
 

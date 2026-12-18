@@ -564,6 +564,10 @@
       "src": "V",
       "cards": [
        "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+      ],
+      "recordedBy": [
+       "r-cvp-high",
+       "r-jvp"
       ]
      },
      {
@@ -601,6 +605,14 @@
        "cardiorenal/03-perfusion-and-shock/2015-CardShock",
        "cardiorenal/03-perfusion-and-shock/2018-lactate-in-AHF",
        "cardiorenal/02-physiology-electrolytes/2009-venous-congestion-WRF"
+      ],
+      "recordedBy": [
+       "r-shock"
+      ],
+      "suspectedBy": [
+       "r-hypoperfusion-signs",
+       "r-low-pp",
+       "r-cold"
       ]
      },
      {
@@ -609,6 +621,9 @@
       "src": "S",
       "cards": [
        "cardiorenal/02-physiology-electrolytes/2010-hemoconcentration-decongestion"
+      ],
+      "suspectedBy": [
+       "r-hypotension"
       ]
      }
     ],
@@ -635,6 +650,9 @@
       "src": "V",
       "cards": [
        "cardiorenal/01-decongestion-trials/2022-ADVOR"
+      ],
+      "suspectedBy": [
+       "r-low-urine-na"
       ]
      },
      {
@@ -652,6 +670,9 @@
       "src": "V",
       "cards": [
        "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+      ],
+      "recordedBy": [
+       "r-hypochloremia"
       ]
      }
     ],
@@ -676,6 +697,10 @@
       "src": "V",
       "cards": [
        "cardiorenal/02-physiology-electrolytes/2016-hypochloremia-diuretic-resistance"
+      ],
+      "suspectedBy": [
+       "r-hypochloremia",
+       "r-low-urine-na"
       ]
      },
      {

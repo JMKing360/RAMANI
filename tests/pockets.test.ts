@@ -474,6 +474,43 @@ const SHARED_OVERLAY: Record<string, string> = {
     "no finding tells an atherosclerotic stenosis from a fibromuscular one; a bruit or secondary aldosteronism suspects both",
 };
 
+/*
+ * A cause that no input in the pocket can reach, with the one input that would
+ * reach it. An unreachable cause is honest and a cause wired to something
+ * approximate is not, so the list is written here rather than filled in by
+ * borrowing a rule that names something else. Three of these are reachable only
+ * through a rule tagged U, which Present mode strips whole: wiring them would
+ * show the room a mark Explore has and the lecture lacks, which the Present
+ * check above already refuses.
+ */
+const NO_MARK: Record<string, string> = {
+  "hypertension/Primary hyperparathyroidism":
+    "the panel records no serum calcium and no PTH, so nothing names it",
+  "hypertension/MAO inhibitor with tyramine":
+    "the intoxication toggle holds a stimulant and an MAOI interaction together, so no input names the agent",
+  "hypertension/Polycythemia vera":
+    "no hematocrit input; hematocrit was weighed as a row and ruled out, 17 Dec 2026",
+  "hypertension/Anemia or AV fistula (high output)":
+    "no hemoglobin and no access input, so the high-output state has no recordable fact",
+  "hypertension/Hyperkinetic state of the young":
+    "only hyperkinetic reaches it and that rule is tagged U over its age and heart rate",
+  "hypertension/Glucocorticoids, where sodium is retained but MR blockade did not prevent the rise":
+    "left unmarked on purpose: a prescribed steroid is recorded under Chemical and is not called a volume state, which tests/hypertension.test.ts holds",
+  "cardiorenal/Distal nephron remodeling under chronic blockade":
+    "only r-resistant reaches it and that rule is tagged U over its loop dose",
+  "cardiorenal/Vasopressin-driven water retention":
+    "only r-water-retention reaches it and that rule is tagged U over its urine osmolality",
+};
+
+/*
+ * The name both surfaces print, cut at the first comma, because the map names a
+ * cause by its state where the mosaic names the entity: "Coarctation of the
+ * aorta, repaired or native" in a cell and "Coarctation of the aorta" under a
+ * factor are one entity, and the engine may not say it is in the patient on one
+ * surface and merely suspected on the other.
+ */
+const sameEntity = (label: string): string => label.toLowerCase().split(",")[0].trim();
+
 describe("a mosaic cause is marked by a fact that names it", () => {
   for (const pocket of POCKETS) {
     it(`${pocket.id}: no overlay stands for two differently named causes`, () => {
@@ -492,7 +529,72 @@ describe("a mosaic cause is marked by a fact that names it", () => {
         f.causes.flatMap((c) => [...(c.recordedBy ?? []), ...(c.suspectedBy ?? [])].filter((id) => !live.has(id)).map((id) => `${f.id}: ${c.label} (${id})`)));
       expect(stripped).toEqual([]);
     });
+    /*
+     * The map and the mosaic read one patient off one set of fired rules, so
+     * they may not disagree about whether an entity is in it. A positive
+     * aldosterone screen marked Primary aldosteronism a recorded culprit in its
+     * cells and "Suspected here" in the combined differential, because the
+     * factor's cause carried no recordedBy at all: the panel read as a textbook
+     * list instead of as this patient. Every rule a cell records an entity by is
+     * a rule the mosaic records the same entity by.
+     */
+    it(`${pocket.id}: records a cause by every rule the map records the same entity by`, () => {
+      const onMap = new Map<string, Set<string>>();
+      for (const cell of pocket.map.cells)
+        for (const k of cell.causes ?? [])
+          for (const id of k.recordedBy ?? [])
+            onMap.set(sameEntity(k.label), (onMap.get(sameEntity(k.label)) ?? new Set()).add(id));
+      const apart = (pocket.mosaic?.factors ?? []).flatMap((f) =>
+        f.causes.flatMap((c) => {
+          const want = onMap.get(sameEntity(c.label));
+          if (!want) return [];
+          const missing = [...want].filter((id) => !(c.recordedBy ?? []).includes(id));
+          return missing.length ? [`${f.id}: ${c.label} lacks ${missing.join(", ")}`] : [];
+        }));
+      expect(apart, "the map records this entity by a rule the mosaic does not").toEqual([]);
+    });
+    /*
+     * A rename leaves a cause wired to a rule that has gone, and a cause nothing
+     * can mark is a bed nothing can raise arriving by a rename. The loader
+     * refuses it, and this asks the refusal to fire rather than restating the
+     * check, because a check nothing can trip is the defect this project is
+     * written against.
+     */
+    it(`${pocket.id}: is refused at load when a cause names a rule the pocket does not have`, () => {
+      const raw = JSON.parse(readFileSync(join(root, "pockets", pocket.id, "pocket.json"), "utf8"));
+      const wired = (raw.mosaic?.factors ?? []).flatMap((f: { id: string; causes: { recordedBy?: string[]; suspectedBy?: string[] }[] }) =>
+        f.causes.filter((c) => c.recordedBy ?? c.suspectedBy));
+      expect(wired.length, "a mosaic with no cause wired to a rule has nothing to rename").toBeGreaterThan(0);
+      const c = wired[0];
+      if (c.recordedBy) c.recordedBy = [`${c.recordedBy[0]}.renamed`];
+      else c.suspectedBy = [`${c.suspectedBy![0]}.renamed`];
+      expect(() => loadPocket(raw)).toThrow(/unknown rule/);
+    });
+    /*
+     * A cause with no overlay, no recording rule and no suspecting rule can
+     * never carry a mark in any patient, which is what made the combined
+     * differential read as a list copied out of a book. Each one is declared
+     * with the input that would reach it, so the next unreachable cause fails
+     * the build until somebody decides it.
+     */
+    it(`${pocket.id}: declares every cause that can never carry a mark, with the reason`, () => {
+      const silent = (pocket.mosaic?.factors ?? []).flatMap((f) =>
+        f.causes.filter((c) => !c.overlay && !c.recordedBy && !c.suspectedBy).map((c) => `${pocket.id}/${c.label}`));
+      expect(silent.filter((k) => !NO_MARK[k]), "wire it to the rule that names it, or declare it here").toEqual([]);
+      expect(silent.length, "unreachable causes in this pocket").toBe(
+        Object.keys(NO_MARK).filter((k) => k.startsWith(`${pocket.id}/`)).length);
+    });
   }
+  it("keeps the exceptions honest: every cause named as unreachable still carries no mark", () => {
+    for (const key of Object.keys(NO_MARK)) {
+      const [pid, ...rest] = key.split("/");
+      const label = rest.join("/");
+      const pocket = POCKETS.find((p) => p.id === pid)!;
+      const found = (pocket.mosaic?.factors ?? []).flatMap((f) => f.causes.filter((c) => c.label === label));
+      expect(found.length, `${key}: no such cause`).toBeGreaterThan(0);
+      for (const c of found) expect([c.overlay, c.recordedBy, c.suspectedBy], key).toEqual([undefined, undefined, undefined]);
+    }
+  });
   it("keeps the exceptions honest: every pair named is still a shared overlay", () => {
     for (const key of Object.keys(SHARED_OVERLAY)) {
       const [pid, o] = key.split("/");

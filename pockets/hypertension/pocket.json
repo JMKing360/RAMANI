@@ -1921,7 +1921,11 @@
       "cards": [
        "hypertension/00-guidelines/2025-EndoSoc-PA"
       ],
-      "overlay": "pa"
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen",
+       "pa.in.resistant"
+      ]
      },
      {
       "label": "Pheochromocytoma or paraganglioma",
@@ -1929,7 +1933,12 @@
       "cards": [
        "hypertension/05-secondary-other/topic-pheochromocytoma-paraganglioma"
       ],
-      "overlay": "ppgl"
+      "overlay": "ppgl",
+      "suspectedBy": [
+       "pheo.screen",
+       "adrenal.mass",
+       "fh.ppgl"
+      ]
      },
      {
       "label": "Glucocorticoid excess, endogenous or prescribed",
@@ -2074,7 +2083,10 @@
       "cards": [
        "hypertension/05-secondary-other/topic-pregnancy-secondary"
       ],
-      "overlay": "pregnancy"
+      "overlay": "pregnancy",
+      "recordedBy": [
+       "preeclampsia.proteinuria"
+      ]
      },
      {
       "label": "Glucocorticoid excess, endogenous or prescribed",
@@ -2118,6 +2130,11 @@
       "grade": "E",
       "cards": [
        "hypertension/06-physiology/01-pressure-natriuresis"
+      ],
+      "suspectedBy": [
+       "sodium.high",
+       "lowrenin.volume",
+       "salt.aging"
       ]
      },
      {
@@ -2126,7 +2143,11 @@
       "cards": [
        "hypertension/00-guidelines/2025-EndoSoc-PA"
       ],
-      "overlay": "pa"
+      "overlay": "pa",
+      "recordedBy": [
+       "pa.screen",
+       "pa.in.resistant"
+      ]
      },
      {
       "label": "Chronic kidney disease",
@@ -2233,7 +2254,13 @@
        "hypertension/05-secondary-other/topic-atherosclerotic-renal-artery-stenosis",
        "hypertension/05-secondary-other/2014-CORAL"
       ],
-      "overlay": "renovascular"
+      "overlay": "renovascular",
+      "suspectedBy": [
+       "secondary.aldosteronism",
+       "exam.bruit",
+       "ras.creatinine.rise",
+       "crisis.pe"
+      ]
      },
      {
       "label": "Fibromuscular dysplasia",
@@ -2241,7 +2268,11 @@
       "cards": [
        "hypertension/05-secondary-other/topic-fibromuscular-dysplasia"
       ],
-      "overlay": "renovascular"
+      "overlay": "renovascular",
+      "suspectedBy": [
+       "exam.bruit",
+       "ras.creatinine.rise"
+      ]
      },
      {
       "label": "Coarctation of the aorta",
@@ -2252,13 +2283,21 @@
       "suspectedBy": [
        "exam.arm.leg"
       ],
-      "overlay": "coarctation"
+      "overlay": "coarctation",
+      "recordedBy": [
+       "coarctation.repaired"
+      ]
      },
      {
       "label": "Small-artery remodeling",
       "grade": "P",
       "cards": [
        "hypertension/06-physiology/06-vessels-and-stiffness"
+      ],
+      "suspectedBy": [
+       "resistance.sdh",
+       "resistance.sdh.older",
+       "resistance.idh"
       ]
      },
      {
@@ -2277,7 +2316,8 @@
       "src": "V",
       "overlay": "pa",
       "recordedBy": [
-       "pa.screen"
+       "pa.screen",
+       "pa.in.resistant"
       ],
       "cards": [
        "hypertension/04-primary-aldosteronism/physiology"
@@ -2342,6 +2382,9 @@
       "cards": [
        "hypertension/05-secondary-other/topic-erythrocytosis-viscosity",
        "hypertension/05-secondary-other/topic-drug-substance-induced-hypertension"
+      ],
+      "suspectedBy": [
+       "substances.vasoconstrictor"
       ]
      }
     ],
@@ -2442,6 +2485,9 @@
       ],
       "cards": [
        "hypertension/05-secondary-other/topic-coarctation"
+      ],
+      "recordedBy": [
+       "coarctation.repaired"
       ]
      },
      {
@@ -2450,7 +2496,8 @@
       "src": "V",
       "overlay": "pa",
       "recordedBy": [
-       "pa.screen"
+       "pa.screen",
+       "pa.in.resistant"
       ],
       "cards": [
        "hypertension/04-primary-aldosteronism/physiology"
@@ -2484,7 +2531,8 @@
       ],
       "overlay": "osa",
       "recordedBy": [
-       "osa"
+       "osa",
+       "osa.under60"
       ],
       "suspectedBy": [
        "osa.suspected"
@@ -2515,6 +2563,9 @@
       "grade": "C",
       "cards": [
        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "suspectedBy": [
+       "crisis.baroreflex"
       ]
      },
      {
@@ -2522,6 +2573,10 @@
       "grade": "E",
       "cards": [
        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "suspectedBy": [
+       "supine.oh",
+       "supine.oh.diabetes"
       ]
      },
      {
@@ -2529,6 +2584,9 @@
       "grade": "C",
       "cards": [
        "hypertension/07-matrix-audit/cell-audit"
+      ],
+      "suspectedBy": [
+       "sympathetic.driver"
       ]
      },
      {
