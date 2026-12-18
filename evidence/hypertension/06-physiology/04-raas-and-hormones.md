@@ -124,6 +124,18 @@ A workable sequence, assembled from the mechanisms above and from the Endocrine 
 
 ---
 
+## 11. The malignant phase is renin-dependent, and that is measured
+
+Added 18 Dec 2026, to settle which regulator the renal hypertensive crisis cell belongs to. The claim that malignant hypertension is a renin-dependent state is not an inference from the histology; it has been measured in people, before treatment.
+
+Van den Born and colleagues sampled 30 consecutive patients in the supine position before any therapy was started, 18 with malignant hypertension and 12 with severe hypertension at a blood pressure only slightly lower. Plasma renin activity was 8.8 ng angiotensin I per mL per hour, interquartile range 4.8 to 20, against 2.8, interquartile range 0.6 to 6.3. Aldosterone was 1.30 nmol/L against 0.44. Within the malignant group renin activity correlated strongly with lactate dehydrogenase, r of 0.76, so most of the variation in renin tracked the microangiopathic hemolysis; it also correlated with the presenting creatinine, r of 0.50, and that association disappeared once lactate dehydrogenase was adjusted for. The investigators read it as renin-mediated acceleration of vascular and renal damage. [V, PMID 17679041, DOI 10.1016/j.amjhyper.2007.02.018]
+
+The second arm of the same cell has its own renin story. Traub and colleagues reviewed 68 patients with scleroderma renal crisis over 25 years at one centre, which is the series the term rests on. [V, PMID 6355755]
+
+Both are observational and neither is large, so a factor assignment resting on them is graded P and not E: human measurement, in the state itself, with no randomized comparison behind the mechanism.
+
+What this does not license. It does not put the renal crisis cell under Vascular caliber, although the intrarenal arterioles really are narrowed, because fibrinoid necrosis and intimal proliferation are produced by the pressure and filing the cell there would make damage a regulator. It does not put it under Volume either: the glomerular arm retains sodium through a mechanism this base holds only at secondary level, and a factor is unconditional, so a Volume profile would put a volume load in a patient whose only recorded facts are acute kidney injury and hemolysis. Complement-mediated HUS has no factor on this mosaic and is not covered by either primary above.
+
 ## Bedside consequence
 
 - Name the assay whenever you quote a renin. A direct renin inhibitor lowers plasma renin activity and raises renin concentration; the same patient looks opposite on the two tests.
@@ -177,5 +189,7 @@ Two adjacent cartoons of a principal cell with a mineralocorticoid receptor. Lef
 - PMID 36356632, DOI 10.1016/S0140-6736(22)02034-7 (Schlaich, PRECISION, Lancet 2022)
 - PMID 40658480, DOI 10.1210/clinem/dgaf284 (Adler, Endocrine Society 2025)
 - PMID 2828236 (Esler, Hypertension 1988) metadata only, no abstract available
+- PMID 17679041, DOI 10.1016/j.amjhyper.2007.02.018 (van den Born, Am J Hypertens 2007, the malignant phase)
+- PMID 6355755 (Traub, scleroderma renal crisis, 68 cases over 25 years)
 - Abstracts opened 17 Dec 2026 for the cascade figure: PMID 12045255 (Nguyen 2002), 10977869 (de Gasparo 2000), 29873596 (Forrester 2018), 11815627 (Vickers 2002), 10924499 (Tipnis 2000), 29351514 (Santos 2018), 31427727 (Paz Ocaranza 2020), 20236700 (Ruilope 2010), 25176015 (McMurray 2014)
 Retrieved via PubMed.

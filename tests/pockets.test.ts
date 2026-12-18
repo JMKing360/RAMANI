@@ -701,8 +701,7 @@ describe("mosaic couplings", () => {
  * to rule is a debt and is written as one.
  */
 const UNDRIVEN: Record<string, string> = {
-  "hypertension/crisis.volume": "owner to rule: the cell sits in the volume column and its own teaching says redistribution more often than retention",
-  "hypertension/crisis.renal": "owner to rule: no card in the base says which regulator a malignant phase belongs to",
+  "hypertension/crisis.volume": "acute pulmonary edema is what the pressure did to the lung and not a regulator of it; its culprits reach the mosaic elsewhere, bilateral stenosis through Vascular caliber and interdialytic overload through Volume",
   "hypertension/crisis.vascular": "an acute aortic syndrome is a consequence of the pressure and not a regulator of it",
   "cardiorenal/cr-intr": "a nephrotoxin injures the kidney and is not a regulator of its perfusion",
   "cardiorenal/dr-intr": "chronic kidney disease that was always there is not a regulator of perfusion",

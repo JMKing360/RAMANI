@@ -1617,6 +1617,7 @@
     "kind": "emergency",
     "teach": "The kidney in a crisis is a class. Malignant hypertension with thrombotic microangiopathy needs a hemolysis work-up, and pressure does not separate it from complement-mediated HUS. A third of biopsied cases have a glomerular disease behind them. ACE inhibitors transformed survival in scleroderma renal crisis.",
     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones",
      "hypertension/07-matrix-audit/cell-audit",
      "hypertension/00-guidelines/2023-ESH"
     ],
@@ -1912,9 +1913,34 @@
      "resistant.endocrine",
      "ish.endocrine",
      "idh.endocrine",
-     "crisis.endocrine"
+     "crisis.endocrine",
+     "crisis.renal"
     ],
     "causes": [
+     {
+      "label": "Malignant hypertension with thrombotic microangiopathy",
+      "grade": "P",
+      "src": "S",
+      "suspectedBy": [
+       "crisis.renal",
+       "crisis.retina"
+      ],
+      "cards": [
+       "hypertension/06-physiology/04-raas-and-hormones",
+       "hypertension/00-guidelines/2023-ESH"
+      ]
+     },
+     {
+      "label": "Scleroderma renal crisis",
+      "grade": "P",
+      "suspectedBy": [
+       "crisis.renal"
+      ],
+      "cards": [
+       "hypertension/06-physiology/04-raas-and-hormones",
+       "hypertension/07-matrix-audit/cell-audit"
+      ]
+     },
      {
       "label": "Primary aldosteronism",
       "grade": "E",
