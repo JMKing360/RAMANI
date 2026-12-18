@@ -1614,6 +1614,64 @@ for (const id of REGISTRY) {
 }
 
 /*
+ * Every line in the mosaic is the same line (owner ruling, 18 Dec 2026: the
+ * arrows and dashed lines look amateur, keep all lines similar and let them
+ * highlight). A weight that varies, a dash pattern and an arrowhead are each a
+ * second encoding over the hue that already carries direction and the tier,
+ * and they are the first thing a projector and a video encoder coarsen. So
+ * this reads the painted attributes of every line and ring the drawing holds,
+ * in a patient whose couplings are live, with two factors pulled, which is the
+ * state that draws the most of them. It is in the browser gate and not in
+ * jsdom because what matters is what was painted, markers and dash arrays
+ * included, not what the component meant to paint.
+ */
+for (const id of REGISTRY) {
+  const pocket = pocketFile(id);
+  if (!pocket.mosaic) continue;
+  const want = PULL_READS[id];
+  if (!want) continue;
+  const bad = [];
+  const [page, errs] = await open(`${dist}#pocket=${id}&view=mosaic&topics=${want.topics}`, 1440, 1000);
+  for (const f of want.factors) {
+    const i = pocket.mosaic.factors.findIndex((x) => x.id === f);
+    await page.evaluate((k) => document.querySelectorAll("svg.mosaic g.factor")[k].dispatchEvent(new MouseEvent("click", { bubbles: true })), i);
+    await settle(page);
+  }
+  const drawn = await page.evaluate(() => {
+    const svg = document.querySelector("svg.mosaic");
+    const of = (el) => {
+      const s = getComputedStyle(el);
+      return {
+        kind: el.tagName.toLowerCase(),
+        cls: el.getAttribute("class") ?? "",
+        width: Math.round(parseFloat(s.strokeWidth || el.getAttribute("stroke-width") || "0") * 100) / 100,
+        dash: (el.getAttribute("stroke-dasharray") ?? s.strokeDasharray ?? "none").trim(),
+        head: [el.getAttribute("marker-end"), el.getAttribute("marker-start"), el.getAttribute("marker-mid")]
+          .filter((m) => m && m !== "none").join(","),
+        hidden: parseFloat(s.opacity || "1") === 0 || el.getAttribute("stroke") === "none",
+      };
+    };
+    return {
+      markers: svg.querySelectorAll("marker").length,
+      lines: [...svg.querySelectorAll("line.coupling, circle.lent, g.mosaic-key line, g.mosaic-key circle")].map(of),
+    };
+  });
+  if (drawn.markers) bad.push(`${drawn.markers} marker definitions in the drawing`);
+  const live = drawn.lines.filter((l) => !l.hidden);
+  if (!live.length) bad.push("no coupling line or ring was drawn in the declared patient");
+  const widths = [...new Set(live.map((l) => l.width))];
+  if (widths.length > 1) bad.push(`weights differ: ${widths.join(", ")}`);
+  for (const l of live) {
+    if (l.dash && l.dash !== "none" && l.dash !== "0px") bad.push(`${l.kind}${l.cls && `.${l.cls}`} is dashed (${l.dash})`);
+    if (l.head) bad.push(`${l.kind}${l.cls && `.${l.cls}`} carries an arrowhead`);
+  }
+  if (errs.length) bad.push(`console: ${errs[0].slice(0, 90)}`);
+  await page.close();
+  if (bad.length) fail(`${id.padEnd(13)} mosaic lines: ${bad.slice(0, 3).join(" | ")}`);
+  else ok(`${id.padEnd(13)} every line in the mosaic is one line            ${live.length} lines and rings at ${widths[0]}, none dashed or headed`);
+}
+
+/*
  * The stage and the teacher's window talk over BroadcastChannel, and an effect
  * there that takes anything but primitives turns into a message loop that
  * re-renders the surface continuously. This counts repaints at rest.

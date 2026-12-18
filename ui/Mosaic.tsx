@@ -1,4 +1,3 @@
-import { useId } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { mosaicActivity, pullMosaic, type Pocket, type Profile } from "../core";
 import { noWidow } from "../core/breaks";
@@ -33,6 +32,12 @@ const CITE_BAND = 46;   // the foot of the figure, where the citation sits
 const LINE = 30;
 /** Advance per character of a factor name at its 24px bold face, rounded up: used only to choose a side. */
 const CHAR = 15;
+/**
+ * One weight for every coupling line, its ring and the key that reads them, so
+ * the drawing says nothing by thickness (owner ruling, 18 Dec 2026: the arrows
+ * and dashed lines look amateur, keep all lines similar and let them highlight).
+ */
+const COUPLING_W = 3.5;
 
 /** A long name over two lines, split as near the middle as a word boundary allows. */
 function wrapLabel(label: string): string[] {
@@ -72,7 +77,6 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
   // ring is drawn where it stands at least two units clear of the disc.
   const CLEAR = 2;
   const lent = activity.map((a) => (a.via[0] && radius(a.indirect) - radius(a.direct) >= CLEAR ? a.via[0] : null));
-  const uid = useId().replace(/:/g, "");
   const at = (i: number, r: number) => {
     const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
     return { x: CX + r * Math.cos(a), y: CY + r * Math.sin(a), a };
@@ -135,10 +139,9 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
     const i = index.get(c.from)!, j = index.get(c.to)!;
     const live = lent[j]?.from === c.from;
     const carrying = activity[j].via.some((v) => v.from === c.from);
-    return live || on.has(c.from) || on.has(c.to) ? [{ i, j, tier: c.tier, live, carrying }] : [];
+    return live || on.has(c.from) || on.has(c.to) ? [{ i, j, live, carrying }] : [];
   });
   const ringed = lent.some(Boolean);
-  const conditional = edges.some((e) => e.tier === "conditional");
 
   return (
     <svg className="mosaic" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Page's mosaic of blood pressure regulation">
@@ -164,13 +167,6 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
           x2={CX} y2={CY} transition={{ duration: 0.5, ease }}
           stroke={hue(i)} strokeWidth={isOn(i) ? 5 : 2.5} />
       ))}
-      <defs>
-        {m.factors.map((f, i) => (
-          <marker key={f.id} id={`cpl-${uid}-${i}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill={hue(i)} />
-          </marker>
-        ))}
-      </defs>
       {edges.map((e) => {
         const a = pos[e.i], b = pos[e.j];
         const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
@@ -185,8 +181,12 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
               opacity: !any || hot ? (e.carrying ? 1 : 0.35) : 0.3,
             }}
             transition={{ duration: 0.5, ease }}
-            stroke={hue(e.i)} strokeWidth={e.live ? 4 : e.carrying ? 3 : 2} strokeDasharray={e.tier === "conditional" ? "10 7" : undefined}
-            markerEnd={`url(#cpl-${uid}-${e.i})`} />
+            // Every coupling is one line: same weight, no head, no dashes. An
+            // arrowhead and a dashed tier read as decoration, and the tier is
+            // already said in words beside the reason, where it can be checked.
+            // A line carries its source factor's hue and lights when it carries
+            // something in this patient. Highlighting is all a line does.
+            stroke={hue(e.i)} strokeWidth={COUPLING_W} />
         );
       })}
       <motion.circle cx={CX} cy={CY} initial={false} animate={{ r: hubR }} transition={{ duration: 0.5, ease }}
@@ -241,8 +241,7 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
               fill={hue(i)} />
             <motion.circle className="lent" initial={false}
               animate={{ cx: p.x, cy: p.y, r: ring || r, opacity: ring ? 1 : 0 }} transition={{ duration: 0.5, ease }}
-              fill="none" stroke={lent[i] ? hue(index.get(lent[i]!.from)!) : hue(i)} strokeWidth={4}
-              strokeDasharray={lent[i]?.tier === "conditional" ? "7 5" : undefined} />
+              fill="none" stroke={lent[i] ? hue(index.get(lent[i]!.from)!) : hue(i)} strokeWidth={COUPLING_W} />
             <motion.text initial={false}
               animate={{
                 x: above ? p.x : p.x + dx * (out + 22),
@@ -266,10 +265,8 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
         // The key is drawn only when there is a ring to read, and inside the
         // drawing, so it reaches the stage and a recording with it.
         <g className="mosaic-key">
-          <circle cx={26} cy={26} r={11} fill="none" stroke={tokens.color.grey} strokeWidth={4} />
+          <circle cx={26} cy={26} r={11} fill="none" stroke={tokens.color.grey} strokeWidth={COUPLING_W} />
           <text x={48} y={33} className="mosaic-cite">moved by the factor of that colour</text>
-          {conditional && <line x1={15} y1={58} x2={37} y2={58} stroke={tokens.color.grey} strokeWidth={4} strokeDasharray="7 5" />}
-          {conditional && <text x={48} y={65} className="mosaic-cite">conditional</text>}
         </g>
       )}
       <text x={W / 2} y={H - 12} textAnchor="middle" className="mosaic-cite">{m.cite}</text>
