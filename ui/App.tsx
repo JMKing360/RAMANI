@@ -288,7 +288,7 @@ export function App() {
   // given. The reset belongs to the local gesture, not to the state changing.
   const raise = useCallback((id: string | null) => { setRaised(id); setRevealed(1); }, []);
   const [station, setStation] = useState<number | null>(null);
-  const [view, setView] = useState<"grid" | "mosaic" | "timeline">("grid");
+  const [view, setView] = useState<"grid" | "mosaic" | "timeline" | "encounter">("grid");
   const [era, setEra] = useState<string | null>(null);
   const [pulledRaw, setPulled] = useState<string[]>([]);
   /*
@@ -414,7 +414,7 @@ export function App() {
       }
       setRunId(null);
       const v = q.get("view");
-      setView(v === "mosaic" || v === "timeline" ? v : "grid");
+      setView(v === "mosaic" || v === "timeline" || v === "encounter" ? v : "grid");
       const ids = (q.get("topics") ?? "").split(",").filter((id) => (p.topics ?? []).some((x) => x.id === id));
       setTopics(ids);
       setValues(lay(p, combineTopics(p, ids)));
@@ -517,10 +517,20 @@ export function App() {
         <div className="scroller">
         <div className="grid" style={{ gridTemplateColumns: `9rem repeat(${grid!.cols.length}, 1fr)` }}>
           <div />
+          {/*
+            * One bar system over the map, not two (owner, 17 Dec 2026: the
+            * strip of axes and the row of column heads are duplication that
+            * adds noise without improving clarity). The axes above carry the
+            * bars and the hues; a column head carries its own hue as a rule and
+            * no second bar, because how much sits in a column is already read
+            * from the cells under it and from the axes the column belongs to.
+            * The hue is blended from the column's own axes, so it is the same
+            * coding as the strip, the cells and the mosaic.
+            */}
           {grid!.cols.map((c) => (
             <div key={c.id} className="col-head">
+              <span className="col-rule" style={{ background: axisMark(blend(c.axes)) }} />
               {c.label}
-              <Bar value={profile.colWeight[c.id] ?? 0} />
             </div>
           ))}
           {grid!.rows.map((r) => (
@@ -692,44 +702,14 @@ export function App() {
           )}
         </div>
         <div className="status">
-          {pocket.standards && (
-            <div className="standards" role="group" aria-label="Which guidance leads">
-              {pocket.standards.map((s) => (
-                <button key={s.id} className={standard === s.id ? "on" : ""} onClick={() => setStandard(s.id)} title={s.label}>
-                  {s.short}
-                </button>
-              ))}
-            </div>
-          )}
-          {/* The ground, in the teacher's window only. The stage carries no
-              chrome, so the room never sees this. */}
-          {/*
-            * Exact comparison on both, because `theme !== "paper"` marked DARK
-            * as pressed while the app was actually on the instrument ground,
-            * which the button could not reach. A control that lies about where
-            * it is, is worse than no control. Its own class, not the standards
-            * one, so the header does not carry two identical pill pairs meaning
-            * different things.
-            */}
+          {/* Which guidance leads and which ground is on are both on the view
+              strip over the map now, one button each. Two pairs of pills in the
+              page header were four controls for two binary facts. */}
           <span className="chip">Review pending</span>
           <button className={`present-toggle${present ? " on" : ""}`} onClick={() => setPresent(!present)}
             title="Present mode hides every item we have not been able to card">
             {present ? "PRESENT" : "WORKING"}
           </button>
-          {/* The ground, in the teacher's window only; the stage carries no chrome.
-              One letter each and one box, painted in the ground it is reporting,
-              so the control reads as part of the header rather than as a second
-              pair of bright pills competing with the standards. Exact comparison
-              on both, because `theme !== "paper"` marked dark as pressed while
-              the app was on the instrument ground, which the button could not
-              reach, and a control that lies about where it is, is worse than no
-              control. */}
-          <div className="ground" role="group" aria-label="Which ground">
-            <button className={theme === "paper" ? "on" : ""} onClick={() => setThemeId("paper")}
-              aria-label="Paper ground" title="Paper ground, for a lit room or a printed handout">P</button>
-            <button className={theme === "quiet" ? "on" : ""} onClick={() => setThemeId("quiet")}
-              aria-label="Dark ground" title="Dark ground, for a dark room">D</button>
-          </div>
           <span className="disclaimer">{pocket.disclaimer}</span>
         </div>
       </header>
@@ -790,30 +770,80 @@ export function App() {
         {widen("map")}
         <div className="map-head">
           <h1>Where this patient sits</h1>
-          {pocket.mosaic && (
-            <div className="tabs view">
-              <button className={view === "grid" ? "on" : ""} onClick={() => setView("grid")}>Map</button>
+          {/*
+            * One strip carries where you are and how it is drawn (owner, 17 Dec
+            * 2026). The encounter is a tab here rather than a band of eight
+            * chips over the map, which the owner found busy; and the two
+            * settings that sat in the page header as pairs of pills are one
+            * button each, because a pair where only one can ever be on says the
+            * same thing twice. Each reports the state it is in and never the
+            * state it would move to, which is the rule a DARK pill broke once.
+            */}
+          <div className="tabs view">
+            <button className={view === "grid" ? "on" : ""} onClick={() => setView("grid")}>Map</button>
+            {pocket.mosaic && (
               <button className={view === "mosaic" ? "on" : ""} onClick={() => { setView("mosaic"); setSelected(null); }}>Mosaic</button>
-              {pocket.history && (
-                <button className={view === "timeline" ? "on" : ""} onClick={() => { setView("timeline"); setSelected(null); }}>Journey</button>
-              )}
+            )}
+            {pocket.history && (
+              <button className={view === "timeline" ? "on" : ""} onClick={() => { setView("timeline"); setSelected(null); }}>Journey</button>
+            )}
+            {(pocket.journey ?? []).length > 0 && (
+              <button className={view === "encounter" ? "on" : ""} onClick={() => {
+                setView("encounter"); setSelected(null);
+                // Opening the tab on nothing shows a strip of chips over an
+                // empty page, so it opens the first station that has something.
+                if (station === null) {
+                  const first = (pocket.journey ?? []).find((s) => profile.fired.some((r) => (r.station ?? 9) === s.id));
+                  if (first) setStation(first.id);
+                }
+              }}>Encounter</button>
+            )}
+            <div className="strip-set">
+              <label className="toggle-inline" title="Show each cell's teaching nickname on the map">
+                <input type="checkbox" checked={showNicknames} onChange={(e) => setShowNicknames(e.target.checked)} />
+                AKA
+              </label>
+              {(pocket.standards ?? []).length > 1 && (() => {
+                const ss = pocket.standards!;
+                const here = Math.max(0, ss.findIndex((s) => s.id === standard));
+                const next = ss[(here + 1) % ss.length];
+                return (
+                  <button className="cycle" onClick={() => setStandard(next.id)}
+                    title={`${ss[here].label}. Click for ${next.short}.`}>{ss[here].short}</button>
+                );
+              })()}
+              <button className="cycle" onClick={() => setThemeId(theme === "paper" ? "quiet" : "paper")}
+                aria-label={theme === "paper" ? "White ground, click for dark" : "Dark ground, click for white"}
+                title={theme === "paper" ? "White ground, for a lit room or a handout. Click for dark." : "Dark ground, for a dark room. Click for white."}>
+                {theme === "paper" ? "W" : "D"}
+              </button>
             </div>
-          )}
-          <label className="toggle-inline">
-            <input type="checkbox" checked={showNicknames} onChange={(e) => setShowNicknames(e.target.checked)} />
-            Teaching nicknames
-          </label>
+          </div>
         </div>
-        <AxisBar weights={profile.axisWeight} />
+        {/*
+          * The strip of axes belongs to the mosaic and not to the map (owner,
+          * 17 Dec 2026). Over the map it sat directly above the row of column
+          * heads, a second band of bars and names with six of its eight words
+          * nearly those of the row below: duplication that added noise without
+          * improving clarity. The map keeps the coding instead of the strip,
+          * because each column head now carries its own axes' hue, and the
+          * mosaic is where the forces are read.
+          */}
+        {view === "mosaic" && <AxisBar weights={profile.axisWeight} />}
         {run && (
           <RunBar pocket={pocket} run={run} index={stopAt} onPick={setStopAt}
             onExit={() => { setRunId(null); setStopAt(0); }} />
         )}
+        {/* Over the map, only the station a stop opened: the eight chips are on
+            their own tab. A stop that names a station is teaching that
+            station's content, so it must still reach the room. */}
         {view === "grid" && (
-          <JourneyRail pocket={pocket} fired={profile.fired} open={station} onOpen={setStation} />
+          <JourneyRail pocket={pocket} fired={profile.fired} open={station} onOpen={setStation} show="open" />
         )}
-        {visual}
-        {view !== "timeline" && <p className="mix-note">
+        {view === "encounter"
+          ? <JourneyRail pocket={pocket} fired={profile.fired} open={station} onOpen={setStation} />
+          : visual}
+        {view !== "timeline" && view !== "encounter" && <p className="mix-note">
           The profile is a distribution, not a label. Most patients sit across several cells at once.
         </p>}
       </main>
@@ -1328,7 +1358,7 @@ function CellSlide({ cell, result, closes, causes, grid, onClose }: {
           <section>
             <h3>Who sits here</h3>
             <p>{cell.teach}</p>
-            {cell.note && <p className="muted">Nickname: {cell.note}</p>}
+            {cell.note && <p className="muted">AKA: {cell.note}</p>}
             {result?.prevalence && (
               <p className="prevalence"><strong>How often, in {result.prevalence.population}.</strong> {result.prevalence.text}</p>
             )}
@@ -1411,7 +1441,7 @@ function CellDetail({ cell, result, causes, onClose, grid }: { cell: Cell; resul
       <button className="ghost back" onClick={onClose}>Back to leading profiles</button>
       <p className="eyebrow">{rows} by {cols}</p>
       <h2 className="detail-name">{cell.name}</h2>
-      {cell.note && <p className="muted">Teaching nickname: {cell.note}</p>}
+      {cell.note && <p className="muted">AKA: {cell.note}</p>}
       <p className="teach">{cell.teach}</p>
       <dl className="facts">
         <dt>Standing</dt><dd>{standing(result) || "Not in this patient's rows"}</dd>

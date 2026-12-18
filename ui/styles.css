@@ -198,8 +198,15 @@ button { font-family: inherit; }
 
 /* Centre */
 .map { grid-area: map; padding: 1.2rem 1.5rem 2rem; overflow-y: auto; min-width: 0; }
-.map-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 0.5rem; }
-.map-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; color: var(--ink); margin: 0; }
+/* The widen control floats in the area's top right corner, and a flex box does
+   not flow around a float: the strip ran under it and the last setting went off
+   the edge. Its width is reserved here, and the strip may wrap rather than
+   overflow at a width where it cannot fit. */
+.map-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.4rem 1rem; margin-bottom: 0.5rem; padding-right: 2.5rem; }
+/* One line. The strip beside it grew a fourth tab and the two settings, and a
+   wrapped title pushed the whole map down a line for nothing. */
+.map-head h1 { font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; color: var(--ink); margin: 0; white-space: nowrap; }
+@media (max-width: 1520px) { .map-head h1 { font-size: 1.3rem; } }
 .toggle-inline { display: flex; gap: 0.4rem; align-items: center; font-size: 0.78rem; color: var(--grey); white-space: nowrap; cursor: pointer; }
 
 /* The shared state space, always visible, always the same eight hues */
@@ -256,7 +263,12 @@ button { font-family: inherit; }
 .offrow-note { font-size: 0.8rem; line-height: 1.45; font-weight: 700; color: var(--ink-soft); margin: 0.3rem 0 0; }
 .across-dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex: none; }
 .grid { display: grid; gap: 0.45rem; align-items: stretch; }
+/* One bar system over the map: the column head carries its hue and no bar.
+   The rule is a mark and not text, so it is held to 3:1 and not 4.5:1, and the
+   hue comes from the column's own axes through axisMark, the same coding as the
+   cells and the mosaic. */
 .col-head { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; color: var(--ink); padding-bottom: 0.3rem; }
+.col-rule { display: block; height: 0.18rem; border-radius: 999px; margin-bottom: 0.35rem; }
 .row-head { display: flex; flex-direction: column; justify-content: center; font-size: 0.8rem; font-weight: 700; color: var(--ink); padding-right: 0.6rem; }
 /* display: block matters here. A span is inline by default, an inline box ignores
    height, and the fill inside asks for 100 percent of whatever box does have one.
@@ -338,7 +350,19 @@ button { font-family: inherit; }
   color: var(--grey); border-bottom: 3px solid transparent; cursor: pointer; transition: color 0.2s, border-color 0.2s;
 }
 .tabs button.on { color: var(--ink); border-bottom-color: var(--accent); }
-.tabs.view { margin: 0 0 0 auto; border: 0; }
+.tabs.view { margin: 0 0 0 auto; border: 0; align-items: center; gap: 0.1rem; flex-wrap: wrap; }
+/* Where you are, and how it is drawn, on one strip. The settings sit apart from
+   the tabs by a rule, so a tab and a setting are not read as the same kind of
+   control. One button each: a pair where only one can ever be on says the same
+   thing twice, and each button reports the state it is in. */
+.strip-set { display: flex; align-items: center; gap: 0.45rem; margin-left: 0.9rem; padding-left: 0.9rem; border-left: 1px solid var(--line); }
+.cycle {
+  font: inherit; font-size: var(--t-0, 0.72rem); font-weight: 700; letter-spacing: 0.04em;
+  min-width: 1.9rem; padding: 0.2rem 0.45rem; cursor: pointer; line-height: 1.2; text-align: center;
+  border: 1px solid var(--line); border-radius: 0.35rem; background: var(--panel); color: var(--ink-soft);
+  transition: color 0.2s, border-color 0.2s;
+}
+.cycle:hover, .cycle:focus-visible { color: var(--ink); border-color: var(--accent); }
 
 .lead { padding: 0.7rem 0; border-top: 1px solid var(--line); }
 .lead-head { display: flex; align-items: baseline; gap: 0.5rem; }
@@ -451,10 +475,6 @@ button { font-family: inherit; }
 ::-webkit-scrollbar-track { background: var(--ground); }
 ::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
 
-/* Which guidance leads. Both are always shown; the toggle only changes the order. */
-.standards { display: flex; gap: 0; flex: none; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-.standards button { white-space: nowrap; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.3rem 0.7rem; border: 0; background: var(--raised); color: var(--grey); cursor: pointer; transition: background 0.2s, color 0.2s; }
-.standards button.on { background: var(--accent); color: #07100F; }
 .divergences { margin-top: 1.3rem; }
 .diverge { padding: 0.6rem 0; border-top: 1px solid var(--line); display: grid; gap: 0.3rem; }
 .diverge > strong { font-weight: 700; font-size: 0.85rem; }
@@ -518,6 +538,8 @@ button { font-family: inherit; }
 .present-toggle.on { border-color: var(--accent); color: var(--accent); }
 /* The encounter rail */
 .rail { border: 1px solid var(--line); border-radius: 0.8rem; background: var(--panel); padding: 0.8rem 0.9rem; margin-bottom: 1rem; }
+.rail-bare { padding: 0.7rem 0.9rem; }
+.rail-bare .station-open { margin-top: 0; }
 .rail-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
 .rail-live { font-size: 0.74rem; font-weight: 600; color: var(--grey); }
 .rail-stations { list-style: none; display: flex; gap: 0.35rem; margin: 0; padding: 0; flex-wrap: wrap; }
@@ -591,7 +613,11 @@ button { font-family: inherit; }
 
   /* Touch targets. Anything you tap while talking has to be hittable. */
   .topics button, .presets button, .tabs button, .tabs.view button,
-  .station, .run-start, .standards button { min-height: 2.75rem; }
+  .station, .run-start, .cycle { min-height: 2.75rem; }
+  /* The settings take a line of their own, so a tab never wraps down beside
+     them and read as one of them. The rule that divides the two groups on one
+     line would be a stray tick there, so it goes. */
+  .strip-set { flex-basis: 100%; margin-left: 0; padding-left: 0; border-left: 0; }
   .ghost { min-height: 2.5rem; padding-left: 0.7rem; padding-right: 0.7rem; }
 
   /* The run bar is how a talk is driven, so it gets room and bigger controls. */
@@ -814,22 +840,6 @@ html.staged, html.staged body { overflow: hidden; height: 100%; }
    chip that holds a sentence wraps under the wordmark and clutters the header. */
 .pocket-title { font-size: 0.74rem; color: var(--grey); letter-spacing: 0.01em; min-width: 0; }
 
-/* The ground toggle, in the right corner. One box carrying one letter each,
-   and the box is filled with the active ground, so it reports the ground by
-   being it and recedes into the header instead of reading as a second pair of
-   bright pills beside the standards. Words here were a distraction and they
-   truncated: a clipped DARK read as "DA" at 1440, which a letter cannot do. */
-.ground {
-  display: flex; gap: 0; flex: none; margin-left: auto; padding: 0.1rem;
-  border: 1px solid var(--line); border-radius: 0.35rem; background: var(--panel);
-}
-.ground button {
-  font: inherit; font-size: var(--t-0, 0.72rem); font-weight: 700; letter-spacing: 0.04em;
-  white-space: nowrap; padding: 0.15rem 0.45rem; cursor: pointer; line-height: 1.2;
-  border: 0; border-radius: 0.25rem; background: none; color: var(--grey);
-}
-.ground button:hover { color: var(--ink-soft); }
-.ground button.on { background: var(--raised); color: var(--ink); }
 
 /* End-organ damage, kept visually apart from the causes above it. */
 .damage h2 { color: var(--ink); }

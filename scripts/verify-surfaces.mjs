@@ -1570,6 +1570,65 @@ for (const id of REGISTRY) {
   await page.close();
 }
 
+/*
+ * The view strip, in every pocket. Three of the owner's rulings of 17 Dec 2026
+ * live here and nothing else can catch them, because each is about something
+ * NOT being on a surface, and an absent element fails no test by itself.
+ *   - The strip of axes belongs to the mosaic and not to the map, where it sat
+ *     above the row of column heads as a second band of bars and names.
+ *   - The eight encounter chips are a tab, not a band over the map. A station a
+ *     run stop opened still reaches the room, so the open station may be there.
+ *   - Which guidance leads and which ground is on are one button each, and each
+ *     reports the state it is in: a DARK pill once marked itself pressed on a
+ *     ground it could not reach.
+ */
+{
+  const bad = [];
+  for (const id of REGISTRY) {
+    const pocket = pocketFile(id);
+    for (const [view, hash] of [["map", ""], ["mosaic", "&view=mosaic"], ["encounter", "&view=encounter"]]) {
+      if (view === "mosaic" && !pocket.mosaic) continue;
+      if (view === "encounter" && !(pocket.journey ?? []).length) continue;
+      const [page, errs] = await open(`${dist}#pocket=${id}${hash}`, 1440, 900);
+      await settle(page);
+      const r = await page.evaluate(() => ({
+        axes: !!document.querySelector(".axisbar"),
+        chips: !!document.querySelector(".rail-stations"),
+        grid: !!document.querySelector(".grid"),
+        ground: document.querySelectorAll(".strip-set .cycle").length,
+        groundText: [...document.querySelectorAll(".strip-set .cycle")].map((b) => b.textContent.trim()),
+        aka: (document.querySelector(".strip-set .toggle-inline")?.textContent ?? "").trim(),
+        colRules: document.querySelectorAll(".col-head .col-rule").length,
+        colBars: document.querySelectorAll(".col-head .bar").length,
+      }));
+      if (errs.length) bad.push(`${id} ${view}: ${errs[0]}`);
+      if (view === "map") {
+        if (r.axes) bad.push(`${id} map: the strip of axes is over the map again`);
+        if (r.chips) bad.push(`${id} map: the eight encounter chips are over the map again`);
+        if (r.grid && !r.colRules) bad.push(`${id} map: no column head carries its hue`);
+        if (r.colBars) bad.push(`${id} map: a column head carries a bar as well as the axes' own`);
+      }
+      if (view === "mosaic" && !r.axes) bad.push(`${id} mosaic: the strip of axes is not on the mosaic`);
+      if (view === "encounter" && !r.chips) bad.push(`${id} encounter: the tab carries no stations`);
+      if (r.aka !== "AKA") bad.push(`${id} ${view}: the nickname toggle reads "${r.aka}"`);
+      // The ground button last, reporting the ground it is on, and flipping it.
+      const last = r.groundText[r.groundText.length - 1];
+      if (last !== "D") bad.push(`${id} ${view}: the ground button reads "${last}" on the dark ground`);
+      await page.evaluate(() => [...document.querySelectorAll(".strip-set .cycle")].pop().click());
+      await settle(page);
+      const after = await page.evaluate(() => ({
+        text: [...document.querySelectorAll(".strip-set .cycle")].pop().textContent.trim(),
+        scheme: getComputedStyle(document.documentElement).colorScheme,
+      }));
+      if (after.text !== "W") bad.push(`${id} ${view}: one press of the ground button left it reading "${after.text}"`);
+      if (after.scheme !== "light") bad.push(`${id} ${view}: the ground button read W on a ${after.scheme} ground`);
+      await page.close();
+    }
+  }
+  if (bad.length) fail(`the view strip: ${bad.join("; ")}`);
+  else ok(`the view strip carries the axes, the encounter and two settings that report their state`);
+}
+
 await browser.close();
 if (failures) {
   const { mkdirSync, writeFileSync } = await import("node:fs");
