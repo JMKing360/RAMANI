@@ -10642,6 +10642,23 @@
  ],
  "prevalence": [
   {
+   "id": "resistant.share",
+   "cells": [
+    "resistant.volume",
+    "resistant.vascular",
+    "resistant.metabolic"
+   ],
+   "population": "US adults with treated hypertension",
+   "low": 12.0,
+   "high": 15.95,
+   "shared": true,
+   "text": "Apparent treatment-resistant hypertension in 15.95% of US adults on treatment for hypertension by the 2017 threshold and 12.0% by JNC 7, from 5512 NHANES participants weighted to 46.7 million. Apparent is the word the investigators chose: the survey cannot see adherence or confirm maximal doses and has no out-of-office reading, so white coat effect and nonadherence are both inside the figure and true resistance is a smaller group. The denominator is treated hypertension and not all hypertension. How the resistant state divides between volume, stiffness and obesity has not been measured, so this is the row's denominator and not a share for each cell.",
+   "src": "V",
+   "cards": [
+    "hypertension/03-drugs-resistant/2019-PATEL-ATR-PREVALENCE"
+   ]
+  },
+  {
    "id": "primary.share",
    "cells": [
     "ish.volume",
