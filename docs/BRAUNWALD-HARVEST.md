@@ -3026,3 +3026,1806 @@ Owner's guideline PDFs, read locally: 2025 AHA/ACC (Table 12 at e142; Section 5.
 Publisher page, through a page summary only: JAMA 2002;288:2421 (AASK Table 2).
 
 Not opened, and what each would settle: NEJM full texts of IDNT, RENAAL, VA NEPHRON-D, ACCOMPLISH, MDRD and ABCD and the Lancet full text of HOT (achieved systolic pressure and drug counts for Figure 2); JAMA full texts of ALLHAT and INVEST (arm-level systolic pressure; any mean drug count); the Lancet full text of the Prospective Studies Collaboration (age-specific hazard ratios and absolute rates for Figure 4); the KDIGO 2024 PDF (confirmation that the grid is unchanged, and the yellow and orange cells); the Netrod full text in PMC.
+
+---
+
+# Terminology: the map's names against the field's (17 Dec 2026)
+
+Owner: align the profiles with the Braunwald, WHO and ACC/AHA classifications. The seat checked all 75 names in the two pockets. Its report follows whole.
+
+## TERMINOLOGY seat: aligning RAMANI's map names with Braunwald, WHO and ACC/AHA
+
+Owner question (17 Dec 2026): align the profiles with the Braunwald, WHO and ACC/AHA classifications, so the
+terminology on the map is the terminology a fellow already knows.
+
+Read-only review. Nothing under `/home/claude/ramani` was changed.
+
+### What the sources actually classify, and what they do not
+
+This has to be said before any table, because three of the four sources do not classify what the map classifies.
+
+- **2025 AHA/ACC** classifies **blood pressure level** and **lists identifiable causes**. Its framework is normal
+  below 120 systolic and below 80 diastolic, elevated 120 to 129 systolic with diastolic below 80, stage 1
+  hypertension 130 to 139 systolic or 80 to 89 diastolic, stage 2 at or above 140 systolic or at or above 90
+  diastolic (Top Ten Messages, item 4, p e115). Its cause taxonomy is Table 10, "Causes of Secondary Hypertension
+  With Indications for Additional Testing and Diagnostic Screening Tests" (pp e133 to e135), split into common and
+  uncommon. It classifies no pattern and no mechanism.
+- **2024 ESC** also classifies level, and replaces the old grade scheme with three categories: non-elevated BP,
+  elevated BP and hypertension, recommended in place of optimal, normal, high-normal and grades 1 to 3 (Table 4,
+  Revised recommendations, item 6). Section 6, "Definition and classification of elevated blood pressure and
+  hypertension", defines non-elevated BP as a systolic below 120 with a diastolic below 70, and says in its own
+  text that it avoids the words normal, optimal and normotension because these are treatment categories and not
+  prognostic ones. It is the **only** source that classifies the map's **pattern axis**, in section
+  9.4, "Isolated systolic and diastolic hypertension" (pp 62 to 63), with 9.4.1 defining isolated systolic
+  hypertension, 9.4.4 defining isolated diastolic hypertension, and section 9.1.1 and 9.4.3 naming the combined
+  pattern "systolic and diastolic hypertension" and "combined systolic-diastolic hypertension".
+- **Braunwald 12e ch 26** (Bakris and Sorrentino) organizes **mechanisms**, not phenotypes: PATHOPHYSIOLOGY runs
+  Pressure Natriuresis and Salt Sensitivity (p 473), Renin-Angiotensin-Aldosterone System (p 474), Sympathetic
+  Nervous System (p 476), Natriuretic Peptides (p 477), Endothelium (p 477), Arterial Stiffness in Hypertension
+  (p 478), then Obesity under predisposition (p 478). Its cause taxonomy is DIAGNOSTIC APPROACH FOR SECONDARY
+  HYPERTENSION (p 484), split into Endocrine Causes, Nonendocrine Causes and Nonlifestyle, Nonendocrine Causes.
+  That mechanism list is the closest thing in the literature to the map's **column axis**, and it is a list of
+  sections in a chapter, not a classification.
+- **WHO has no phenotype taxonomy at all.** The 2021 WHO guideline for the pharmacological treatment of
+  hypertension in adults states in its executive summary that it is focused on routine primary care and does not
+  address the treatment of hypertensive emergencies or urgencies, secondary forms of hypertension, or resistant
+  hypertension (Al-Makki et al., Hypertension 2022;79:293, PMID 34775787, PMC8654104, open access). It carries no
+  BP category table; its only thresholds are a treatment threshold of 140 over 90 and targets. The **older
+  WHO/ISH classification** (1999 WHO-ISH Guidelines, J Hypertens 1999;17:151, PMID 10067786) is a level
+  classification: optimal, normal, high-normal, grade 1 (mild), grade 2 (moderate), grade 3 (severe), plus
+  isolated systolic hypertension as a category at or above 140 systolic with diastolic below 90, each of grade 1
+  and ISH carrying a borderline subgroup. It names no column, no combined category and no diastolic-only
+  category. So in both WHO documents the answer for almost every name below is the same, and that is the finding:
+  **WHO does not name it.**
+
+Consequence for the whole review: the row axis has standard names, from ESC 2024 only, for three of its five rows.
+The column axis has standard names for the **mechanisms and causes inside** the columns, from Braunwald's section
+headings and the AHA/ACC cause table, and no standard name for the columns themselves. The 30 intersections have
+no names anywhere, by construction, and the 30-cell matrix is the owner's teaching framework and not a guideline
+classification.
+
+Counts across the whole review: **75 names** (hypertension 5 rows, 6 columns, 30 cells = 41; cardiorenal 4 rows, 6
+columns, 24 cells = 34, two of them vacant and unnamed). **KEEP 27, RENAME 11, OURS 35**, with 2 vacant cells
+carrying no name to rule on.
+
+By part: hypertension 41 names, KEEP 15, RENAME 3, OURS 23. Cardiorenal 34 names, KEEP 12, RENAME 8, OURS 12, with
+2 vacant. The brief's figure of 51 is the hypertension map in full plus the cardiorenal rows and columns, which
+comes to KEEP 20, RENAME 6, OURS 25; the 24 cardiorenal cells make up the other 24.
+
+---
+
+## Part 1. Hypertension
+
+Page numbers are the print pages of the sources. "Not named" means the source has no name for that thing, which for
+WHO is almost always the answer and is itself the ruling.
+
+### 1a. The five rows
+
+| Where | Our name now | Braunwald 12e ch 26 | 2025 AHA/ACC | 2024 ESC | WHO | VERDICT | Name to use | AKA to carry | Reason |
+|---|---|---|---|---|---|---|---|---|---|
+| row `ish` | Isolated systolic | names it a syndrome and ties it to arterial stiffness, p 478 | Not a category; used only in cited trial titles | "Isolated systolic hypertension", s 9.4.1, p 62, systolic at or above 140 with diastolic below 90 | 1999 WHO-ISH: "Isolated systolic hypertension", at or above 140 over below 90, with a borderline subgroup. 2021: not addressed | KEEP | Isolated systolic | none | The label is the standard term with the word hypertension carried by the map's own title; adding it to three row headers is redundant text, which the design rules forbid. The full term and the ESC definition go in the row's teach. |
+| row `sdh` | Systolic and diastolic | Not a category | Not a category | "Systolic and diastolic hypertension", s 9.1.1, p 58, and "combined systolic-diastolic hypertension", s 9.4.3, p 63 | Not named | KEEP | Systolic and diastolic | none | Our label is ESC 2024's own phrase, word for word. |
+| row `idh` | Isolated diastolic | "especially isolated diastolic" of hypothyroid hypertension, p 487 | Not a category | "Isolated diastolic hypertension", s 9.4.4, p 63, systolic below 140 with diastolic at or above 90; ESC calls it a "phenotype" | Not named | KEEP | Isolated diastolic | none | Same as `ish`: the standard term truncated by the map's own title, with the definition owed to the teach. |
+| row `resistant` | Resistant | "Resistant hypertension", p 494, goal below 140 over 90 on three drugs one of which is a diuretic | "Resistant hypertension", s 5.6, p e175, BP above goal on 3 drugs of complementary mechanism including a diuretic at maximally tolerated doses, or at goal on 4 or more | Resistant hypertension, s 7.5, p 37, "Resistant hypertension: definition and diagnosis", with "pseudo-resistant" for the uncontrolled-but-not-resistant patient | 1999: not a category, only "hypertension resistant to drug treatment" as an indication for ambulatory monitoring. 2021: explicitly not addressed | KEEP | Resistant | none | All three current sources use the term; the definitions differ in goal and drug count, which is a divergence for the teach and not a naming question. |
+| row `crisis` | Crisis | Chapter heading "HYPERTENSIVE URGENCY AND EMERGENCY", p 497; emergency is elevated BP with signs of acute ongoing target-organ damage and no specific BP level | s 6.2 "Hypertensive Emergencies and Severe Hypertension", pp e179 to e180: emergency is above 180 over 120 with acute target organ damage, and **"hypertensive urgency" is retired and replaced by "severe hypertension"** (Table 1, New terminology, p e116) | s 10.1, "hypertensive emergency" at or above 180 over 110 with symptoms; "hypertension urgency" retained for severe pressure without acute organ damage | Not addressed | **OURS, escalate** | Crisis, unchanged pending the owner's ruling | none | See escalation 1. Our row opens on pressure alone, so it holds both of the 2025 guideline's states; renaming it "Hypertensive emergency" would assert organ damage the row does not require. |
+
+### 1b. The six columns
+
+No source names a mechanism column. What each column has is a standard name for the mechanism or the cause class
+**inside** it, which is what the column's teach should use.
+
+| Where | Our name now | Braunwald 12e ch 26 | 2025 AHA/ACC | 2024 ESC | WHO | VERDICT | Name to use | AKA | Reason |
+|---|---|---|---|---|---|---|---|---|---|
+| col `volume` | Volume | "Pressure Natriuresis and Salt Sensitivity", p 473; Obesity-related hypertension, p 478, named and attributed chiefly to impaired pressure natriuresis | Not named as a mechanism; sodium appears only as a lifestyle target | Not named | Not named | OURS | Volume | none | The engine's own axis name. The standard mechanism names inside it are **impaired pressure natriuresis** and **salt sensitivity** (Braunwald p 473), and those are the words the teach uses. |
+| col `neuro` | Neurogenic | "Sympathetic Nervous System", p 476 | Not named | "neurogenic" used as an aetiology, s 9.4.4, p 63 | Not named | KEEP | Neurogenic | none | "Neurogenic" is the field's adjective for pressure of neural origin and ESC 2024 uses it that way; Braunwald's section name, sympathetic nervous system, goes in the teach. |
+| col `vascular` | Vascular | "Arterial Stiffness in Hypertension", p 478; "Endothelium", p 477 | Not named | "arterial stiffness", s 9.4.2 and 9.4.3, pp 62 to 63 | Not named | OURS | Vascular | none | The column holds large-artery stiffness, small-artery resistance and a fixed obstruction, which no single standard term covers. Standard names inside: **arterial stiffness**, **increased systemic vascular resistance**, **coarctation of the aorta**. |
+| col `endocrine` | Endocrine | Section heading "Endocrine Causes", p 484 | s 3.2.3 "Secondary Forms of Hypertension"; Table 10 groups the endocrine entities | Secondary hypertension causes listed, not grouped by organ system | Not named | KEEP | Endocrine | none | Braunwald's own section heading. |
+| col `renal` | Renal | "Renovascular Hypertension", p 488; "Intrinsic Kidney Disease", p 488 | Table 10: "CKD" among common causes and "Renovascular hypertension" among common causes | Renal causes listed under secondary hypertension | Not named | KEEP | Renal | none | Both sources name the two culprits in renal terms. The teach uses **chronic kidney disease** and **renovascular hypertension**, which are the guideline's words. |
+| col `metabolic` | Metabolic | "Obesity", p 478; "Obesity-related hypertension", p 478; "metabolic syndrome" with obesity, p 480 | s 5.3.2 "Obesity and Metabolic Syndrome", p e159 | "obesity or other metabolic derangements", s 9.4.4, p 63 | Not named | OURS | Metabolic | none | The column is the engine's. The standard names inside are **obesity-related hypertension** (Braunwald p 478) and **metabolic syndrome** (2025 AHA/ACC s 5.3.2). |
+
+### 1c. The 30 cells
+
+Every one of these is an intersection of a pattern row with a mechanism column, and **no source names an
+intersection**. So the default verdict is OURS, and a KEEP means our name happens to be an entity name the
+field already owns, and a RENAME means our name is a near miss or collides with a term that means something
+else. Only the non-WHO columns are filled below; WHO names none of the 30, which follows from part 1's finding
+and is not repeated 30 times.
+
+| Where | Our name now | Braunwald 12e ch 26 | 2025 AHA/ACC | 2024 ESC | VERDICT | Name to use | AKA to carry | Reason |
+|---|---|---|---|---|---|---|---|---|
+| `ish.volume` | Salt-sensitive ISH of aging | Salt sensitivity, p 473 | Not named | Not named | OURS | Salt-sensitive ISH of aging | The Salty Senior (unchanged) | Engine's name for the intersection. Standard mechanism inside: **salt sensitivity** and **impaired pressure natriuresis**. |
+| `ish.neuro` | Supine hypertension | Not named | "supine hypertension" used in the renal denervation patient-selection table, p e178 | Section heading 9.5, "Orthostatic hypotension with supine hypertension", p 63 | KEEP | Supine hypertension | The Supine Surge (unchanged) | Our name is ESC 2024's own section heading, and it is the one cell in the row that names a recognized entity rather than an intersection. |
+| `ish.vascular` | Stiff-aorta ISH | "Arterial Stiffness in Hypertension", p 478; arteriosclerosis of the aortic media | Not named | "arterial stiffness" in ISH, s 9.4.2 and 9.4.3 | OURS | Stiff-aorta ISH | The Stiff Pipe (unchanged) | Engine's name. Standard mechanism inside: **arterial stiffness**. |
+| `ish.endocrine` | Hyperthyroid high-output ISH | "Thyroid Dysfunction", p 487: hyperthyroidism gives wide pulse pressures and high pulse rates | Table 10 "Hyperthyroidism", p e134 | Not named | OURS | Hyperthyroid high-output ISH | The Overclocked Heart (unchanged) | Engine's name. Standard entity inside: **hyperthyroidism** (2025 AHA/ACC Table 10), whose hemodynamics Braunwald p 487 describes in our cell's own terms. |
+| `ish.renal` | CKD-related ISH | "Intrinsic Kidney Disease", p 488 | Table 10 "CKD", prevalence 14 percent | Not named | OURS | CKD-related ISH | The Filtered Failure (unchanged) | Engine's name. Standard entity inside: **chronic kidney disease**. See the abbreviation ruling for CKD. |
+| `ish.metabolic` | Diabetes-related stiffness | Diabetes among predisposing factors | Table 10 lists diabetes as an indication for CKD testing; s 5.3.3 diabetes | Not named | OURS | Diabetes-related stiffness | The Sweet Stiffness (unchanged) | Engine's name for a mechanism-teaching cell its own teach grades C. |
+| `sdh.volume` | Salt-sensitive hypertension | "Salt Sensitivity", p 473, used of hypertension throughout | Not named | Not named | KEEP | Salt-sensitive hypertension | The Salt Responder (unchanged) | The compound is standard usage in the mechanism literature and is Braunwald's own subject. |
+| `sdh.neuro` | Sympathetic drivers | "Sympathetic Nervous System", p 476; "Drug-Induced Hypertension", Table 26.5, p 484, with a group "activating the sympathetic nervous system" | Table 10 "Drug or alcohol induced", prevalence 2 to 20 percent | Not named | OURS | Sympathetic drivers | none, and none is owed: the cell is not renamed | Engine's name. Standard names inside: **drug or alcohol induced hypertension** (2025 Table 10) and **sympathetic nervous system overactivity** (Braunwald p 476). |
+| `sdh.vascular` | High-resistance hypertension | Not named; the chapter treats resistance under mechanisms | Not named | Not named | OURS | High-resistance hypertension | The Tight Arterioles (unchanged) | Engine's name. Standard mechanism inside: **increased systemic vascular resistance**. |
+| `sdh.endocrine` | Endocrine hypertension | "Endocrine Causes", p 484; most common secondary cause is primary hyperaldosteronism, 20 to 25 percent of secondary cases | Table 10 "Primary aldosteronism", 5 to 25 percent; s 3.2.3.1 | Primary aldosteronism named a major cause in young adults, s 9.1.2 | KEEP | Endocrine hypertension | The Conn Artist (unchanged) | Standard usage, and Braunwald's own section name for the class. One naming correction belongs in the teach: the guideline that addresses it most recently writes **primary aldosteronism**, not "primary hyperaldosteronism", which is Braunwald's spelling. |
+| `sdh.renal` | Renal hypertension | "Renovascular Hypertension", p 488; "Intrinsic Kidney Disease", p 488; "Fibromuscular dysplasia", p 488 | Table 10 "CKD" and "Renovascular hypertension"; Table 10 prints "fibromuscular hyperplasia", which is a slip for dysplasia and is corrected elsewhere in the same document | Not named | OURS | Renal hypertension | The Stenotic System (see escalation 4) | The cell is a class of two culprits with two standard names, **chronic kidney disease** and **renovascular hypertension**, and no source names the class. Narrowing to either name would lose the other. |
+| `sdh.metabolic` | Metabolic syndrome hypertension | "metabolic syndrome", p 480; "Obesity-related hypertension", p 478 | s 5.3.2 "Obesity and Metabolic Syndrome" | "metabolic derangements", s 9.4.4 | OURS | Metabolic syndrome hypertension | The Insulin Resistant (unchanged) | Engine's compound. Standard names inside: **metabolic syndrome** and **obesity-related hypertension**. |
+| `idh.volume` | Salt-sensitive young adult | Not named | Not named | Not named | OURS | Salt-sensitive young adult | none | Engine's name, and its own teach already says there is no recognized volume-driven IDH entity. The honest reading: no source names it because no source holds it. |
+| `idh.neuro` | Hyperkinetic young hypertension | "hyperkinetic" does not appear in the chapter | Not named | Young adults covered in s 9.1 without a hemodynamic name | OURS | Hyperkinetic young hypertension | The Racing Engine (unchanged) | "Hyperkinetic" survives from the older circulation literature and is in none of the three sources. Kept because it is the term the AB/CD-era teaching uses, and flagged in the teach as not a current guideline term. |
+| `idh.vascular` | Resistance-artery IDH | Not named | Not named | s 9.4.4 describes the IDH phenotype and names no mechanism | OURS | Resistance-artery IDH | none | Engine's name. Standard mechanism inside: **increased systemic vascular resistance** with a compliant aorta. |
+| `idh.endocrine` | Hypothyroid diastolic hypertension | p 487: the hypertension of hypothyroidism is described as predominantly diastolic and usually under 99 mm Hg | Table 10 "Hypothyroidism", below 1 percent | Not named | KEEP | Hypothyroid diastolic hypertension | The Sluggish Thyroid (unchanged) | Our name is the standard entity, **hypothyroidism**, plus the pattern Braunwald attaches to it in its own sentence. |
+| `idh.renal` | Early CKD IDH | Not named | Not named | Not named | OURS | Early CKD IDH | The Silent Nephron (unchanged) | Engine's name for a grade C cell. Standard entity inside: **chronic kidney disease**. |
+| `idh.metabolic` | Obesity-related IDH | "Obesity-related hypertension", p 478 | s 5.3.2 | s 9.4.4: the IDH phenotype is commoner in younger adults with obesity or other metabolic derangements | KEEP | Obesity-related IDH | The Young Metabolic (unchanged) | The stem is Braunwald's own term, and ESC 2024 makes the same association that the cell draws. |
+| `resistant.volume` | True volume-resistant hypertension | p 494: resistant hypertension, with volume overload from poor kidney function and non-adherence to a low-sodium diet among its common causes | s 5.6 resistant hypertension, p e175; Table 10 | "true resistant hypertension" is the term for resistance confirmed after excluding pseudo-resistance | **RENAME** | Volume-driven resistant hypertension | The Sodium Trap stays; "True volume-resistant hypertension" also goes into the teach as the name it had | Collision, not a near miss. **"True resistant hypertension" is a standard term and means something else**: resistance confirmed once white-coat effect and non-adherence are excluded (ESC 2024; Braunwald p 494 on pseudoresistance). A fellow reading "true volume-resistant" reads the standard word in a sense the engine does not mean. |
+| `resistant.neuro` | OSA and sympathetic drive | OSA expanded on first use, p 484; sleep-disordered breathing and hyperaldosteronism account for about 20 percent of resistant hypertension, p 485 | Table 10 "OSA", 25 to 50 percent, with OSA expanded in the abbreviation list (p e121) and in the table footnote | OSAS used with expansion | **RENAME** | Obstructive sleep apnea and sympathetic drive | The Overdriven (unchanged) | Words only. Every source expands the abbreviation at first use, and this is the only place in the two pockets where an unexpanded abbreviation stands as a whole cell name. |
+| `resistant.vascular` | Stiffness-dominant resistant ISH | Arterial stiffness, p 478 | Not named | Arterial stiffness in ISH, s 9.4.2 | OURS, with a correction | Stiffness-dominant resistant hypertension | The Calcified Pipe stays; "Stiffness-dominant resistant ISH" goes into the teach | The verdict is OURS, because no source names this intersection and no standard term is being adopted. The edit is a correction inside our own name: the cell sits in the Resistant row, not the Isolated systolic row, so carrying "ISH" tells a fellow the patient is in a row they are not in. Dropping the three letters changes no meaning. See escalation 4 if the owner meant the pattern as well as the row. |
+| `resistant.endocrine` | Hidden endocrine cause | "Endocrine Causes", p 484 | Table 10, and s 3.2.3.1 COR 1: screen every resistant patient for primary aldosteronism regardless of hypokalemia | Secondary causes in resistant hypertension | OURS | Hidden endocrine cause | The Hidden Hormone (unchanged) | Engine's name for a class cell. Standard entities inside: **primary aldosteronism**, **Cushing syndrome**, **pheochromocytoma/paraganglioma**, **hypothyroidism**, **hyperthyroidism**, **mineralocorticoid excess syndromes other than primary aldosteronism**, all as 2025 AHA/ACC Table 10 writes them. |
+| `resistant.renal` | Renal resistant hypertension | "Intrinsic Kidney Disease", p 488; "Renovascular Hypertension", p 488 | Table 10 "CKD" and "Renovascular hypertension" | Not named | OURS | Renal resistant hypertension | The Failing Filter (unchanged) | Engine's name, already settled by the identifiable-causes seat's ruling 2 (17 Dec 2026), which retitled this cell. Not reopened. |
+| `resistant.metabolic` | Obesity-related resistance | "Obesity-related hypertension", p 478; obesity raises the incidence of resistant hypertension, p 494 | s 5.3.2; obesity a common risk factor for resistant hypertension, p e175 | Not named | KEEP | Obesity-related resistance | The Metabolic Lock (unchanged) | The stem is Braunwald's own term and both current guidelines name obesity as a driver of resistance. |
+| `crisis.volume` | Flash pulmonary edema | recurrent flash pulmonary edema named as an indication for revascularization, p 489 | Table 10, under Renovascular hypertension: "flash pulmonary edema (atherosclerotic)"; s 6.2 names "acute HF/pulmonary edema" as target organ damage | Acute heart failure among acute manifestations, s 10.1 | KEEP | Flash pulmonary edema | none | Our name is the guideline's own phrase. One note for the teach: the 2025 guideline treats pulmonary edema as the injured organ, and the engine files it as a cell, which is the standing tension the therapeutics seat's ruling 1 addresses, not a naming problem. |
+| `crisis.neuro` | Autonomic crisis | Withdrawal of a central agent managed by the missed dose, p 497 | Table 10 "clonidine withdrawal" under drug or alcohol induced | Not named | OURS | Autonomic crisis | The Broken Brake (unchanged) | Engine's name. Standard entities inside: **autonomic dysreflexia**, **baroreflex failure** and **rebound hypertension after withdrawal of a central alpha-2 agonist**, each of which the teach should use by name. |
+| `crisis.vascular` | Acute aortic syndrome | Aortic dissection gets the fastest response, p 497 | s 6.2: aortic dissection named as the least common emergency presentation; Table 27 | "acute onset of aortic dissection", s 10.1 | KEEP | Acute aortic syndrome | none | The term is the 2022 ACC/AHA aortic guideline's own, already cited in the cell's teach, and it is wider than dissection on purpose. |
+| `crisis.endocrine` | Catecholamine crisis | p 497 groups the emergency under catecholamine excess states and names pheochromocytoma, monoamine oxidase inhibitor crisis and cocaine intoxication together as examples | Table 10 "Pheochromocytoma/paraganglioma", below 0.6 percent; Table 26 phentolamine for emergencies "induced by catecholamine excess" | "sudden severe hypertension due to phaeochromocytoma", s 10.1 | **RENAME** | Pheochromocytoma/paraganglioma crisis | The Catecholamine Crisis (unchanged, and it is also the retired name, so his word is kept in the slot without displacing a nickname) | Words only, and it closes a real hazard. Braunwald's "catecholamine excess states" expressly includes MAOI crisis and cocaine, which this engine files in the cell **beside** this one. A fellow who reads "Catecholamine crisis" puts cocaine here. The entity this cell actually holds has one standard name, the one the 2025 guideline prints. |
+| `crisis.renal` | Renal hypertensive crisis | "'malignant hypertension' is a term that should be eliminated", p 498 | The term malignant hypertension is absent from the whole document | s 10.1 defines malignant hypertension as extreme pressure elevation with acute microvascular damage, its hallmark small-artery fibrinoid necrosis in kidney, retina and brain | OURS | Renal hypertensive crisis | The Scleroderma Storm (unchanged) | Already settled by the therapeutics and crisis seat's ruling 6 (17 Dec 2026): the cell is a class, the title stays, and malignant hypertension stays as a cause inside it. **Divergence recorded**: Braunwald 12e would retire the term and ESC 2024 defines and keeps it; the newest guidance that addresses the term is ESC 2024, so the term stays, and the 2025 AHA/ACC silence neither keeps nor retires it. Not reopened. |
+| `crisis.metabolic` | Toxic and drug-interaction crisis | Drug-Induced Hypertension, Table 26.5, p 484, four mechanism groups | Table 10 "Drug or alcohol induced"; Table 26 agent rows by driver | Recreational drugs named in young adults, s 9.1.2 | OURS | Toxic and drug-interaction crisis | none | Engine's name. Standard name inside: **drug or alcohol induced hypertension** (2025 Table 10), with Braunwald's four mechanism groups behind the substances control. |
+
+---
+
+## Part 2. Cardiorenal
+
+Sources for this pocket, and what each one is good for:
+
+- **Braunwald 12e chapters 101 and 49**: the chapter text is **not in this repository**. Only the harvest index is
+  (`docs/BRAUNWALD-HARVEST.md`), which holds chapter 26 and chapter 88 reports and no chapter 101 or 49 content.
+  Two existing cards cite chapter 101 figures (101.12, 101.13 for the cardiorenal syndrome types; Table 101.6 for
+  the SGLT2 inhibitor floor) and both say the drawings were not visible in full. **So every cell below carries
+  "ch 101/49 text not read" rather than a claim about what those chapters call it.** That is a reading limit, not a
+  finding about the literature, and it is the one gap in this review.
+- **2022 AHA/ACC/HFSA heart failure guideline** (Heidenreich et al., Circulation 2022;145:e895, PMID 35363499): the
+  US guideline in force, read at abstract and keyword level here. Its keyword list carries cardiogenic shock,
+  congestive heart failure, acute decompensated heart failure and the three EF categories; it names no congestion,
+  perfusion or cardiorenal phenotype at that level.
+- **2026 Second Universal Definition of Heart Failure** (AHA/ACC/ESC/WHF, J Am Coll Cardiol 2026;88:1797, PMID
+  42370864): the newest document, and it addresses the **EF and stage taxonomy** only, moving away from rigid EF
+  cutoffs to reduced, preserved and improved, plus a universal classification of HF causes. It names nothing on the
+  congestion or perfusion axis, so it does not bear on any name below. It does bear on one finding; see escalation 6.
+- **KDIGO 2024 CKD guideline** (Kidney Int 2024;105(4S):S117, PMID 38490803), carded here at S from the official
+  summary, and the KDIGO AKI definition, already carded in `04-kidney-modifiers/topic-KDIGO-AKI-definition`.
+  KDIGO names **chronic kidney disease**, **acute kidney injury** and the albuminuria and GFR categories. It names
+  no mechanism of diuretic resistance and no congestion phenotype.
+- **Cardiorenal syndrome types**: Ronco et al., J Am Coll Cardiol 2008;52:1527, PMID 19007588, and the AHA
+  scientific statement, Rangaswami et al., Circulation 2019;139:e840, PMID 30852913, both already carded in
+  `00-guidelines/2019-AHA-cardiorenal-statement.md`. Five types by direction and tempo; **the classification says
+  which organ went first and names no mechanism**, which is the question this map asks. That card already says so.
+- Two Heart Failure Association position statements supply most of the standard vocabulary this pocket needs and
+  are **not yet carded**: Mullens et al., Eur J Heart Fail 2019;21:137, PMID 30600580, which names **congestion**,
+  **euvolaemia**, **diuretic response**, **diuretic resistance** and **electrolyte disturbances** in its abstract;
+  and Mullens et al., Eur J Heart Fail 2020;22:584, PMID 31908120, whose abstract states that an increase in serum
+  creatinine is **also termed worsening renal function**, and whose keywords carry **tubular function**,
+  **diuretic efficiency** and **acute kidney injury**. Both read at abstract level, which is this base's standard
+  for a term.
+
+### 2a. The four rows
+
+| Where | Our name now | Braunwald ch 101/49 | KDIGO | 2022 AHA/ACC/HFSA | Cardiorenal syndrome types | VERDICT | Name to use | AKA to carry | Reason |
+|---|---|---|---|---|---|---|---|---|---|
+| row `congested-rising` | Congested, creatinine rising | text not read | "acute kidney injury" for a creatinine rise meeting its criteria | congestive and acute decompensated heart failure named; no phenotype | Type 1, acute heart to kidney, by direction and tempo | **RENAME** | Congested, worsening renal function | none, and none is owed | Words only. **"Worsening renal function" is the standard term for exactly this observation**: HFA 2020, abstract, "An increase in serum creatinine, also termed worsening renal function". Our phrase says the same thing in words a fellow has to translate. |
+| row `resistant` | Congested, not responding | text not read | not named | not named | not named | **RENAME** | Congested, diuretic resistance | none | Words only. **Diuretic resistance** is the standard term, in the HFA 2019 abstract alongside worsening renal function and electrolyte disturbances, and it is what all six cells in the row are mechanisms of. |
+| row `dry-rising` | Decongested, creatinine rising | text not read | AKI criteria as above | decongestion in the acute HF text | not named | **RENAME** | Decongested, worsening renal function | none | Same ground as the first row, and the pair has to be named the same way or the contrast between them stops reading. |
+| row `low-output` | Hypoperfused | text not read | not named | cardiogenic shock a keyword | not named | KEEP | Hypoperfused | none | "Hypoperfusion" is the standard word and is Nohria's own, already carded here (J Am Coll Cardiol 2003;41:1797): profile C is congestion with hypoperfusion. |
+
+### 2b. The six columns
+
+As in hypertension, no source names a column. The standard names are for what sits inside.
+
+| Where | Our name now | Standard names for what is inside, with the source | VERDICT | Name to use | AKA | Reason |
+|---|---|---|---|---|---|---|
+| col `back` | Back pressure | **Venous congestion** and **elevated central venous pressure** (HFA 2020; the engine's own Mullens 2009 card); **congestive nephropathy** as the named entity (Husain-Syed et al., ESC Heart Fail 2021;8:183, PMID 33258308) | OURS | Back pressure | none | The engine's axis word, and the right one for a column that has to contrast with forward flow. The entity names go in the teach. |
+| col `forward` | Forward flow | **Low cardiac output** and **hypoperfusion**; **cardiogenic shock** where the definition is met (CardShock, already carded) | OURS | Forward flow | none | Engine's axis word. |
+| col `tubular` | Tubular | **Tubular function**, a keyword of HFA 2020 | KEEP | Tubular | none | The standard adjective, used by the position statement that governs this pocket's vocabulary. |
+| col `electrolyte` | Electrolyte | **Electrolyte disturbances**, HFA 2019 abstract | KEEP | Electrolyte | none | Standard. |
+| col `neurohormonal` | Neurohormonal | **Neurohormonal** interfaces, AHA cardiorenal statement 2019 abstract; HFA 2020 writes "neurohumoral blockers" | KEEP | Neurohormonal | none | Standard, and the one spelling note worth making in the teach: neurohormonal and neurohumoral are used interchangeably, the AHA statement uses the first. |
+| col `intrinsic` | Intrinsic | **Intrinsic Kidney Disease**, a Braunwald 12e chapter 26 section heading, p 488; **chronic kidney disease** and **acute kidney injury** as the entities (KDIGO) | KEEP | Intrinsic | none | Braunwald's own word for the kidney as its own disease, which is what the column means. |
+
+### 2c. The 24 cells
+
+Two are vacant and carry no name (`dr-back`, `lo-tub`); `lo-nh` carries a vacancy label rather than an entity name.
+The rest are intersections, so OURS is again the default and a KEEP or RENAME is the exception.
+
+| Where | Our name now | Standard term, with source | VERDICT | Name to use | AKA to carry | Reason |
+|---|---|---|---|---|---|---|
+| `cr-back` | Venous congestion nephropathy | **Congestive nephropathy**, proposed as a named entity with diagnostic criteria, Husain-Syed et al., ESC Heart Fail 2021;8:183, PMID 33258308, and used as such since (World J Crit Care Med 2023;12:53, PMID 37034023) | **RENAME** | Congestive nephropathy | CVP is the lever (unchanged); "Venous congestion nephropathy" goes into the teach as the name it had | A near miss by one word. The entity has a name in the literature and ours is a paraphrase of it. The definition matches our cell exactly: kidney dysfunction from declining renal venous outflow and rising renal interstitial pressure. |
+| `cr-fwd` | Congested with a low index | Not named; **low cardiac index** is standard | OURS | Congested with a low index | none | Engine's name for the overlap of two true things. |
+| `cr-tub` | Loop ceiling not reached | Not named as an entity; **ceiling dose** and **threshold** are standard loop diuretic pharmacology (HFA 2019) | OURS | Loop ceiling not reached | none | Engine's name. The standard words inside, **threshold** and **ceiling dose**, are already in the teach. |
+| `cr-lyte` | Hypochloremic alkalosis | **Hypochloraemic metabolic alkalosis** is the full standard form; HFA 2019 names electrolyte disturbances and the engine's Hanberg 2016 card names hypochloremia | **RENAME** | Hypochloremic metabolic alkalosis | Check the chloride (unchanged) | One word, and it is the word that says which acid-base disturbance is meant. US spelling kept, as elsewhere in the engine. |
+| `cr-nh` | Avid sodium retention | **Renal sodium avidity**, the title term of Mullens and Tang, Eur Heart J 2021;42:4478, PMID 34529790, "Renal sodium avidity, the prevailing renal target in heart failure" | **RENAME** | Renal sodium avidity | none, and none is owed; "Avid sodium retention" goes into the teach | A near miss. The field has settled on the noun form and a fellow meets it in that form. Same meaning, same mechanism. |
+| `cr-intr` | Nephrotoxin on top | Not named as an entity; **nephrotoxic exposure** and **acute kidney injury** (KDIGO) are the standard words | OURS | Nephrotoxin on top | none | Engine's name. |
+| `rs-back` | Gut wall edema | **Intestinal or bowel wall oedema** and **impaired oral diuretic absorption**, HFA 2019 territory | KEEP | Gut wall edema | Oral absorption fails (unchanged) | Plain anatomical description that matches the standard phrase; no term is displaced. |
+| `rs-fwd` | Delivery-limited tubule | Not named; **reduced diuretic delivery to the tubule** is the standard description | OURS | Delivery-limited tubule | none | Engine's name. |
+| `rs-tub` | Distal nephron remodeling | **Distal nephron remodelling** and **the braking phenomenon**, both standard and both in HFA 2019 territory; **sequential nephron blockade** is the matched therapy | KEEP | Distal nephron remodeling | The braking phenomenon (unchanged, and it is the standard nickname, which is exactly what the AKA slot is for) | Our name is the standard mechanism name; the AKA already carries the standard alias. This is the cell the rest of the map should be modelled on. |
+| `rs-lyte` | Chloride-depleted resistance | Not named; **hypochloraemia** is the standard finding | OURS | Chloride-depleted resistance | none | Engine's name. |
+| `rs-nh` | Vasopressin-driven water retention | **Arginine vasopressin** and **hyponatraemia** are the standard terms | KEEP | Vasopressin-driven water retention | none | Names the standard mediator and the standard consequence; nothing is displaced. |
+| `rs-intr` | Raised intra-abdominal pressure | **Intra-abdominal hypertension** is the formal term and it carries a threshold, sustained intra-abdominal pressure above 12 mmHg, from the abdominal compartment syndrome consensus | KEEP | Raised intra-abdominal pressure | Mechanical and reversible (unchanged) | **Deliberate KEEP.** The formal term would narrow the cell to a threshold the pocket cannot check, and the engine's own Mullens 2008 card measures a pressure rather than classifying one. The teach says the formal name and its threshold once; the cell name stays descriptive. |
+| `dr-back` | (vacant, no name) | n/a | n/a | n/a | n/a | Vacant on purpose; nothing to rule on. |
+| `dr-fwd` | Over-diuresed into low preload | **Intravascular volume depletion** and **hypovolaemia** are standard; HFA 2020 separates true from apparent worsening renal function | OURS | Over-diuresed into low preload | none | Engine's name. The teach already does the standard work: calling it hypovolemia needs evidence of hypovolemia. |
+| `dr-tub` | Hemoconcentration, prognosis preserved | **Haemoconcentration** is standard and is the engine's carded term | **RENAME** | Hemoconcentration | Keep going, watch daily (unchanged); the dropped clause goes nowhere, because it is a claim and not a name | Not a terminology fix but a naming fix the writing rules already require. "Prognosis preserved" states an outcome in the cell's **name**, from a post hoc association with a hazard ratio of 0.31, and CLAUDE.md's own rule is that an association is not an order and "cut" belongs to a randomized comparison. The name should carry the finding; the teach carries what it does and does not show, and it already does. |
+| `dr-lyte` | Contraction alkalosis | **Contraction alkalosis** is in wide use; the physiologically precise term is **chloride-depletion metabolic alkalosis** | KEEP | Contraction alkalosis | none | KEEP, because it is the term a fellow arrives with, with a divergence recorded in the teach: the mechanism is chloride depletion rather than volume contraction, which is also what the cell's own teach says the fix is. |
+| `dr-nh` | Post-decongestion RAAS activation | **Neurohormonal activation** is standard; **RAAS** is expanded on first use everywhere | OURS | Post-decongestion RAAS activation | none | Engine's name. RAAS is the one abbreviation in the two pockets that every source uses without controversy; see the abbreviation ruling. |
+| `dr-intr` | Unmasked intrinsic disease | **Chronic kidney disease** (KDIGO); cardiorenal syndrome **type 4** is the chronic kidney-to-heart direction | OURS | Unmasked intrinsic disease | none | Engine's name. Standard entity inside: chronic kidney disease. |
+| `lo-back` | Cold and wet | **Profile C**, congestion with hypoperfusion, written **wet and cold** by Nohria et al., J Am Coll Cardiol 2003;41:1797, PMID 12767667, already carded here | **RENAME** | Wet and cold | Profile C (new, the slot is empty) | Word order only, and it is the order the field uses and the order the engine's own card prints. The profile letter belongs in the AKA, because that is the form a fellow meets on a ward round. |
+| `lo-fwd` | Forward failure | **Low cardiac output state**; **cardiogenic shock** where the definition is met (CardShock, carded) | OURS | Forward failure | Shock is named in the band, by its definition (unchanged) | Engine's name. "Forward failure" is classic and no current source defines it, and the cell is deliberately not called shock, because the band above the map decides that. |
+| `lo-tub` | (vacant, no name) | n/a | n/a | n/a | n/a | Vacant on purpose; nothing to rule on. |
+| `lo-lyte` | Lactate and acidosis | **Hyperlactataemia** and **lactic acidosis** are the standard terms; the engine's 2018 lactate card holds the finding | OURS | Lactate and acidosis | none | Engine's name, and it names the two things the cell reads rather than asserting the syndrome. |
+| `lo-nh` | Vacant: no vasoactive input | n/a, the cell is a declared vacancy | KEEP | Vacant: no vasoactive input | Not renal dose dopamine (unchanged) | A vacancy label, not an entity name. The nickname in the slot is the misconception the vacancy exists to kill, which is the right use of the slot. |
+| `lo-intr` | Ischemic tubular injury | **Acute tubular necrosis (ATN)** is the term in clinical use; **acute tubular injury** is the preferred pathology term; **acute kidney injury** is KDIGO's framework name and names no histological subtype | KEEP | Ischemic tubular injury | Acute tubular necrosis (ATN) (new, the slot is empty) | **Deliberate KEEP.** Renaming to "acute tubular necrosis" would assert necrosis that the engine's own ROSE-AHF card contradicts, since the same fall in filtration came with no rise in any tubular injury marker. Renaming to "acute tubular injury" alone drops the ischemic mechanism, which is the cell's whole teaching point. The AKA carries the word a fellow arrives with, which is what the AKA toggle is for. |
+
+---
+
+## Part 3. BUILD
+
+Exact edits. A builder applies these without re-deciding anything. Nothing here touches a cell the owner has to
+rule on; those are in part 4.
+
+### 3a. Hypertension, cell renames
+
+```
+resistant.volume:   name "True volume-resistant hypertension" -> "Volume-driven resistant hypertension",
+                    note "The Sodium Trap" -> "The Sodium Trap" (unchanged)
+resistant.neuro:    name "OSA and sympathetic drive" -> "Obstructive sleep apnea and sympathetic drive",
+                    note "The Overdriven" -> "The Overdriven" (unchanged)
+resistant.vascular: name "Stiffness-dominant resistant ISH" -> "Stiffness-dominant resistant hypertension",
+                    note "The Calcified Pipe" -> "The Calcified Pipe" (unchanged)
+crisis.endocrine:   name "Catecholamine crisis" -> "Pheochromocytoma/paraganglioma crisis",
+                    note "The Catecholamine Crisis" -> "The Catecholamine Crisis" (unchanged)
+```
+
+Teach additions that carry a retired name, so no word of the owner's is lost without a home:
+
+```
+resistant.volume:   teach, append: "Named here for the mechanism, volume. It was called true volume-resistant
+                    hypertension, and the word true is given back to its standard meaning: resistance confirmed
+                    once white-coat effect and non-adherence are excluded."
+resistant.vascular: teach, append: "This cell sits in the resistant row, not the isolated systolic row."
+crisis.endocrine:   teach, append: "Catecholamine excess is wider than this cell: it takes in a monoamine oxidase
+                    inhibitor crisis and cocaine intoxication, which sit in the cell beside this one."
+```
+
+### 3b. Cardiorenal, row renames
+
+```
+row congested-rising: label "Congested, creatinine rising"   -> "Congested, worsening renal function"
+row resistant:        label "Congested, not responding"      -> "Congested, diuretic resistance"
+row dry-rising:       label "Decongested, creatinine rising" -> "Decongested, worsening renal function"
+row low-output:       label "Hypoperfused" (unchanged)
+```
+
+### 3c. Cardiorenal, cell renames
+
+```
+cr-back:  name "Venous congestion nephropathy" -> "Congestive nephropathy",
+          note "CVP is the lever" -> "CVP is the lever" (unchanged)
+cr-lyte:  name "Hypochloremic alkalosis" -> "Hypochloremic metabolic alkalosis",
+          note "Check the chloride" -> "Check the chloride" (unchanged)
+cr-nh:    name "Avid sodium retention" -> "Renal sodium avidity",
+          note "" -> "" (unchanged, nothing is owed)
+dr-tub:   name "Hemoconcentration, prognosis preserved" -> "Hemoconcentration",
+          note "Keep going, watch daily" -> "Keep going, watch daily" (unchanged)
+lo-back:  name "Cold and wet" -> "Wet and cold",
+          note "" -> "Profile C"
+lo-intr:  name "Ischemic tubular injury" (unchanged),
+          note "" -> "Acute tubular necrosis (ATN)"
+```
+
+Teach additions:
+
+```
+cr-back:  teach, append: "The entity has a name: congestive nephropathy, proposed with diagnostic criteria in
+          2021. It was called venous congestion nephropathy here."
+cr-nh:    teach, append: "The field's term is renal sodium avidity; this is what avid sodium retention was
+          called here."
+rs-intr:  teach, append: "The formal term is intra-abdominal hypertension, defined by a sustained pressure
+          above 12 mmHg, which this pocket does not record. The name here stays descriptive for that reason."
+dr-lyte:  teach, append: "Contraction alkalosis is the term in use; the mechanism is chloride depletion rather
+          than volume contraction, which is why chloride and not more loop diuretic is the fix."
+lo-back:  teach, append: "Profile C in the Nohria and Stevenson scheme."
+```
+
+### 3d. Row and column teach lines that carry the standard definition
+
+These are the lines that make the KEEP verdicts honest: a truncated row label is only acceptable if the full
+standard term is said once, where the room can hear it.
+
+```
+row ish:        teach, open with: "Isolated systolic hypertension: systolic 140 or above with a diastolic below
+                90 (2024 ESC, section 9.4.1). The commonest pattern after 60, in more than 80 percent of
+                untreated patients over 60."
+row sdh:        teach, open with: "Systolic and diastolic hypertension, also written combined systolic-diastolic
+                hypertension (2024 ESC, sections 9.1.1 and 9.4.3)."
+row idh:        teach, open with: "Isolated diastolic hypertension: systolic below 140 with a diastolic of 90 or
+                above (2024 ESC, section 9.4.4), a phenotype commoner in younger adults with obesity or other
+                metabolic derangements."
+row resistant:  teach, open with: "Resistant hypertension: pressure above goal on three drugs of complementary
+                mechanism including a diuretic at maximally tolerated doses, or at goal on four or more (2025
+                AHA/ACC, section 5.6). Braunwald 12e and 2024 ESC use a goal of 140 over 90; the divergence is in
+                the goal, not in the name."
+col volume:     teach, name the mechanisms: "impaired pressure natriuresis" and "salt sensitivity".
+col vascular:   teach, name the mechanisms: "arterial stiffness", "increased systemic vascular resistance".
+col metabolic:  teach, name the entities: "obesity-related hypertension", "metabolic syndrome".
+col neuro:      teach, name the mechanism: "sympathetic nervous system overactivity".
+```
+
+### 3e. One naming correction inside an existing teach
+
+```
+sdh.endocrine:  teach, "Primary aldosteronism is the commonest" stands. Add: "The term is primary aldosteronism
+                in the guidance that addresses it most recently (2025 AHA/ACC Table 10 and section 3.2.3.1);
+                Braunwald 12e writes primary hyperaldosteronism, and the two name one entity."
+sdh.renal:      teach, add: "Fibromuscular dysplasia. The 2025 AHA/ACC Table 10 prints fibromuscular hyperplasia
+                in its renovascular row and dysplasia elsewhere; dysplasia is the term."
+```
+
+### 3f. Card lines that should record a term's source
+
+New or amended card lines, each at the level actually read. Nothing below is attested.
+
+1. **New card, `evidence/hypertension/00-guidelines/terminology-sources.md`** (or a section in the existing
+   guideline-comparison card, which is the file that already holds this kind of comparison):
+   - 2025 AHA/ACC Jones et al., Circulation 2025;152:e114, DOI 10.1161/CIR.0000000000001356. BP framework, Top Ten
+     Messages item 4, p e115: normal below 120 systolic and below 80 diastolic; elevated 120 to 129 systolic with
+     diastolic below 80; stage 1, 130 to 139 systolic or 80 to 89 diastolic; stage 2, 140 or above systolic or 90
+     or above diastolic. [V, full text]
+   - 2025 AHA/ACC Table 1, p e116, New terminology: **"hypertensive urgency" is replaced by "severe
+     hypertension"**. Section 6.2, pp e179 to e180: a hypertensive emergency is BP above 180 and/or above 120 with evidence
+     of acute target organ damage; severe hypertension without acute target organ damage, previously called
+     hypertensive urgency, is not given parenteral therapy or aggressive short-term lowering. [V, full text]
+   - 2025 AHA/ACC Table 10, pp e133 to e135, the cause names as printed: OSA, CKD, primary aldosteronism, drug or
+     alcohol induced, renovascular hypertension; hypothyroidism, hyperthyroidism,
+     pheochromocytoma/paraganglioma, aortic coarctation (undiagnosed or repaired), Cushing syndrome, primary
+     hyperparathyroidism, congenital adrenal hyperplasia, mineralocorticoid excess syndromes other than primary
+     aldosteronism, acromegaly. [V, full text]
+   - 2024 ESC, Eur Heart J 2024, DOI 10.1093/eurheartj/ehae178. Section 6: three categories, non-elevated BP
+     (systolic below 120 with diastolic below 70), elevated BP and hypertension, recommended in place of optimal,
+     normal, high-normal and grades 1 to 3 (Table 4, item 6), with the words normal, optimal and normotension
+     deliberately avoided. Section 9.4, pattern definitions as quoted in part 1a. Section 10.1, hypertensive
+     emergency at or above 180 over 110 with symptoms, and malignant hypertension defined as extreme BP elevation
+     with acute microangiopathy whose hallmark is small-artery fibrinoid necrosis in kidney, retina and brain.
+     [V, full text extracted]
+   - **Divergence**: the emergency threshold. 2025 AHA/ACC uses above 180 over 120, ESC 2024 uses 180 over 110.
+     The newest guidance that addresses it is the 2025 AHA/ACC, which the engine already follows; ESC 2024 is
+     recorded as the divergence.
+   - Braunwald 12e ch 26, Bakris and Sorrentino. Mechanism section headings, pp 473 to 478. Secondary cause
+     headings, pp 484 to 489. Resistant hypertension definition, p 494. Hypertensive urgency and emergency,
+     p 497. Obesity-related hypertension, p 478. The chapter states that "malignant hypertension" is a term that
+     should be eliminated, p 498. [V, chapter text]
+   - WHO 2021, Al-Makki et al., Hypertension 2022;79:293, PMID 34775787, PMC8654104, DOI
+     10.1161/HYPERTENSIONAHA.121.18192: the guideline is focused on routine primary care and does not address
+     hypertensive emergencies or urgencies, secondary forms of hypertension, or resistant hypertension; a common
+     definition of hypertension is an average systolic of 140 or above, diastolic of 90 or above, or
+     self-reported use of antihypertensive medication. [V, open-access full text]
+   - WHO/ISH 1999, J Hypertens 1999;17:151, PMID 10067786: optimal, normal, high-normal, grade 1 (mild) 140 to
+     159 over 90 to 99 with a borderline subgroup 140 to 149 over 90 to 94, grade 2 (moderate) 160 to 179 over
+     100 to 109, grade 3 (severe) 180 or above over 110 or above, and isolated systolic hypertension 140 or above
+     over below 90 with a borderline subgroup 140 to 149. **[S]**, because the table was read through a
+     secondary summary (a European Society of Hypertension newsletter) and not the guideline's own pages. No
+     number from this row reaches a slide until the primary is opened.
+
+2. **Amend `evidence/cardiorenal/00-guidelines/`, new card for the two HFA position statements**, which this
+   pocket's vocabulary already rests on and which it does not yet card:
+   - Mullens et al., Eur J Heart Fail 2019;21:137, PMID 30600580, DOI 10.1002/ejhf.1369. Terms, from the
+     abstract: congestion, volume overload, euvolaemia, diuretic response, **diuretic resistance**, electrolyte
+     disturbances, stepped pharmacologic diuretic strategy. [V, abstract]
+   - Mullens et al., Eur J Heart Fail 2020;22:584, PMID 31908120, DOI 10.1002/ejhf.1697. From the abstract: "An
+     increase in serum creatinine, also termed **worsening renal function**". Keywords add tubular function,
+     diuretic efficiency and acute kidney injury. [V, abstract]
+3. **Amend the congestive nephropathy term into the `cr-back` card line**: Husain-Syed et al., ESC Heart Fail
+   2021;8:183, PMID 33258308, DOI 10.1002/ehf2.13118, open access: congestive nephropathy proposed as a named,
+   potentially reversible subtype of renal dysfunction associated with declining renal venous outflow and
+   progressively increasing renal interstitial pressure. [V, abstract]
+4. **Amend the sodium avidity term into the `cr-nh` card line**: Mullens and Tang, Eur Heart J 2021;42:4478,
+   PMID 34529790, DOI 10.1093/eurheartj/ehab650. Title term only; PubMed holds no abstract, so nothing but the
+   term is taken. [S]
+5. **Amend `evidence/cardiorenal/00-guidelines/2019-AHA-cardiorenal-statement.md`**, one line under "What the
+   pocket takes from it": the 2026 Second Universal Definition of Heart Failure (J Am Coll Cardiol 2026;88:1797,
+   PMID 42370864, DOI 10.1016/j.jacc.2026.05.036) is the newest heart failure terminology document and addresses
+   the ejection fraction and stage taxonomy only, moving to reduced, preserved and improved ejection fraction and
+   away from rigid cutoffs, with a universal classification of causes. It names nothing on the congestion or
+   perfusion axis, so it does not change a name on this map. [V, abstract]
+
+---
+
+## Part 4. Escalations and the abbreviation ruling
+
+### 4a. Escalations for the owner
+
+Six. Each is a place where a standard term exists but taking it would change what a cell or a row covers, which
+part 4 of this seat's brief forbids proposing.
+
+**1. The Crisis row.** Two readings side by side:
+
+- *As it stands*: the row opens on pressure above 180 or 120, whether or not acute organ injury is on record, and
+  the band over the map carries the injury. Under that reading the row holds **both** of the 2025 guideline's
+  states, and the only name that covers both is "Severe hypertension and hypertensive emergency", which is too
+  long for a row header.
+- *Renamed "Hypertensive emergency"*: the row would assert acute target organ damage. A patient at 190 over 125
+  with nothing injured would be shown a row that says they have an emergency, which is the error the 2025
+  guideline's retirement of "hypertensive urgency" was written to stop.
+
+The seat's recommendation, if the owner wants one: keep "Crisis" as the row header, and put the two standard terms
+in the row's teach and in the band, so the band reads "Hypertensive emergency" when an injury is recorded and
+"Severe hypertension" when it is not. That gives a fellow both guideline words in the place where the distinction
+is actually made, and costs no cell. But the row header is the owner's.
+
+**2. `sdh.renal`, the name "Renal hypertension".** Two readings:
+
+- *As a class*: the cell holds chronic kidney disease, renovascular disease and fibromuscular dysplasia, and
+  "Renal hypertension" is a loose old umbrella that covers all three.
+- *As a guideline name*: there is no guideline name for the class. The 2025 AHA/ACC lists **two separate common
+  causes**, CKD and renovascular hypertension, and Braunwald gives them two separate sections. Naming the cell
+  either one narrows it and loses the other, and the cell's own teach says parenchymal disease is the commoner.
+
+Not proposed. The owner may prefer to split, to rename to "Kidney as a cause", or to leave it.
+
+**3. `sdh.renal`'s nickname, "The Stenotic System".** The AKA says stenosis for a cell whose commoner culprit, by
+its own teach, is parenchymal disease. The nickname is the owner's and the seat does not touch it; it is flagged
+because a nickname shown behind a toggle is read as the cell's gist, and this one points at the less common half.
+
+**4. `resistant.vascular`, dropping "ISH".** The rename in part 3a is words-only on the seat's reading: the cell is
+in the Resistant row and the letters contradict that. But if the owner's intent was that the cell describes a
+**resistant patient whose pattern is isolated systolic**, then dropping ISH loses that, and the right fix is
+different: keep the letters and say in the teach which row the patient is in. One clause of the owner's intent
+settles it.
+
+**5. `dr-tub`, dropping "prognosis preserved".** Two readings:
+
+- *A name*: the clause states a post hoc association (180-day mortality hazard ratio 0.31) as a property of the
+  patient, in the cell's name, where the engine prints no figure and no caveat.
+- *A teaching device*: the clause is the whole point of the cell, the thing a fellow has to be told loudly, and the
+  teach beneath it already says it is an association from a post hoc analysis.
+
+The seat proposed the rename because CLAUDE.md's own rule says "cut" belongs to a randomized comparison and an
+association is not an order, and a name carries no caveat. The owner may rule that the name keeps its clause.
+
+**6. Not a name, but found while checking.** The engine's ejection fraction finding records preserved and reduced.
+The newest heart failure terminology document, the 2026 Second Universal Definition, moves to **reduced, preserved
+and improved** ejection fraction and away from rigid cutoffs. "Improved" is a recordable state the pocket has no
+option for, and a patient with an improved ejection fraction is a different patient from a preserved one. Whether
+that earns a third option is a findings question and belongs to the diagnosis seat, not here; it is recorded so it
+is not lost.
+
+### 4b. The abbreviation ruling
+
+| Abbrev | Does a source expand it on first use | Should the engine use it | Ruling |
+|---|---|---|---|
+| **ISH** | **No source uses it at all.** Braunwald ch 26, 2025 AHA/ACC and WHO never abbreviate isolated systolic hypertension. The only "ISH" in the 2024 ESC document is **International Society of Hypertension**, in its endorsement line | Not as a whole name, and not in a row it does not belong to | **Expand, or let the row carry it.** The collision is real: in the hypertension literature ISH is both isolated systolic hypertension and the International Society of Hypertension, and a fellow who meets both reads a map name wrongly once. Inside the Isolated systolic row the row header already says it, so the letters are redundant and may stay where they are on the owner's own clutter rule; **outside that row they are wrong**, which is the `resistant.vascular` edit in part 3a. On a slide and in Test me the full term is used. |
+| **IDH** | **No source uses it at all**, in any of the four | Only inside the Isolated diastolic row, for the same reason | **Expand on a slide and in Test me.** Two of the three cells carrying it, `idh.vascular` and `idh.renal`, sit in the row that defines it, so the letters there are redundant rather than wrong. There is a second collision worth knowing: in oncology and neurology IDH is isocitrate dehydrogenase, and a cardiology fellow who has rotated through either meets that first. |
+| **SDH** | Not used, by any source, for systolic and diastolic hypertension | **Never** | **Already correct, and keep it that way.** The engine does not use SDH anywhere, and must not: SDH is subdural hematoma to every clinician who has worked a night shift, and the row sits beside a crisis row with neurological alerts. The row label stays spelled out. |
+| **CKD** | Yes. 2025 AHA/ACC expands it in the abbreviation list (p e121) and in every table footnote; Braunwald expands it on first use (p 488); KDIGO is built on it | Yes | **Use it.** It is expanded on first use in every source and a cardiologist owns it. Where it stands as a whole cell name (`ish.renal`, `idh.renal`) the teach expands it once, as the sources do. |
+| **OSA** | Yes. 2025 AHA/ACC abbreviation list p e121 and Table 10 footnote; Braunwald p 484, "obstructive sleep apnea (OSA)"; ESC uses OSAS with expansion | Yes in running text, **no as a whole cell name** | **Expand in the name, use the abbreviation in the teach.** This is the `resistant.neuro` edit in part 3a and the only place in the two pockets where an unexpanded abbreviation is the entire name of a thing on the map. Note the spelling divergence: ESC 2024 writes OSAS, the obstructive sleep apnoea syndrome; the engine follows the US expansion, obstructive sleep apnea. |
+
+Two more the engine uses that were not asked about, ruled the same way for consistency: **RAAS** is expanded on
+first use in all three current sources and may be used; **AKI** is KDIGO's own term, expanded on first use, and may
+be used, and it already appears only inside can't-miss text and never as a name. **FMD**, **TMA** and **HUS**
+appear in teach text only; each is expanded at least once in its own cell's teach already, and the only one worth a
+line is that **FMD must be fibromuscular dysplasia and not hyperplasia**, which is part 3e.
+
+---
+
+# The nicknames, reworked (17 Dec 2026)
+
+Owner: rework all the nicknames, under his ruling that nothing inherited from him is canonical. A draft pending his line edit; nothing here is built.
+
+## TEACHING VOICE seat: the nicknames, reworked
+
+Owner instruction (17 Dec 2026): "I want the panel to rework all the nicknames." Owner ruling received during this
+review: nothing inherited is canonical, so a nickname already in the pocket and a nickname written here stand or
+fall on the same tests, and provenance is not an argument in either direction.
+
+**This whole set is a draft pending the owner's line edit. Naming is his.** Read-only review: nothing under
+`/home/claude/ramani` was changed.
+
+Scope: the `note` field on every map cell in both pockets. 54 cells, 32 of which carry a `note` today
+(hypertension 24, cardiorenal 8; the brief named 6 cardiorenal, and `lo-fwd` and `lo-nh` carry one too).
+
+---
+
+### The voice
+
+Every handle names a mechanism, a lesion or an entity in the fewest concrete words that survive being said once
+out loud, in the register of a bedside teacher talking to a colleague. Nothing in the set names a patient, jokes
+at anyone's expense, or asserts a thing the cell's own evidence does not carry.
+
+---
+
+### The seven tests, as this seat states them
+
+1. **It points at what the cell actually is.** Its commonest culprit, or its defining mechanism, read off that
+   cell's own `teach` and `causes`. Never at a minority culprit, because a nickname is read as the gist and a
+   fellow carries the gist, not the cell name.
+2. **It collides with nothing.** Not with another nickname in either pocket, and not with a standard term that
+   means something else. Two kinds of collision count: against the literature, and against the set itself, because
+   the set is said out loud and two handles a room cannot tell apart are one handle.
+3. **It is a handle, not a claim.** It asserts nothing the cell's evidence does not carry, and nothing that a
+   grade or a caveat would be needed to qualify. If the reason has to say "three of the four causes", the handle
+   has failed.
+4. **It names the physiology, the lesion or the entity, and not the patient.** An adjective standing alone with no
+   noun names the person it is applied to, which is how most of this defect arrived.
+5. **It is sayable.** Short, concrete, and it lands the first time it is heard, with no screen in front of the
+   listener.
+6. **It carries no restricted abbreviation and no dash.** ISH, IDH, SDH and a bare OSA are out by the terminology
+   seat's ruling 4b; no em dash and no en dash anywhere.
+7. **Dignity.** Nothing that would embarrass the owner if a patient read it, and nothing that mocks.
+
+On test 4, asked for plainly: the four the brief names do divide, and the line is whether the word names a person
+or names a response. **The Salty Senior**, **The Insulin Resistant**, **The Young Metabolic** and **The
+Overdriven** are each an adjective with the patient as its silent noun, and the first of them is the one that
+would sting if the patient read it. **The Salt Responder** is not in that group: a responder is a response, which
+is physiology, and it is the salt-sensitivity literature's own word. **The Sluggish Thyroid** and **The Failing
+Filter** name an organ, not a person, and they stay.
+
+---
+
+### Ruling: one field, and it holds a name
+
+**One field. It holds the cell's second name, and nothing else. The nicknames win; the cardiorenal cues leave the
+field and are not replaced by a field of their own.**
+
+Four reasons, in the order they bite.
+
+1. **The slot is read as a name whatever is in it.** The map toggle says AKA and both slide surfaces print
+   "AKA: ". Also-known-as takes a name. "AKA: CVP is the lever" is not merely ungrammatical, it teaches a fellow
+   that the cell's other name is an instruction, and the next author writes another instruction.
+2. **A second field would be a bed nobody can raise.** A cue field needs a place on the map, a Present-mode rule,
+   a legibility measurement and a gate, and the content it would hold is already in the cell's `teach`. Five of
+   the seven cardiorenal cues are a compression of a sentence of their own teach: `cr-lyte` ("Check the chloride")
+   of "Chloride depletion is a treatable cause", `rs-back` ("Oral absorption fails") of "An oral loop diuretic has
+   to be absorbed across a congested bowel wall", `rs-intr` ("Mechanical and reversible") of "It is mechanical, it
+   is measurable", `lo-nh` ("Not renal dose dopamine") of "A catecholamine-dependent circulation is not what low
+   dose dopamine produces", and `cr-back` ("CVP is the lever") of "it is the outflow end that has moved". A field
+   whose whole content already sits one line below it is the dead code this project is written against.
+3. **Two of the eight are worse than redundant, and both are findings.** `dr-tub` carries **"Keep going, watch
+   daily"**, which is an order resting on a post hoc association. The engine's own ruling struck exactly that
+   reading out of the rule, the cell, the spoken line and the card's pearl, and the teach now says the association
+   "says nothing yet about the next diuretic dose: that turns on whether congestion remains". The note is the one
+   copy nobody went back for, and it is the copy a teacher reads off the map. `lo-fwd` carries **"Shock is named
+   in the band, by its definition"**, which is engine mechanics printed to the room in the slot reserved for the
+   cell's name.
+4. **A vacant cell carried one.** `lo-nh` is vacant and prints "AKA: Not renal dose dopamine". A vacancy has no
+   gist, so it can have no second name, and nothing in the schema said so.
+
+What follows for the build is in part 3c. The short form: the key is renamed from `note` to `aka`, because `note`
+is the name of a container and a container gets filled with whatever fits, which is how the drift happened and why
+it was invisible; the schema refuses an `aka` on a vacant cell; and a gate holds uniqueness across every pocket,
+because test 2 is only a test if something measures it.
+
+One consequence of the ruling that is a finding rather than a cost: **cardiorenal needs almost no nicknames, and
+that is not a gap.** Hypertension's cell names are classifications, a pattern row crossed with a mechanism column
+("CKD-related ISH", "Obesity-related IDH"), so the mechanism has to be said somewhere and the nickname is where.
+Cardiorenal's cell names are already mechanisms ("Distal nephron remodeling", "Delivery-limited tubule", "Loop
+ceiling not reached"), so the handle is the name. The cardiorenal author had no nickname to write and wrote a cue
+instead. This seat therefore proposes an `aka` on a cardiorenal cell only where the field itself has a second name
+for the thing, which is twice.
+
+---
+
+## Part 1. Hypertension
+
+30 cells. **KEEP 13, REPLACE 11, NEW 4, none and none owed 2.** Cell names are given as they stand in the pocket
+today; where the terminology seat has a rename pending, it is noted in the reason because it bears on the handle.
+
+| cell id | cell name | commonest culprit or defining mechanism, from its own teach | nickname now | verdict | nickname to use | reason |
+|---|---|---|---|---|---|---|
+| `ish.volume` | Salt-sensitive ISH of aging | Impaired pressure natriuresis with salt sensitivity; commonest culprit high sodium intake in a salt-sensitive patient | The Salty Senior | **REPLACE** | **The Blunted Natriuresis** | Test 4 and test 7: an adjective with the patient as its silent noun, and the one handle in the set that would sting if the patient read it. The replacement names the defect itself, in Braunwald's own section vocabulary, and it is the mechanism the cell is built on rather than a description of who has it. |
+| `ish.neuro` | Supine hypertension | Supine pressure of 140/90 or above in neurogenic orthostatic hypotension | The Supine Surge | **KEEP** | **The Supine Surge** | The best handle available for this cell: it names the posture and the pressure, which together are the whole definition, and nothing else in the set sounds like it. |
+| `ish.vascular` | Stiff-aorta ISH | Stiffening of the aortic media, not atherosclerosis | The Stiff Pipe | **KEEP** | **The Stiff Pipe** | The aorta as a pipe is the image the mechanism actually has, and two words carry it. Survives being said once better than any longer phrasing considered. |
+| `ish.endocrine` | Hyperthyroid high-output ISH | High output with low vascular resistance, not a stiff aorta | The Overclocked Heart | **KEEP** | **The Overclocked Heart** | It names the one thing the cell exists to contrast: the systolic is high because the heart is ejecting hard, not because the pipe is stiff. The metaphor needs no decoding for this audience. |
+| `ish.renal` | CKD-related ISH | A falling eGFR goes with a stiffer aorta and with sodium retention, so the pressure is largely systolic | The Filtered Failure | **REPLACE** | **The Systolic Kidney** | Test 2, against the set: "The Filtered Failure" and `resistant.renal`'s "The Failing Filter" are the same two words reversed, in the same column, and a room cannot tell them apart when they are said. Test 4 as well, since the noun in it is failure. The replacement states the cell's own conclusion, that the kidney patient's pressure goes systolic. |
+| `ish.metabolic` | Diabetes-related stiffness | Diabetes and insulin resistance stiffen arteries; the cell's own teach calls it a mechanism-teaching cell, grade C | The Sweet Stiffness | **REPLACE** | **The Diabetic Aorta** | Test 5 and the register: "sweet" for diabetes is the voice of a student mnemonic, and this register is a bedside teacher talking to a colleague. The replacement names the vessel and the condition and claims no mechanism beyond the cell's own. (If the owner's ear keeps it, this is the weakest of the eleven replacements and "The Sweet Stiffness" fails no test outright.) |
+| `sdh.volume` | Salt-sensitive hypertension | Sodium reduction lowers the pressure; whether the defect is renal retention or vessel relaxation is contested | The Salt Responder | **KEEP** | **The Salt Responder** | A responder is a response and not a character, which is the line test 4 draws, and it is the salt-sensitivity literature's own word. It also says the one thing the cell can promise while its mechanism stays contested. |
+| `sdh.neuro` | Sympathetic drivers | Sympathetic outflow from a driver you treat instead of the number | none | **none, and none is owed** | **none** | Test 1 refuses one. The causes run from acute pain and a missed dose to post-traumatic stress disorder, chronic job strain, sleep apnea, chronic kidney disease and obesity, and every two-word handle this seat tried pointed at a subset of them. The decision is to leave it empty and say why, not to coin one. |
+| `sdh.vascular` | High-resistance hypertension | Raised small-artery resistance, distinct from large-artery stiffness | The Tight Arterioles | **KEEP** | **The Tight Arterioles** | It names the vessel, and naming the vessel is the entire teaching point, because the cell exists to be told apart from the stiff aorta two rows up. |
+| `sdh.endocrine` | Endocrine hypertension | Hormone excess behind a combined pressure; primary aldosteronism commonest, and it is not the only one | The Conn Artist | **REPLACE** | **The Hormone Excess** | Test 1: the cell holds nine culprits and the nickname names one of them, which re-hoards for the handle the cell the owner's own ruling unhoarded. Test 2: Conn is an eponym the most recent guidance does not use, and the teach is being corrected to "primary aldosteronism" in the same pass. The replacement names the class, as `resistant.endocrine` already does, and it is the cell's own first sentence. (Second choice: "The Aldosterone Question".) |
+| `sdh.renal` | Renal hypertension | The kidney as a cause of a combined pressure: parenchymal disease, which the teach calls the commoner, and renovascular disease | The Stenotic System | **REPLACE** | **The Guilty Kidney** | Test 1, the defect the owner has already ruled on: the handle points at the stenosis and the cell's own teach says the parenchyma is commoner. The replacement covers all three culprits and carries the deeper point of the whole column, that here the kidney is the cause and not the casualty, which is the distinction the damage rail exists to keep. |
+| `sdh.metabolic` | Metabolic syndrome hypertension | Metabolic syndrome raising both pressures; weight loss is the add-on that works | The Insulin Resistant | **REPLACE** | **The Insulin-Resistant State** | Test 4: an adjective with no noun is the patient. One word repairs it, and the result is the standard phrase. |
+| `idh.volume` | Salt-sensitive young adult | Physiological inference only; the teach says there is no recognized volume-driven IDH entity | none | **none, and none is owed** | **none** | Test 3 refuses one. A nickname is the handle a fellow carries out, and this cell exists to say there is nothing here to carry. Naming it would manufacture the entity the cell denies. |
+| `idh.neuro` | Hyperkinetic young hypertension | Fast rate and high output in the young | The Racing Engine | **KEEP** | **The Racing Engine** | It names the circulation rather than the person, in two words a room keeps, and it is the handle that makes "hyperkinetic" mean something to a fellow who has never met the word. |
+| `idh.vascular` | Resistance-artery IDH | High resistance with a compliant aorta, the usual hemodynamics of IDH in young adults | none | **NEW** | **The Compliant Aorta** | It earns a handle: the cell's point is why the systolic stayed down, and that is the aorta, which the cell name does not mention. Naming the normal half is the teaching. ("Compliant" also means adherent in clinical speech; the noun settles it in one word.) |
+| `idh.endocrine` | Hypothyroid diastolic hypertension | Hypothyroidism raising vascular resistance and the diastolic | The Sluggish Thyroid | **KEEP** | **The Sluggish Thyroid** | It names the gland and its state, the gland is the cause, and the diastolic pattern follows from it without being said. Pairs across the map with `ish.endocrine` so the two thyroid cells read as one contrast. |
+| `idh.renal` | Early CKD IDH | Diastolic hypertension in a young adult predicts later CKD; graded C, and it is the reason every young hypertensive is tested | The Silent Nephron | **KEEP** | **The Silent Nephron** | Silence is the cell's content: it asserts no magnitude and no certainty, only that if anything is there it will not announce itself, which is exactly why the urinalysis, the albumin-to-creatinine ratio and the eGFR are ordered. Names a structure, not a patient. |
+| `idh.metabolic` | Obesity-related IDH | Obesity raising the diastolic in the young; the strongest cell in its row | The Young Metabolic | **REPLACE** | **The Weight-Driven Diastolic** | Test 4, and "metabolic" used as a noun for a person is the plainest instance of it in the set. The replacement names the mechanism and the pattern together, which is more than either the cell name or the old handle carried. |
+| `resistant.volume` | True volume-resistant hypertension (rename pending to "Volume-driven resistant hypertension") | Sodium retention on three drugs, the commonest driver of resistance | The Sodium Trap | **KEEP** | **The Sodium Trap** | The best two words for sodium held against three drugs. "Trap" could in isolation be heard as a diagnostic pitfall, and the Volume column removes that reading before the sentence ends. |
+| `resistant.neuro` | OSA and sympathetic drive (rename pending to "Obstructive sleep apnea and sympathetic drive") | Sleep apnea is the commonest companion; then a drug or alcohol; what is left is the overactivity denervation aims at | The Overdriven | **REPLACE** | **The Overdriven Nerve** | Test 4: the only entry in the set with no noun at all, so the patient supplies it. The word is right and was missing its subject; with the subject it covers apnea, stimulants, alcohol and overactivity without apnea alike, which is the whole class. |
+| `resistant.vascular` | Stiffness-dominant resistant ISH (rename pending to "...resistant hypertension") | Arterial stiffness dominating resistance; no stiffness-specific therapy beats generic care | The Calcified Pipe | **REPLACE** | **The Unyielding Aorta** | Test 3: "calcified" asserts calcification, and the cell's four causes are aortic aging, coarctation, primary aldosteronism and chronic kidney disease, with no calcium claim in its teach or its cards. Test 2 as well, against "The Stiff Pipe" in the same column. The replacement says what the cell says, that the stiffness does not yield to the drugs being added. |
+| `resistant.endocrine` | Hidden endocrine cause | Hormone excess behind resistance; one culprit found does not close the cell | The Hidden Hormone | **KEEP** | **The Hidden Hormone** | The model for what a class cell's handle should be: it names the class, not a member, and "hidden" carries the cell's own instruction to keep looking after the first result comes back. |
+| `resistant.renal` | Renal resistant hypertension | Impaired sodium excretion drives most of it; renal artery disease sits in the same cell | The Failing Filter | **KEEP** | **The Failing Filter** | It names the organ and what has gone wrong with it in two words, and filtration failing is the mechanism the cell turns on. It survives now that its near-twin at `ish.renal` is replaced. |
+| `resistant.metabolic` | Obesity-related resistance | Weight-directed therapy adds to drug therapy in obesity | The Metabolic Lock | **KEEP** | **The Metabolic Lock** | "Lock" says the thing the cell is for: the pressure is held up by the weight, so the lever is the weight and not a fifth drug. |
+| `crisis.volume` | Flash pulmonary edema | Often fluid redistribution rather than retention; a vasodilator beat high-dose furosemide | none | **NEW** | **The Shifted Volume** | It earns a handle: the cell name is the presentation and the correction is the teaching, so the handle carries the correction. The lungs filled without the body gaining fluid, in three words, with no number in them. |
+| `crisis.neuro` | Autonomic crisis | Pressure driven by autonomic outflow with the brake gone | The Broken Brake | **KEEP** | **The Broken Brake** | The cell's own teach says "with the brake gone", and the handle covers baroreflex failure and rebound after a central alpha-2 agonist equally, which few two-word handles over this cell do. |
+| `crisis.vascular` | Acute aortic syndrome | A failing aortic wall; rate before pressure, to a systolic below 120 and a rate of 60 to 80 | none | **NEW** | **The Shearing Aorta** | It earns a handle: shear is why the beta-blocker goes first, it covers dissection, intramural hematoma and penetrating ulcer without narrowing to any one of them, and it is said in two words where the rule behind it takes a sentence. |
+| `crisis.endocrine` | Catecholamine crisis (rename pending to "Pheochromocytoma/paraganglioma crisis") | Pheochromocytoma or paraganglioma; a sympathomimetic or an interaction has the cell beside this one | The Catecholamine Crisis | **REPLACE** | **The Catecholamine Tumor** | Test 2, and it is the live hazard: catecholamine excess in Braunwald expressly takes in a monoamine oxidase inhibitor crisis and cocaine, which this engine files next door, so keeping the old words in the AKA slot reinstates the exact collision the cell rename was made to remove. One noun fixes it, because cocaine is not a tumor, and the word the room arrives with is kept. |
+| `crisis.renal` | Renal hypertensive crisis | The kidney in a crisis is a class; pressure does not separate malignant hypertension with thrombotic microangiopathy from complement-mediated HUS, and a third of biopsied cases have a glomerular disease behind them | The Scleroderma Storm | **REPLACE** | **The Second Diagnosis** | Test 1, the same defect as `sdh.renal`: scleroderma renal crisis is one of four culprits and is not the commonest. A lesion name was tried and refused under test 3, because fibrinoid necrosis and microangiopathy are true of three of the four and a handle that needs that caveat is not a handle. What is true of all four is that the pressure is never the whole answer and a second disease is sitting behind it. (Second choice: "The Fibrinoid Kidney".) |
+| `crisis.metabolic` | Toxic and drug-interaction crisis | A substance or an interaction and not a tumour; benzodiazepine first for a stimulant | none | **NEW** | **The Exogenous Surge** | It earns a handle: the cell is defined against the one beside it, and "exogenous" is the word that does the defining, covering cocaine, amphetamines and a monoamine oxidase inhibitor with tyramine in one breath. |
+
+---
+
+## Part 2. Cardiorenal
+
+24 cells, 8 carrying a `note` today. Under the field ruling: **KEEP 1, NEW 1, REMOVE 7 with nothing put back, and
+none owed on the remaining 15.** The reason the count is this low is in the ruling above and is a finding, not an
+omission: these cell names are already mechanisms, so the handle is the name, and an `aka` is proposed only where
+the field itself has a second name for the thing.
+
+| cell id | cell name | commonest culprit or defining mechanism, from its own teach | note now | verdict | note to use | reason |
+|---|---|---|---|---|---|---|
+| `cr-back` | Venous congestion nephropathy (rename pending to "Congestive nephropathy") | The kidney obstructed from behind, not starved from in front; the outflow end has moved | CVP is the lever | **REMOVE** | **none** | Not a name. It compresses the teach's own sentence and prints it where the cell's second name belongs, and once the rename lands the cell name is the field's own term, so there is no second name to carry. (Handles naming the outflow end were drafted and dropped: none said more than "Congestive nephropathy" plus the teach already says.) |
+| `cr-fwd` | Congested with a low index | Congestion and a low cardiac index both true at once; venous pressure stratified risk at every level of index | none | **none owed** | **none** | Test 1 and test 2: the cell's content is the coexistence of two states that are each named elsewhere on this map, so a handle here would be a third name for things that already have two. |
+| `cr-tub` | Loop ceiling not reached | A dose below the loop's threshold; an inadequate dose looks exactly like resistance | none | **none owed** | **none** | The name is already the mechanism. "The Underdosed Loop" was drafted and dropped because it says no more than the name does, and a slot filled with a restatement is the field's drift starting again. |
+| `cr-lyte` | Hypochloremic alkalosis (rename pending to "Hypochloremic metabolic alkalosis") | Chloride depletion, treatable, and blamed on the kidney; renin tracked chloride and not sodium | Check the chloride | **REMOVE** | **none** | An instruction in the name slot, and a compression of the teach's first sentence. The pocket holds three chloride cells and the teach is where each says which chloride story it is telling. |
+| `cr-nh` | Avid sodium retention (rename pending to "Renal sodium avidity") | A kidney reading low effective circulating volume holds sodium whatever the total load | none | **none owed** | **none** | Once the rename lands, the cell name is the field's own term and states the mechanism. A vivid synonym was drafted and dropped on the same ground as `cr-tub`. |
+| `cr-intr` | Nephrotoxin on top | Contrast, an NSAID or a calcineurin inhibitor arriving mid-admission; the history is the test | none | **none owed** | **none** | The name is already the handle, in the plainest words the thing has. |
+| `rs-back` | Gut wall edema | An oral loop diuretic has to cross a congested bowel wall, so the dose on the chart is not the dose in the plasma | Oral absorption fails | **REMOVE** | **none** | Not a name: it is the teach's conclusion in three words, and the conclusion belongs in the sentence that earns it. |
+| `rs-fwd` | Delivery-limited tubule | Low flow lowers delivery of the diuretic to the thick ascending limb | none | **none owed** | **none** | The name is the mechanism. |
+| `rs-tub` | Distal nephron remodeling | Chronic loop blockade hypertrophies the distal tubule, which reabsorbs what the loop lets through | The braking phenomenon | **KEEP** | **The Braking Phenomenon** | The one entry in this pocket that was already doing the job: it is the field's own second name for the thing the cell name describes, and it is the word a fellow has met before meeting the mechanism. Case fixed to the set's form; the words are untouched. |
+| `rs-lyte` | Chloride-depleted resistance | Hypochloremia in 31.5 percent of an outpatient loop diuretic cohort, with a sevenfold odds of poor response | none | **none owed** | **none** | The name is the mechanism, and the chloride handle belongs to one cell at most. |
+| `rs-nh` | Vasopressin-driven water retention | Sodium leaving while water is retained; urine osmolality separates it from sodium avidity | none | **none owed** | **none** | The name is the mechanism. |
+| `rs-intr` | Raised intra-abdominal pressure | Tense ascites or gross bowel edema compressing the renal vein and the ureter; mechanical, measurable and missed | Mechanical and reversible | **REMOVE** | **none** | Not a name, and "reversible" is a claim the cell's teach does not make. The field's second name here, intra-abdominal hypertension, is refused under test 3: it carries a sustained pressure above 12 mmHg that this pocket cannot record, so putting it in the name slot asserts a diagnosis the engine cannot reach. |
+| `dr-back` | (vacant) | Back pressure is no longer available once the patient is decongested | none | **none, and the schema should forbid one** | **none** | A vacancy has no gist, so it can have no second name. |
+| `dr-fwd` | Over-diuresed into low preload | Calling it hypovolemia needs evidence of hypovolemia, not a number that moved | none | **none owed** | **none** | The name is the mechanism. |
+| `dr-tub` | Hemoconcentration, prognosis preserved (rename pending to "Hemoconcentration") | Hemoconcentration went with worsening renal function and with a lower 180 day mortality in a post hoc analysis, and says nothing yet about the next dose | Keep going, watch daily | **REMOVE** | **none** | Test 3, and this is the one that matters most. It is an order resting on an association, the engine's own ruling struck that reading out of the rule, the cell, the spoken line and the card's pearl, and this note is the copy nobody went back for. It is also the copy a teacher reads off the map. Nothing replaces it: the corrected teach is the answer and it needs its own sentence. |
+| `dr-lyte` | Contraction alkalosis | Chloride-poor alkalosis sustaining itself after the congestion has gone; the fix is chloride | none | **none owed** | **none** | The name is the field's term for the thing. |
+| `dr-nh` | Post-decongestion RAAS activation | Expected rather than alarming, and the window in which guideline directed therapy is started | none | **none owed** | **none** | The name is the mechanism. |
+| `dr-intr` | Unmasked intrinsic disease | Chronic kidney disease that was always there, visible once the hemodynamics are corrected | none | **none owed** | **none** | The name is the mechanism. |
+| `lo-back` | Cold and wet (rename pending to "Wet and cold") | Congestion and hypoperfusion together, with decongestion and perfusion pulling opposite ways | none | **NEW** | **Profile C** | The field's own second name for exactly this quadrant, from the scheme this pocket already cards, and the one a fellow arrives already carrying. It names a position, claims nothing, and is the shortest entry in either set. |
+| `lo-fwd` | Forward failure | Hypoperfusion with the forward side as the mechanism; whether it is shock is a definition with two halves | Shock is named in the band, by its definition | **REMOVE** | **none** | Engine mechanics in the name slot, printed to the room. The band says it on screen and the teach says it in words; the name slot is neither place. No second name is available, because a Nohria letter would assert a dryness this cell does not record. |
+| `lo-tub` | (vacant) | At this perfusion pressure the tubule is not the lever | none | **none, and the schema should forbid one** | **none** | As `dr-back`. |
+| `lo-lyte` | Lactate and acidosis | A change of direction in a patient alkalotic for days; usually perfusion and not the diuretic | none | **none owed** | **none** | The name is the finding. |
+| `lo-nh` | Vacant: no vasoactive input | Vacant until the pocket has a vasoactive input | Not renal dose dopamine | **REMOVE** | **none** | A vacant cell printing "AKA: Not renal dose dopamine", which is a negation, not a name, on a cell that holds nothing. What the base knows about low dose dopamine is already in the vacancy's teach, at length and with its numbers. |
+| `lo-intr` | Ischemic tubular injury | True acute tubular injury from sustained hypoperfusion, rarer than it is invoked | none | **none owed** | **none** | This seat differs from the terminology seat here and refuses "Acute tubular necrosis (ATN)". The cell exists to say the term is invoked more often than the thing occurs, and necrosis is the misnomer inside it; an AKA is read as this cell's own second name, so the slot would hand the room the word the cell is correcting, and the correction cannot be made in three words. The term belongs in the teach, where "rarer than it is invoked" can stand beside it, and the abbreviation belongs there too under ruling 4b's own pattern. |
+
+---
+
+## Part 3. BUILD
+
+Exact edits. A builder applies these without re-deciding anything.
+
+### 3a. Hypertension, note changes
+
+```
+ish.volume:         note "The Salty Senior"         -> "The Blunted Natriuresis"
+ish.renal:          note "The Filtered Failure"     -> "The Systolic Kidney"
+ish.metabolic:      note "The Sweet Stiffness"      -> "The Diabetic Aorta"
+sdh.endocrine:      note "The Conn Artist"          -> "The Hormone Excess"
+sdh.renal:          note "The Stenotic System"      -> "The Guilty Kidney"
+sdh.metabolic:      note "The Insulin Resistant"    -> "The Insulin-Resistant State"
+idh.vascular:       note (absent)                   -> "The Compliant Aorta"
+idh.metabolic:      note "The Young Metabolic"      -> "The Weight-Driven Diastolic"
+resistant.neuro:    note "The Overdriven"           -> "The Overdriven Nerve"
+resistant.vascular: note "The Calcified Pipe"       -> "The Unyielding Aorta"
+crisis.volume:      note (absent)                   -> "The Shifted Volume"
+crisis.vascular:    note (absent)                   -> "The Shearing Aorta"
+crisis.endocrine:   note "The Catecholamine Crisis"  -> "The Catecholamine Tumor"
+crisis.renal:       note "The Scleroderma Storm"    -> "The Second Diagnosis"
+crisis.metabolic:   note (absent)                   -> "The Exogenous Surge"
+```
+
+Unchanged, and unchanged on the merits rather than by default: `ish.neuro` "The Supine Surge", `ish.vascular` "The
+Stiff Pipe", `ish.endocrine` "The Overclocked Heart", `sdh.volume` "The Salt Responder", `sdh.vascular` "The Tight
+Arterioles", `idh.neuro` "The Racing Engine", `idh.endocrine` "The Sluggish Thyroid", `idh.renal` "The Silent
+Nephron", `resistant.volume` "The Sodium Trap", `resistant.endocrine` "The Hidden Hormone", `resistant.renal` "The
+Failing Filter", `resistant.metabolic` "The Metabolic Lock", `crisis.neuro` "The Broken Brake". Absent and staying
+absent: `sdh.neuro`, `idh.volume`.
+
+### 3b. Cardiorenal, note changes
+
+```
+rs-tub:   note "The braking phenomenon"                      -> "The Braking Phenomenon"
+lo-back:  note (absent)                                      -> "Profile C"
+cr-back:  note "CVP is the lever"                            -> (removed)
+cr-lyte:  note "Check the chloride"                          -> (removed)
+rs-back:  note "Oral absorption fails"                       -> (removed)
+rs-intr:  note "Mechanical and reversible"                   -> (removed)
+dr-tub:   note "Keep going, watch daily"                     -> (removed)
+lo-fwd:   note "Shock is named in the band, by its definition" -> (removed)
+lo-nh:    note "Not renal dose dopamine"                     -> (removed)
+```
+
+Nothing removed here needs a new home. Each removed cue either repeats its own cell's teach, states engine
+mechanics, or contradicts a teach the engine has since corrected, and the two the owner may want preserved as
+prose are already written: `dr-tub`'s teach carries the corrected reading of hemoconcentration, and `lo-nh`'s
+carries the dopamine and milrinone numbers in full.
+
+### 3c. Schema, gate and interface consequences of the field ruling
+
+1. **Rename the key.** `Cell.note` becomes `Cell.aka` in `core/schema.ts`, in the 32 cells that carry one across
+   the two pockets, and at its three reads in `ui/App.tsx` (the map span at 588, the raised slide at 1361, the
+   detail at 1444). The CSS class may stay `cell-note`. The reason to spend this now: the schema uses the key
+   `note` for four different things, on a cell, on a cause inside a cell, on a cause inside a mosaic factor and on
+   a divergence, and only the first of them prints as AKA, so nothing about the cell field's name told the
+   cardiorenal author what it was for. One commit, or the pockets end up holding both spellings.
+2. **Refuse an `aka` on a vacant cell**, as a Zod refinement with the reason in the message. `lo-nh` is the
+   instance, and `dr-back` and `lo-tub` are two more cells that could have acquired one with nothing to stop them.
+3. **Hold uniqueness across every pocket**, in `tests/pockets.test.ts`, case-insensitively. Test 2 is only a test
+   if something measures it, and the defect it would have caught is live today: "The Filtered Failure" and "The
+   Failing Filter" sit in the same column of the same map. A gate that reads one pocket has the usual hole, so it
+   reads the registry.
+4. **One new break table row.** `core/breaks.ts` is the only file that decides this, `note` is in the gate's narrow
+   set and its threshold is 11 characters, and `natriuresis` is the one word in the new set that reaches it and is
+   not already in the table. Proposed, morpheme first: `natriuresis: "natri|uresis"`. Checked: `catecholamine` and
+   `overclocked` are already there, and `diastolic`, `exogenous`, `phenomenon`, `overdriven`, `compliant`,
+   `diagnosis`, `systolic` and `shearing` are all under the threshold. "Insulin-Resistant" and "Weight-Driven"
+   break at their own hyphens, which the gate skips by design. The row is review-pending like every other.
+5. **Run the widow rule on this field.** `noWidow` binds a trailing word of four characters or fewer, and the map
+   span at 588 calls `withBreaks` without it while both slide prints call neither. "Profile C" and "The Stiff
+   Pipe" both end in a word short enough to be stranded, and a slide is a slide under the owner's standing rule.
+   One-line change at each of the three reads.
+6. **Run `npm run verify` after the edits.** "The Insulin-Resistant State" and "The Weight-Driven Diastolic" are
+   27 characters, three longer than anything this slot has carried, so containment and overlap in the cell box are
+   a measurement and not an assumption.
+7. **Present mode needs no change.** The field carries no source tag and no number, so nothing here is strippable
+   and nothing here can go stale against a card.
+
+---
+
+## Part 4. For the owner to rule
+
+1. **Whether cardiorenal should carry nicknames at all.** This seat's reading is that its cell names are already
+   the handles and that two second names are all the field honestly has, which is why part 2 removes seven and
+   adds one. If the owner wants a nickname on every cardiorenal cell the way hypertension has one, that is a
+   different job and it starts with the cell names, not the notes.
+2. **Whether to spend the key rename** in 3c item 1. It is cheap now and dearer with every pocket added, and
+   declining it leaves the field named for a container.
+3. **"The Diabetic Aorta" over "The Sweet Stiffness"** is a register call, not a failed test, and it is the one
+   replacement in part 1 that this seat would hand back without argument.
+4. **Not a naming question, noticed in passing**: `crisis.endocrine` and `resistant.renal` carry "tumour" and
+   "Recognise" in their teach, against the engine's US spelling everywhere else, including "hypochloremic" and
+   "edema" in the pocket next door.
+
+---
+
+# Braunwald chapters 49 and 101: every table crop read (18 Dec 2026)
+
+The owner gave the figures and tables of these two chapters but not their prose. This seat read all 15 table crops by eye at magnification, to recover what it could without the text, and says plainly what the prose would still give.
+
+## Braunwald 12e chapters 49 and 101: every table crop read by eye
+
+Seat: tables reading seat, 18 Dec 2026. Repo read-only; nothing in `/home/claude/ramani` was changed.
+
+What was read: all 15 table crops of the two chapters (ch49 Tables 49.1 to 49.8, ch101 Tables 101.1 to 101.7),
+plus the KDIGO acute kidney injury staging table that sits inside the `ch101_F_101-7.jpg` crop and belongs to
+Figure 101.8, plus the four figure crops the earlier seat recorded as unread or caption-only
+(101.7 drawing, 101.12, 101.14) and the two algorithm figures 49.6 and 49.8. Each image was opened with the
+Read tool at two to eight times magnification; nothing here is inferred from a caption, a file name or the
+catalogue.
+
+Standing constraints applied throughout:
+- A number read off a textbook table is S at best. Braunwald 12e is a secondary source, so no table line
+  in this file may be promoted to V, whatever its confidence.
+- Both chapters predate the 2022 AHA/ACC/HFSA heart failure guideline, the 2021 ESC heart failure guideline
+  and KDIGO 2024. Where the base already cards a primary source that answers the same question, the base wins
+  and the table is recorded as superseded.
+- No number from a plate goes into a rule. Where a table is the only source, it is carded with the book named
+  and the card, not the plate, is what a rule may cite.
+- Three tables are printed across a page break and the crop set holds only the first page: 49.8, 101.1 and
+  101.5. Each is marked partial below. What is missing from them is not guessed at.
+
+Two expectations in the commissioning note did not survive contact with the plates, and are corrected here:
+Table 49.8 is not an inotrope and vasopressor table, it is "Selected Clinical Trials for Acute Heart Failure";
+the inotropes and the vasopressors are both inside Table 49.7. And Table 49.2 is not a clinical profiles table,
+it is a symptoms and signs table; the wet and dry, warm and cold profiles are Figures 49.7 and 49.8.
+
+---
+
+## Part 1: the tables, one section each
+
+### Table 49.6, Therapeutic Approaches for Volume Management in Acute Heart Failure (p. 961)
+
+Four columns: SEVERITY OF VOLUME OVERLOAD, DIURETIC, DOSE (MG), COMMENTS. Transcribed with the units as printed.
+
+Moderate
+- Furosemide: 20-40 mg or up to 2.5 times oral dose. Comment: intravenous administration preferable in symptomatic patients.
+- Bumetanide: 0.5-1.0. Comment: titrate dose according to clinical response.
+- Torsemide: 10-20. Comment: monitor Na+, K+, creatinine, BP.
+
+Severe
+- Furosemide: 40-160 or 2.5 times oral dose; 5-40 mg/hr infusion. Comment: intravenously.
+- Bumetanide: 1-4 / 0.5-2 mg/hr infusion (max 2-4 mg/hr, limit 2-4 hr). Comment: bumetanide and torsemide have
+  higher oral bioavailability than furosemide, but intravenous administration preferable in AHF.
+- Torsemide: 20-100 / 5-20 mg/hr.
+- Ultrafiltration: 200-500 mL/hr. Comment: adjust ultrafiltration rate to clinical response, monitor for
+  hypotension; consider hematocrit sensor.
+
+Refractory to loop diuretics
+- Add HCTZ: 25-50 twice daily. Comment: combination with loop diuretic may be better than very high dose of
+  loop diuretics alone.
+- Metolazone: 2.5-10 once daily. Comment: metolazone more potent if creatinine clearance below 30 mL/min.
+- Chlorothiazide: 250-500 mg IV; 500-1000 mg po.
+- Spironolactone: 25-50 once daily. Comment: spironolactone best choice if patient not in renal failure and
+  normal or low serum K+, although may not be very potent.
+
+In case of alkalosis
+- Acetazolamide: 0.5. Comment: intravenously.
+
+Refractory to loop diuretic and thiazides
+- Add dopamine (renal vasodilation), or dobutamine or milrinone (inotropic agent). No dose given.
+- Ultrafiltration, or hemodialysis if co-existing renal failure. No dose given.
+
+No footnote. The table ends at the rule.
+
+Already held, from better sources, and the table adds nothing:
+- The 2.5 times oral dose rule is `01-decongestion-trials/2011-DOSE.md`, which randomised it and found the
+  symptom and creatinine endpoints both null. The table states the strategy and cannot say that.
+- Thiazide added to a loop is `2023-CLOROTIC.md` (hydrochlorothiazide, 2.3 kg against 1.5 kg at 72 hours).
+- Ultrafiltration beside loop diuretics in the severe patient is `2012-CARRESS-HF.md`.
+- Dopamine for renal vasodilation is `2013-ROSE-AHF.md`, which is a negative trial. The table still offers it
+  as a step, which is the single most out of date line on the plate.
+- Spironolactone as the add-on is `2017-ATHENA-HF.md`, where 100 mg for 96 hours changed nothing in 360 patients.
+- Acetazolamide is `2022-ADVOR.md`, which gave 500 mg IV once daily and tested it for decongestion in 519 patients.
+
+What the table alone gives, and could be carded at S: the loop diuretic infusion rates (furosemide 5-40 mg/hr,
+bumetanide 0.5-2 mg/hr with a stated ceiling of 2-4 mg/hr for 2-4 hours, torsemide 5-20 mg/hr), the metolazone
+and chlorothiazide doses, and the ultrafiltration rate of 200-500 mL/hr. See Part 2. Nothing else on the plate
+is both new and sound.
+
+Wrong, internally inconsistent or superseded:
+1. Acetazolamide is entered as 0.5 under a column headed DOSE (MG). Confirmed by eye at five times
+   magnification: the cell reads "0.5", the header reads "DOSE (MG)", and there is no footnote changing the
+   unit for that row. Half a milligram of acetazolamide is a thousandth of the ADVOR dose the base already
+   cards. Either the number or the column heading is wrong; the row is unusable as printed.
+2. The same row files acetazolamide under "In case of alkalosis". ADVOR tested it for decongestion, in a
+   population selected on volume overload and natriuretic peptide and not on bicarbonate. The indication on
+   the plate is narrower than the evidence the base holds.
+3. Dopamine for renal vasodilation as a step in the refractory patient is contradicted by ROSE-AHF, carded.
+4. Spironolactone described as the best choice among add-ons is contradicted by ATHENA-HF, carded.
+5. The ultrafiltration line appears twice, once with a rate under Severe and once without under Refractory,
+   and the CARRESS-HF result is on neither.
+6. Nothing in the table checks the response. PUSH-AHF (carded) and ENACT-HF make a urine sodium or a urine
+   output at a stated hour the step that decides whether the dose rises. The plate escalates on nothing but
+   the word "refractory".
+
+### Table 49.7, Intravenous Vasoactive Agents for the Treatment of Acute Heart Failure (p. 962)
+
+Four columns: INTRAVENOUS MEDICATION, INITIAL DOSE, EFFECTIVE DOSE RANGE (asterisked), COMMENTS. Two section
+rows, Vasodilators and Inotropes. The vasopressors sit under the Inotropes heading, with no heading of their own.
+
+Vasodilators
+- Nitroglycerin; glyceryl trinitrate. Initial 20 mcg/min. Range 40-400 mcg/min. Comment: hypotension, headache;
+  tolerance with continuous use after 24 hr.
+- Isosorbide dinitrate. Initial 1 mg/hr. Range 2-10 mg/hr. Comment: hypotension, headache; tolerance with
+  continuous use within 24 hr.
+- Nitroprusside. Initial 0.3 mcg/kg/min. Range 0.3-5 mcg/kg/min (usually below 4 mcg/kg/min). Comment: caution
+  in patients with active myocardial ischemia; hypotension; cyanide side effects (nausea, dysphoria);
+  thiocyanate toxicity; light sensitive.
+- Nesiritide (dagger). Initial 2 mcg/kg bolus with 0.010-0.030 mcg/kg/min infusion (double dagger). Range
+  0.010-0.030 mcg/kg/min. Comment: up-titration 1 mcg/kg bolus, then increase infusion rate by 0.005 mcg/kg/min
+  no more frequently than every 3 hr, up to a maximum of 0.03 mcg/kg/min. Hypotension, headache (less than with
+  organic nitrates).
+
+Inotropes
+- Dobutamine. Initial 1-2 mcg/kg/min. Range 2-20 mcg/kg/min. For inotropy and vasodilation; hypotension,
+  tachycardia, arrhythmias; question mark against mortality.
+- Dopamine. Initial 1-2 mcg/kg/min, range 2-4 mcg/kg/min, for inotropy and vasodilation; and a second unlabelled
+  row, initial 4-5 mcg/kg/min, range 5-20 mcg/kg/min, for inotropy and vasoconstriction. Same adverse effects.
+- Milrinone. Initial 25-75 mcg/kg bolus over 10-20 min (double dagger) followed by infusion. Range
+  0.10-0.75 mcg/kg/min. Comment: for vasodilation and inotropy; hypotension, tachycardia, arrhythmias; renal
+  excretion; question mark against mortality.
+- Enoximone (dagger). Initial 0.25-0.75 mg/kg. Range 1.25-7.5 mcg/kg/min.
+- Levosimendan (dagger). Initial 12-24 mcg/kg bolus over 10 min (asterisk) followed by infusion. Range
+  0.5-2.0 mcg/kg/min. Comment: for vasodilation and inotropy; active metabolite present for approximately 84 hr;
+  hypotension, tachycardia, arrhythmias; question mark against mortality.
+- Epinephrine. No initial dose given. Range 0.05-0.5 mcg/kg/min. For vasoconstriction and inotropy;
+  tachycardia, arrhythmias, end-organ hypoperfusion; question mark against mortality.
+- Norepinephrine. No initial dose given. Range 0.2-1.0 mcg/kg/min. Same comment.
+
+Footnotes, exactly as printed:
+- (unmarked, attaching to the asterisked column head) Use higher dose range for chronic diuretic use, renal
+  insufficiency, and severe volume overload. Diuretic naive patients should receive lower doses, initially.
+- asterisk: in general, titration of medication is accomplished by doubling of dose with careful monitoring for
+  adverse effects.
+- dagger: not approved for use in all countries.
+- double dagger: some clinicians do not administer a bolus dose, so as to decrease the risk of hypotension.
+  Bolus not recommended in patients with hypotension.
+
+Already held: nothing. The base has no vasoactive dosing card at all, and the cardiorenal pocket has no
+vasoactive input, which is why the cell at Hypoperfused by Neurohormonal is declared vacant. OPTIME-CHF is
+carded for what milrinone did in 951 patients, and it carries no dosing table of its own in that card.
+
+What the table alone gives: the whole of it. This is the only intravenous vasoactive dosing source in reach,
+and Part 2 cards the sound rows at S with the book named. Three rows are withheld there: levosimendan,
+nesiritide and enoximone, for the reasons below.
+
+Wrong, internally inconsistent or superseded:
+1. Levosimendan, infusion 0.5-2.0 mcg/kg/min. Confirmed by eye. This is tenfold the range used in the drug's
+   own trials and tenfold the range the earlier seat found in a trial summary table. On a drug whose adverse
+   effect column names hypotension first, a tenfold error is the most dangerous number in either chapter.
+   Do not card this row. The label remains a debt.
+2. The two unlabelled footnote markers on the dose column conflict with the column head. The unmarked footnote
+   about higher dose ranges for chronic diuretic use and renal insufficiency is written for a diuretic table,
+   not for a vasodilator and inotrope table; it appears to have been carried over from Table 49.6.
+3. Nesiritide carries a full dosing schedule and no result. ROSE-AHF is carded and ASCEND-HF appears two tables
+   later in the same chapter with a null. Dosing without the outcome beside it is what the base's own rule
+   against an association being an order is written against.
+4. Dobutamine's initial dose here is 1-2 mcg/kg/min. Table 101.6 of the same book gives 5.0 mcg/kg/min as the
+   initial rate and says that doses below 5.0 may produce hypotension. The book contradicts itself about the
+   starting dose of the commonest inotrope in this syndrome. Neither row may be cited without the other.
+5. Epinephrine and norepinephrine, which are vasopressors, sit under a heading that reads Inotropes. The
+   comments column distinguishes them correctly ("for vasoconstriction and inotropy"), so the fault is the
+   heading alone, but a table read from a slide will teach the heading.
+6. "?mortality" is doing the work of a result in seven rows. It is not a finding and cannot be carded.
+
+### Table 49.8, Selected Clinical Trials for Acute Heart Failure (p. 966) [PARTIAL]
+
+Four columns: TRIAL, TREATMENT ARMS, POPULATION, RESULTS. The crop ends inside the table, after VERITAS, with
+no footnote and no closing rule, so the plate continues on a page the crop set does not hold. Four trials are
+legible:
+
+- VMAC (2002), N = 489. Arms: nesiritide 0.01-0.03 mcg/kg/min with optional 2 mcg/kg bolus, from 24 hr up to
+  7 days, versus placebo (only during first 3 hr) versus nitroglycerin (from 24 hr up to 7 days). Population:
+  dyspnea at rest; two or more signs of HF within 72 hours; CXR with pulmonary edema. Results: change in PCWP
+  at 3 h (primary) minus 5.8 mm Hg nesiritide, minus 3.8 mm Hg nitroglycerin, minus 2 mm Hg placebo, P < 0.001;
+  at 24 h minus 8.2 mm Hg nesiritide, minus 6.3 mm Hg nitroglycerin, P < 0.04. Self-evaluation of dyspnea at
+  3 h, Likert (primary): nesiritide versus placebo P = 0.03; nesiritide versus nitroglycerin P = 0.56; at 24 h
+  nitroglycerin versus nesiritide P = 0.13. Self-evaluation of global clinical status at 3 hr: nesiritide versus
+  placebo P = 0.07; nesiritide versus nitroglycerin P = 0.33; at 24 hr nitroglycerin versus nesiritide P = 0.08.
+- OPTIME-HF (2002), N = 951. Arms: milrinone 0.5 mcg/kg/min, titratable to 0.75, versus placebo, for 48-72 hr.
+  Population: presenting within 48 hr; known systolic HF; LVEF at or below 40 percent (printed "LEVF"). Results:
+  days with CV hospitalization or dead in 60 days (primary) milrinone 12.3 versus placebo 12.5, P = 0.71.
+  Failure of therapy due to adverse event within 48 hr: milrinone 20.6 percent versus placebo 9.2 percent,
+  P < 0.001. Excess sustained hypotension P = 0.004, new atrial fibrillation or flutter P < 0.001, VT/VF P = 0.06.
+- ESCAPE (2005), N = 433. Arms: pulmonary artery catheter guided therapy versus clinical assessment guided
+  therapy. Population: LVEF at or below 30 percent; SBP at or below 125 mm Hg; at least one sign and one symptom
+  of HF; 3 months of HF symptoms despite ACEi and diuretics. Results: days alive out of hospital during 6 months
+  (primary) PAC 133 days versus CA 135, HR 1.00, 95 percent CI 0.82-1.21, P = 0.99. Greater number of adverse
+  events in the PAC group.
+- VERITAS (2007), N = 1435. Arms: tezosentan 5 mg/hr for 30 min then 1 mg/hr for 24-72 hr, versus placebo.
+  Population: presenting within 24 hr; persistent dyspnea; respiratory rate at or above 24 bpm; at least two of
+  elevated BNP or NT-proBNP, clinical pulmonary edema, CXR with congestion, LV systolic dysfunction. Results:
+  change in dyspnea AUC at 24 hr (primary) VERITAS-1 tezosentan minus 562 versus placebo minus 550 mm times h,
+  P = 0.80; VERITAS-2 tezosentan minus 367 versus placebo minus 342, P = 0.60. Death or worsening HF at 7 days,
+  VERITAS-1 and 2 combined: tezosentan 26.3 percent versus placebo 26.4, P = 0.95.
+
+Already held: OPTIME-CHF is carded at `03-low-output-inotropes/2002-OPTIME-CHF.md` from its PubMed record,
+with the 10.7 against 3.2 percent sustained hypotension figure. ESCAPE is carded at
+`01-decongestion-trials/2005-ESCAPE.md`. Neither needs the plate.
+
+What the table alone gives: VMAC's PCWP changes and VERITAS's dyspnea AUCs are not in the base. Neither is
+worth carding from a secondary source, because both trials have open PubMed abstracts and would be carded V.
+What is worth recording is the use the chapter makes of them, which is the point below.
+
+Wrong, internally inconsistent or superseded:
+1. OPTIME-HF is N = 951 here and the OPTIME-CHF row of Table 49.3 gives a sample size of 949. ESCAPE is N = 433
+   here and 423 in Table 49.3. Two numbers for each trial, four pages apart, in one chapter.
+2. "LEVF" for LVEF in the OPTIME-HF population cell.
+3. The four trials legible in the crop are all from 2002 to 2007. Every trial the base cards as changing
+   decongestion practice, from DOSE 2011 onward, is either on the missing page or not in the table at all.
+   Until that page is read, no claim can be made about what the table covers.
+
+### Table 49.2, Common Presenting Symptoms and Signs of Decompensated Heart Failure (p. 953)
+
+Two columns, SYMPTOMS and SIGNS, in three blocks.
+
+Predominantly related to volume overload. Symptoms: dyspnea (exertional, paroxysmal nocturnal dyspnea,
+orthopnea, or at rest), cough, wheezing; foot and leg discomfort; abdominal discomfort or bloating, early
+satiety or anorexia. Signs: rales, pleural effusion; peripheral edema (legs, sacral); ascites or increased
+abdominal girth, right upper quadrant pain or discomfort, hepatomegaly or splenomegaly, scleral icterus;
+increased weight; elevated jugular venous pressure, abdominojugular reflux; increasing S3, accentuated P2.
+
+Predominantly related to hypoperfusion. Symptoms: fatigue; altered mental status, daytime drowsiness,
+confusion, or difficulty concentrating; dizziness, pre-syncope, or syncope. Signs: cool extremities; pallor,
+dusky skin discoloration, hypotension; pulse pressure (narrow) and proportional pulse pressure (low);
+pulsus alternans.
+
+Other signs and symptoms of AHF. Symptoms: depression; sleep disturbances; palpitations. Signs: orthostatic
+hypotension (hypovolemia); S4; systolic and diastolic cardiac murmurs.
+
+Footnote: AHF, acute heart failure.
+
+Already held: the hypoperfusion block is the pocket's own examination row and is better sourced.
+`03-perfusion-and-shock/2015-CardShock.md` gives the four hypoperfusion signs as trial inclusion criteria,
+`2003-Nohria-profiles.md` gives the profiles, and `02-physiology-electrolytes/1989-proportional-pulse-pressure.md`
+gives the proportional pulse pressure threshold with its sensitivity and specificity. The plate names
+proportional pulse pressure with no number, so it adds nothing the base does not already hold with one.
+
+What the table alone gives: nothing carded. Its one teaching use is as a list, and a list of symptoms and signs
+needs no secondary source. One item is worth the owner's attention and is not in the pocket:
+abdominojugular reflux, which the plate names beside the jugular venous pressure and which the pocket's
+examination control does not offer as a state. That is an input question, not a card, and it has to pass the
+base's own test that an input earns a row only on evidence.
+
+Wrong, internally inconsistent or superseded: nothing wrong. Two observations. Orthostatic hypotension is
+filed under "other" and attributed to hypovolemia, which puts a hypoperfusion sign outside the hypoperfusion
+block. And altered mental status appears as a symptom here while CardShock counts it as one of its four
+hypoperfusion signs, which is the distinction the pocket already makes by naming it as the sign the engine
+cannot see.
+
+### Table 49.3, Selected Risk Prediction Models in Acute Heart Failure (p. 954)
+
+Six columns: model, POPULATION, SAMPLE SIZE, ENDPOINTS, C-INDEX, KEY PREDICTORS. Arrows in the predictor
+column are transcribed as up and down.
+
+- ADHERE. US registry. 65275. In-hospital mortality. C-index n/a. Up BUN, up Cr, down SBP, up age.
+- OPTIMIZE in hospital. US registry. 48612. In-hospital mortality. 0.75. Up age, up HR, down SBP, up Cr, down Na.
+- OPTIMIZE post discharge. US registry. 4402. 60-90 day outcomes. 0.72. Up age, up Cr, reactive airway dz,
+  liver dz, down SBP, down Na, depression.
+- PROTECT. Global RCT. 2015. In-hospital outcomes. 0.67. Up BUN, up RR, down SBP, up HR, down albumin.
+- EFFECT. Canadian population data. 4031. 30-day and 1-year mortality. 0.80. Up age, SBP, up RR, up BUN, down Na.
+- OPTIME-CHF. Global RCT. 949. 60-day mortality. 0.77. Up age, up BUN, down Na, down Hb.
+- ESCAPE. US RCT. 423. 6-month mortality. 0.76. Up BNP, up age, up BUN, Na, mechanical ventilation,
+  up diuretic dose.
+
+Footnote: BNP, brain natriuretic peptide; BUN, blood urea nitrogen; Cr, creatinine; Hb, hemoglobin; HR, heart
+rate; RCT, randomized controlled trial; RR, respiratory rate; SBP, systolic blood pressure.
+
+Already held: `04-kidney-modifiers/2005-ADHERE-risk-tree.md` cards the ADHERE tree itself, with urea nitrogen,
+systolic pressure and creatinine splitting in-hospital mortality from 2.1 to 21.9 percent. That is the same
+model, carded from its own report, and it carries the thing the table omits, which is the split.
+
+What the table alone gives: the six c-indices other than ADHERE's. A c-index is a number about a model, not
+about a patient, and the base builds no risk score, so there is no rule for them to serve. The one carding
+case is a single line recording that every model in acute heart failure puts the two kidney variables, urea
+nitrogen and creatinine, among a handful of predictors, and that none of the seven models reaches a c-index
+of 0.81. See Part 2, where it is offered as one sentence in an existing card rather than a card of its own.
+
+Wrong, internally inconsistent or superseded:
+1. EFFECT's predictor list prints "SBP" with no direction arrow while every other model prints "down SBP".
+   ESCAPE prints "Na" with no arrow while four other models print "down Na". A direction is the whole content
+   of a predictor, so two of the seven rows are unreadable as printed.
+2. ADHERE's sample size is 65275 here and 187,565 in both Table 49.1 and Table 49.5 of the same chapter.
+   These are different ADHERE analyses, but the chapter never says so.
+3. OPTIME-CHF 949 against Table 49.8's N = 951; ESCAPE 423 against Table 49.8's N = 433.
+4. The c-index column has an "n/a" where ADHERE belongs, so the one model the base actually cards is the one
+   model with no discrimination figure on the plate.
+
+### Table 101.6, Selected Therapies for Heart Failure in Patients with Chronic Kidney Disease (p. 1889)
+
+Four columns: MEDICATION, USE, CKD POPULATION, PHARMACOLOGY. Eleven rows.
+
+- Dobutamine. Use: acutely decompensated heart failure with low cardiac output. Continuous infusion
+  5.0-15 mcg/kg/min IV. Initial rate 5.0 mcg/kg/min IV titrate. 5-20 mcg/kg/min; no more than 40 mcg/kg/min.
+  CKD: no specific dose adjustments for patients with CKD; recommend close monitoring for adverse effects
+  including arrhythmias; doses below 5.0 mcg/kg/min may produce hypotension. Pharmacology: metabolism,
+  methylation of the catechol and hepatic conjugation; may increase renal clearance of other drugs in low
+  cardiac output states.
+- Milrinone. Use: acutely decompensated heart failure with low cardiac output. Loading dose of 50 mcg/kg IV
+  over 10 min, then start maintenance 0.375-0.75 mcg/kg/min. CKD: recommended infusion rates (mcg/kg/min) by
+  CrCl in mL/min/1.73 m2: above 50, no change; 50, 0.43; 40, 0.38; 30, 0.33; 20, 0.28; 10, 0.23; 5, 0.2.
+  Pharmacology: excreted unchanged in the urine.
+- Nesiritide. Use: acutely decompensated heart failure with pulmonary congestion. 2 mcg/kg IV bolus over 1 min,
+  then 0.01 mcg/kg/min IV infusion. If hypotension, discontinue until stabilized, then restart at 30 percent
+  lower dose. CKD: no specific dose adjustments; recommend close monitoring for adverse effects including
+  hypotension. Pharmacology: cleared by binding to cell surface clearance receptors with internalization and
+  lysosomal proteolysis; proteolytic cleavage by endopeptidases such as neutral endopeptidase on the vascular
+  luminal surface; and renal filtration.
+- Nitroprusside. Use: acutely decompensated heart failure with vasoconstriction, 0.25-0.8 mg/kg/min IV. CKD:
+  no specific dose adjustments; close monitoring for hypotension and thiocyanate accumulation. Pharmacology:
+  intraerythrocytic reaction but hepatic and renal function impacts thiocyanate accumulation.
+- Valsartan/Sacubitril. Use: chronic HF with reduced LVEF, sacubitril/valsartan 24/26, 49/51, 97/103 mg orally
+  twice daily. CKD: no specific dose adjustments, monitor Cr, BUN, K+, greater preservation of renal function
+  compared to enalapril over time in HF. Pharmacology: sacubitril converted to LBQ657 by esterases, urine
+  52-68 percent, feces 37-48 percent; valsartan urine approximately 13 percent, feces 86 percent.
+- Dapagliflozin. Use: chronic HF with LVEF at or below 40 percent with or without type 2 diabetes. CKD: start
+  10 mg po qd with eGFR above 30 mL/min/1.73 m2 and continue to ESRD, no dose adjustments based on renal
+  function. Pharmacology: glucuronidation in liver, 75 percent eliminated in urine, 21 percent in feces.
+- Ivabradine. Use: chronic HF with LVEF below 35 percent and heart rate above 70, start 5 mg orally twice
+  daily, may reduce to 2.5 mg or increase to 7.5 mg twice daily depending on heart rate and tolerability.
+  CKD: no specific dose adjustments. Pharmacology: liver CYP450 CYP3A4; feces 96 percent, urine 4 percent.
+- Hydralazine. Use: acute and chronic HF, intolerant to RAAS blockers, 25-50 mg by mouth t.i.d. or q.i.d.
+  CKD: dose q8-16 hr with CrCl below 10 mL/min. Pharmacology: hepatic clearance, 25-40 percent removed with
+  dialysis.
+- Digoxin. Use: chronic systolic and diastolic heart failure, atrial fibrillation with rapid ventricular rate,
+  0.25 mg by mouth qd. CKD: 0.125 mg po qd or q.o.d. Pharmacology: 50-70 percent excreted unchanged in the
+  urine; half-life in anuric patients prolonged to 3.5-5 days; digoxin is not effectively removed from the
+  body by dialysis.
+- Patiromer. Use: reduction of potassium and control of hyperkalemia. CKD: 8.4 g po qd, advance up to 25.2 g
+  po daily, in general take 3 hr away from other medications, can be used in HF, CKD, ESRD. Pharmacology:
+  metabolism none; elimination fecal.
+- Sodium zirconium cyclosilicate. Use: reduction of potassium and control of hyperkalemia. CKD: 5 or 10 g po qd,
+  in general take 2 hr away from other medications, can be used in HF, CKD, ESRD. Pharmacology: metabolism none;
+  elimination fecal.
+
+Footnote: CKD, chronic kidney disease; CrCl, creatinine clearance; eGFR, estimated glomerular filtration rate;
+ESRD, end-stage renal disease; HF, heart failure; IV, intravenous; LVEF, left ventricular ejection fraction;
+RAAS, renin-angiotensin-aldosterone system.
+
+Already held: the SGLT2 inhibitor position is held from a newer and better source. KDIGO 2024
+(`00-guidelines/2024-KDIGO-CKD.md`, S) recommends an SGLT2 inhibitor in CKD with heart failure from an eGFR
+of 20 and says it is reasonable to continue below 20, and `02-physiology-electrolytes/2022-SGLT2-initiation-dip-DAPA-HF.md`
+holds the initiation dip. The base's potassium thresholds are held at
+`02-physiology-electrolytes/topic-potassium-in-heart-failure.md`.
+
+What the table alone gives: the milrinone infusion rate ladder by creatinine clearance, the two potassium
+binder doses, and the digoxin and hydralazine adjustments. Those are carded at S in Part 2, with the
+nitroprusside row excluded for the reason below.
+
+Wrong, internally inconsistent or superseded:
+1. Nitroprusside, 0.25-0.8 mg/kg/min IV. Confirmed by eye at seven times magnification: the cell reads
+   "vasoconstriction 0.25-0.8 mg/kg/min IV". Table 49.7 of the same book gives 0.3-5 mcg/kg/min. A thousandfold
+   error, on the drug in the chapter with the narrowest margin. Do not card this row.
+2. The same row's indication reads "acutely decompensated heart failure with vasoconstriction", which is not an
+   indication any guideline writes, and the drug's defining hazard in renal impairment, thiocyanate, appears in
+   the pharmacology column while the CKD column says "no specific dose adjustments for patients with CKD".
+   Those two statements are in the same row and they contradict each other.
+3. Dobutamine gives three different ranges in one cell: a continuous infusion of 5.0-15, an initial rate of 5.0,
+   and 5-20 with a ceiling of 40, all mcg/kg/min. The CKD column then adds that doses below 5.0 may produce
+   hypotension. Table 49.7 gives an initial dose of 1-2 mcg/kg/min. Four statements, two tables, one drug.
+4. Dapagliflozin from an eGFR above 30 is superseded by KDIGO 2024, which starts at 20. Carded, S.
+5. The table holds no mineralocorticoid receptor antagonist, no empagliflozin, no finerenone, no loop diuretic
+   and no beta blocker, in a table titled "Selected Therapies for Heart Failure in Patients with Chronic Kidney
+   Disease". Two of the four pillars of HFrEF therapy are absent. The chapter's own Figure 101.14 abbreviation
+   list names ARNi and SGLT2i and also names no MRA, so the omission runs through the chapter and is not a
+   table-level slip.
+6. Nesiritide appears with a dosing schedule and no result, as it does in Table 49.7.
+7. Ivabradine is indicated at an LVEF below 35 percent here; the trial that established it enrolled at or below
+   35. One percentage point, and the plate is on the wrong side of it.
+
+### Table 101.1, Acute and Chronic Treatments for Coronary Artery Disease in Patients with Chronic Kidney Disease (p. 1880) [PARTIAL]
+
+Four columns as in 101.6. One section header is legible, Antiplatelet Agents. The crop ends after ticagrelor
+with no footnote and no closing rule, so the table continues on a page the crop set does not hold.
+
+- Aspirin. Use: acute MI 160-325 mg by mouth as soon as possible; MI prophylaxis 81-162 mg by mouth once daily;
+  PCI 325 mg by mouth 2 hr pre-surgery, then 160-325 mg by mouth maintenance; UA 75-162 mg by mouth once daily.
+  CKD: no specific dosing adjustments; a meta-analysis involving patients on dialysis demonstrated a benefit of
+  aspirin therapy on cardiovascular outcomes. Pharmacology: liver microsomal enzyme system; renal clearance
+  80-100 percent 24-72 hr; excretion principally in urine (80-100 percent), sweat, saliva, feces.
+- Clopidogrel. Use: UA/NSTEMI 300-600 mg initial loading dose, then 75 mg by mouth once daily with aspirin;
+  STEMI 75 mg by mouth once daily with aspirin 75-162 mg per day; recent MI 75 mg by mouth once daily.
+  CKD: no specific dosing adjustments. Pharmacology: CYP3A4, CYP2C19 predominantly and others to generate
+  active metabolite; also by esterase to an inactive metabolite; excretion urine and feces.
+- Prasugrel. Use: ACS, loading dose 60 mg by mouth once; maintenance 10 mg by mouth once daily with aspirin
+  81-325 mg per day; bleeding risk may increase if weight below 60 kg, consider 5 mg by mouth once daily
+  (efficacy and safety not established). CKD: no specific dose adjustments. Pharmacology: liver CYP450, CYP2B6,
+  CYP2C9/CYP2C19 (minor), CYP3A4 substrate, CYP2B6 (weak) inhibitor; excretion urine 68 percent, feces 27 percent.
+- Ticagrelor. Use: ACS with PCI and stent; starting dose 180 mg by mouth once; maintenance 90 mg by mouth twice
+  daily; to be given for 1 year with aspirin as an alternative option for dual antiplatelet therapy.
+  CKD: no specific dose adjustments. Pharmacology: hepatic CYP450; excretion bile primarily, urine below 1 percent.
+
+Already held: nothing, and nothing needs to be. The cardiorenal pocket has no antiplatelet input and the
+hypertension pocket has none either. This table answers no question the engine asks.
+
+What the table alone gives: nothing worth carding for this engine. Recorded here so the chapter's table set is
+complete and so nobody reads it twice.
+
+Wrong, internally inconsistent or superseded:
+1. "PCI: 325 mg by mouth 2 hr pre-surgery" calls a percutaneous intervention surgery.
+2. The aspirin pharmacology cell gives a renal clearance of 80-100 percent and an excretion of 80-100 percent
+   in urine, which are the same figure stated twice as if they were two facts.
+3. Prasugrel is given no weight-based or age-based contraindication in the CKD column beyond the 60 kg note,
+   and the table says "no specific dose adjustments in patients with CKD" for all four agents while the
+   pharmacology column for prasugrel gives 68 percent urinary excretion.
+
+### Table 101.2, Beta-Adrenergic Receptor Blockers in Patients with Chronic Kidney Disease (p. 1882)
+
+Four columns as above. Three agents.
+
+- Metoprolol. Use, acute MI: metoprolol tartrate 2.5-5 mg rapid IV every 2-5 min, up to 15 mg over 10-15 min,
+  then 15 min after last IV and receiving 15 mg IV or 50 mg by mouth every 6 hr for 48 hr, then 50-100 mg by
+  mouth twice daily. Angina: metoprolol tartrate initially 50 mg by mouth twice daily then titrated to 200 mg
+  by mouth twice daily. Heart failure: metoprolol succinate 25-100 mg by mouth once daily, target dose
+  200 mg/day. CKD: no specific dose adjustments; recommend close monitoring for adverse effects.
+  Pharmacology: dialyzable yes; metabolism hepatic CYP2D6; metabolites inactive; excretion urine 95 percent.
+- Esmolol. Use, immediate control: for intraoperative treatment give an 80 mg (approximately 1 mg/kg) bolus
+  dose over 30 s followed by a 150 mcg/kg/min infusion if needed; maximum infusion rate 300 mcg/kg/min.
+  Gradual control: for postoperative treatment, give loading dosage infusion of 500 mcg/kg/min over 1 min
+  followed by a 4 min infusion of 50 mcg/kg/min; if no effect within 5 min, repeat loading dose and follow with
+  infusion increased to 100 mcg/kg/min. CKD: no specific dose adjustments. Pharmacology: extensively metabolized
+  by esterase in cytosol of red blood cells; major acid metabolite (ASL-8123), methanol (inactive); excretion
+  urine below 1 to 2 percent.
+- Carvedilol. Use: hypertension, HF, and post-MI protection, 6.25-25 mg by mouth twice daily; start at 6.25 mg
+  by mouth twice daily, then increase every 3-14 days to 12.5 mg by mouth twice daily, then 25 mg by mouth twice
+  daily, then 50 mg twice daily for weight above 85 kg. CKD: no specific dose adjustments; in a small study of
+  patients on dialysis with dilated cardiomyopathies, carvedilol improved left ventricular function and
+  decreased hospitalization, cardiovascular deaths and total mortality. Pharmacology: elimination mainly
+  biliary; excretion primarily via feces.
+
+Footnotes: asterisk, hemodialysis reduces blood levels of atenolol, acebutolol, and nadolol; by contrast,
+levels of carvedilol and labetalol do not change significantly. Then: ACS, acute coronary syndromes; CKD,
+chronic kidney disease; HF, heart failure; IV, intravenous; MI, myocardial infarction.
+
+Already held: nothing. The cardiorenal pocket records a drug list and not drug doses, and no beta blocker
+dosing rule exists.
+
+What the table alone gives: the dialysability statement in the asterisked footnote is the one line in this
+table a cardiorenal teacher would use, and it is carded at S in Part 2.
+
+Wrong, internally inconsistent or superseded:
+1. The asterisked footnote is about atenolol, acebutolol, nadolol and labetalol. None of those four is a row
+   in the table. A footnote that names five agents against a table that lists three, with only one name in
+   common, is a footnote attached to the wrong table or a table that lost four rows.
+2. The abbreviation list defines ACS, which appears nowhere in the table's cells.
+3. Metoprolol's acute MI dosing is the 1980s intravenous schedule, with 15 mg IV then 50 mg every 6 hr for
+   48 hr, and nothing in the CKD column or the comments distinguishes it from current practice.
+4. Esmolol's urinary excretion is printed "below 1 percent to 2 percent", which is a range whose lower bound
+   is itself a bound.
+
+### Table 101.3, Lipid-Lowering Therapy for Primary and Secondary Prevention in Patients with Chronic Kidney Disease (p. 1883)
+
+Four columns as above. Nine agents.
+
+- Rosuvastatin. Use: cardiovascular event protection, 10-40 mg by mouth once daily. CKD: efficacy in LDL-C
+  reduction in CKD demonstrated at doses as low as 2.5 mg daily. Pharmacology: liver CYP450 CYP2C9; excretion
+  bile primarily, urine below 2 percent.
+- Simvastatin. Use: cardiovascular event protection, 20-40 mg by mouth once daily combined with ezetimibe 10 mg
+  by mouth once daily; maximum dose 40 mg by mouth given at hour of sleep. CKD: consider starting dose at 5 mg
+  in the evening in patients with CKD; in SHARP, lipid lowering with statin plus ezetimibe was beneficial in
+  patients with CKD; in HPS, simvastatin reduced the renal decline in patients with CKD. Pharmacology: liver
+  CYP450 CYP3A4; excretion bile primarily, urine below 2 percent.
+- Atorvastatin. Use: cardiovascular event protection, 10-80 mg by mouth once daily. CKD: no specific dose
+  adjustments; atorvastatin 10 mg in patients with CKD revealed a significantly lower risk of the primary end
+  point (nonfatal MI or cardiac death) when compared with placebo; with the TNT and GREACE studies, atorvastatin
+  showed improvement in renal function in patients with CKD. Pharmacology: liver CYP450 CYP3A4; excretion bile
+  primarily, urine below 2 percent.
+- Fluvastatin. Use: cardiovascular event protection, 40 mg by mouth twice daily; extended release 80 mg by
+  mouth once daily. CKD: no specific dose adjustments; caution for increased risk of rhabdomyolysis; a
+  multicenter randomized double blind placebo-controlled trial of fluvastatin was conducted in kidney transplant
+  recipients, fluvastatin reduced LDL cholesterol levels by 32 percent, although the primary end point did not
+  achieve statistical significance, secondary analysis showed that the fluvastatin group experienced fewer
+  cardiac deaths and nonfatal MI than did the placebo group, coronary intervention procedures were not
+  significantly different between the two groups. Pharmacology: liver CYP450 CYP2C9 isozyme system (75 percent),
+  and to a lesser extent by CYP3A4 (approximately 20 percent) and CYP2C8 (approximately 5 percent); excretion
+  bile primarily 90 percent, urine 5 percent.
+- Pravastatin. Use: cardiovascular event protection, start 40 mg by mouth once daily, may adjust dose every
+  4 weeks; maximum dose 80 mg by mouth once daily. CKD: start at 10 mg by mouth once daily in patients with CKD;
+  a randomized trial of pravastatin versus placebo in patients with previous MI and CKD in a secondary analysis
+  showed coronary death or nonfatal MI was lower in patients receiving pravastatin. Pharmacology: glucuronidation;
+  excretion bile primarily 70 percent, urine 20 percent.
+- Pitavastatin. Use: lowering LDL-C and total cholesterol, start 1 mg by mouth once daily, may adjust every
+  4 weeks; maximum dose 4 mg by mouth once daily. CKD: start at 1 mg po qd in patients with CKD. Pharmacology:
+  glucuronidation; excretion bile primarily 79 percent, urine 15 percent.
+- Ezetimibe. Use: lowering LDL-C and total cholesterol, start 10 mg po qd. CKD: start at 10 mg po qd with no
+  renal dose adjustment, tested in ESRD. Pharmacology: glucuronidation; excretion bile and feces 78 percent,
+  urine 11 percent.
+- Colesevelam hydrochloride. Use: lowering LDL-C and total cholesterol, improving glycemic control type 2
+  diabetes; start 625 mg tabs, 3 tabs po bid. CKD: start at 3 tabs po bid with no renal dose adjustment.
+  Pharmacology: no systemic absorption; excretion feces.
+- Evolocumab, humanized monoclonal IgG2 directed against PCSK9. Use: cardiovascular event protection, start
+  140 mg SQ q 2 weeks or 420 mg SQ q 4 weeks. CKD: same, with no renal dose adjustment. Pharmacology: saturable
+  target binding and proteolysis; excretion none.
+- Alirocumab, humanized monoclonal IgG1 directed against PCSK9. Use: cardiovascular event protection, start
+  75 or 150 mg SQ q 2 weeks or 300 mg SQ q 4 weeks. CKD: same, with no renal dose adjustment. Pharmacology:
+  saturable target binding and proteolysis; excretion none.
+
+Footnote: ACS, acute coronary syndromes; CKD, chronic kidney disease; ESRD, end-stage renal disease; LDL-C,
+low-density lipoprotein cholesterol; MI, myocardial infarction.
+
+Already held: nothing, and nothing is needed. Neither pocket holds a lipid input.
+
+What the table alone gives: nothing for this engine.
+
+Wrong, internally inconsistent or superseded:
+1. The simvastatin row gives a maximum of 40 mg and a use of 20-40 mg, and separately a CKD starting dose of
+   5 mg, with no explanation of why the renal patient starts at an eighth of the usual dose while the table
+   says nothing about an interaction. The 5 mg starting dose is not a licensed simvastatin tablet strength
+   in most markets.
+2. The atorvastatin row attributes improvement in renal function to TNT and GREACE without a hazard ratio, a
+   sample size or a direction of the renal endpoint, which is the form of claim the base's own rule against an
+   association being an order forbids.
+3. The abbreviation list defines ACS, which appears nowhere in the table's cells. The same unused abbreviation
+   appears in Table 101.2's list, so it is a boilerplate footnote reused across the chapter's tables.
+4. No statin dosing is given for ESRD or dialysis anywhere in the table, in a chapter whose subject is the
+   interface with renal disease, and the two largest dialysis statin trials are not mentioned.
+
+### Table 101.4, Intravenous Glycoprotein IIb/IIIa Inhibitors for Unstable Angina/NSTEMI, STEMI, PCI (p. 1884)
+
+Four columns, the CKD column asterisked. Three agents. The asterisked footnote is not inside the crop.
+
+- Abciximab. Use: adjunct to PCI, 0.25 mg/kg IV bolus over at least 1 min, 10-60 min before start of PCI, then
+  0.125 mcg/kg/min (not to exceed 10 mcg/min) continuous IV infusion for 12 hr. Unstable angina with PCI planned
+  within 24 hr, 0.25 mg/kg IV bolus over at least 1 min, then 0.125 mcg/kg/min (not to exceed 10 mcg/min) IV
+  infusion for 18-24 hr concluding 1 hr after PCI. CKD: no specific dose adjustments; abciximab should also be
+  considered as adjunctive therapy in patients with ACS on dialysis; in CKD, safety of abciximab has been shown
+  for creatinine levels above 152.5 micromol/L; although increased bleeding with abciximab in patients with CKD
+  has been reported, other studies have shown no increase in bleeding for CKD versus no CKD for abciximab in PCI.
+  Pharmacology: metabolism unknown, but likely by the reticuloendothelial system; CYP450 unknown involvement;
+  excretion urine.
+- Eptifibatide. Use: ACS 180 mcg/kg IV bolus, then 2 mcg/kg/min IV for up to 72 hr. PCI 180 mcg/kg IV, then a
+  continuous infusion at 2 mcg/kg/min with another 180 mcg/kg IV bolus 10 min after first bolus; continue
+  infusion for at least 12 hr. CKD: creatinine clearance below 50 mL/min and ACS, 180 mcg/kg IV then continuous
+  infusion 1 mcg/kg/min; safety and use during hemodialysis is not established. Pharmacology: metabolism other,
+  minimal; CYP450 unknown involvement; excretion urine 50 percent.
+- Tirofiban. Use: in patients undergoing PCI, tirofiban is not recommended as an alternative to abciximab.
+  ACS 0.4 mcg/kg/min IV for 30 min, then 0.1 mcg/kg/min IV for 48-108 hr. PCI, continue 0.1 mcg/kg/min IV
+  through procedure and for 12-24 hr after. CKD: creatinine clearance below 30 mL/min and ACS, reduce dose to
+  50 percent of normal rate; safety and use during hemodialysis not established. Pharmacology: excretion urine
+  65 percent (primarily unchanged), feces 25 percent (primarily unchanged).
+
+Already held: nothing, and nothing is needed.
+
+What the table alone gives: nothing for this engine.
+
+Wrong, internally inconsistent or superseded:
+1. The CKD column carries an asterisk and the footnote it points to is not in the crop. Every renal statement
+   in the table is therefore qualified by something nobody has read.
+2. The abciximab safety statement is anchored to "creatinine levels above 152.5 micromol/L", which is a
+   conversion of 1.725 mg/dL and reads as a precision the underlying study did not have.
+3. The tirofiban regimen printed is the 0.4 then 0.1 mcg/kg/min schedule. The high-bolus regimen in general use
+   is not in the table. Check the label before quoting either.
+4. "Tirofiban is not recommended as an alternative to abciximab" is placed in the USE column, where every other
+   cell in the table holds a dose.
+
+### Table 101.5, Antithrombotic Agents for Acute Coronary Syndromes and Other Thrombotic Indications in Patients with Chronic Kidney Disease (p. 1885) [PARTIAL]
+
+Four columns as above. The crop ends with the word "Continued" under the dabigatran row, so the table runs onto
+a page the crop set does not hold. Three section headers and four agents are legible.
+
+Indirect Factor Xa Inhibitors
+- Unfractionated heparin. Use: recommended dosage and desired aPTT values as per institutional protocol;
+  PCI 60-100 units/kg IV given once, target ACT 250-350 sec; in patients receiving a glycoprotein IIb/IIIa
+  inhibitor, give 50-70 units/kg IV to target ACT 200 sec; STEMI adjunct treatment, streptokinase use,
+  800 units/hr when below 80 kg body weight or 1000 units/hr when above 80 kg body weight; start 5000 units IV,
+  adjust dose to target aPTT 50-75 sec; NSTEMI 12-15 units/kg/hr IV; start 60-70 units/kg IV, max 5000 units
+  bolus, max rate 1000 units/hr; adjust dose to target aPTT 50-75 sec. CKD: in patients with CKD, suggested
+  starting dose of heparin is 50 IU/kg bolus, then 18 IU/kg/hr; monitor aPTT level and adjust accordingly as per
+  institutional protocol. Pharmacology: metabolism liver (partial); metabolites none; excretion urine.
+- Low-molecular-weight heparin (e.g., enoxaparin). Use: unstable angina, non-Q-wave myocardial infarction,
+  1 mg/kg subcutaneously twice daily; STEMI aged below 75 years, 30 mg IV bolus plus 1 mg/kg subcutaneously,
+  then 1 mg/kg subcutaneously every 12 hr; PCI, additional 0.3 mg/kg IV bolus if last subcutaneous
+  administration given more than 8 hr before balloon inflation; STEMI aged above 75 years, 0.75 mg/kg
+  subcutaneously every 12 hr (no IV bolus). CKD: CrCl below 30 mL/min, STEMI aged below 75 years, 30 mg IV bolus
+  plus 1 mg/kg subcutaneously, then 1 mg/kg subcutaneously once a day; STEMI aged above 75 years, 1 mg/kg
+  subcutaneously once a day. Pharmacology: excretion urine 40 percent.
+
+Direct Factor Xa Inhibitor
+- Fondaparinux. Use: unstable angina/NSTEMI; conservative strategy, 2.5 mg subcutaneously once daily; during
+  PCI, add unfractionated heparin 50-60 units/kg IV bolus for prophylaxis of catheter thrombosis. CKD:
+  CrCl 30-50 mL/min, use with caution; CrCl below 30 mL/min, not indicated. Pharmacology: excretion urine
+  (primarily unchanged).
+
+Direct Thrombin Inhibitors
+- Bivalirudin. Use: intended for use with aspirin 300-325 mg/day; 0.75 mg/kg IV bolus initially, followed by
+  continuous infusion at rate of 1.75 mg/kg/hr for duration of procedure; perform ACT 5 min after bolus dose;
+  administer additional 0.3 mg/kg bolus if necessary; may continue infusion following PCI beyond 4 hr (optional
+  post-PCI, at discretion of treating healthcare provider) initiated at rate of 0.2 mg/kg/hr for up to 20 hr as
+  needed. CKD: CrCl 10-29 mL/min, usual bolus dose, then initial infusion of 1 mg/kg/hr IV up to 4 hr;
+  hemodialysis, usual bolus dose, then initial infusion of 0.25 mg/kg/hr IV up to 4 hr; bivalirudin is a direct
+  thrombin inhibitor with specific dosing adjustments for patients on dialysis and should be preferentially
+  considered. Pharmacology: dialysable, with 25 percent reduction in levels; excretion urine.
+- Dabigatran. Use: indicated for prevention of stroke and thromboembolism associated with nonvalvular atrial
+  fibrillation; CrCl above 30 mL/min, 150 mg by mouth twice daily. CKD: CrCl 15-30 mL/min, 75 mg by mouth twice
+  daily; CrCl below 15 mL/min or hemodialysis, not indicated; for patients currently taking dabigatran, wait
+  12 hr (CrCl at or above 30 mL/min) or 24 hr (CrCl below 30 mL/min) after the last dose before initiating
+  treatment with a parenteral anticoagulant; if possible, discontinue dabigatran 1-2 days (CrCl at or above
+  50 mL/min) or 3-5 days (CrCl below 50 mL/min) before invasive or surgical procedures because of increased risk
+  of bleeding. Pharmacology: metabolism liver esterases and microsomal carboxylesterases; excretion feces
+  7 percent, urine 86 percent.
+
+Already held: nothing, and nothing is needed.
+
+What the table alone gives: nothing for this engine.
+
+Wrong, internally inconsistent or superseded:
+1. Fondaparinux is filed under a heading that reads "Direct Factor Xa Inhibitor". Fondaparinux is an indirect
+   factor Xa inhibitor; it has no activity without antithrombin. The two agents the table correctly calls
+   indirect, heparin and enoxaparin, work by the same mechanism. The heading is wrong and the error is a
+   classification error that a fellow would carry out of the room.
+2. The crop ends at "Continued", so rivaroxaban, apixaban, edoxaban and warfarin, if present, are on a page
+   nobody has read. Nothing can be said about the table's coverage of the direct oral anticoagulants.
+
+### Table 101.7, Selected Anti-Arrhythmics in Patients with Chronic Kidney Disease (p. 1890)
+
+Four columns as above. Four agents.
+
+- Amiodarone. Use: acute ventricular and acute and chronic atrial arrhythmias. First rapid 150 mg over 10 min
+  (15 mg/min); followed by slow 360 mg over 6 hr (1 mg/min); maintenance infusion 540 mg over the remaining
+  18 hr (0.5 mg/min); oral 800-1600 mg/day in divided doses until a total of 10 g has been given, then
+  200-400 mg/day. CKD: no specific dose adjustments. Pharmacology: eliminated primarily by hepatic metabolism
+  and biliary excretion; negligible renal excretion.
+- Dronedarone. Use: atrial fibrillation/atrial flutter, 400 mg orally twice a day with morning and evening
+  meals. CKD: no specific dose adjustments. Pharmacology: extensively metabolized by the liver.
+- Dofetilide. Use: atrial fibrillation/atrial flutter, 500 mcg p.o. bid initially; QTc interval should be
+  measured 2-3 hr after the initial dose; if the QTc rises more than 15 percent of baseline, or if the QTc is
+  above 500 msec (550 msec in patients with ventricular conduction abnormalities), dofetilide should be
+  adjusted; continued monitoring for doses 2-5: QTc interval must be determined 2-3 hr after each subsequent
+  dose of dofetilide for in-hospital doses 2-5; if the measured QTc is above 500 msec (550 msec in patients
+  with ventricular conduction abnormalities) dofetilide should be stopped. CKD: CrCl above 60 mL/min, 500 mcg
+  bid; 40-60 mL/min, 250 mcg twice daily; 20-39 mL/min, 125 mcg twice daily; below 20 mL/min, contraindicated.
+  Pharmacology: hepatic metabolism accounts for 20-30 percent, 70-80 percent renal elimination.
+- Sotalol. Use: atrial fibrillation/atrial flutter, 80-160 mg orally twice a day. CKD: CrCl 30-59 mL/min, the
+  dosage interval should be increased to 24 hr; CrCl 10-29 mL/min, the dosage interval should be increased to
+  36-48 hr; CrCl less than 10 mL/min, dose should be individualized. Pharmacology: excreted unchanged in the
+  kidney; removed with dialysis.
+
+Footnote: CKD, chronic kidney disease; CrCl, creatinine clearance.
+
+Already held: nothing. Neither pocket holds an antiarrhythmic input.
+
+What the table alone gives: the dofetilide ladder and the sotalol interval ladder are the two clean,
+renally-indexed dosing ladders in the two chapters, and they are the clearest teaching example of a drug whose
+dose is set by the kidney. Carded at S in Part 2 for that purpose only, with no rule behind them.
+
+Wrong, internally inconsistent or superseded:
+1. The dofetilide bands are "above 60", "40-60", "20-39" and "below 20" mL/min. The value 60 falls in two bands
+   and the interval between 39 and 40 falls in none. A dosing ladder has to partition.
+2. Dronedarone's CKD column says "no specific dose adjustments" and the pharmacology column says it is
+   extensively metabolized by the liver, with no mention of the creatinine rise it causes by blocking tubular
+   creatinine secretion, which is the one thing about dronedarone a cardiorenal reader needs.
+
+### Table 49.1, Demographics and Comorbidities of Patients Hospitalized with Acute Heart Failure from Selected Studies (p. 948)
+
+Seven study columns: ADHERE (n = 187,565, US), OPTIMIZE-HF (n = 48,612, US), PERNA et al. (n = 2974,
+Argentina), EHFS II (n = 3580, Europe), ATTEND (n = 4841, Japan), DAMASCENO (n = 1006, Africa), REPORT-HF
+(n = 18,102, Global).
+
+Age (years): 75, 73, 68, 70, 73, 52, 67.
+Male (percent): 48, 48, 59, 61, 58, 49, 61.
+Preserved EF (percent): 53, 51, 26, 52, 47, 25, 45.
+Prior HF (percent): 76, 88, 50, 63, 36, dash, 57.
+
+Medical History
+Coronary artery disease: 57, 50, blank, 54, N/A, blank, 48 percent.
+Myocardial infarction: 30, N/A, 22, blank, N/A, blank, N/A percent.
+Hypertension: 74, 71, 66, 62, 69, 56, 64 percent.
+Atrial fibrillation or flutter: 31, 31 (asterisked), 27, 39, 40, 18, 31 percent.
+Chronic kidney disease: 30, 20, 10, 17, N/A, 8, 20 percent.
+Diabetes: 44, 42, 23, 33, 34, 11, 37 percent.
+COPD/asthma: 31, 34, 15, 19, 12, N/A, N/A percent.
+
+Data-from note names ADHERE (Q1 2006 benchmark report), OPTIMIZE-HF (Gheorghiade, JAMA 2006;296:2217),
+Perna (Am Heart J 2006;151:84), EHFS II (Nieminen, Eur Heart J 2006;27:2725), ATTEND (Sato, Am J Cardiol
+2013;111:1019, plus a personal communication), AFRICA (Damasceno, Arch Intern Med 2012;172:1386) and REPORT-HF
+(Tromp, Lancet Global Health 2020;8:e411).
+
+Already held: the base holds no prevalence table for acute heart failure comorbidity, and the cardiorenal
+pocket builds no prevalence weighting of its own, so nothing here duplicates an existing card. What the base
+does already hold about the kidney in this population is better: `2006-baseline-renal-function-CHARM.md` and
+`2005-ADHERE-risk-tree.md` carry outcomes and not simply a prevalence.
+
+What the table alone gives: one line worth having, that chronic kidney disease was recorded in 8 to 30 percent
+of patients admitted with acute heart failure across seven registries on five continents. That is a range of
+counts, not a pooled figure, and it is quoted as a range with its denominators or not at all. See Part 2.
+
+Wrong, internally inconsistent or superseded:
+1. The OPTIMIZE-HF atrial fibrillation cell reads "31*%" and no asterisked footnote exists under the table.
+   The footnote is either missing or on another page.
+2. The DAMASCENO column header carries an investigator's name and the data-from note calls the same study
+   AFRICA. Six columns carry a registry acronym and one carries a surname.
+3. Cells are left blank in some places and marked N/A in others, with no key distinguishing them. Six cells are
+   blank, four are N/A and one is an em-rule, for what appear to be the same thing.
+4. ADHERE's n of 187,565 here is the same figure Table 49.5 gives and three times Table 49.3's 65,275.
+5. ATTEND is n = 4841 here and 4,837 in Table 49.5.
+6. The Damasceno column's mean age of 52 sits beside six columns of 67 to 75 with no note that it is a
+   different population; a reader taking the row as a list of comparable figures gets a false impression of
+   acute heart failure's age distribution. The chapter's prose presumably says so; the table does not.
+
+### Table 49.4, Considerations Prior to Discharge after Acute Heart Failure Hospitalization (p. 958)
+
+A two-block checklist, no columns.
+
+Recommended for all heart failure patients: exacerbating factors addressed; near-optimal volume status
+observed; transition from intravenous to oral diuretic successfully completed; patient and family education
+completed, including clear discharge instructions; LVEF documented; smoking cessation counseling initiated;
+near-optimal pharmacologic therapy achieved, including ACE inhibitor and beta blocker (for patients with
+reduced LVEF), or intolerance documented; follow-up clinic visit scheduled, usually for 7-10 days.
+
+Should be considered for patients with advanced heart failure or recurrent admissions for heart failure:
+oral medication regimen stable for 24 hr; no intravenous vasodilator or inotropic agent for 24 hr; ambulation
+before discharge to assess functional capacity after therapy; plans for post-discharge management (scale
+present in home, visiting nurse or telephone follow up generally no longer than 3 days after discharge);
+referral for disease management, if available.
+
+Footnote: ACE, angiotensin-converting enzyme; LVEF, left ventricular ejection fraction. Adapted from Heart
+Failure Society of America; Lindenfeld J, Albert NM, et al. HFSA 2010 comprehensive heart failure practice
+guideline. J Card Failure 2010;16(6):e1-e194.
+
+Already held, from a better source: `01-decongestion-trials/2022-STRONG-HF.md` is the trial that answers this
+table's two central questions, what the drug target at discharge is and when the patient is seen again, and it
+answers both differently.
+
+What the table alone gives: nothing worth carding. The checklist is a 2010 guideline reprint and the guideline
+it reprints has been superseded twice.
+
+Wrong, internally inconsistent or superseded:
+1. The pharmacologic target is an ACE inhibitor and a beta blocker. Two of the four pillars of HFrEF therapy
+   are missing, as they are from Table 101.6, and this checklist is the surface on which a discharge decision
+   is actually made.
+2. Follow-up "usually for 7-10 days" against STRONG-HF, carded.
+3. "Near-optimal volume status observed" is the only congestion criterion and it names no measurement, no
+   weight target and no natriuretic peptide, in a chapter whose own Table 49.6 escalates diuretics through
+   five tiers.
+4. The whole table is HFSA 2010. By the owner's standing rule it is a divergence to record and never a line
+   to leave in use.
+
+### Table 49.5, Outcomes in Acute Heart Failure Patients from Selected Trials and Registries (p. 960)
+
+Five columns: STUDY, PATIENTS (N), RE-HOSPITALIZATION, and under a spanning MORTALITY head, IN-HOSPITAL and
+POST-DISCHARGE. Two blocks.
+
+Trials
+- ASCEND-HF, 7,141. Rehospitalization 6 percent at 30 days. In-hospital blank. Post-discharge 13 percent at 6 mo.
+- EVEREST, 4,133. 12 percent at 30 days. 3 percent. 26 percent at 9.9 mo.
+- RELAX-AHF, 1,161. 9 percent at 60 days. Blank. 9 percent at 6 mo.
+- RELAX-AHF-2, 6,545. 19 percent hospitalization for HF or renal failure at 6 mo. Blank. 12 percent at 6 mo.
+- TRUE-HF, 2,157. 7 percent HF hospitalization at 30 days. Blank. 21 percent CV death at 15 mo.
+
+Registries
+- Lee (Canada), 4,031. N/A. 8.7 percent. 10.6 percent 30 days; 31 percent 1 year.
+- ADHERE (US), 187,565. N/A. 3.8 percent. N/A.
+- OPTIMIZE-HF (US), 41,267. 30 percent at 60-90 days. 3.8 percent. 8.0 percent at 60-90 days.
+- Tavazzi (Italy), 2,807. 38.1 percent at 6 months. 7.3 percent. 12.8 percent at 6 months.
+- EHFS II (EU), 3,580. N/A. 6.7 percent. N/A.
+- ATTEND (Japan), 4,837. N/A. 6.3 percent. N/A.
+- Damasceno (sub-Saharan Africa), 1,006. 9 percent at 60 days (all cause). 4.2 percent. 18 percent at 6 months.
+
+The data-from note cites O'Connor (ASCEND-HF), Konstam (EVEREST), Teerlink (RELAX-AHF), "Teerlink MM" (serelaxin,
+N Engl J Med 2019;381:716), Packer (TRUE-HF), Lee, ADHERE, Gheorghiade, Tavazzi, Nieminen, Sato, Damasceno.
+
+Already held: nothing directly. The base's own in-hospital mortality anchor is the ADHERE tree
+(2.1 to 21.9 percent by node), which is better than a single 3.8 percent because it is conditional on the
+patient in front of you.
+
+What the table alone gives: the spread of in-hospital mortality across registries, 3.8 to 8.7 percent, with the
+denominators. That is worth one line in an existing card, as the figure a teacher needs when a fellow asks how
+often these patients die in the hospital. Carded at S in Part 2 as a range with denominators, never pooled.
+
+Wrong, internally inconsistent or superseded:
+1. OPTIMIZE-HF is 41,267 here and 48,612 in Tables 49.1 and 49.3.
+2. ATTEND is 4,837 here and 4,841 in Table 49.1.
+3. The RELAX-AHF-2 report is cited under "Teerlink MM". The first author of RELAX-AHF is Teerlink JR, and the
+   same chapter's Figure 49.11 cites the identical pages under a different name. One of the two is a
+   misattribution.
+4. Five of the twelve in-hospital mortality cells are blank rather than N/A, with no key.
+5. The mortality endpoints are not comparable across rows: all-cause at 6 months in one row, cardiovascular
+   death at 15 months in another, with the two printed in the same column. A column head of POST-DISCHARGE over
+   two different endpoints invites exactly the comparison it cannot support.
+
+### The KDIGO staging table inside the Figure 101.7 crop (Figure 101.8, p. 1879)
+
+The `ch101_F_101-8.jpg` crop holds only the caption of Figure 101.8; the staging table itself is at the foot of
+the `ch101_F_101-7.jpg` crop and is cut off after stage 2.
+
+Three columns: Stage, Serum creatinine, Urine output.
+- Stage 1: 1.5-1.9 times baseline or an increase of at least 0.3 mg/dl (at least 26.5 mmol/L). Urine output
+  below 0.5 mL/kg/h for 6-12 h.
+- Stage 2: 2.0-2.9 times baseline. Urine output below 0.5 mL/kg/h for more than 12 h.
+- Stage 3: not in the crop.
+
+Caption (from the 101.8 crop): "Stages of acute kidney injury according to the KDIGO classification",
+adapted from the KDIGO AKI Work Group, Kidney Int Suppl 2012;17:1-138.
+
+Already held, from a better source: `04-kidney-modifiers/topic-KDIGO-AKI-definition.md` holds the definition
+and all three stages from the KDIGO full text, in the correct units. The plate adds nothing and is wrong.
+
+Wrong: the stage 1 rise is printed as "at least 26.5 mmol/L". KDIGO's figure is 26.5 micromol/L, which is what
+0.3 mg/dL converts to. A thousandfold unit error, and it sits beside the correct mg/dL figure in the same
+parenthesis, which is what makes it findable.
+
+---
+
+## Part 2: what is now carded-worthy
+
+Everything below is tagged S. No line here may be tagged V, because Braunwald 12e is a secondary source and
+none of these numbers was read in a primary report. Each line names the book, as the base's rule requires of a
+dose only a textbook table gives. Nothing is invented, and nothing is carried from a row this file marks wrong.
+
+### Into `03-low-output-inotropes/`, as a new section of an existing card or as one new file
+
+The subject has no dosing card today and the index already says so. The cleanest home is a new section inside
+`2002-OPTIME-CHF.md` headed "Dosing as the book states it", because the base's brief is one file per study and
+a dosing table is not a study. If the owner prefers a file, it is `topic-iv-vasoactive-dosing.md`.
+
+- Nitroglycerin, intravenous: initial 20 mcg/min, effective range 40-400 mcg/min. Tolerance with continuous use
+  after 24 hr. [S, Braunwald 12e Table 49.7]
+- Isosorbide dinitrate, intravenous: initial 1 mg/hr, effective range 2-10 mg/hr. Tolerance with continuous use
+  within 24 hr. [S, Braunwald 12e Table 49.7]
+- Nitroprusside: initial 0.3 mcg/kg/min, effective range 0.3-5 mcg/kg/min, usually below 4 mcg/kg/min.
+  Table 101.6 of the same book prints this drug in mg/kg/min and is a thousandfold wrong; the microgram figure
+  is the one to use and the discrepancy is recorded in the card. [S, Braunwald 12e Table 49.7]
+- Dobutamine: effective range 2-20 mcg/kg/min, for inotropy and vasodilation. The initial dose is contested
+  within the book, 1-2 mcg/kg/min in Table 49.7 and 5.0 mcg/kg/min in Table 101.6, and no initial dose is carded
+  until one of the two is checked against a label. [S, Braunwald 12e Tables 49.7 and 101.6]
+- Dopamine: 2-4 mcg/kg/min for inotropy and vasodilation; 5-20 mcg/kg/min for inotropy and vasoconstriction.
+  The card says beside it that ROSE-AHF found no renal benefit at the low range, since the base already holds
+  that trial. [S, Braunwald 12e Table 49.7]
+- Milrinone: bolus 25-75 mcg/kg over 10-20 min, which some clinicians omit and which is not recommended in the
+  hypotensive patient; infusion 0.10-0.75 mcg/kg/min; renally excreted. [S, Braunwald 12e Table 49.7]
+- Milrinone in renal impairment, infusion rate by creatinine clearance in mL/min/1.73 m2: above 50, no change;
+  50, 0.43; 40, 0.38; 30, 0.33; 20, 0.28; 10, 0.23; 5, 0.2 mcg/kg/min. [S, Braunwald 12e Table 101.6]
+- Epinephrine: 0.05-0.5 mcg/kg/min, for vasoconstriction and inotropy. [S, Braunwald 12e Table 49.7]
+- Norepinephrine: 0.2-1.0 mcg/kg/min, for vasoconstriction and inotropy. [S, Braunwald 12e Table 49.7]
+- Withheld on purpose, with the reason recorded in the card: levosimendan (the printed infusion range is
+  tenfold its trials), nesiritide (dosing with no result, against ROSE-AHF and ASCEND-HF) and enoximone (not
+  approved in all countries and not reachable by any input this engine has).
+
+Note for whoever writes these: the pocket has no vasoactive input, so none of these lines may become a rule.
+They are a card the right rail can quote and a slide can carry, and the vacant cell at Hypoperfused by
+Neurohormonal stays vacant until the pocket gains the input, because a bed nothing can raise is the defect this
+project is written against.
+
+### Into `01-decongestion-trials/2011-DOSE.md`, as a section headed "Rates the trial did not randomise"
+
+DOSE randomised bolus against infusion and low against high. It did not state infusion rates for the other
+loop agents, and the base has no other source for them.
+
+- Furosemide infusion 5-40 mg/hr; bumetanide infusion 0.5-2 mg/hr with a stated ceiling of 2-4 mg/hr for
+  2-4 hours; torsemide infusion 5-20 mg/hr. [S, Braunwald 12e Table 49.6]
+- Metolazone 2.5-10 mg once daily, described as more potent below a creatinine clearance of 30 mL/min;
+  chlorothiazide 250-500 mg IV or 500-1000 mg po. [S, Braunwald 12e Table 49.6]
+- Ultrafiltration 200-500 mL/hr, adjusted to clinical response. [S, Braunwald 12e Table 49.6]
+- The same table's acetazolamide row is wrong by three orders of magnitude and its dopamine and spironolactone
+  lines are contradicted by trials this base already cards. That sentence belongs in the card, because a card
+  that quotes a plate has to say what else was on it.
+
+### Into `04-kidney-modifiers/00-INDEX.md` or the CHARM card, one sentence
+
+- Chronic kidney disease was recorded in 8 to 30 percent of patients admitted with acute heart failure across
+  seven registries, the lowest in 1006 patients in sub-Saharan Africa and the highest in 187,565 in the United
+  States. Quoted as a range with its denominators and never pooled, as the base's prevalence rule requires.
+  [S, Braunwald 12e Table 49.1]
+
+### Into `04-kidney-modifiers/2005-ADHERE-risk-tree.md`, as two sentences
+
+- In-hospital mortality in acute heart failure ranged from 3.8 percent in 187,565 United States registry
+  patients to 8.7 percent in 4031 Canadian ones, across seven registries. The ADHERE tree's own 2.1 to 21.9
+  percent split is the figure to teach, because it is conditional on the patient rather than averaged over a
+  country. [S, Braunwald 12e Table 49.5]
+- Seven published risk models in acute heart failure put urea nitrogen or creatinine, or both, among a handful
+  of predictors in six of seven, and none reaches a c-index of 0.81. The kidney is in every model and no model
+  discriminates well. [S, Braunwald 12e Table 49.3]
+
+### Into a cardiorenal teaching card, the beta blocker line
+
+- Hemodialysis reduces blood levels of atenolol, acebutolol and nadolol; levels of carvedilol and labetalol do
+  not change significantly. [S, Braunwald 12e Table 101.2, footnote]
+
+### Into `02-physiology-electrolytes/topic-potassium-in-heart-failure.md`, as a section on the binders
+
+The base holds the potassium thresholds and nothing about what is given for them.
+
+- Patiromer 8.4 g po once daily, advancing up to 25.2 g daily, taken 3 hours away from other medications, and
+  usable in heart failure, chronic kidney disease and end-stage renal disease. [S, Braunwald 12e Table 101.6]
+- Sodium zirconium cyclosilicate 5 or 10 g po once daily, taken 2 hours away from other medications, same three
+  populations. [S, Braunwald 12e Table 101.6]
+- Neither entry carries an outcome in the table. The card says so, because the base's rule is that dosing with
+  no result beside it is the shape of claim this project refuses.
+
+### Into a renal dosing teaching card, as the clean example
+
+- Dofetilide by creatinine clearance: above 60 mL/min, 500 mcg twice daily; 40-60, 250 mcg twice daily; 20-39,
+  125 mcg twice daily; below 20, contraindicated. The bands as printed overlap at 60 and leave a gap between
+  39 and 40, which is itself the teaching point about reading a dosing ladder. [S, Braunwald 12e Table 101.7]
+- Sotalol by creatinine clearance: 30-59 mL/min, dosing interval to 24 hr; 10-29, to 36-48 hr; below 10,
+  individualise. [S, Braunwald 12e Table 101.7]
+- Digoxin in chronic kidney disease 0.125 mg po daily or every other day, against 0.25 mg daily; half-life in
+  anuric patients 3.5-5 days; not effectively removed by dialysis. [S, Braunwald 12e Table 101.6]
+
+### One figure, from a figure the earlier seat recorded as read
+
+- Cardiogenic shock accounted for 4 percent of acute heart failure presentations in the EuroHeart Failure
+  Survey II, and is more common in tertiary care settings. This is chapter prose visible in the right-hand
+  column of the `ch49_F_49-6.jpg` crop, not a table. It is a secondary citation of EHFS II, so it is S, and it
+  should be replaced by the registry's own report before it reaches a slide. [S, Braunwald 12e chapter 49 text]
+
+### What is explicitly not carded, and why
+
+- Everything in Tables 101.1, 101.3, 101.4 and 101.5. Neither pocket holds an antiplatelet, lipid or
+  anticoagulant input, so every line in those four tables would be a card nothing can read.
+- The VMAC pulmonary capillary wedge pressure changes and the VERITAS dyspnea areas under the curve. Both trials
+  have open abstracts and would be carded V; carding them at S from a plate would be the abstract-level
+  discipline applied one search too early, which this file's own rules warn against.
+- Every c-index in Table 49.3 except as the one aggregate sentence above. The base builds no risk score.
+- Table 49.2 in its entirety. A list of symptoms and signs needs no source, and the two items in it that carry
+  numbers elsewhere, proportional pulse pressure and the hypoperfusion signs, are already carded V from primary
+  reports.
+
+---
+
+## Part 3: what the prose would still give that these tables cannot
+
+Plainly, as a list, so the owner can decide whether exporting chapters 49 and 101 in full is worth the effort.
+
+1. The denominator for everything in Table 49.6. The table escalates through five tiers of diuretic and names
+   no criterion for moving between them. The prose will say what "refractory" means in that chapter, and that
+   definition is what the base needs for `r-resistant`, whose loop dose threshold is tagged U today precisely
+   because no card defines resistance.
+
+2. Which of the two dobutamine starting doses the chapter believes. Table 49.7 says 1-2 mcg/kg/min, Table 101.6
+   says 5.0 and says below 5.0 may cause hypotension. One of the two is a typographical accident and the prose
+   will almost certainly use one of them in a sentence.
+
+3. The reasoning behind the acetazolamide row. The plate files it under alkalosis; ADVOR tested it for
+   decongestion. The prose says which reading the chapter holds, and whether ADVOR is discussed at all.
+
+4. What the chapter says about the four pillars. Table 101.6 and Table 49.4 both omit mineralocorticoid
+   receptor antagonists, and Figure 101.14's abbreviation list omits them too. Either the chapter is silent on
+   MRAs in CKD, which is itself a finding, or the prose carries the position and the tables lost it.
+
+5. The response criterion. Nothing in either chapter's tables says when a diuretic dose should rise, and the
+   base holds PUSH-AHF and the ENACT-HF protocol, which both answer by urine sodium or urine output at a stated
+   hour. The prose is where a textbook states its own threshold, and whether the chapter has one is unknown.
+
+6. Everything about type 2, type 3, type 4 and type 5 cardiorenal syndrome. The pocket's map is declared heart
+   to kidney, types 1 and 2. Chapter 101 is the chapter that would define all five, and not one table does.
+
+7. The whole of chapter 101's pathophysiology. Figures 101.12, 101.13 and 101.14 are the chapter's three
+   mechanism drawings, and two of the three crops carry only a caption. The prose around them is where the
+   chapter argues for the mechanism, and the base's mosaic couplings are exactly the kind of claim that needs
+   that argument.
+
+8. The second page of three tables. Table 49.8 stops after four trials from 2002 to 2007, Table 101.1 stops
+   after the antiplatelet block, and Table 101.5 ends with the word "Continued". Whatever the chapter says about
+   DOSE, CARRESS-HF, ASCEND-HF, RELAX-AHF, statins in dialysis and the direct oral anticoagulants is on pages
+   nobody has.
+
+9. Stage 3 of the KDIGO staging table, and the asterisked footnote of Table 101.4, and the asterisk on
+   OPTIMIZE-HF's atrial fibrillation figure in Table 49.1. Three footnotes that qualify printed numbers and
+   that nobody has read.
+
+10. The numbers the chapter quotes in running text and not in a table. One was found by accident in the margin
+    of a figure crop, the 4 percent cardiogenic shock figure from EHFS II. A chapter has dozens of those and the
+    crops carry them only where a figure happens to sit beside a text column.
+
+11. What the chapter says about dialysis and ultrafiltration as decongestion. Table 49.6 names both as the last
+    tier and gives one a rate and the other nothing. CARRESS-HF is carded; whether the chapter accepts it is
+    unknown.
+
+12. Whether the chapter itself flags any of the errors in this file. Four unit and dose errors in two chapters
+    is a high rate, and an erratum or a correcting sentence in the prose would change how the rest of the
+    tables should be trusted.
+
+A practical note on the second-best option. The figure crops carry chapter prose in their margins wherever a
+figure sits beside a text column. The `ch49_F_49-6.jpg` crop alone carries most of two subsections, Severity and
+the start of Acuity. If a full export is not possible, re-cropping the existing source at full page width rather
+than figure width would recover several hundred words of chapter 49 prose at no extra cost, and that is the
+cheapest thing on this list.
+
+---
+
+## Part 4: corrections to the earlier seat
+
+The earlier seat's reading of these plates is accurate. All four of its reported errors were checked against the
+crops at high magnification and all four hold.
+
+1. Figure 101.8 KDIGO table, stage 1 rise printed as 26.5 mmol/L where KDIGO's figure is 26.5 micromol/L.
+   HOLDS. Verified in the `ch101_F_101-7.jpg` crop, which is where the table body actually sits. One
+   refinement: the `ch101_F_101-8.jpg` crop carries only the caption, and the table in the 101.7 crop is cut off
+   after stage 2, so stage 3 has never been seen by anyone working from these files.
+
+2. Table 101.6, nitroprusside in mg/kg/min. HOLDS. Verified at seven times magnification: the cell reads
+   "0.25-0.8 mg/kg/min IV". The seat's reasoning that the fault is in 101.6 and not in 49.7 is confirmed
+   independently: Table 49.7 reads "0.3 mcg/kg/min" and "0.3-5 mcg/kg/min (usually below 4 mcg/kg/min)" at five
+   times magnification, with the micro sign legible in all three places.
+
+3. Table 49.7, levosimendan infusion printed as 0.5-2.0 mcg/kg/min. HOLDS as a transcription. The plate does
+   print 0.5-2.0 mcg/kg/min, with a 12-24 mcg/kg bolus over 10 min before it. The seat's own caveat stands and
+   is repeated here: the comparison figure came from a trial summary table read at S and the label has not been
+   opened, so the magnitude of the error is S and the existence of an error is what this file is confident
+   about. The debt remains.
+
+4. Table 49.6, acetazolamide entered as 0.5 under a column headed in mg, with the indication printed as
+   alkalosis. HOLDS, both halves. The column head reads "DOSE (MG)", the cell reads "0.5", the severity column
+   reads "In case of alkalosis", and there is no footnote changing the unit for that row.
+
+Two of the seat's other observations were also checked in passing and hold: Figures 101.12 and 101.14 are
+caption-only crops with no drawing, and Figure 101.7's algorithm is likewise absent from its crop, which holds
+only the caption and the KDIGO staging table.
+
+One addition rather than a correction. The seat's list of plates that are wrong has four entries drawn from
+tables; reading all fifteen tables properly adds these, which nobody had recorded:
+
+5. Table 101.5 files fondaparinux under a heading reading "Direct Factor Xa Inhibitor". Fondaparinux is an
+   indirect inhibitor and has no activity without antithrombin, and the table's own first block correctly calls
+   heparin and enoxaparin indirect. A mechanism error, not a number error.
+
+6. The book contradicts itself about dobutamine's starting dose: 1-2 mcg/kg/min in Table 49.7, 5.0 mcg/kg/min in
+   Table 101.6, with Table 101.6 adding that doses below 5.0 may produce hypotension. Neither row can be cited
+   without the other.
+
+7. Table 101.6's dobutamine cell states three different ranges in one cell: 5.0-15, 5.0 initial, and 5-20 with a
+   40 ceiling, all mcg/kg/min.
+
+8. Four sample sizes disagree between tables of the same chapter: ADHERE 65,275 in Table 49.3 against 187,565
+   in Tables 49.1 and 49.5; OPTIMIZE-HF 41,267 in Table 49.5 against 48,612 in Tables 49.1 and 49.3; OPTIME-CHF
+   949 in Table 49.3 against 951 in Table 49.8; ESCAPE 423 in Table 49.3 against 433 in Table 49.8.
+
+9. Table 49.3 prints "SBP" for EFFECT and "Na" for ESCAPE with no direction arrow while every comparable cell
+   carries one. A predictor without a direction is not a predictor.
+
+10. Table 101.2's asterisked footnote is about atenolol, acebutolol, nadolol, carvedilol and labetalol, and the
+    table lists metoprolol, esmolol and carvedilol. Four of the five names in the footnote are not rows.
+
+11. Table 101.7's dofetilide bands overlap at 60 mL/min and leave the interval between 39 and 40 unassigned.
+
+12. Table 101.4's CKD column carries an asterisk whose footnote is not in the crop, so every renal statement in
+    that table is qualified by something unread.
+
+13. Table 49.1 carries an asterisk on one cell, OPTIMIZE-HF's atrial fibrillation figure, with no footnote
+    anywhere under the table.
+
+On the commissioning note's own framing, two corrections. Table 49.8 is "Selected Clinical Trials for Acute
+Heart Failure" and not an inotrope and vasopressor table; the inotropes and the vasopressors are both inside
+Table 49.7, the vasopressors under a heading that reads Inotropes. And Table 49.2 is a symptoms and signs table
+and not a clinical profiles table; the profiles are Figures 49.7 and 49.8, both of which are fully legible in
+their crops.
