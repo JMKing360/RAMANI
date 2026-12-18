@@ -47,11 +47,19 @@ describe("the reasoning the pocket has to teach", () => {
     expect(dry[0]).toBe("dr-tub");
   });
 
-  it("calls a patient resistant only once sodium is not leaving at a real dose", () => {
+  /*
+   * The dose that separates them is the ceiling the HFA 2019 statement gives,
+   * 400 to 600 mg of furosemide a day, and not the 160 the engine invented.
+   * 240 is the top of the usual chronic range, so that patient is still a
+   * patient to give more loop to, and the distal nephron is not yet the answer.
+   */
+  it("calls a patient resistant only once sodium is not leaving at the loop ceiling", () => {
     const lowDose = top({ jvp: "elevated", edema: "present", urine_na: 35, loop_dose: 40 });
-    const highDose = top({ jvp: "elevated", edema: "present", urine_na: 35, loop_dose: 240 });
+    const usualDose = top({ jvp: "elevated", edema: "present", urine_na: 35, loop_dose: 240 });
+    const atCeiling = top({ jvp: "elevated", edema: "present", urine_na: 35, loop_dose: 480 });
     expect(lowDose).not.toContain("rs-tub");
-    expect(highDose).toContain("rs-tub");
+    expect(usualDose).not.toContain("rs-tub");
+    expect(atCeiling).toContain("rs-tub");
   });
 
   it("puts the chloride in play when it is low", () => {
@@ -595,7 +603,7 @@ describe("shock is named by its definition, and the cell names the mechanism", (
     const p = profile({ chloride: 92 });
     expect(p.cells.find((c) => c.id === "rs-lyte")!.offRow).toBe(true);
     expect(cell("rs-lyte").kind).toBe("secondary");
-    expect(profile({ ...{ jvp: "elevated", edema: "present" }, urine_na: 35, loop_dose: 240, chloride: 92 }).cells.find((c) => c.id === "rs-lyte")!.offRow).toBeUndefined();
+    expect(profile({ ...{ jvp: "elevated", edema: "present" }, urine_na: 35, loop_dose: 480, chloride: 92 }).cells.find((c) => c.id === "rs-lyte")!.offRow).toBeUndefined();
   });
 });
 

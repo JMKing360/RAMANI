@@ -136,28 +136,52 @@ describe("Present mode keeps every can't-miss item", () => {
   });
 
   /*
-   * Three rules are tagged U on purpose: the weight fall in r-overdiuresed and
+   * Two rules are tagged U on purpose: the weight fall in r-overdiuresed and
    * the urine osmolality and sodium pair in r-water-retention have no card in
-   * this base, and since the seat's ruling 8 (17 Dec 2026) neither has the
-   * loop dose of 160 mg a day in r-resistant, which was tagged verified with
-   * no card behind it. No trial the rule cites defines resistance by a daily
-   * dose, so the tag says so and Present mode strips the rule until the HFA
-   * 2019 position statement has been read in full. The list is asserted so
-   * that a new U tag has to be argued for rather than added quietly.
+   * this base. The third was r-resistant, whose loop dose of 160 mg a day was
+   * tagged verified with no card behind it, and the owner supplied the HFA
+   * 2019 position statement on 18 Dec 2026. It defines resistance with no dose
+   * at all, so the 160 was not carded but replaced: the statement's ceiling is
+   * 400 to 600 mg of furosemide a day, the rule fires there, and the patient
+   * below it meets r-loop-below-ceiling instead, which says to double the loop.
+   * The list is asserted so that a new U tag has to be argued for rather than
+   * added quietly.
    */
   it("names exactly the rules whose cut-offs are still uncarded", () => {
     expect(pocket.rules.filter((r) => r.cutoffs === "U").map((r) => r.id).sort())
-      .toEqual(["r-overdiuresed", "r-resistant", "r-water-retention"]);
+      .toEqual(["r-overdiuresed", "r-water-retention"]);
   });
 
-  it("finds the 160 mg of the resistance rule in no card, which is why it is not tagged verified", () => {
+  it("keeps the retired 160 mg out of every card and every rule, and reaches the lecture", () => {
     const { readdirSync, statSync } = require("node:fs") as typeof import("node:fs");
     const walk = (dir: string): string[] => readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? walk(join(dir, f)) : [join(dir, f)]));
     const cards = walk(join(root, "evidence", "cardiorenal")).filter((f) => f.endsWith(".md") && !/00-INDEX|BRIEF/.test(f));
-    // A card that states 160 mg would be a reason to open it and retag; none does.
+    // No card ever stated 160 mg, which is why it could not be carded and had to go.
     expect(cards.filter((f) => /\b160 mg/.test(readFileSync(f, "utf8"))).map((f) => f.slice(root.length + 1))).toEqual([]);
-    expect(JSON.stringify(rule("r-resistant").when)).toContain('"v":160');
-    expect(presentable(pocket).rules.some((r) => r.id === "r-resistant")).toBe(false);
+    expect(JSON.stringify(rule("r-resistant").when)).not.toContain('"v":160');
+    expect(JSON.stringify(rule("r-resistant").when)).toContain('"v":400');
+    expect(rule("r-resistant").cards).toContain("cardiorenal/00-guidelines/2019-HFA-diuretics-position-statement");
+    // The whole point of carding it: the resistant row now lights on the lecture surface.
+    expect(presentable(pocket).rules.some((r) => r.id === "r-resistant")).toBe(true);
+    expect(presentable(pocket).rules.some((r) => r.id === "r-loop-below-ceiling")).toBe(true);
+  });
+
+  /*
+   * The ceiling is the branch, so the two rules partition the non-responding
+   * patient rather than overlapping: below it the move is to double the loop,
+   * at it the move is a second nephron site. A patient who met both would be
+   * told two different things in the same band.
+   */
+  it("puts the ceiling between doubling the loop and adding a second site", () => {
+    const wet = { jvp: "elevated", edema: "present", urine_na: 35 } as const;
+    const at = (loop_dose: number) => computeProfile(pocket, { ...base, ...wet, loop_dose } as never).fired.map((r) => r.id);
+    expect(at(240)).toContain("r-loop-below-ceiling");
+    expect(at(240)).not.toContain("r-resistant");
+    expect(at(480)).toContain("r-resistant");
+    expect(at(480)).not.toContain("r-loop-below-ceiling");
+    // Off a loop diuretic entirely, neither speaks: there is no dose to double.
+    expect(at(0)).not.toContain("r-loop-below-ceiling");
+    expect(at(0)).not.toContain("r-resistant");
   });
 
   it("wires the second study of treating the urine, and says it was not randomized", () => {

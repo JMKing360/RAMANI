@@ -26,6 +26,15 @@
    "10.1016/j.jacc.2008.07.051"
   ]
  },
+ "cardiorenal/00-guidelines/2019-HFA-diuretics-position-statement": {
+  "title": "HFA 2019: the use of diuretics in heart failure with congestion",
+  "pmids": [
+   "30600580"
+  ],
+  "dois": [
+   "10.1002/ejhf.1369"
+  ]
+ },
  "cardiorenal/00-guidelines/2024-KDIGO-CKD": {
   "title": "KDIGO 2024: SGLT2 inhibitors and RAS blockade in chronic kidney disease with heart failure",
   "pmids": [
@@ -40,11 +49,9 @@
  "cardiorenal/01-decongestion-trials/00-INDEX": {
   "title": "Decongestion trials: index",
   "pmids": [
-   "37820896",
-   "30600580"
+   "37820896"
   ],
   "dois": [
-   "10.1002/ejhf.1369",
    "10.3390/jcm13020311"
   ]
  },

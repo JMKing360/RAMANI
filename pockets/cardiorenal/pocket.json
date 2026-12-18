@@ -213,7 +213,7 @@
     "col": "tubular",
     "name": "Distal nephron remodeling",
     "kind": "primary",
-    "teach": "Chronic loop blockade hypertrophies the distal tubule, which reabsorbs what the loop lets through. This is the braking phenomenon and it is the argument for sequential blockade rather than a larger loop dose.",
+    "teach": "Chronic loop blockade drives compensatory reabsorption in the distal nephron, which takes up what the loop lets through. That compensation is measured in people. The hypertrophy usually named as its mechanism is from rats, so teach the braking phenomenon as the human finding it is: an argument for sequential blockade once the loop is at its ceiling, rather than for a larger loop dose.",
     "cards": [
      "cardiorenal/01-decongestion-trials/2022-ADVOR",
      "cardiorenal/01-decongestion-trials/2023-CLOROTIC"
@@ -1239,7 +1239,7 @@
      {
       "f": "loop_dose",
       "op": ">=",
-      "v": 160
+      "v": 400
      }
     ]
    },
@@ -1254,15 +1254,62 @@
     }
    ],
    "grade": "E",
-   "because": "Sodium is not leaving at a dose well above the usual ceiling, which is where a second site has been tested, and both trials that tested one added it to a loop regimen against placebo rather than against a higher loop dose, which is the comparison DOSE made and which favoured the higher dose on several secondary measures.",
+   "alert": "Sodium is not leaving at the loop ceiling, which the Heart Failure Association puts at 400 to 600 mg of furosemide a day. Pushing the loop past it buys no further peak natriuresis, so the next step is a second nephron site: a thiazide first line, then acetazolamide or amiloride.",
+   "because": "This is the branch the position statement draws at the ceiling: a daily loop dose of 400 to 600 mg of furosemide, or 10 to 15 mg of bumetanide, is the maximum above which limited additional natriuresis is expected while side effects keep rising, so sodium still not leaving here is the state in which a second site is the remaining move. The 70 mmol/L is PUSH-AHF's escalation threshold, and the statement's own range for an insufficient response, 50 to 70 mEq/L at 2 hours, contains it. Both trials of a second site added it to a loop regimen against placebo rather than against a higher loop dose, which is the comparison DOSE made and which favoured the higher dose on several secondary measures. The individual ceiling is not knowable from the dose alone: the statement says previous loop exposure, body composition, the degree of overload and kidney function all move it.",
    "cards": [
+    "cardiorenal/00-guidelines/2019-HFA-diuretics-position-statement",
     "cardiorenal/01-decongestion-trials/2023-PUSH-AHF",
     "cardiorenal/01-decongestion-trials/2022-ADVOR",
     "cardiorenal/01-decongestion-trials/2023-CLOROTIC",
     "cardiorenal/01-decongestion-trials/2011-DOSE"
    ],
    "station": 8,
-   "cutoffs": "U"
+   "cutoffs": "V"
+  },
+  {
+   "id": "r-loop-below-ceiling",
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "f": "jvp",
+        "eq": "elevated"
+       },
+       {
+        "f": "edema",
+        "eq": "present"
+       }
+      ]
+     },
+     {
+      "f": "urine_na",
+      "op": "<",
+      "v": 70
+     },
+     {
+      "f": "loop_dose",
+      "op": ">",
+      "v": 0
+     },
+     {
+      "f": "loop_dose",
+      "op": "<",
+      "v": 400
+     }
+    ]
+   },
+   "shift": [],
+   "grade": "P",
+   "alert": "Congested, sodium not leaving, and the loop is still below the ceiling of 400 to 600 mg of furosemide a day. Double the intravenous loop dose and read the response again within 6 hours. A second agent before the loop is maximised accepts the thiazide's electrolyte cost without need.",
+   "because": "A dose that has not reached the ceiling is not a dose that has failed, and the engine used to call this patient resistant at 160 mg a day, a figure no card holds and that the usual chronic range of 40 to 240 mg contains. The position statement's algorithm doubles the loop and reassesses within 6 hours until the ceiling, and only then adds a second site. Graded P and not E because the statement is expert consensus and says its early-intensification concept has not been formally tested in a prospective trial; what is established is the pharmacology under it, a threshold concentration with a log-linear rise to a ceiling in natriuretic response, and DOSE's finding that the higher loop dose was the safer comparison than the ward usually assumes.",
+   "cards": [
+    "cardiorenal/00-guidelines/2019-HFA-diuretics-position-statement",
+    "cardiorenal/01-decongestion-trials/2011-DOSE",
+    "cardiorenal/01-decongestion-trials/2023-PUSH-AHF"
+   ],
+   "station": 8,
+   "cutoffs": "V"
   },
   {
    "id": "r-hypochloremia",
@@ -2367,7 +2414,7 @@
    "label": "Diuretic resistant",
    "values": {
     "urine_na": 35,
-    "loop_dose": 240,
+    "loop_dose": 480,
     "jvp": "elevated",
     "edema": "present"
    },
@@ -3289,7 +3336,7 @@
       "t-resistant"
      ],
      "node": "rs-tub",
-     "say": "Now add day three. Still congested, urine sodium down at thirty five, and the loop dose has been pushed to two forty. The profile moves into the resistant row, and the cell that lights is the tubule. Before you reach for more furosemide, notice that the map is telling you the site is saturated, not that the kidney has given up."
+     "say": "Now add day three. Still congested, urine sodium down at thirty five, and the loop dose has been pushed to four eighty, which is inside the ceiling band of four hundred to six hundred. The profile moves into the resistant row, and the cell that lights is the tubule. Before you reach for more furosemide, notice that the map is telling you the site is saturated, not that the kidney has given up."
     },
     {
      "id": "s12",
