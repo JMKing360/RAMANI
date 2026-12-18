@@ -1539,6 +1539,81 @@ for (const id of REGISTRY) {
 }
 
 /*
+ * Pulling two factors opens the combined differential, and that panel has to
+ * say what this patient's record supports. It did not: with the aldosterone
+ * screen positive it marked Primary aldosteronism "Suspected here" while the
+ * map marked it a recorded culprit in its cells, because the factor's cause
+ * named no rule at all. The marks come off the fired rules, so nothing in
+ * jsdom can tell whether the panel on screen prints them.
+ *
+ * Each pocket names the patient, the two factors and the entity the map
+ * records in that patient, and a pocket with a mosaic and no entry here fails,
+ * so the next pocket is gated the day it is imported.
+ */
+const PULL_READS = {
+  hypertension: {
+    topics: "pa",
+    factors: ["chemical", "volume"],
+    recorded: ["Primary aldosteronism"],
+    why: "the owner's own patient: a suppressed renin with an aldosterone of 10 or more is the recorded fact, and the map files the entity in four cells",
+  },
+  cardiorenal: {
+    topics: "t-congested",
+    factors: ["mf-back", "mf-tubule"],
+    recorded: ["Raised central venous pressure"],
+    why: "a measured central venous pressure of 16 beside a raised JVP is the fact the cause is named for",
+  },
+};
+
+for (const id of REGISTRY) {
+  const pocket = pocketFile(id);
+  if (!pocket.mosaic) continue;
+  const want = PULL_READS[id];
+  if (!want) { fail(`${id.padEnd(13)} has a mosaic and no declared patient for the combined differential`); continue; }
+  const bad = [];
+  const [page, errs] = await open(`${dist}#pocket=${id}&view=mosaic&topics=${want.topics}`, 1440, 1000);
+  const pull = async (f) => {
+    const i = pocket.mosaic.factors.findIndex((x) => x.id === f);
+    if (i < 0) { bad.push(`no factor ${f}`); return; }
+    await page.evaluate((k) => document.querySelectorAll("svg.mosaic g.factor")[k].dispatchEvent(new MouseEvent("click", { bubbles: true })), i);
+    await settle(page);
+  };
+  const read = () => page.evaluate(() => [...document.querySelectorAll(".factor-detail .cause")].map((d) => ({
+    label: d.querySelector(".cause-text")?.firstChild?.textContent?.trim() ?? "",
+    mark: d.querySelector(".inplay")?.textContent?.trim() ?? "",
+    box: d.getBoundingClientRect().width,
+  })));
+  /*
+   * Each factor alone as well as the pair, because a pull merges the causes of
+   * everything pulled and keeps the stronger mark: with Volume beside it,
+   * Chemical could lose its recording rule entirely and the panel would read
+   * the same. Only the single pull sees that.
+   */
+  let seen = 0;
+  for (const f of [...want.factors, null]) {
+    const open = f ? [f] : want.factors;
+    for (const x of open) await pull(x);
+    const rows = await read();
+    seen = Math.max(seen, rows.length);
+    const where = f ?? want.factors.join(" + ");
+    if (!rows.length) bad.push(`${where}: no causes drawn`);
+    for (const label of want.recorded) {
+      const lists = open.some((x) => pocket.mosaic.factors.find((y) => y.id === x).causes.some((c) => c.label === label));
+      const row = rows.find((r) => r.label === label);
+      if (!lists) continue;
+      if (!row) bad.push(`${where}: ${label} is not in the panel`);
+      else if (row.mark !== "In this patient") bad.push(`${where}: ${label} reads "${row.mark || "no mark"}" where the map records it`);
+    }
+    if (rows.some((r) => r.box < 80)) bad.push(`${where}: a cause row collapsed to nothing`);
+    for (const x of open) await pull(x);
+  }
+  if (errs.length) bad.push(`console: ${errs[0].slice(0, 90)}`);
+  await page.close();
+  if (bad.length) fail(`${id.padEnd(13)} combined differential: ${bad.slice(0, 3).join(" | ")}`);
+  else ok(`${id.padEnd(13)} the combined differential marks what the map records   ${seen} causes, each factor alone and the pair`);
+}
+
+/*
  * The stage and the teacher's window talk over BroadcastChannel, and an effect
  * there that takes anything but primitives turns into a message loop that
  * re-renders the surface continuously. This counts repaints at rest.
