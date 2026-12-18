@@ -3764,6 +3764,38 @@
  ],
  "rules": [
   {
+   "id": "ish.young",
+   "when": {
+    "all": [
+     {
+      "f": "age",
+      "op": "<",
+      "v": 50
+     },
+     {
+      "f": "sbp",
+      "op": ">=",
+      "v": 140
+     },
+     {
+      "f": "dbp",
+      "op": "<",
+      "v": 90
+     }
+    ]
+   },
+   "shift": [],
+   "about": [],
+   "grade": "E",
+   "alert": "Isolated systolic hypertension before 50 is not benign at population level. Across 27,081 adults aged 18 to 49 followed 31 years, cardiovascular mortality ran at 1.23 in men and 1.55 in women against optimal pressure, and coronary mortality at 2.12 in women; a second cohort of 5597 found the signal in men instead, so neither sex finding is settled. What separates the patients in whom it matters is central systolic pressure: split at 120.5 mmHg, the high group had six-fold odds of needing drug therapy over 9.5 years and the low group was no different from normotensive, with compliance and resistance normal in the low group too. This engine records no central pressure, so it can state that split and not perform it. No randomized trial has tested treating this patient, and the newest guidance that addresses the entity says follow carefully, modify risk factors by lifestyle, and avoid antihypertensive drugs.",
+   "because": "The owner ruled on 18 December 2026 to use the larger population cohort finding plus central pressure, as teaching and with no input added. The rule fires at 140 over 90 and not at the 130 over 80 that opens the row, because both cohorts enrolled at the classic definition and a figure quoted at the row's threshold would be quoted outside the population that produced it. It moves nothing on the map: the matrix has no cell for this entity, a seat searched and recommended against inventing one, and the haemodynamic signature behind it, a raised stroke volume at a normal resistance, is a state rather than an etiological class. The age ceiling is Chicago's own, 18 to 49. The central-pressure split is graded on its own terms in the card: its outcome is incident treated hypertension and not a cardiovascular event.",
+   "cards": [
+    "hypertension/02-targets-outcomes/2015-YANO-ISH-YOUNG"
+   ],
+   "station": 4,
+   "cutoffs": "V"
+  },
+  {
    "id": "pattern.ish",
    "when": {
     "all": [
