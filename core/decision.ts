@@ -420,6 +420,19 @@ export function inventory(pocket: Pocket): { classes: string[]; agents: string[]
  */
 export const STEP_WORD: Record<Step, string> = { leading: "Leading", supported: "Supported", weak: "Weak" };
 export const TIER_WORD: Record<Tier | "uncarded", string> = { common: "Common", uncommon: "Uncommon", rare: "Rare", uncarded: "Not carded" };
+
+/*
+ * What an open cell says on the map, which has to be what the rail says about
+ * the same cell. The rail groups by `c.prevalence?.tier ?? "uncarded"` and the
+ * map used its own expression with no fallback, so a cell the table has no row
+ * for printed a bare "Open" on the surface the room is shown while the rail,
+ * which the room never sees, called it Not carded. A word missing from a cell
+ * reads as an oversight rather than as a statement, and the owner's ruling is
+ * that such a cell says the prevalence is not carded and is weighted as a rare
+ * one. One expression now, read by both.
+ */
+export const openWord = (c: { prevalence?: { tier: Tier } }): string =>
+  `Open, ${TIER_WORD[c.prevalence?.tier ?? "uncarded"].toLowerCase()}`;
 export const standing = (c: Pick<CellResult, "step" | "open" | "impossible" | "capped"> | undefined): string =>
   !c ? "" : c.impossible ? "Ruled out" : c.step ? STEP_WORD[c.step] : c.open ? "Open" : c.capped ? "Below the seventh" : "";
 

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { COUPLING_SCALE, PROFILE_CELLS, acrossMap, applyCouples, cellCauses, combineTopics, computeProfile, decisionItem, isGrid, loadPocket, mosaicActivity, presentable, readouts, type Condition, type Pocket, type Values } from "../core";
+import { COUPLING_SCALE, PROFILE_CELLS, acrossMap, applyCouples, cellCauses, combineTopics, computeProfile, decisionItem, isGrid, loadPocket, mosaicActivity, openWord, presentable, readouts, type Condition, type Pocket, type Values } from "../core";
 import { POCKETS, initialValues } from "../ui/pockets";
 import CITATIONS from "../core/citations.json";
 
@@ -1332,4 +1332,66 @@ describe("a footprint is a lent share, in every pocket", () => {
       expect(pocket.map.cells.find((c) => c.id === cell)?.causes?.some((k) => k.id === cause && k.reach), key).toBe(true);
     }
   });
+});
+
+/*
+ * An open cell says the same thing on both surfaces, and never says nothing.
+ *
+ * The owner found this on a phone: the map printed a bare "Open" on a cell the
+ * prevalence table has no row for, while the rail beside it filed the same cell
+ * under Not carded. Two surfaces, one cell, two answers, and the silent one is
+ * the surface the room and the camera are shown. The cause was two expressions
+ * for one question: the rail read `prevalence?.tier ?? "uncarded"` and the map
+ * read `prevalence ? tier : ""`. They are one expression now, and this holds it
+ * for every pocket and every cell a run of the engine can open.
+ */
+describe("an open cell carries its standing in words", () => {
+  for (const pocket of POCKETS) {
+    const p = pocket;
+
+    it(`${pocket.id}: every tier the rail can file an open cell under has a word`, () => {
+      // Every group the rail can produce, exercised against the map's own word.
+      for (const tier of ["common", "uncommon", "rare"] as const) {
+        expect(openWord({ prevalence: { tier } })).toMatch(/^Open, \S/);
+      }
+      // The case the owner saw: no row in the table at all.
+      expect(openWord({})).toBe("Open, not carded");
+    });
+
+    it(`${pocket.id}: the map's word and the rail's group agree in a declared patient`, () => {
+      const seen = new Set<string>();
+      const topics = p.topics ?? [];
+      const presets = p.presets ?? [];
+      const patients: Values[] = [
+        initialValues(p),
+        ...presets.map((x) => applyCouples(p, { ...initialValues(p), ...x.values })),
+        ...topics.map((t) => applyCouples(p, combineTopics(p, [t.id]))),
+      ];
+      for (const values of patients) {
+        const profile = computeProfile(p, values);
+        const groups = stillOpen(p, profile);
+        for (const g of groups) {
+          for (const cell of g.cells) {
+            const res = profile.cells.find((c) => c.id === cell.id);
+            expect(res, `${cell.id} is in a rail group and not in the profile`).toBeTruthy();
+            const word = openWord(res!);
+            seen.add(word);
+            // The rail's tier word is what the cell prints after "Open, ".
+            const tail = word.slice("Open, ".length);
+            expect(tail.length, `${pocket.id} ${cell.id} prints no standing`).toBeGreaterThan(0);
+            expect(tail).toBe(
+              (g.tier === "uncarded" ? "Not carded" : g.tier[0].toUpperCase() + g.tier.slice(1)).toLowerCase(),
+            );
+          }
+        }
+      }
+      // A pocket that holds nothing open is a statement, not a pass by accident.
+      if (seen.size === 0) {
+        expect(
+          p.map && isGrid(p.map) ? (p.map as { open?: number }).open ?? 0 : 0,
+          `${pocket.id} held no cell open in any declared patient, so this gate proved nothing; it declares no open weight, which is why`,
+        ).toBe(0);
+      }
+    });
+  }
 });
