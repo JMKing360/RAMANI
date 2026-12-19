@@ -1005,3 +1005,20 @@ html.staged .mosaic { max-height: none; height: 100%; }
    pulls the factor, so it is drawn as its own target and not as part of the disc. */
 .figmark { cursor: pointer; }
 .figmark:hover circle:first-child { stroke-width: 2.5; }
+
+/*
+ * On the stage the drawing gives way, not the words.
+ *
+ * The stage never scrolls, so a slide carrying a figure has to fit the canvas
+ * whole: at 1920x1080 and at 1280x720 the first figure pushed its provenance
+ * line below the card and made the slide scroll, which is the one thing the
+ * stage may not do. The drawing row takes what is left after the title, the
+ * lines and the source, so a longer source line shrinks the picture. How far
+ * it may shrink is not decided here: the painted-size floor decides it, and
+ * the surface gate fails the build when a label falls under 9 pixels. The
+ * teacher's card is left alone, because that one scrolls by design and the
+ * same rule there shrank the drawing until its own labels collided.
+ */
+.slide-card.fit:has(.figure) { display: flex; flex-direction: column; overflow: hidden; }
+.slide-card.fit .figure { flex: 0 1 auto; height: auto; min-height: 0; max-height: none; }
+.slide-card.fit .slide-body, .slide-card.fit .slide-source { flex: 0 0 auto; }

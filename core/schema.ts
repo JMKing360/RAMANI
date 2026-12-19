@@ -723,66 +723,6 @@ const DiagramFigure = z.object({
   })).optional(),
 });
 
-/** One line per trial joining its arms on two axes. The scales come from the points. */
-const PairedFigure = z.object({
-  ...figureBase,
-  kind: z.literal("paired"),
-  x: z.object({ label: z.string(), unit: z.string().optional() }),
-  y: z.object({ label: z.string(), unit: z.string().optional() }),
-  series: z.array(z.object({
-    id: figId, label: z.string(), counted: z.string(),
-    points: z.array(z.object({ label: z.string(), x: z.number(), y: z.number() })).min(2),
-    ...figTag,
-  })).min(1),
-});
-
-/** A table revealed one row per click. A cell is words or a range drawn to scale. */
-const RowsFigure = z.object({
-  ...figureBase,
-  kind: z.literal("rows"),
-  columns: z.array(z.object({ id: figId, label: z.string(), unit: z.string().optional() })).min(2),
-  rows: z.array(z.object({
-    id: figId,
-    cells: z.array(z.union([z.string(), z.object({ from: z.number(), to: z.number() })])).min(2),
-    ...figTag,
-  })).min(1),
-});
-
-/** Steps of a relation the source states as a multiple per increment. */
-const LadderFigure = z.object({
-  ...figureBase,
-  kind: z.literal("ladder"),
-  x: z.object({ label: z.string(), unit: z.string().optional() }),
-  y: z.object({ label: z.string() }),
-  rungs: z.array(z.object({ id: figId, at: z.number(), multiple: z.number().positive(), label: z.string(), ...figTag })).min(2),
-});
-
-/** Items sorted into ordered tiers, revealed one tier per click. */
-const TiersFigure = z.object({
-  ...figureBase,
-  kind: z.literal("tiers"),
-  tiers: z.array(z.object({ id: figId, label: z.string(), note: z.string().optional() })).min(2),
-  items: z.array(z.object({
-    id: figId, tier: z.string(), label: z.string(),
-    /** A trial that sits between two items of a tier is drawn as one, not as a pair. */
-    role: z.enum(["pair", "trial"]).optional(),
-    basis: z.string(),
-    ...figTag,
-  })).min(2),
-});
-
-/** Two category axes and an ordered scale over their cells, revealed one level per click. */
-const HeatFigure = z.object({
-  ...figureBase,
-  kind: z.literal("heat"),
-  scale: z.string().min(4),
-  rowAxis: z.string(), colAxis: z.string(),
-  rows: z.array(z.object({ id: figId, label: z.string(), range: z.string(), descriptor: z.string().optional() })).min(2),
-  cols: z.array(z.object({ id: figId, label: z.string(), range: z.string(), descriptor: z.string().optional() })).min(2),
-  levels: z.array(z.object({ id: figId, label: z.string() })).min(2).max(4),
-  cells: z.array(z.object({ row: z.string(), col: z.string(), level: z.string(), ...figTag })).min(4),
-});
-
 /** Estimates with their intervals on one axis, a row per click, and what is pooled drawn apart. */
 const forestRow = {
   id: figId, label: z.string(), detail: z.string(), n: z.string().optional(),
@@ -791,27 +731,25 @@ const forestRow = {
   interval: z.string(),
   ...figTag,
 };
-const ForestFigure = z.object({
-  ...figureBase,
-  kind: z.literal("forest"),
-  axis: z.object({ label: z.string(), unit: z.string(), favours: z.tuple([z.string(), z.string()]) }),
-  rows: z.array(z.object(forestRow)).min(1),
-  pooled: z.array(z.object(forestRow)).optional(),
-});
-
-export const Figure = z.discriminatedUnion("kind", [DiagramFigure, PairedFigure, RowsFigure, LadderFigure, TiersFigure, HeatFigure, ForestFigure]);
+/*
+ * One kind, because one kind draws.
+ *
+ * Seven were declared and the renderer drew `diagram` alone, so six parsed,
+ * loaded clean and painted nothing: six beds nothing could raise, shipped
+ * inside the commit whose own message says a schema nothing can use is dead
+ * code. Their build specs are in docs/BRAUNWALD-HARVEST.md and their ledger
+ * rows say what each still needs, which is where a design on paper belongs.
+ * A kind comes back the day its renderer does, and `drawFigure` in
+ * ui/Figure.tsx is an exhaustive switch, so the compiler refuses one that
+ * nothing handles.
+ */
+export const Figure = DiagramFigure;
 export type Figure = z.infer<typeof Figure>;
 
 /** How many clicks the drawing itself takes, before its lines. One place, so the slide, the stage and the gates agree. */
 export function figureSteps(f: Figure): number {
   switch (f.kind) {
     case "diagram": return f.groups.length;
-    case "paired": return f.series.length;
-    case "rows": return f.rows.length;
-    case "ladder": return f.rungs.length;
-    case "tiers": return f.tiers.length;
-    case "heat": return f.levels.filter((l) => f.cells.some((c) => c.level === l.id)).length;
-    case "forest": return f.rows.length + ((f.pooled ?? []).length ? 1 : 0);
   }
 }
 
@@ -825,24 +763,6 @@ export function figureData(f: Figure): { at: string; src: Src; cards: string[]; 
       for (const n of f.nodes) add(`node ${n.id}`, n, n.label, [n.label, n.sub]);
       for (const e of f.edges) add(`edge ${e.id}`, e, e.label ?? e.id, [e.label]);
       for (const s of f.sites ?? []) add(`site ${s.id}`, s, s.label, [s.label]);
-      break;
-    case "paired":
-      for (const s of f.series) add(`series ${s.id}`, s, s.label, [s.label, s.counted, ...s.points.map((p) => p.label)], s.points.flatMap((p) => [p.x, p.y]));
-      break;
-    case "rows":
-      for (const r of f.rows) add(`row ${r.id}`, r, String(r.cells[0]), r.cells.filter((c): c is string => typeof c === "string"), r.cells.flatMap((c) => (typeof c === "string" ? [] : [c.from, c.to])));
-      break;
-    case "ladder":
-      for (const r of f.rungs) add(`rung ${r.id}`, r, r.label, [r.label], [r.at, r.multiple]);
-      break;
-    case "tiers":
-      for (const i of f.items) add(`item ${i.id}`, i, i.label, [i.label, i.basis]);
-      break;
-    case "heat":
-      for (const c of f.cells) add(`cell ${c.row}/${c.col}`, c, `${c.row} ${c.col}`, []);
-      break;
-    case "forest":
-      for (const r of [...f.rows, ...(f.pooled ?? [])]) add(`row ${r.id}`, r, r.label, [r.label, r.detail, r.n], [r.est, r.lo, r.hi]);
       break;
   }
   for (const l of f.lines) add(`line ${l.id}`, l, l.id, [l.text]);
@@ -860,11 +780,26 @@ export function figuresAt(p: { figures?: Figure[] }, where: RaisedFrom): Figure[
  * The provenance line of a figure: the weakest tag it shows, and what carries
  * it. An S datum reaches a room, so the room is told which one it is.
  */
-export function figureSource(f: Figure): string {
+export function figureSource(f: Figure, budget = 240): string {
   const secondary = [...new Set(figureData(f).filter((d) => d.src === "S").map((d) => d.srcNote ?? d.label))];
   const unverified = figureData(f).some((d) => d.src === "U");
   const head = unverified ? "Source U in part: not for a room" : secondary.length ? "Source V, and S where named" : "Source V";
-  return secondary.length ? `${head}. S: ${secondary.join("; ")}.` : `${head}.`;
+  if (!secondary.length) return `${head}.`;
+  // Bounded for the reason the raised cell slide is bounded: the slide does not
+  // scroll, and the first figure's full list came to 1039 characters of grey
+  // type on the frame the camera holds longest. A count is not a budget, so
+  // this spends characters in the figure's own authoring order and says how
+  // many it could not name.
+  const named: string[] = [];
+  let spent = 0;
+  for (const n of secondary) {
+    if (spent + n.length > budget && named.length) break;
+    named.push(n);
+    spent += n.length + 2;
+  }
+  const rest = secondary.length - named.length;
+  const tail = rest ? `${named.join("; ")}, and ${rest} more` : named.join("; ");
+  return `${head}. S: ${tail}.`;
 }
 
 /*
@@ -891,16 +826,6 @@ export function presentFigure(f: Figure): Figure | null {
       g.groups = g.groups.filter((x) => used.has(x.id));
       return g.edges.length ? g : null;
     }
-    case "paired": return g.series.length ? g : null;
-    case "rows": return g.rows.length ? g : null;
-    case "ladder": return g.rungs.length >= 2 ? g : null;
-    case "tiers": {
-      g.tiers = g.tiers.filter((t) => g.items.some((i) => i.tier === t.id && i.role !== "trial"));
-      g.items = g.items.filter((i) => g.tiers.some((t) => t.id === i.tier));
-      return g.tiers.length ? g : null;
-    }
-    case "heat": return g.cells.length ? g : null;
-    case "forest": return g.rows.length ? g : null;
   }
 }
 
@@ -1444,39 +1369,6 @@ export function loadPocket(raw: unknown): Pocket {
           for (const g of f.groups) if (![...f.nodes, ...f.edges, ...(f.sites ?? [])].some((x) => x.group === g.id)) problems.push(`${at}: group ${g.id} reveals nothing`);
           break;
         }
-        case "paired": ids(f.series, "series"); break;
-        case "rows":
-          ids(f.rows, "row"); ids(f.columns, "column");
-          for (const r of f.rows) if (r.cells.length !== f.columns.length) problems.push(`${at}: row ${r.id} has ${r.cells.length} cells for ${f.columns.length} columns`);
-          break;
-        case "ladder":
-          ids(f.rungs, "rung");
-          for (let i = 1; i < f.rungs.length; i++) if (!(f.rungs[i].at > f.rungs[i - 1].at)) problems.push(`${at}: rungs are written in ascending order`);
-          break;
-        case "tiers": {
-          const tiers = ids(f.tiers, "tier");
-          ids(f.items, "item");
-          for (const i of f.items) if (!tiers.has(i.tier)) problems.push(`${at}: item ${i.id} is in unknown tier ${i.tier}`);
-          for (const t of f.tiers) if (!f.items.some((i) => i.tier === t.id)) problems.push(`${at}: tier ${t.id} holds nothing`);
-          break;
-        }
-        case "heat": {
-          const rows = ids(f.rows, "row"), cols = ids(f.cols, "column"), levels = ids(f.levels, "level");
-          const filled = new Set<string>();
-          for (const c of f.cells) {
-            if (!rows.has(c.row) || !cols.has(c.col)) problems.push(`${at}: cell ${c.row}/${c.col} is off the grid`);
-            if (!levels.has(c.level)) problems.push(`${at}: cell ${c.row}/${c.col} has unknown level ${c.level}`);
-            if (filled.has(`${c.row}/${c.col}`)) problems.push(`${at}: cell ${c.row}/${c.col} declared twice`);
-            filled.add(`${c.row}/${c.col}`);
-            if (c.src === "U") problems.push(`${at}: cell ${c.row}/${c.col} is tagged U, and Present mode cannot remove a cell without leaving a hole in the grid`);
-          }
-          for (const r of f.rows) for (const c of f.cols) if (!filled.has(`${r.id}/${c.id}`)) problems.push(`${at}: no cell at ${r.id}/${c.id}; a grid is full`);
-          break;
-        }
-        case "forest":
-          ids([...f.rows, ...(f.pooled ?? [])], "row");
-          for (const r of [...f.rows, ...(f.pooled ?? [])]) if (!(r.lo <= r.est && r.est <= r.hi)) problems.push(`${at}: row ${r.id} has an estimate of ${r.est} outside its own interval, ${r.lo} to ${r.hi}`);
-          break;
       }
     }
   }

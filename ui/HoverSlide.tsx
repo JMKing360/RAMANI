@@ -13,7 +13,7 @@ import { tokens } from "./tokens";
 // after the last line is the one that dismisses it: the teacher drives the whole
 // thing with a single repeated gesture rather than having to aim at a control.
 export function HoverSlide({
-  open, eyebrow, title, source, revealed, lines, figure, figureSteps = 0, onAdvance, onBack, onClose,
+  open, eyebrow, title, source, revealed, lines, figure, figureSteps = 0, fit = false, onAdvance, onBack, onClose,
 }: {
   open: boolean;
   eyebrow?: string;
@@ -30,6 +30,13 @@ export function HoverSlide({
    */
   figure?: React.ReactNode;
   figureSteps?: number;
+  /*
+   * The surface under this slide does not scroll, so the slide fits its
+   * content instead of overflowing. The stage renders its slides as siblings
+   * of the stage element and not inside it, so an ancestor selector cannot
+   * see them: the slide carries the fact itself.
+   */
+  fit?: boolean;
   onAdvance: () => void;
   onBack: () => void;
   onClose: () => void;
@@ -68,7 +75,7 @@ export function HoverSlide({
           aria-label={title}
         >
           <motion.article
-            className="slide-card"
+            className={fit ? "slide-card fit" : "slide-card"}
             // Clicking the ground closes. Clicking the slide itself advances it,
             // and advances past the end into closing.
             onClick={(e) => { e.stopPropagation(); if (done) onClose(); else onAdvance(); }}
@@ -81,7 +88,19 @@ export function HoverSlide({
             <h2 className="slide-title">{title}</h2>
             {figure}
             <div className="slide-body">
-              {lines.slice(0, figureSteps ? Math.max(0, revealed - figureSteps) : Math.max(1, revealed)).map((line, i) => (
+              {(() => {
+                /*
+                 * A figure slide shows the line it is on, not every line so
+                 * far. Six paragraphs stacked under a drawing overflowed the
+                 * stage even with the drawing at zero height, and the stage
+                 * never scrolls. A slide of reasons still stacks, because
+                 * those are short and the reader compares them; a line beside
+                 * a drawing is spoken once and replaced, which is what one
+                 * line per click means when a picture holds the frame.
+                 */
+                const out = figureSteps ? Math.max(0, revealed - figureSteps) : Math.max(1, revealed);
+                return figureSteps ? lines.slice(Math.max(0, out - 1), out) : lines.slice(0, out);
+              })().map((line, i) => (
                 <motion.div
                   key={i}
                   className="slide-line"

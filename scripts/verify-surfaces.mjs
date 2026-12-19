@@ -1813,13 +1813,71 @@ for (const id of REGISTRY) {
       if (seen.hit.length) bad.push(`at ${width} step ${i}: ${seen.hit.slice(0, 2).join("; ")}`);
       if (seen.small.length) bad.push(`at ${width} step ${i}: ${seen.small.slice(0, 2).join("; ")}`);
       if (i === steps && seen.boxes < 2) bad.push(`at ${width} fully out, the drawing has ${seen.boxes} boxes`);
+      /*
+       * The provenance line lands on the last frame, the one the camera holds
+       * longest, and it sits outside the drawing so the probe above cannot see
+       * it. An S datum reaches a room, so the room is told which one, and the
+       * line has to fit the card: the first figure's unbounded list came to
+       * 1039 characters of grey type on a slide that does not scroll.
+       */
+      if (i === steps) {
+        const prov = await page.evaluate(() => {
+          const el = document.querySelector(".slide-card .slide-source");
+          if (!el) return { missing: true };
+          const card = document.querySelector(".slide-card").getBoundingClientRect();
+          const r = el.getBoundingClientRect();
+          return { text: el.textContent.trim(), over: r.bottom > card.bottom + 0.5 || r.right > card.right + 0.5 };
+        });
+        if (prov.missing) bad.push(`at ${width} the last frame carries no provenance line`);
+        else if (!/Source [VSU]/.test(prov.text)) bad.push(`at ${width} the provenance line does not say its tag: "${prov.text.slice(0, 40)}"`);
+        // Containment is asked on the stage and not here. The teacher's card
+        // scrolls by design, so a line below its fold is reachable; the stage
+        // never scrolls, so there the same line must be on the canvas. Asking
+        // the stage's rule of a scrollable card reports a defect that is not
+        // one, which this check did on its first run.
+      }
       if (i < steps) { await page.keyboard.press("ArrowRight"); await settle(page); }
     }
     if (errs.length) bad.push(`console: ${errs[0].slice(0, 80)}`);
     await page.close();
   }
+  /*
+   * On the stage the same slide may not scroll, so everything it carries has
+   * to be on the canvas: the drawing, the lines and the provenance. This is
+   * the check the teacher's window cannot stand in for, because that card
+   * scrolls by design.
+   */
+  for (const [cw, ch] of [[1920, 1080], [1280, 720]]) {
+    const [page] = await open(`${dist}#pocket=${id}&view=mosaic&stage=1`, cw, ch);
+    const mark = await page.$(".figmark");
+    if (!mark) { bad.push(`the stage at ${cw}x${ch} offers no figure mark`); await page.close(); continue; }
+    await mark.click();
+    await settle(page);
+    const steps = (figures[0].groups?.length ?? 1) + figures[0].lines.length;
+    for (let i = 1; i < steps; i++) { await page.keyboard.press("ArrowRight"); await settle(page); }
+    const seen = await page.evaluate(() => {
+      const card = document.querySelector(".slide-card");
+      if (!card) return { missing: true };
+      const r = card.getBoundingClientRect();
+      const src = card.querySelector(".slide-source");
+      return {
+        scrolls: card.scrollHeight > card.clientHeight + 1,
+        off: r.top < -0.5 || r.left < -0.5 || r.bottom > innerHeight + 0.5 || r.right > innerWidth + 0.5,
+        src: src ? src.getBoundingClientRect().bottom <= r.bottom + 0.5 : null,
+      };
+    });
+    if (seen.missing) bad.push(`the stage at ${cw}x${ch} raised no slide`);
+    else {
+      if (seen.scrolls) bad.push(`the stage at ${cw}x${ch} scrolls its slide, which the stage never does`);
+      if (seen.off) bad.push(`the stage at ${cw}x${ch} puts the slide off the canvas`);
+      if (seen.src === false) bad.push(`the stage at ${cw}x${ch} puts the provenance line below its card`);
+      if (seen.src === null) bad.push(`the stage at ${cw}x${ch} shows no provenance line on the last frame`);
+    }
+    await page.close();
+  }
+
   if (bad.length) fail(`${id} figure: ${[...new Set(bad)].slice(0, 4).join(" | ")}`);
-  else ok(`${id.padEnd(13)} the figure opens from the mosaic and stays in its box   ${figures.length} figure, phone and laptop`);
+  else ok(`${id.padEnd(13)} the figure opens from the mosaic and stays in its box   ${figures.length} figure, phone, laptop and the stage`);
 }
 
 await browser.close();

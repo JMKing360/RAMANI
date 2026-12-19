@@ -1,6 +1,6 @@
 import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { AXES, acrossMap, chosen, toggled, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, cellCauses, closingTests, standing, stillOpen, openWord, STEP_WORD, TIER_WORD, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type CellCause, type CellResult, type Divergence, type Finding, type GridMap, type Pearl, type Pocket, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
+import { AXES, acrossMap, chosen, toggled, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, cellCauses, closingTests, standing, stillOpen, openWord, figureSource, figureSteps, STEP_WORD, TIER_WORD, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type CellCause, type CellResult, type Divergence, type Finding, type GridMap, type Pearl, type Pocket, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
@@ -13,7 +13,7 @@ import { JourneyRail } from "./JourneyRail";
 import { RunBar, RunPicker } from "./RunBar";
 import { Stage, useStageLink } from "./Stage";
 import { HoverSlide } from "./HoverSlide";
-import { FigureDraw, figureHue, figureSteps, groupsShown } from "./Figure";
+import { FigureDraw, figureHue, groupsShown } from "./Figure";
 
 const ease = tokens.motion.ease;
 
@@ -656,6 +656,7 @@ export function App() {
           }}>{visual}</div>
         </Stage>
         <HoverSlide
+          fit
           open={Boolean(openCell)}
           eyebrow={openCell ? `${baseGrid!.rows.find((r) => r.id === openCell.row)?.label} by ${baseGrid!.cols.find((c) => c.id === openCell.col)?.label}` : ""}
           title={openCell?.name ?? ""}
@@ -666,6 +667,7 @@ export function App() {
           onClose={() => raise(null)}
         />
         <HoverSlide
+          fit
           open={Boolean(openPoint)}
           eyebrow={openPoint ? openPoint.date.slice(0, 4) : ""}
           title={openPoint?.label ?? ""}
@@ -677,10 +679,11 @@ export function App() {
           onClose={() => raise(null)}
         />
         <HoverSlide
+          fit
           open={Boolean(openFigure)}
           eyebrow={openFigure?.eyebrow}
           title={openFigure?.title ?? ""}
-          source={openFigure?.caption}
+          source={openFigure && figureSource(openFigure)}
           revealed={revealed}
           figureSteps={openFigure ? figureSteps(openFigure) : 0}
           figure={openFigure && (
@@ -1104,7 +1107,7 @@ export function App() {
             open={Boolean(f)}
             eyebrow={f?.eyebrow}
             title={f?.title ?? ""}
-            source={f?.caption}
+            source={f && figureSource(f)}
             revealed={revealed}
             figureSteps={f ? figureSteps(f) : 0}
             figure={f && <FigureDraw figure={f} shown={groupsShown(f, revealed)} hue={figureHue(figureAxes(pocket, f.id))} />}

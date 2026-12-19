@@ -1,5 +1,6 @@
+import type React from "react";
 import { motion } from "framer-motion";
-import type { AxisId, Figure } from "../core";
+import { figureSteps, type AxisId, type Figure } from "../core";
 import { blend, tokens } from "./tokens";
 
 /*
@@ -55,23 +56,30 @@ function mix(ground: string, hue: string, t: number): string {
   return `#${c(r1, r2)}${c(g1, g2)}${c(b1, b2)}`;
 }
 
-/**
- * How many groups of the figure are showing. The drawing grows one group per
- * click and then the lines come out, which is the same single repeated gesture
- * the rest of the engine is driven by.
+/*
+ * How much of the figure is showing. `figureSteps` is core's, not a second
+ * copy: this file had its own, which is the defect the open cell's word had
+ * the same night, two expressions for one question with the quiet one on the
+ * surface the room sees.
  */
 export function groupsShown(f: Figure, revealed: number): number {
-  const total = f.kind === "diagram" ? f.groups.length : 1;
-  return Math.max(1, Math.min(total, revealed));
+  return Math.max(1, Math.min(figureSteps(f), revealed));
 }
 
-/** The reveals a figure consumes before its written lines begin. */
-export function figureSteps(f: Figure): number {
-  return f.kind === "diagram" ? f.groups.length : 1;
+/*
+ * Every kind the schema declares, drawn. The switch returns and never falls
+ * through, so a kind added to the schema with nothing to draw it fails `tsc`
+ * here rather than loading clean and painting nothing, which is what six of
+ * them did. The switch is the list, so a kind is named once.
+ */
+export function FigureDraw({ figure, shown, hue }: { figure: Figure; shown: number; hue: string }): React.ReactElement {
+  switch (figure.kind) {
+    case "diagram":
+      return <Diagram figure={figure} shown={shown} hue={hue} />;
+  }
 }
 
-export function FigureDraw({ figure, shown, hue }: { figure: Figure; shown: number; hue: string }) {
-  if (figure.kind !== "diagram") return null;
+function Diagram({ figure, shown, hue }: { figure: Extract<Figure, { kind: "diagram" }>; shown: number; hue: string }) {
   const live = new Set(figure.groups.slice(0, shown).map((g) => g.id));
   const nodes = figure.nodes.filter((n) => live.has(n.group));
   const here = new Map(nodes.map((n) => [n.id, n]));
