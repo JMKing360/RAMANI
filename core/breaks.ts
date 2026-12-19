@@ -152,6 +152,20 @@ export const BREAKS: Record<string, string> = {
   contraceptive: "con|tra|cep|tive",
   glucocorticoid: "gluco|corti|coid",
   hydroxylase: "hy|drox|yl|ase",
+  // Came in with the renin-angiotensin figure. Morpheme first where the two
+  // disagree: "angio|ten|sin|ogen" keeps the precursor suffix whole, and
+  // "vaso|" and "anti|" stay unbroken because a reader recognises them at a
+  // glance. Review-pending with the rest of this table.
+  angiotensinogen: "an|gio|ten|sin|ogen",
+  juxtaglomerular: "juxta|glo|mer|ular",
+  endothelium: "endo|the|lium",
+  vasoconstriction: "vaso|con|stric|tion",
+  vasorelaxation: "vaso|re|lax|ation",
+  facilitation: "fa|cil|i|ta|tion",
+  phosphatases: "phos|pha|tases",
+  antidiuresis: "anti|di|u|re|sis",
+  lorundrostat: "lo|run|dro|stat",
+  triamterene: "tri|am|ter|ene",
 };
 
 /** The break offsets a marked entry asks for, as character counts from the start. */

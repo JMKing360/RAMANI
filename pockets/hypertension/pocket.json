@@ -10854,5 +10854,493 @@
     "hypertension/05-secondary-other/screening-grid"
    ]
   }
+ ],
+  "figures": [
+  {
+   "id": "fig.raas",
+   "kind": "diagram",
+   "title": "The renin-angiotensin-aldosterone axis, and where the drugs act",
+   "eyebrow": "Chemical",
+   "raisedFrom": [
+    {
+     "factor": "chemical"
+    }
+   ],
+   "credit": "own",
+   "caption": "Drawn for RAMANI from the primary sources carded in the hormones card, one arm at a time. Every box and every arrow carries its own source tag, because a cascade reads as uniformly established whether or not anybody opened the papers behind each step.",
+   "cards": [
+    "hypertension/06-physiology/04-raas-and-hormones"
+   ],
+   "groups": [
+    {
+     "id": "classical",
+     "label": "The classical arm",
+     "note": "What a renin inhibitor, an ACE inhibitor and an ARB each interrupt."
+    },
+    {
+     "id": "aldo",
+     "label": "The aldosterone limb",
+     "note": "The step a mineralocorticoid antagonist blocks, and the one a synthase inhibitor blocks before it."
+    },
+    {
+     "id": "counter",
+     "label": "The counter-regulatory arm",
+     "note": "No approved drug acts here. The human evidence is enzyme kinetics in vitro and the receptor work is in mice, so this arm is drawn as mechanism."
+    }
+   ],
+   "nodes": [
+    {
+     "id": "agt",
+     "label": "Angiotensinogen",
+     "sub": "liver",
+     "role": "substrate",
+     "group": "classical",
+     "col": 1,
+     "row": 0,
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "standard physiology, te Riet 2015 as the review"
+    },
+    {
+     "id": "ang1",
+     "label": "Angiotensin I",
+     "role": "peptide",
+     "group": "classical",
+     "col": 1,
+     "row": 1,
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "standard physiology"
+    },
+    {
+     "id": "ang2",
+     "label": "Angiotensin II",
+     "role": "peptide",
+     "group": "classical",
+     "col": 1,
+     "row": 2,
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "standard physiology"
+    },
+    {
+     "id": "at1",
+     "label": "AT1 receptor",
+     "sub": "most of the known actions",
+     "role": "receptor",
+     "group": "classical",
+     "col": 1,
+     "row": 3,
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "de Gasparo 2000, abstract"
+    },
+    {
+     "id": "at2",
+     "label": "AT2 receptor",
+     "sub": "low in adult tissue, up in disease",
+     "role": "receptor",
+     "group": "classical",
+     "col": 0,
+     "row": 3,
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "de Gasparo 2000, abstract"
+    },
+    {
+     "id": "prr",
+     "label": "(Pro)renin receptor",
+     "sub": "mesangium, arterial subendothelium",
+     "role": "receptor",
+     "group": "classical",
+     "col": 0,
+     "row": 1,
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Nguyen 2002, cell expression system"
+    },
+    {
+     "id": "aldo",
+     "label": "Aldosterone",
+     "sub": "zona glomerulosa",
+     "role": "hormone",
+     "group": "aldo",
+     "col": 1,
+     "row": 4,
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "angiotensin II through AT1 as the stimulus is S here; the depolarization and calcium step is V in the aldosteronism card"
+    },
+    {
+     "id": "mr",
+     "label": "Mineralocorticoid receptor",
+     "role": "receptor",
+     "group": "aldo",
+     "col": 1,
+     "row": 5,
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "standard physiology"
+    },
+    {
+     "id": "enac",
+     "label": "ENaC",
+     "sub": "collecting duct principal cell",
+     "role": "effect",
+     "group": "aldo",
+     "col": 1,
+     "row": 6,
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "standard physiology"
+    },
+    {
+     "id": "ang19",
+     "label": "Angiotensin 1-9",
+     "role": "peptide",
+     "group": "counter",
+     "col": 2,
+     "row": 1,
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Donoghue 2000: ACE2 hydrolyses the carboxy terminal leucine from angiotensin I"
+    },
+    {
+     "id": "ang17",
+     "label": "Angiotensin 1-7",
+     "role": "peptide",
+     "group": "counter",
+     "col": 2,
+     "row": 2,
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Vickers 2002, purified enzyme in vitro"
+    },
+    {
+     "id": "mas",
+     "label": "Mas receptor",
+     "sub": "mouse evidence",
+     "role": "receptor",
+     "group": "counter",
+     "col": 2,
+     "row": 3,
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Santos 2003, Mas-null mice"
+    }
+   ],
+   "edges": [
+    {
+     "id": "e.renin",
+     "from": "agt",
+     "to": "ang1",
+     "label": "renin",
+     "group": "classical",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "standard physiology"
+    },
+    {
+     "id": "e.prr",
+     "from": "prr",
+     "to": "ang1",
+     "label": "binds renin",
+     "group": "classical",
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Nguyen 2002, cell expression system; also starts ERK1/2 signalling independent of angiotensin II"
+    },
+    {
+     "id": "e.ace",
+     "from": "ang1",
+     "to": "ang2",
+     "label": "ACE",
+     "group": "classical",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "standard physiology"
+    },
+    {
+     "id": "e.at1",
+     "from": "ang2",
+     "to": "at1",
+     "group": "classical",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "the six-item list is S in the card"
+    },
+    {
+     "id": "e.at2",
+     "from": "ang2",
+     "to": "at2",
+     "label": "opposes AT1 growth",
+     "group": "classical",
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "de Gasparo 2000, abstract"
+    },
+    {
+     "id": "e.aldo",
+     "from": "at1",
+     "to": "aldo",
+     "label": "aldosterone release",
+     "group": "aldo",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "standard physiology"
+    },
+    {
+     "id": "e.mr",
+     "from": "aldo",
+     "to": "mr",
+     "label": "binds",
+     "group": "aldo",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "standard physiology"
+    },
+    {
+     "id": "e.enac",
+     "from": "mr",
+     "to": "enac",
+     "label": "sodium in, potassium out",
+     "group": "aldo",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "standard physiology"
+    },
+    {
+     "id": "e.fb",
+     "from": "ang2",
+     "to": "agt",
+     "label": "suppresses renin",
+     "style": "feedback",
+     "group": "classical",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "the drug table in section 9"
+    },
+    {
+     "id": "e.ace2a",
+     "from": "ang1",
+     "to": "ang19",
+     "label": "ACE2",
+     "group": "counter",
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Donoghue 2000; Tipnis 2000 for the captopril, lisinopril and enalaprilat result"
+    },
+    {
+     "id": "e.ace2b",
+     "from": "ang2",
+     "to": "ang17",
+     "label": "ACE2",
+     "group": "counter",
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Vickers 2002, purified enzyme in vitro"
+    },
+    {
+     "id": "e.19to17",
+     "from": "ang19",
+     "to": "ang17",
+     "label": "ACE, neprilysin",
+     "group": "counter",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Santos 2018, full text not opened"
+    },
+    {
+     "id": "e.mas",
+     "from": "ang17",
+     "to": "mas",
+     "label": "vasorelaxation",
+     "group": "counter",
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Santos 2003, mouse"
+    }
+   ],
+   "sites": [
+    {
+     "id": "s.dri",
+     "label": "Aliskiren",
+     "on": "e.renin",
+     "side": "left",
+     "group": "classical",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "section 9: plasma renin activity falls while renin concentration rises, so the assay decides the direction of the answer"
+    },
+    {
+     "id": "s.acei",
+     "label": "ACE inhibitors",
+     "on": "e.ace",
+     "side": "left",
+     "group": "classical",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "section 9: renin rises, angiotensin II falls then partially escapes, bradykinin accumulates"
+    },
+    {
+     "id": "s.arb",
+     "label": "ARBs",
+     "on": "at1",
+     "side": "right",
+     "group": "classical",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "section 9: plasma angiotensin II is high but ineffective, and is not read as treatment failure"
+    },
+    {
+     "id": "s.asi",
+     "label": "Baxdrostat, lorundrostat",
+     "on": "e.aldo",
+     "side": "left",
+     "group": "aldo",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "section 9: unlike an MRA, aldosterone itself falls"
+    },
+    {
+     "id": "s.mra",
+     "label": "Spironolactone, eplerenone, finerenone",
+     "on": "e.mr",
+     "side": "left",
+     "group": "aldo",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "section 9: rising renin on an MRA is the sign of adequate blockade"
+    },
+    {
+     "id": "s.enac",
+     "label": "Amiloride, triamterene",
+     "on": "enac",
+     "side": "left",
+     "group": "aldo",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "section 9: blocks distal to the receptor, so it works in Liddle where an MRA does not"
+    }
+   ],
+   "lines": [
+    {
+     "id": "l.at1",
+     "text": "Through AT1, angiotensin II constricts, holds sodium at the proximal and distal tubule, releases aldosterone, facilitates sympathetic outflow, drives thirst and vasopressin, and promotes growth and fibrosis. Six actions from one receptor, which is why blocking it does so much at once.",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "the six-item list is S in the card"
+    },
+    {
+     "id": "l.one",
+     "text": "Renin is not a pressure hormone with one input. It rises with a fall in renal perfusion pressure at the afferent baroreceptor, with a fall in sodium chloride delivery to the macula densa, and with beta-1 drive on the juxtaglomerular cell.",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "section 2, the three inputs"
+    },
+    {
+     "id": "l.two",
+     "text": "So a suppressed renin in an untreated hypertensive is the kidney saying it finds the volume and the pressure more than adequate. That is the whole basis of reading this patient as volume rather than vasoconstrictor.",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "section 2, stated there as an inference"
+    },
+    {
+     "id": "l.three",
+     "text": "Every drug on this figure moves renin, and a direct renin inhibitor moves it in opposite directions depending on which assay you send. A renin drawn on a beta blocker, an MRA or a diuretic is a statement about the drug before it is a statement about the patient.",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "section 9, the drug table"
+    },
+    {
+     "id": "l.19",
+     "text": "Angiotensin 1-9 belongs to the same non-canonical axis, and it is drawn here without an arrow to a receptor: which receptor it pairs with is stated in a review whose full text this base has not opened, so the box is on the figure and the claim is not.",
+     "src": "S",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Paz Ocaranza 2020: axis membership is V, the ligand and receptor pairing is S, full text not opened"
+    },
+    {
+     "id": "l.four",
+     "text": "The counter-regulatory arm has no approved drug. ACE2 prefers angiotensin II to angiotensin I by 400-fold, but that is purified enzyme in a tube, and the receptor work is in mice. It is drawn here as mechanism and not as a pathway anyone can prescribe into.",
+     "src": "V",
+     "cards": [
+      "hypertension/06-physiology/04-raas-and-hormones"
+     ],
+     "srcNote": "Vickers 2002 in vitro; Santos 2003 in mice"
+    }
+   ]
+  }
  ]
 }

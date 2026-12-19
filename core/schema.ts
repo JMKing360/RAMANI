@@ -1,6 +1,7 @@
 // Pocket schema. The core knows no disease: everything clinical lives in a pocket file
 // that must pass this schema before it builds.
 import { z } from "zod";
+import CITATIONS from "./citations.json";
 
 export const Grade = z.enum(["E", "P", "C"]); // evidence, physiological inference, contested
 export const EntityGrade = z.enum(["A", "B", "C", "D"]); // how well established the named entity is
@@ -643,6 +644,266 @@ export const Prevalence = z.object({
   cards: z.array(z.string()).min(1),
 }).refine((r) => r.low <= r.high, { message: "a prevalence range runs low to high" });
 
+/*
+ * A teaching figure. It is pocket data like everything else: the core knows no
+ * disease and the interface holds no number, so a figure corrected in a card
+ * is corrected by editing one line of a pocket. Every datum carries its own
+ * source tag and its own cards, because a figure is where a number is most
+ * easily taken on trust: a plot of fourteen trials reads as fourteen verified
+ * points whether or not anybody opened fourteen papers.
+ *
+ * A figure draws only what could be opened. A datum tagged U never reaches
+ * Present mode, and what is left has to be a figure: Present mode drops one
+ * left with nothing to show. Scales are computed from the numbers by the
+ * interface, so no coordinate is authored. The one exception is the lattice
+ * slot of a diagram node, which says where a box sits and carries no quantity.
+ *
+ * The kinds are few on purpose. A kind is a way of reading, and a new figure
+ * should fit one of these before it earns another.
+ */
+const figTag = { src: Src, cards: z.array(z.string()).min(1), srcNote: z.string().optional() };
+const figId = z.string().regex(/^[a-z0-9_.-]+$/);
+
+/** Where a figure is raised from: exactly one place the teacher can already point at. */
+export const RaisedFrom = z.object({
+  station: z.number().int().min(1).max(8).optional(),
+  factor: z.string().optional(),
+  cell: z.string().optional(),
+  overlay: z.string().optional(),
+  damage: z.string().optional(),
+  /** A run stop, written run id, a slash, stop id. */
+  stop: z.string().regex(/^[^/]+\/[^/]+$/).optional(),
+}).strict().refine((r) => Object.values(r).filter((v) => v !== undefined).length === 1, {
+  message: "a figure is raised from exactly one of station, factor, cell, overlay, damage or stop",
+});
+export type RaisedFrom = z.infer<typeof RaisedFrom>;
+
+const figureBase = {
+  id: figId,
+  title: z.string().min(4),
+  eyebrow: z.string().optional(),
+  raisedFrom: z.array(RaisedFrom).min(1),
+  /*
+   * Credit follows what was taken. "adapted" is a drawing that follows a
+   * guideline's table or a paper's figure, and its caption opens "Adapted
+   * from" with the citation. "own" is this project's drawing from the primary
+   * sources, and its caption names no plate and no book.
+   */
+  credit: z.enum(["adapted", "own"]),
+  caption: z.string().min(20),
+  /** The text revealed after the drawing, one line per click, all of one kind. */
+  lines: z.array(z.object({ id: figId, text: z.string().min(10), ...figTag })),
+  cards: z.array(z.string()).min(1),
+};
+
+/** Boxes on a lattice joined by arrows, revealed one group per click. */
+const DiagramFigure = z.object({
+  ...figureBase,
+  kind: z.literal("diagram"),
+  groups: z.array(z.object({ id: figId, label: z.string(), note: z.string().optional() })).min(1),
+  nodes: z.array(z.object({
+    id: figId, label: z.string(), sub: z.string().optional(),
+    role: z.enum(["substrate", "peptide", "receptor", "hormone", "effect"]),
+    group: z.string(), col: z.number().int().min(0), row: z.number().int().min(0),
+    ...figTag,
+  })).min(2),
+  edges: z.array(z.object({
+    id: figId, from: z.string(), to: z.string(),
+    /** The enzyme that catalyses the step, or the action the arrow stands for. */
+    label: z.string().optional(),
+    style: z.enum(["solid", "feedback"]).optional(),
+    group: z.string(),
+    ...figTag,
+  })).min(1),
+  /** Where a drug class acts: on a step or on a box. */
+  sites: z.array(z.object({
+    id: figId, label: z.string(), on: z.string(), side: z.enum(["left", "right"]),
+    group: z.string(),
+    ...figTag,
+  })).optional(),
+});
+
+/** One line per trial joining its arms on two axes. The scales come from the points. */
+const PairedFigure = z.object({
+  ...figureBase,
+  kind: z.literal("paired"),
+  x: z.object({ label: z.string(), unit: z.string().optional() }),
+  y: z.object({ label: z.string(), unit: z.string().optional() }),
+  series: z.array(z.object({
+    id: figId, label: z.string(), counted: z.string(),
+    points: z.array(z.object({ label: z.string(), x: z.number(), y: z.number() })).min(2),
+    ...figTag,
+  })).min(1),
+});
+
+/** A table revealed one row per click. A cell is words or a range drawn to scale. */
+const RowsFigure = z.object({
+  ...figureBase,
+  kind: z.literal("rows"),
+  columns: z.array(z.object({ id: figId, label: z.string(), unit: z.string().optional() })).min(2),
+  rows: z.array(z.object({
+    id: figId,
+    cells: z.array(z.union([z.string(), z.object({ from: z.number(), to: z.number() })])).min(2),
+    ...figTag,
+  })).min(1),
+});
+
+/** Steps of a relation the source states as a multiple per increment. */
+const LadderFigure = z.object({
+  ...figureBase,
+  kind: z.literal("ladder"),
+  x: z.object({ label: z.string(), unit: z.string().optional() }),
+  y: z.object({ label: z.string() }),
+  rungs: z.array(z.object({ id: figId, at: z.number(), multiple: z.number().positive(), label: z.string(), ...figTag })).min(2),
+});
+
+/** Items sorted into ordered tiers, revealed one tier per click. */
+const TiersFigure = z.object({
+  ...figureBase,
+  kind: z.literal("tiers"),
+  tiers: z.array(z.object({ id: figId, label: z.string(), note: z.string().optional() })).min(2),
+  items: z.array(z.object({
+    id: figId, tier: z.string(), label: z.string(),
+    /** A trial that sits between two items of a tier is drawn as one, not as a pair. */
+    role: z.enum(["pair", "trial"]).optional(),
+    basis: z.string(),
+    ...figTag,
+  })).min(2),
+});
+
+/** Two category axes and an ordered scale over their cells, revealed one level per click. */
+const HeatFigure = z.object({
+  ...figureBase,
+  kind: z.literal("heat"),
+  scale: z.string().min(4),
+  rowAxis: z.string(), colAxis: z.string(),
+  rows: z.array(z.object({ id: figId, label: z.string(), range: z.string(), descriptor: z.string().optional() })).min(2),
+  cols: z.array(z.object({ id: figId, label: z.string(), range: z.string(), descriptor: z.string().optional() })).min(2),
+  levels: z.array(z.object({ id: figId, label: z.string() })).min(2).max(4),
+  cells: z.array(z.object({ row: z.string(), col: z.string(), level: z.string(), ...figTag })).min(4),
+});
+
+/** Estimates with their intervals on one axis, a row per click, and what is pooled drawn apart. */
+const forestRow = {
+  id: figId, label: z.string(), detail: z.string(), n: z.string().optional(),
+  est: z.number(), lo: z.number(), hi: z.number(),
+  /** What the interval is, because a credible interval is not a confidence interval. */
+  interval: z.string(),
+  ...figTag,
+};
+const ForestFigure = z.object({
+  ...figureBase,
+  kind: z.literal("forest"),
+  axis: z.object({ label: z.string(), unit: z.string(), favours: z.tuple([z.string(), z.string()]) }),
+  rows: z.array(z.object(forestRow)).min(1),
+  pooled: z.array(z.object(forestRow)).optional(),
+});
+
+export const Figure = z.discriminatedUnion("kind", [DiagramFigure, PairedFigure, RowsFigure, LadderFigure, TiersFigure, HeatFigure, ForestFigure]);
+export type Figure = z.infer<typeof Figure>;
+
+/** How many clicks the drawing itself takes, before its lines. One place, so the slide, the stage and the gates agree. */
+export function figureSteps(f: Figure): number {
+  switch (f.kind) {
+    case "diagram": return f.groups.length;
+    case "paired": return f.series.length;
+    case "rows": return f.rows.length;
+    case "ladder": return f.rungs.length;
+    case "tiers": return f.tiers.length;
+    case "heat": return f.levels.filter((l) => f.cells.some((c) => c.level === l.id)).length;
+    case "forest": return f.rows.length + ((f.pooled ?? []).length ? 1 : 0);
+  }
+}
+
+/** Every tagged datum of a figure, with the words and numbers it puts on screen. The number gate reads this. */
+export function figureData(f: Figure): { at: string; src: Src; cards: string[]; srcNote?: string; label: string; said: string[]; numbers: number[] }[] {
+  const out: ReturnType<typeof figureData> = [];
+  const add = (at: string, d: { src: Src; cards: string[]; srcNote?: string }, label: string, said: (string | undefined)[], numbers: number[] = []) =>
+    out.push({ at, src: d.src, cards: d.cards, srcNote: d.srcNote, label, said: said.filter((s): s is string => !!s), numbers });
+  switch (f.kind) {
+    case "diagram":
+      for (const n of f.nodes) add(`node ${n.id}`, n, n.label, [n.label, n.sub]);
+      for (const e of f.edges) add(`edge ${e.id}`, e, e.label ?? e.id, [e.label]);
+      for (const s of f.sites ?? []) add(`site ${s.id}`, s, s.label, [s.label]);
+      break;
+    case "paired":
+      for (const s of f.series) add(`series ${s.id}`, s, s.label, [s.label, s.counted, ...s.points.map((p) => p.label)], s.points.flatMap((p) => [p.x, p.y]));
+      break;
+    case "rows":
+      for (const r of f.rows) add(`row ${r.id}`, r, String(r.cells[0]), r.cells.filter((c): c is string => typeof c === "string"), r.cells.flatMap((c) => (typeof c === "string" ? [] : [c.from, c.to])));
+      break;
+    case "ladder":
+      for (const r of f.rungs) add(`rung ${r.id}`, r, r.label, [r.label], [r.at, r.multiple]);
+      break;
+    case "tiers":
+      for (const i of f.items) add(`item ${i.id}`, i, i.label, [i.label, i.basis]);
+      break;
+    case "heat":
+      for (const c of f.cells) add(`cell ${c.row}/${c.col}`, c, `${c.row} ${c.col}`, []);
+      break;
+    case "forest":
+      for (const r of [...f.rows, ...(f.pooled ?? [])]) add(`row ${r.id}`, r, r.label, [r.label, r.detail, r.n], [r.est, r.lo, r.hi]);
+      break;
+  }
+  for (const l of f.lines) add(`line ${l.id}`, l, l.id, [l.text]);
+  return out;
+}
+
+/** What a place holds: the figures raised from it, in the order the pocket declares them. */
+export function figuresAt(p: { figures?: Figure[] }, where: RaisedFrom): Figure[] {
+  const [key, value] = Object.entries(where).find(([, v]) => v !== undefined) ?? [];
+  if (!key) return [];
+  return (p.figures ?? []).filter((f) => f.raisedFrom.some((r) => (r as Record<string, unknown>)[key] === value));
+}
+
+/**
+ * The provenance line of a figure: the weakest tag it shows, and what carries
+ * it. An S datum reaches a room, so the room is told which one it is.
+ */
+export function figureSource(f: Figure): string {
+  const secondary = [...new Set(figureData(f).filter((d) => d.src === "S").map((d) => d.srcNote ?? d.label))];
+  const unverified = figureData(f).some((d) => d.src === "U");
+  const head = unverified ? "Source U in part: not for a room" : secondary.length ? "Source V, and S where named" : "Source V";
+  return secondary.length ? `${head}. S: ${secondary.join("; ")}.` : `${head}.`;
+}
+
+/*
+ * A figure as Present mode shows it. Anything tagged U goes, wherever in the
+ * figure it sits: the strip walks the figure's whole tree and never names a
+ * field, for the reason the Present-mode gate walks the whole pocket. What
+ * referred to a stripped datum goes with it, since an arrow into nothing is
+ * worse than no arrow, and a figure left with nothing to draw is dropped.
+ */
+export function presentFigure(f: Figure): Figure | null {
+  const strip = (x: unknown): unknown => {
+    if (Array.isArray(x)) return x.filter((v) => !(v && typeof v === "object" && (v as { src?: string }).src === "U")).map(strip);
+    if (x === null || typeof x !== "object") return x;
+    return Object.fromEntries(Object.entries(x as Record<string, unknown>).map(([k, v]) => [k, strip(v)]));
+  };
+  const g = strip(f) as Figure;
+  switch (g.kind) {
+    case "diagram": {
+      const nodes = new Set(g.nodes.map((n) => n.id));
+      g.edges = g.edges.filter((e) => nodes.has(e.from) && nodes.has(e.to));
+      const targets = new Set([...nodes, ...g.edges.map((e) => e.id)]);
+      g.sites = (g.sites ?? []).filter((s) => targets.has(s.on));
+      const used = new Set([...g.nodes, ...g.edges, ...g.sites].map((x) => x.group));
+      g.groups = g.groups.filter((x) => used.has(x.id));
+      return g.edges.length ? g : null;
+    }
+    case "paired": return g.series.length ? g : null;
+    case "rows": return g.rows.length ? g : null;
+    case "ladder": return g.rungs.length >= 2 ? g : null;
+    case "tiers": {
+      g.tiers = g.tiers.filter((t) => g.items.some((i) => i.tier === t.id && i.role !== "trial"));
+      g.items = g.items.filter((i) => g.tiers.some((t) => t.id === i.tier));
+      return g.tiers.length ? g : null;
+    }
+    case "heat": return g.cells.length ? g : null;
+    case "forest": return g.rows.length ? g : null;
+  }
+}
+
 // A map is how a pocket projects the shared axis space for the learner.
 // "grid" is rows by columns of named nodes. "field" is a continuous plane with named regions.
 export const GridMap = z.object({
@@ -736,6 +997,8 @@ export const Pocket = z.object({
   damage: z.array(Damage).optional(),
   /** How often each entity is found, by population. See Prevalence. */
   prevalence: z.array(Prevalence).optional(),
+  /** Teaching figures, each raised from a place the pocket already has. See Figure. */
+  figures: z.array(Figure).optional(),
 });
 
 export type Src = z.infer<typeof Src>;
@@ -1126,6 +1389,98 @@ export function loadPocket(raw: unknown): Pocket {
     }
   }
 
+  /*
+   * Figures. A figure is raised from a place the pocket already has, cites
+   * cards the compiled index holds, and is whole as written: an arrow has both
+   * its ends, a grid is full, an interval contains its estimate. A heat cell
+   * may not be tagged U, for the reason a map node may not: Present mode would
+   * have to leave a hole in a grid.
+   */
+  {
+    const index = CITATIONS as Record<string, unknown>;
+    const seen = new Set<string>();
+    const stops = new Set((p.runs ?? []).flatMap((r) => r.stops.map((s) => `${r.id}/${s.id}`)));
+    const stations = new Set((p.journey ?? []).map((s) => s.id));
+    const bedIds = new Set((p.damage ?? []).map((d) => d.id));
+    const vacant = new Set(p.map.cells.filter((c) => c.vacant).map((c) => c.id));
+    for (const f of p.figures ?? []) {
+      const at = `figure ${f.id}`;
+      if (seen.has(f.id)) problems.push(`${at}: declared twice`);
+      seen.add(f.id);
+      // A raised id is one name space: a figure, a node and a history point are all raised by id.
+      if (nodeIds.has(f.id) || historyIds.has(f.id)) problems.push(`${at}: shares its id with a node or a history point, and all three are raised by id`);
+      for (const r of f.raisedFrom) {
+        if (r.station !== undefined && !stations.has(r.station)) problems.push(`${at}: raised from station ${r.station}, which the journey does not declare`);
+        if (r.factor !== undefined && !factorIds.has(r.factor)) problems.push(`${at}: raised from unknown mosaic factor ${r.factor}`);
+        if (r.cell !== undefined && (!nodeIds.has(r.cell) || vacant.has(r.cell))) problems.push(`${at}: raised from ${r.cell}, which is not a cell a teacher can open`);
+        if (r.overlay !== undefined && !overlayIds.has(r.overlay)) problems.push(`${at}: raised from unknown overlay ${r.overlay}`);
+        if (r.damage !== undefined && !bedIds.has(r.damage)) problems.push(`${at}: raised from unknown damage bed ${r.damage}`);
+        if (r.stop !== undefined && !stops.has(r.stop)) problems.push(`${at}: raised from unknown run stop ${r.stop}`);
+      }
+      const adapted = /^Adapted from /.test(f.caption);
+      if (f.credit === "adapted" && !adapted) problems.push(`${at}: a redraw of someone's table or figure opens its caption "Adapted from" with the citation`);
+      if (f.credit === "own" && /Adapted from/.test(f.caption)) problems.push(`${at}: its credit is its own, and its caption says "Adapted from"; decide which it is`);
+      const data = figureData(f);
+      for (const id of new Set([...f.cards, ...data.flatMap((d) => d.cards)]))
+        if (!(id in index)) problems.push(`${at}: cites ${id}, which is not a card in the compiled index`);
+      const ids = (xs: { id: string }[], what: string) => {
+        const s = new Set<string>();
+        for (const x of xs) { if (s.has(x.id)) problems.push(`${at}: ${what} ${x.id} declared twice`); s.add(x.id); }
+        return s;
+      };
+      ids(f.lines, "line");
+      switch (f.kind) {
+        case "diagram": {
+          const groups = ids(f.groups, "group"), nodes = ids(f.nodes, "node"), edges = ids(f.edges, "edge");
+          ids(f.sites ?? [], "site");
+          const slot = new Set<string>();
+          for (const n of f.nodes) {
+            if (slot.has(`${n.col}/${n.row}`)) problems.push(`${at}: two nodes share lattice slot ${n.col}/${n.row}`);
+            slot.add(`${n.col}/${n.row}`);
+          }
+          for (const x of [...f.nodes, ...f.edges, ...(f.sites ?? [])]) if (!groups.has(x.group)) problems.push(`${at}: ${x.id} is in unknown group ${x.group}`);
+          for (const e of f.edges) for (const end of [e.from, e.to]) if (!nodes.has(end)) problems.push(`${at}: edge ${e.id} runs to unknown node ${end}`);
+          for (const s of f.sites ?? []) if (!nodes.has(s.on) && !edges.has(s.on)) problems.push(`${at}: site ${s.id} acts on ${s.on}, which is neither a node nor an edge`);
+          for (const g of f.groups) if (![...f.nodes, ...f.edges, ...(f.sites ?? [])].some((x) => x.group === g.id)) problems.push(`${at}: group ${g.id} reveals nothing`);
+          break;
+        }
+        case "paired": ids(f.series, "series"); break;
+        case "rows":
+          ids(f.rows, "row"); ids(f.columns, "column");
+          for (const r of f.rows) if (r.cells.length !== f.columns.length) problems.push(`${at}: row ${r.id} has ${r.cells.length} cells for ${f.columns.length} columns`);
+          break;
+        case "ladder":
+          ids(f.rungs, "rung");
+          for (let i = 1; i < f.rungs.length; i++) if (!(f.rungs[i].at > f.rungs[i - 1].at)) problems.push(`${at}: rungs are written in ascending order`);
+          break;
+        case "tiers": {
+          const tiers = ids(f.tiers, "tier");
+          ids(f.items, "item");
+          for (const i of f.items) if (!tiers.has(i.tier)) problems.push(`${at}: item ${i.id} is in unknown tier ${i.tier}`);
+          for (const t of f.tiers) if (!f.items.some((i) => i.tier === t.id)) problems.push(`${at}: tier ${t.id} holds nothing`);
+          break;
+        }
+        case "heat": {
+          const rows = ids(f.rows, "row"), cols = ids(f.cols, "column"), levels = ids(f.levels, "level");
+          const filled = new Set<string>();
+          for (const c of f.cells) {
+            if (!rows.has(c.row) || !cols.has(c.col)) problems.push(`${at}: cell ${c.row}/${c.col} is off the grid`);
+            if (!levels.has(c.level)) problems.push(`${at}: cell ${c.row}/${c.col} has unknown level ${c.level}`);
+            if (filled.has(`${c.row}/${c.col}`)) problems.push(`${at}: cell ${c.row}/${c.col} declared twice`);
+            filled.add(`${c.row}/${c.col}`);
+            if (c.src === "U") problems.push(`${at}: cell ${c.row}/${c.col} is tagged U, and Present mode cannot remove a cell without leaving a hole in the grid`);
+          }
+          for (const r of f.rows) for (const c of f.cols) if (!filled.has(`${r.id}/${c.id}`)) problems.push(`${at}: no cell at ${r.id}/${c.id}; a grid is full`);
+          break;
+        }
+        case "forest":
+          ids([...f.rows, ...(f.pooled ?? [])], "row");
+          for (const r of [...f.rows, ...(f.pooled ?? [])]) if (!(r.lo <= r.est && r.est <= r.hi)) problems.push(`${at}: row ${r.id} has an estimate of ${r.est} outside its own interval, ${r.lo} to ${r.hi}`);
+          break;
+      }
+    }
+  }
+
   // A can't-miss item nothing can detect is a poster, not a safety net.
   for (const cm of p.cantMiss)
     for (const id of cm.detectedBy) {
@@ -1256,5 +1611,7 @@ export function presentable(p: Pocket): Pocket {
     mosaic: p.mosaic
       ? { ...p.mosaic, factors: p.mosaic.factors.map((f) => ({ ...f, causes: keep(f.causes) })) }
       : p.mosaic,
+    // A U datum goes and the figure stays, unless nothing is left of it to draw.
+    figures: p.figures ? p.figures.map(presentFigure).filter((f): f is Figure => f !== null) : p.figures,
   };
 }

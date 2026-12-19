@@ -55,7 +55,7 @@ function wrapLabel(label: string): string[] {
 
 const ease = tokens.motion.ease;
 
-export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; profile: Profile; pulled: string[]; onToggle: (id: string) => void }) {
+export function Mosaic({ pocket, profile, pulled, onToggle, onFigure }: { pocket: Pocket; profile: Profile; pulled: string[]; onToggle: (id: string) => void; onFigure?: (figureId: string) => void }) {
   const m = pocket.mosaic!;
   const cellName = new Map(pocket.map.cells.map((c) => [c.id, c.name]));
   const n = m.factors.length;
@@ -124,6 +124,10 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
     const ax = m.factors[i].axes;
     return axisMark(ax && ax.length ? axisColor[ax[0]] : tokens.color.accent);
   };
+  // Which factor carries a figure. One lookup, read off the pocket's own
+  // raisedFrom, so a figure added to a pocket appears here with no code change.
+  const figureFor = (id: string) =>
+    (pocket.figures ?? []).find((f) => f.raisedFrom.some((rf) => rf.factor === id))?.id;
   const hubR = any ? R * 0.58 : R * 0.42;
   // A factor that drives no cell says so in its own words. Without this the hub
   // printed "No profile of its own today" for a conclusion that is carded, which
@@ -242,6 +246,27 @@ export function Mosaic({ pocket, profile, pulled, onToggle }: { pocket: Pocket; 
             <motion.circle className="lent" initial={false}
               animate={{ cx: p.x, cy: p.y, r: ring || r, opacity: ring ? 1 : 0 }} transition={{ duration: 0.5, ease }}
               fill="none" stroke={lent[i] ? hue(index.get(lent[i]!.from)!) : hue(i)} strokeWidth={COUPLING_W} />
+            {/*
+              * A factor with a figure behind it says so on the drawing, not in
+              * the rail: the room is never shown the rail, so a figure reachable
+              * only from there could be opened in rehearsal and not in the talk.
+              * The mark raises the figure and never pulls the factor, so the two
+              * gestures stay apart.
+              */}
+            {figureFor(f.id) && (
+              <g
+                className="figmark"
+                role="button"
+                tabIndex={0}
+                data-raise={figureFor(f.id)}
+                aria-label={`Figure: ${figureFor(f.id)}`}
+                onClick={(e) => { e.stopPropagation(); onFigure?.(figureFor(f.id)!); }}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.stopPropagation(); e.preventDefault(); onFigure?.(figureFor(f.id)!); } }}
+              >
+                <circle cx={p.x + r * 0.72} cy={p.y - r * 0.72} r={7} fill={tokens.color.raised} stroke={hue(i)} strokeWidth={1.5} />
+                <circle cx={p.x + r * 0.72} cy={p.y - r * 0.72} r={2.4} fill={hue(i)} />
+              </g>
+            )}
             <motion.text initial={false}
               animate={{
                 x: above ? p.x : p.x + dx * (out + 22),

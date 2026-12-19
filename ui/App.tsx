@@ -1,6 +1,6 @@
 import { AnimatePresence, animate, motion, useMotionValue } from "framer-motion";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from "react";
-import { AXES, acrossMap, chosen, toggled, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, cellCauses, closingTests, standing, stillOpen, openWord, STEP_WORD, TIER_WORD, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type CellCause, type CellResult, type Divergence, type Finding, type GridMap, type Pearl, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
+import { AXES, acrossMap, chosen, toggled, combineTopics, computeProfile, applyCouples, decisionItem, isGrid, liveDivergences, mosaicActivity, pullMosaic, pulledCouplings, readouts, cellCauses, closingTests, standing, stillOpen, openWord, STEP_WORD, TIER_WORD, loadPocket, presentable, monthsSince, relevantChanges, type AxisId, type Cell, type CellCause, type CellResult, type Divergence, type Finding, type GridMap, type Pearl, type Pocket, type PulledCoupling, type ReadoutLine, type Rule, type Values } from "../core";
 import { withBreaks } from "../core/breaks";
 import { useWordFit } from "./measure";
 import { DEFAULT_POCKET, POCKETS, initialValues, pocketById } from "./pockets";
@@ -13,6 +13,7 @@ import { JourneyRail } from "./JourneyRail";
 import { RunBar, RunPicker } from "./RunBar";
 import { Stage, useStageLink } from "./Stage";
 import { HoverSlide } from "./HoverSlide";
+import { FigureDraw, figureHue, figureSteps, groupsShown } from "./Figure";
 
 const ease = tokens.motion.ease;
 
@@ -44,6 +45,18 @@ function Icon({ name }: { name: "widen" | "narrow" | "open-left" | "open-right" 
       <path d={d[name]} />
     </svg>
   );
+}
+
+/*
+ * The axes a figure is drawn in: those of the place it is raised from, so the
+ * drawing carries the same hue as the factor the teacher just clicked and
+ * colour goes on being the encoding rather than decoration.
+ */
+function figureAxes(pocket: Pocket, figureId: string): AxisId[] {
+  const f = (pocket.figures ?? []).find((x) => x.id === figureId);
+  const from = f?.raisedFrom.find((r) => r.factor !== undefined)?.factor;
+  const factor = (pocket.mosaic?.factors ?? []).find((x) => x.id === from);
+  return (factor?.axes ?? []) as AxisId[];
 }
 
 const STEP_FILL = { leading: 1, supported: 0.55, weak: 0.26 } as const;
@@ -507,7 +520,7 @@ export function App() {
   const visual =view === "timeline" && pocket.history ? (
           <Timeline pocket={pocket} picked={era} onPick={setEra} />
         ) : view === "mosaic" && pocket.mosaic ? (
-          <Mosaic pocket={pocket} profile={profile} pulled={pulled} onToggle={togglePull} />
+          <Mosaic pocket={pocket} profile={profile} pulled={pulled} onToggle={togglePull} onFigure={raise} />
         ) : (
         <div className="mapview">
         <Across pocket={pocket} profile={profile} />
@@ -613,6 +626,9 @@ export function App() {
   if (stage) {
     const openCell = raised ? cellById.get(raised) : undefined;
     const openPoint = raised ? (pocket.history ?? []).find((h) => h.id === raised) : undefined;
+    // A figure is raised by id out of the same namespace as a cell and a
+    // history point; the loader refuses a collision between the three.
+    const openFigure = raised ? (pocket.figures ?? []).find((f) => f.id === raised) : undefined;
     // One line per click, so the slide is a list of lines rather than a block of
     // markup. Each entry is one reveal, and a slide with one line behaves as it
     // always did: it comes up whole and the next click dismisses it.
@@ -656,6 +672,25 @@ export function App() {
           source={openPoint ? `Source ${openPoint.src}` : undefined}
           revealed={revealed}
           lines={pointLines}
+          onAdvance={advance}
+          onBack={back}
+          onClose={() => raise(null)}
+        />
+        <HoverSlide
+          open={Boolean(openFigure)}
+          eyebrow={openFigure?.eyebrow}
+          title={openFigure?.title ?? ""}
+          source={openFigure?.caption}
+          revealed={revealed}
+          figureSteps={openFigure ? figureSteps(openFigure) : 0}
+          figure={openFigure && (
+            <FigureDraw
+              figure={openFigure}
+              shown={groupsShown(openFigure, revealed)}
+              hue={figureHue(figureAxes(pocket, openFigure.id))}
+            />
+          )}
+          lines={openFigure ? openFigure.lines.map((l) => <p key={l.id}>{l.text}</p>) : []}
           onAdvance={advance}
           onBack={back}
           onClose={() => raise(null)}
@@ -1056,6 +1091,30 @@ export function App() {
       {/* The raised cell slide lives at the end of the app tree so it covers
           the whole frame, and it is the teacher's window only: the stage has
           its own raise, which travels over the channel. */}
+      {/*
+        * The figure slide is the one raise the teacher's window and the stage
+        * share: it rides on `raised`, which travels over the channel, so the
+        * arm the teacher opens is the arm the room sees, with no second state
+        * to keep in step.
+        */}
+      {(() => {
+        const f = raised ? (pocket.figures ?? []).find((x) => x.id === raised) : undefined;
+        return (
+          <HoverSlide
+            open={Boolean(f)}
+            eyebrow={f?.eyebrow}
+            title={f?.title ?? ""}
+            source={f?.caption}
+            revealed={revealed}
+            figureSteps={f ? figureSteps(f) : 0}
+            figure={f && <FigureDraw figure={f} shown={groupsShown(f, revealed)} hue={figureHue(figureAxes(pocket, f.id))} />}
+            lines={f ? f.lines.map((l) => <p key={l.id}>{l.text}</p>) : []}
+            onAdvance={advance}
+            onBack={back}
+            onClose={() => raise(null)}
+          />
+        );
+      })()}
       {slideCell && isGrid(pocket.map) && (() => {
         const c = pocket.map.cells.find((x) => x.id === slideCell);
         return c ? (

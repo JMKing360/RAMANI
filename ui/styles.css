@@ -979,3 +979,29 @@ html.staged .mosaic { max-height: none; height: 100%; }
 /* Entities the patient cannot have. Secondary text, because it is the reasoning
    behind the list rather than an item in it. */
 .ruledout { margin: 0.6rem 0 0; font-size: 0.74rem; line-height: 1.5; color: var(--grey); }
+
+/*
+ * The teaching figure. Geometry comes from the pocket's lattice, so nothing
+ * here chooses where a box sits; this file decides only how a box, an arrow
+ * and a drug block are drawn. Text sizes are held above the painted floor by
+ * tests/legibility.test.ts and by the surface gate, which reads what the
+ * browser laid out rather than what was declared.
+ */
+.figure { display: block; width: 100%; height: auto; max-height: 58vh; margin: 0 0 0.9rem; }
+.fig-box { stroke-width: 1.5; }
+.fig-label {
+  font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  fill: var(--ink); letter-spacing: 0.01em;
+}
+.fig-sub { font-family: var(--font-body); font-size: 12px; fill: var(--ink-soft); }
+.fig-edge { stroke-width: 2; opacity: 0.85; }
+/* Feedback runs the other way and is the one line allowed to differ, because it
+   is the only arrow on the drawing that is not a step of the cascade. */
+.fig-edge.back { opacity: 0.5; stroke-dasharray: 5 5; }
+.fig-edge-label { font-family: var(--font-body); font-size: 12px; fill: var(--ink-soft); }
+.fig-block { stroke: var(--ink); stroke-width: 3; opacity: 0.8; }
+.fig-drug { font-family: var(--font-body); font-size: 12.5px; font-weight: 600; fill: var(--ink); }
+/* The mark that says a factor carries a figure. It raises the figure and never
+   pulls the factor, so it is drawn as its own target and not as part of the disc. */
+.figmark { cursor: pointer; }
+.figmark:hover circle:first-child { stroke-width: 2.5; }

@@ -1762,6 +1762,66 @@ for (const id of REGISTRY) {
   else ok(`the view strip carries the axes, the encounter and two settings that report their state`);
 }
 
+
+/*
+ * A figure opens from the drawing, grows one arm per click, and every word in
+ * it is readable and inside its own box.
+ *
+ * This check exists because a figure is data with a renderer, which is two
+ * places for it to go wrong and neither of them visible to a unit test: the
+ * pocket can declare a lattice the renderer lays out on top of itself, and the
+ * renderer can draw a label the box cannot hold. Both are only answerable by
+ * asking the browser what it painted. It also asks the thing a figure is for:
+ * that the mark is on the mosaic and not only in the rail, since the room is
+ * never shown the rail.
+ */
+for (const id of REGISTRY) {
+  const pocket = pocketFile(id);
+  const figures = pocket.figures ?? [];
+  if (!figures.length) { ok(`${id.padEnd(13)} declares no figure`); continue; }
+  const bad = [];
+  for (const width of [390, 1440]) {
+    const [page, errs] = await open(`${dist}#pocket=${id}&view=mosaic`, width, 900);
+    const mark = await page.$(".figmark");
+    if (!mark) { bad.push(`at ${width} no figure mark is on the mosaic, so the figure is reachable only from the rail`); await page.close(); continue; }
+    await mark.click();
+    await settle(page);
+    const steps = (figures[0].groups?.length ?? 1) + figures[0].lines.length;
+    // Walk the whole reveal, because a drawing that fits with one arm out can
+    // overflow with three, and the last arm is the one on camera.
+    for (let i = 1; i <= steps; i++) {
+      const seen = await page.evaluate(() => {
+        const svg = document.querySelector(".slide-card .figure");
+        if (!svg) return { missing: true };
+        const box = svg.getBoundingClientRect();
+        const texts = [...svg.querySelectorAll("text")].map((t) => {
+          const r = t.getBoundingClientRect();
+          const cs = getComputedStyle(t);
+          return { s: t.textContent.trim(), x: r.x, y: r.y, w: r.width, h: r.height, px: parseFloat(cs.fontSize) };
+        }).filter((t) => t.w > 0);
+        const out = texts.filter((t) => t.x < box.x - 0.5 || t.x + t.w > box.x + box.width + 0.5);
+        const hit = [];
+        for (let a = 0; a < texts.length; a++) for (let b = a + 1; b < texts.length; b++) {
+          const A = texts[a], B = texts[b];
+          if (A.x < B.x + B.w && B.x < A.x + A.w && A.y < B.y + B.h && B.y < A.y + A.h) hit.push(`"${A.s.slice(0, 18)}" over "${B.s.slice(0, 18)}"`);
+        }
+        const small = texts.filter((t) => t.px < 9).map((t) => `"${t.s.slice(0, 18)}" at ${Math.round(t.px * 10) / 10}px`);
+        return { boxes: svg.querySelectorAll("rect").length, texts: texts.length, out: out.map((t) => t.s.slice(0, 22)), hit, small };
+      });
+      if (seen.missing) { bad.push(`at ${width} step ${i}: the slide carries no drawing`); break; }
+      if (seen.out.length) bad.push(`at ${width} step ${i}: outside the drawing: ${seen.out.slice(0, 2).join(", ")}`);
+      if (seen.hit.length) bad.push(`at ${width} step ${i}: ${seen.hit.slice(0, 2).join("; ")}`);
+      if (seen.small.length) bad.push(`at ${width} step ${i}: ${seen.small.slice(0, 2).join("; ")}`);
+      if (i === steps && seen.boxes < 2) bad.push(`at ${width} fully out, the drawing has ${seen.boxes} boxes`);
+      if (i < steps) { await page.keyboard.press("ArrowRight"); await settle(page); }
+    }
+    if (errs.length) bad.push(`console: ${errs[0].slice(0, 80)}`);
+    await page.close();
+  }
+  if (bad.length) fail(`${id} figure: ${[...new Set(bad)].slice(0, 4).join(" | ")}`);
+  else ok(`${id.padEnd(13)} the figure opens from the mosaic and stays in its box   ${figures.length} figure, phone and laptop`);
+}
+
 await browser.close();
 if (failures) {
   const { mkdirSync, writeFileSync } = await import("node:fs");

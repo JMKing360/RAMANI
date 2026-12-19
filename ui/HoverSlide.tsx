@@ -13,7 +13,7 @@ import { tokens } from "./tokens";
 // after the last line is the one that dismisses it: the teacher drives the whole
 // thing with a single repeated gesture rather than having to aim at a control.
 export function HoverSlide({
-  open, eyebrow, title, source, revealed, lines, onAdvance, onBack, onClose,
+  open, eyebrow, title, source, revealed, lines, figure, figureSteps = 0, onAdvance, onBack, onClose,
 }: {
   open: boolean;
   eyebrow?: string;
@@ -21,11 +21,21 @@ export function HoverSlide({
   source?: string;
   revealed: number;
   lines: React.ReactNode[];
+  /*
+   * A drawing above the lines, for a slide whose first reveals grow a figure
+   * rather than add a sentence. The caller draws it against the same
+   * `revealed` counter, so the whole slide is still one repeated gesture:
+   * the first `figureSteps` clicks open the drawing an arm at a time and the
+   * clicks after that bring the lines out underneath it.
+   */
+  figure?: React.ReactNode;
+  figureSteps?: number;
   onAdvance: () => void;
   onBack: () => void;
   onClose: () => void;
 }) {
-  const done = revealed >= lines.length;
+  const steps = figureSteps + lines.length;
+  const done = revealed >= steps;
 
   useEffect(() => {
     if (!open) return;
@@ -69,8 +79,9 @@ export function HoverSlide({
           >
             {eyebrow && <span className="slide-eyebrow">{eyebrow}</span>}
             <h2 className="slide-title">{title}</h2>
+            {figure}
             <div className="slide-body">
-              {lines.slice(0, Math.max(1, revealed)).map((line, i) => (
+              {lines.slice(0, figureSteps ? Math.max(0, revealed - figureSteps) : Math.max(1, revealed)).map((line, i) => (
                 <motion.div
                   key={i}
                   className="slide-line"
@@ -84,9 +95,9 @@ export function HoverSlide({
             </div>
             {/* How much is left, without a control to aim at. It disappears once
                 everything is out, so the last state on camera carries no chrome. */}
-            {!done && lines.length > 1 && (
+            {!done && steps > 1 && (
               <div className="slide-left" aria-hidden="true">
-                {lines.map((_, i) => (
+                {Array.from({ length: steps }, (_, i) => i).map((_, i) => (
                   <span key={i} className={i < revealed ? "on" : ""} />
                 ))}
               </div>
