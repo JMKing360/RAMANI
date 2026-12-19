@@ -19,6 +19,9 @@ Fifteen files that between them explain why the creatinine moves, what the movem
 | 1990-sympathetic-activity-and-stroke-volume.md | Nerve traffic tracked stroke volume index at r = minus 0.85; renin followed the diuretic and not the ventricle. |
 | 1991-aldosterone-and-sodium-retention.md | Aldosterone blockade reversed sodium retention in six patients and 1 mg of captopril augmented loop natriuresis in ten. |
 | 2017-renal-venous-flow-volume-expansion.md | A litre of volume blunted renal venous flow before filling pressures rose, and the blunting tracked diuretic response. |
+| 2024-intra-abdominal-hypertension-prevalence.md | The pressure was 12 mmHg or above in 63.3 percent of 30 ward admissions while only about 13 percent had signs of ascites. |
+| 2020-hypochloremia-ADHF-readmission.md | Hypochloraemia below 96 mmol/L in 289 of 1241 admissions, 23.3 percent, predicting readmission or death independently but weakly. |
+| 2008-hyponatremia-hyperglycemia-AHF.md | A sodium below 135 in 22 percent of 331 acute admissions, and 47 percent of those had a glucose above 11 beside it. |
 
 ## What these papers say together
 They correct three reflexes at the bedside, and each of the three maps onto one of the practice gaps the owner named.
@@ -37,4 +40,7 @@ A rising creatinine during diuresis has two readings, and they call for opposite
 - Nothing in this folder, or anywhere in this evidence base, links a potassium level to an electrocardiographic change or to a time window, so no rule may claim one.
 - The alkalosis threshold of a bicarbonate above 32 is a laboratory reference range used by a 1002-patient cohort, not an outcome-derived cut-point. It defines a state and carries no risk of its own.
 - Mullens 2009 and Testani 2010 are observational and post hoc respectively. Neither shows that acting on the finding improves anything.
+- The engine can reach raised intra-abdominal pressure only through a tense-abdomen toggle, and Lagosz 2024 states from a primary source that signs of ascites were present in about 13 percent of admissions while the pressure was raised in 63.3 percent. The cell, the rule, the overlay and the mosaic cause now all say the sign is insensitive and that a clear abdomen excludes nothing, but the pocket holds no pressure input, so the mechanism is unreachable in most of the patients who have it. The two prevalence figures use different thresholds, 8 mmHg in Mullens and 12 mmHg in Lagosz, and are not measuring the same state.
+- Marchenko 2020 is the only inpatient hypochloraemia denominator here, and its component counts do not reconcile in the full text: 120 on admission, 239 on both visits, 289 on either. Only the 23.3 percent is quoted anywhere. Its own conclusion is that the association is weak with low predictive value, Nagelkerke R squared 0.040, so nothing in this base may present the chloride as a strong predictor. [U] as to the two component counts.
+- The 2019 HFA statement's hyponatraemia figures, 20 percent in OPTIMIZE-HF and 15 to 25 percent hospital-acquired, are secondary: the OPTIMIZE-HF sodium paper states no proportion in its abstract, only that it is relatively common. Neither figure is quoted.
 - Not yet carded: the 2019 HFA diuretic position statement (read only through a secondary review; see the decongestion index), hepatocardiorenal physiology, and the venous excess ultrasound literature. The 2019 AHA cardiorenal statement is carded in 00-guidelines.

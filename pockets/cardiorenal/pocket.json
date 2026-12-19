@@ -251,9 +251,10 @@
     "col": "intrinsic",
     "name": "Raised intra-abdominal pressure",
     "kind": "secondary",
-    "teach": "Tense ascites or gross bowel edema raises intra-abdominal pressure, which compresses the renal vein and the ureter. It is mechanical, it is measurable and it is missed because nobody looks for it.",
+    "teach": "Tense ascites or gross bowel edema raises intra-abdominal pressure, which compresses the renal vein and the ureter. It is mechanical and it is measurable through a bladder catheter. A clear abdomen does not exclude it: in 30 ward admissions the pressure was 12 mmHg or above in 63.3 percent while only about 13 percent had signs of ascites, so the sign this engine reads finds a minority of the patients who have the state.",
     "cards": [
-     "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure"
+     "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure",
+     "cardiorenal/02-physiology-electrolytes/2024-intra-abdominal-hypertension-prevalence"
     ],
     "src": "V",
     "entity": "C"
@@ -512,9 +513,10 @@
     "volume",
     "kidney"
    ],
-   "teach": "Tense ascites or gross bowel edema compresses the renal vein and the ureter. Mechanical, measurable and reversible, and it explains resistance that otherwise looks tubular.",
+   "teach": "Tense ascites or gross bowel edema compresses the renal vein and the ureter. Mechanical, reversible, measurable through a bladder catheter, and it explains resistance that otherwise looks tubular. The abdomen cannot be cleared by looking at it: at a threshold of 12 mmHg the pressure was raised in 63.3 percent of 30 ward admissions and about 13 percent had signs of ascites.",
    "cards": [
-    "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure"
+    "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure",
+    "cardiorenal/02-physiology-electrolytes/2024-intra-abdominal-hypertension-prevalence"
    ]
   },
   {
@@ -568,7 +570,8 @@
       "grade": "E",
       "src": "V",
       "cards": [
-       "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure"
+       "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure",
+       "cardiorenal/02-physiology-electrolytes/2024-intra-abdominal-hypertension-prevalence"
       ],
       "overlay": "ov-abdominal"
      }
@@ -1934,9 +1937,10 @@
     }
    ],
    "grade": "P",
-   "because": "Tense ascites is read here as a raised intra-abdominal pressure, which was 8 mmHg or above in 60 percent of a decompensated cohort and whose fall tracked the renal recovery at r = 0.77 while no hemodynamic variable tracked either.",
+   "because": "Tense ascites is read here as a raised intra-abdominal pressure, which was 8 mmHg or above in 60 percent of a decompensated cohort and whose fall tracked the renal recovery at r = 0.77 while no hemodynamic variable tracked either. The sign is specific and insensitive, so it raises the cell and its absence lowers nothing: at a threshold of 12 mmHg, 63.3 percent of 30 ward admissions were above it and about 13 percent had signs of ascites. The engine holds no pressure measurement, so where the abdomen is clear this mechanism is neither supported nor excluded.",
    "cards": [
-    "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure"
+    "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure",
+    "cardiorenal/02-physiology-electrolytes/2024-intra-abdominal-hypertension-prevalence"
    ],
    "station": 3
   },

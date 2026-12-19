@@ -206,6 +206,17 @@
    "10.1161/01.cir.86.2.439"
   ]
  },
+ "cardiorenal/02-physiology-electrolytes/2008-hyponatremia-hyperglycemia-AHF": {
+  "title": "Half the low sodium was the glucose",
+  "pmids": [
+   "18279774",
+   "17309900"
+  ],
+  "dois": [
+   "10.1016/j.ejheart.2008.01.008",
+   "10.1093/eurheartj/ehl542"
+  ]
+ },
  "cardiorenal/02-physiology-electrolytes/2008-intra-abdominal-pressure": {
   "title": "Intra-abdominal pressure: the compartment nobody measures",
   "pmids": [
@@ -308,6 +319,15 @@
    "10.1161/CIRCULATIONAHA.117.030112"
   ]
  },
+ "cardiorenal/02-physiology-electrolytes/2020-hypochloremia-ADHF-readmission": {
+  "title": "Hypochloraemia on the ward, and how weakly it predicts",
+  "pmids": [
+   "32286008"
+  ],
+  "dois": [
+   "10.1002/ehf2.12587"
+  ]
+ },
  "cardiorenal/02-physiology-electrolytes/2022-SGLT2-initiation-dip-DAPA-HF": {
   "title": "The initiation dip: an early eGFR fall on dapagliflozin and what it went with",
   "pmids": [
@@ -324,6 +344,17 @@
   ],
   "dois": [
    "10.1093/ehjacc/zuab097"
+  ]
+ },
+ "cardiorenal/02-physiology-electrolytes/2024-intra-abdominal-hypertension-prevalence": {
+  "title": "A clear abdomen does not rule out the pressure",
+  "pmids": [
+   "38493453",
+   "32462462"
+  ],
+  "dois": [
+   "10.33963/v.phj.99497",
+   "10.1007/s00380-020-01634-9"
   ]
  },
  "cardiorenal/02-physiology-electrolytes/topic-potassium-in-heart-failure": {
